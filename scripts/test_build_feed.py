@@ -512,7 +512,7 @@ class RepositoryTest(unittest.TestCase):
 
     def test_the_workflow_keeps_its_contract(self):
         workflow = read_block_yaml(REPOSITORY / ".github" / "workflows" / "feed.yml")
-        paths = ["*.html", "scripts/**", ".github/workflows/feed.yml"]
+        paths = ["*.html", "scripts/**", "editor-prompt.md", ".github/workflows/feed.yml"]
         self.assertEqual(workflow["on"]["push"]["branches"], ["main"])
         self.assertEqual(workflow["on"]["push"]["paths"], paths)
         self.assertEqual(workflow["on"]["pull_request"]["paths"], paths)
@@ -527,17 +527,20 @@ class RepositoryTest(unittest.TestCase):
             "A pull request commits the current feed and an index that links it",
             "Rebuild the feed",
             "The rebuilt feed is current and the index links it",
+            "Every edition, the index and the feed keep the paper's shape",
             "Test",
             "Commit the feed to main when it changed",
         ])
         self.assertIn("pull_request", by_name[order[0]]["if"])
-        for name in order[1:3] + order[4:]:
+        for name in order[1:3] + order[-1:]:
             self.assertIn("push", by_name[name]["if"])
         self.assertNotIn("if", by_name["Test"])
+        self.assertNotIn("if", by_name["Every edition, the index and the feed keep the paper's shape"])
+        self.assertIn("check_edition.py --check", by_name["Every edition, the index and the feed keep the paper's shape"]["run"])
         self.assertIn("--check", by_name[order[0]]["run"])
         self.assertIn("--check", by_name[order[2]]["run"], "a push is checked before anything is committed")
         self.assertIn("unittest", by_name["Test"]["run"])
-        commit = by_name[order[4]]["run"]
+        commit = by_name[order[-1]]["run"]
         for part in ("git diff --quiet -- feed.xml", "git add feed.xml", "github-actions[bot]", "git push origin HEAD:main"):
             self.assertIn(part, commit)
         self.assertNotIn("secrets.", (REPOSITORY / ".github" / "workflows" / "feed.yml").read_text(encoding="utf-8"))
