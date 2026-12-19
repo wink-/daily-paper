@@ -90,11 +90,12 @@
 <article class="paper">
 
   <header class="masthead">
-    <p class="kicker">Anomaly on GitHub · Rob's X bookmarks · One edition each morning</p>
+    <p class="kicker">Anomaly on GitHub · Rob's GitHub · Rob's X bookmarks · One edition each morning</p>
     <h1>The Daily Paper</h1>
     <div class="dateline">
       <span>Saturday, December 19, 2026</span>
       <span>Anomaly window: Dec 18, 14:44:45 UTC → Dec 19, 14:44:45 UTC</span>
+      <span>Rob's GitHub: 8 public repositories active in the same window</span>
       <span>Bookmarks: the 2026-12-18 archive — 3 cards</span>
     </div>
   </header>
@@ -269,6 +270,91 @@
   </section>
 
   <section>
+    <h2>Rob's GitHub — The window in numbers</h2>
+    <div class="numbers">
+      <h3>Rob's public GitHub in the window (verified via the GitHub API)</h3>
+      <ul>
+        <li><strong>110</strong> public repositories at the window's end · <strong>8</strong> active · <strong>3</strong> new</li>
+        <li><strong>18</strong> forks, none active in the window</li>
+        <li><strong>113</strong> commits on default branches, <strong>56</strong> of them Rob's own</li>
+        <li><strong>40</strong> PRs opened · <strong>35</strong> merged · <strong>5</strong> closed unmerged</li>
+        <li><strong>3</strong> issues opened · <strong>1</strong> closed · <strong>9</strong> releases</li>
+        <li><strong>0</strong> PRs or issues in public repositories that are not Rob's</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Rob's GitHub — What Rob is building</h2>
+    <div class="stories">
+
+      <article class="story">
+        <h3>proofkit: From a First Commit to v0.1.8 in Under Twenty Hours</h3>
+        <p class="src">opencode-proofkit · created in the window · 66 commits · 33 pull requests · 9 releases</p>
+        <p>Rob opened the repository at 18:54 UTC on December 18 with <a href="https://github.com/wink-/opencode-proofkit/commit/cd5f2d8db8">one commit</a>, "feat: add /proof, a proof-of-work plugin for opencode". <a href="https://github.com/wink-/opencode-proofkit/releases/tag/v0.1.0">v0.1.0</a> followed at 03:10 UTC and <a href="https://github.com/wink-/opencode-proofkit/releases/tag/v0.1.8">v0.1.8</a> at 14:32 the next day, with seven releases between. Of its 66 commits on <code>main</code>, 29 are Rob's own, the first and 28 merges, and 37 are Oracle Lab's. Rob opened all 33 pull requests; 28 were merged. By their titles, the day added an installable OpenCode plugin (<a href="https://github.com/wink-/opencode-proofkit/pull/3">#3</a>), a reusable GitHub Action (<a href="https://github.com/wink-/opencode-proofkit/pull/8">#8</a>), proofkit running on itself in CI (<a href="https://github.com/wink-/opencode-proofkit/pull/9">#9</a>), a sticky comment on pull requests (<a href="https://github.com/wink-/opencode-proofkit/pull/10">#10</a>), JUnit XML export (<a href="https://github.com/wink-/opencode-proofkit/pull/12">#12</a>), a <code>.proofkitignore</code> file (<a href="https://github.com/wink-/opencode-proofkit/pull/21">#21</a>), a card that says what it left out (<a href="https://github.com/wink-/opencode-proofkit/pull/25">#25</a>), a setup fault reported as such (<a href="https://github.com/wink-/opencode-proofkit/pull/29">#29</a>), and <code>--help</code> and <code>--version</code> (<a href="https://github.com/wink-/opencode-proofkit/pull/33">#33</a>).</p>
+        <div class="why"><strong>Why it matters</strong>
+        <p>Nine tagged releases in under twenty hours is a pace. What steadies it is that the tool was asked for its own proof along the way: proofkit runs on itself in CI, and v0.1.6 and v0.1.7 are each recorded as installed and run inside OpenCode as released tags (<a href="https://github.com/wink-/opencode-proofkit/pull/28">#28</a>, <a href="https://github.com/wink-/opencode-proofkit/pull/32">#32</a>).</p></div>
+      </article>
+
+      <article class="story">
+        <h3>cad-workshop: A Staged Rollout for Two New CAD Adapters</h3>
+        <p class="src">cad-workshop · 16 commits, all Rob's own · no pull requests, no releases</p>
+        <p>Sixteen commits straight to <code>main</code> between 16:12 UTC on December 18 and 13:17 the next day, none through a pull request, every one Rob's own. The evening hardened what was already there, after dogfooding (<a href="https://github.com/wink-/cad-workshop/commit/cd1002d289">cd1002d289</a>), and added live Zen drafts, motion studies and multi-view design intake (<a href="https://github.com/wink-/cad-workshop/commit/f8f94f3d56">f8f94f3d56</a>). The night then built one construction, a staged rollout: a persistent four-stage slot rollout controller (<a href="https://github.com/wink-/cad-workshop/commit/aff0e5d255">aff0e5d255</a>), neutral-exchange adapters for SolidCraft and Sculta (<a href="https://github.com/wink-/cad-workshop/commit/b941f30be8">b941f30be8</a>), and the wiring of both into the part workflow, the stack API and the CLI (<a href="https://github.com/wink-/cad-workshop/commit/9a0beea105">9a0beea105</a>). Each adapter was then brought to parity (<a href="https://github.com/wink-/cad-workshop/commit/a9e1df706f">a9e1df706f</a>, <a href="https://github.com/wink-/cad-workshop/commit/cd8e9498db">cd8e9498db</a>), and the day's last two commits fixed what that exposed (<a href="https://github.com/wink-/cad-workshop/commit/c26cd371d5">c26cd371d5</a>) and verified cart motion and the CAD engine exports (<a href="https://github.com/wink-/cad-workshop/commit/26449a7dc6">26449a7dc6</a>).</p>
+        <div class="why"><strong>Why it matters</strong>
+        <p>This is the hardware-and-CAD line of Rob's work, and every commit in it is his own. Its centerpiece is a rollout in stages under a persistent controller: a written state that outlives any single step, the same concern the day's bookmarks press for agents.</p></div>
+      </article>
+
+      <article class="story">
+        <h3>Three New Public Repositories, and the Papers Move Into One</h3>
+        <p class="src">opencode-proofkit · anomaly-ledger · daily-paper · created at 18:54, 01:40 and 14:31 UTC</p>
+        <p>Three public repositories date from the window. <a href="https://github.com/wink-/anomaly-ledger">anomaly-ledger</a>, created at 01:40 UTC on December 19, gained an Atom feed for its editions in <a href="https://github.com/wink-/anomaly-ledger/pull/1">#1</a> and a check that its index links it in <a href="https://github.com/wink-/anomaly-ledger/pull/2">#2</a>, merged at 13:37 and 14:02 UTC. <a href="https://github.com/wink-/Twitter-bookmarks">Twitter-bookmarks</a> gained the newspaper's feed in <a href="https://github.com/wink-/Twitter-bookmarks/pull/1">#1</a> at 13:55, and its day's archive, three posts, was committed at 03:53 (<a href="https://github.com/wink-/Twitter-bookmarks/commit/2f0f0a72f4">2f0f0a72f4</a>). <a href="https://github.com/wink-/daily-paper">daily-paper</a>, created at 14:31 UTC, opened with an archive index, an empty feed, the feed's builder and the editor's prompt (<a href="https://github.com/wink-/daily-paper/commit/67f80e55ba">67f80e55ba</a>).</p>
+        <div class="why"><strong>Why it matters</strong>
+        <p>What the Anomaly Ledger and the bookmarks archive recorded separately is now one paper with an index, a feed and an address: the one this edition begins.</p></div>
+      </article>
+
+      <article class="story">
+        <h3>meta-prompt: A Bake-off for Swarm Design</h3>
+        <p class="src">meta-prompt · 3 commits, all Rob's own · 19:24 to 20:10 UTC on December 18</p>
+        <p>Three commits in forty-six minutes, straight to <code>main</code>: a Swarms category and a <code>swarm-design-bakeoff.md</code> meta-prompt (<a href="https://github.com/wink-/meta-prompt/commit/e18fccbdc1">e18fccbdc1</a>), the same file refined from live grading (<a href="https://github.com/wink-/meta-prompt/commit/85e6e48972">85e6e48972</a>), and an external interface contract frozen for greenfield bake-offs (<a href="https://github.com/wink-/meta-prompt/commit/f5a310e73f">f5a310e73f</a>).</p>
+        <div class="why"><strong>Why it matters</strong>
+        <p>The evening's commits and the evening's reading agree: the bookmarks below carry a recipe for benchmarking five designs with a Helium swarm, and this is a prompt for grading such a bake-off, committed that same day.</p></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Rob's GitHub — Shipped &amp; merged</h2>
+    <div class="stories">
+      <article class="story">
+        <ul class="bulletin">
+          <li><strong>opencode-proofkit</strong> — nine releases from <a href="https://github.com/wink-/opencode-proofkit/releases/tag/v0.1.0">v0.1.0</a> at 03:10 UTC to <a href="https://github.com/wink-/opencode-proofkit/releases/tag/v0.1.8">v0.1.8</a> at 14:32, and 28 pull requests merged.</li>
+          <li><strong>opencode-sidebar-dividers</strong> — <a href="https://github.com/wink-/opencode-sidebar-dividers/pull/2">#2</a> verifies the OpenCode 2.6.4 sidebar contract, <a href="https://github.com/wink-/opencode-sidebar-dividers/pull/3">#3</a> tests and type-checks against it, <a href="https://github.com/wink-/opencode-sidebar-dividers/pull/4">#4</a> puts the docs log in order: merged at 03:14, 03:17 and 08:36 UTC.</li>
+          <li><strong>rune-factory</strong> — <a href="https://github.com/wink-/rune-factory/pull/3">#3</a> adds a Rune pin drift check and policy, merged at 03:36 UTC.</li>
+          <li><strong>anomaly-ledger</strong> — <a href="https://github.com/wink-/anomaly-ledger/pull/1">#1</a>, an Atom feed for the editions, and <a href="https://github.com/wink-/anomaly-ledger/pull/2">#2</a>, a check that the index links it: merged at 13:37 and 14:02 UTC.</li>
+          <li><strong>Twitter-bookmarks</strong> — <a href="https://github.com/wink-/Twitter-bookmarks/pull/1">#1</a>, the newspaper's Atom feed, merged at 13:55 UTC.</li>
+          <li><strong>Closed unmerged</strong> — five proofkit pull requests titled <code>lab: probe</code> or <code>lab: prove</code> (<a href="https://github.com/wink-/opencode-proofkit/pull/13">#13</a>, <a href="https://github.com/wink-/opencode-proofkit/pull/17">#17</a>, <a href="https://github.com/wink-/opencode-proofkit/pull/22">#22</a>, <a href="https://github.com/wink-/opencode-proofkit/pull/23">#23</a>, <a href="https://github.com/wink-/opencode-proofkit/pull/26">#26</a>).</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Rob's GitHub — Open threads &amp; next</h2>
+    <div class="stories">
+      <article class="story">
+        <ul class="bulletin">
+          <li><strong>opencode-sidebar-dividers</strong> — <a href="https://github.com/wink-/opencode-sidebar-dividers/issues/1">#1</a>, open since 01:50 UTC: verify against the OpenCode Desktop 2.6.4 sessions sidebar rebuild.</li>
+          <li><strong>rune-factory</strong> — <a href="https://github.com/wink-/rune-factory/issues/2">#2</a>, open since the same minute and approved the same day: a Rune SHA or pin bump anywhere in the stack sets off a rune-factory re-evaluation. <a href="https://github.com/wink-/rune-factory/pull/3">#3</a> added the drift check.</li>
+          <li><strong>opencode-proofkit</strong> — its verification issue, <a href="https://github.com/wink-/opencode-proofkit/issues/6">#6</a>, Rob opened and closed inside the window, at 01:50 and 02:55 UTC; <a href="https://github.com/wink-/opencode-proofkit/releases/tag/v0.1.8">v0.1.8</a> is the newest release.</li>
+          <li><strong><a href="https://github.com/wink-/cad-workshop">cad-workshop</a></strong> — sixteen commits to <code>main</code> in a day and no release yet.</li>
+          <li><strong>The Daily Paper</strong> — this is its first edition; the next is due at 7:00 America/New_York.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section>
     <h2>From the Bookmarks</h2>
     <p style="font-size:15px; font-style:italic; color:#453f31;">Three cards from the <a href="https://github.com/wink-/Twitter-bookmarks/blob/main/2026-12-18.html">2026-12-18 archive</a> — the latest available when this edition was written; the 19th's archive was not yet posted. Quiet by volume, loud by overlap: two of the three sit inside stories on the front page.</p>
     <div class="stories">
@@ -321,6 +407,7 @@
 
   <footer>
     <p><strong>Method.</strong> Anomaly half: read-only GitHub REST API over <a href="https://github.com/anomalyco">anomalyco</a>'s 110 public repos; commit counts cover default branches of the 18 repos pushed in the window; PR and issue counts derive from complete pagination of items updated in the window. Bookmark half: read-only fetch of <a href="https://github.com/wink-/Twitter-bookmarks">wink-/Twitter-bookmarks</a>' latest archive. Quotes are verbatim from release notes, commit subjects, posts, or PR titles, each linked to its source. Nothing was posted, merged, or changed upstream.</p>
+    <p><strong>Update, December 19, 2026.</strong> The Rob's GitHub section was added to this edition later on December 19, 2026, from the public GitHub API, for the edition's own window. The lead and the Anomaly and bookmarks sections are as first published.</p>
     <p><strong>Correction, December 19, 2026.</strong> This edition first counted 1,184 commits on default branches; the count is 1,052. Its link for the OpenCode Mobile teardown-deadlock fix named #31; the fix is <a href="https://github.com/anomalyco/opencode-mobile/pull/312">#312</a>. And it called both of the lab's verification issues open; proofkit's had been closed at 02:55 UTC, within the window.</p>
     <p><a href="index.html">Every edition</a> · Published each morning by the Oracle Newsroom · <a href="https://github.com/wink-/daily-paper">wink-/daily-paper</a></p>
   </footer>

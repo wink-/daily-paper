@@ -46,7 +46,7 @@ from xml.sax.saxutils import escape
 
 SITE_URL = "https://wink-.github.io/daily-paper/"
 FEED_TITLE = "The Daily Paper"
-FEED_SUBTITLE = "Anomaly on GitHub and Rob's X bookmarks, in one edition each morning"
+FEED_SUBTITLE = "Anomaly on GitHub, Rob's GitHub and Rob's X bookmarks, in one edition each morning"
 AUTHOR = "Oracle Newsroom"
 FEED_FILE = "feed.xml"
 INDEX_FILE = "index.html"  # the archive index; its head carries the link that lets readers find the feed
