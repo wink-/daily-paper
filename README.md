@@ -1,0 +1,51 @@
+# The Daily Paper
+
+A daily paper in two parts: what changed across [Anomaly](https://github.com/anomalyco) on GitHub in the last 24
+hours, and what Rob bookmarked on X, synthesized into one edition each morning.
+
+- **Read it:** https://wink-.github.io/daily-paper/
+- **Subscribe:** [Atom feed](https://wink-.github.io/daily-paper/feed.xml), one entry per edition.
+- **Schedule:** one edition at 7:00 AM America/New_York. It is dated for that morning and published as
+  `YYYY-MM-DD.html` in this repository.
+
+## What an edition covers
+
+| Part | Window | Source |
+|---|---|---|
+| Anomaly Watch | The 24 hours ending when the edition is compiled, in UTC; the edition names both ends | `anomalyco` on GitHub, read through its API: commits, releases, pull requests, issues, new repositories and README changes |
+| From the Bookmarks | The latest bookmark archive on or before the edition date | The `YYYY-MM-DD.html` archive pages of [`wink-/Twitter-bookmarks`](https://github.com/wink-/Twitter-bookmarks) |
+
+Each edition opens with a lead story and its deck, then runs, in this order:
+
+- **Top Stories**
+- **Anomaly Watch:** OpenCode & Rune · Releases & PRs · Tools & Libraries · Upstream for Our Lab · What to Watch
+- **From the Bookmarks:** the themes · Threads to Watch · One Thing to Try Tomorrow
+- **Editor's Note**
+
+A quiet day is reported as a quiet day. Every claim links to its source, on GitHub or on X, and nothing is
+invented.
+
+## How it is made
+
+An automation plays the night editor: it gathers both sources read-only, writes the edition and adds it to
+[this archive](https://wink-.github.io/daily-paper/), then commits those two files. The instructions it follows,
+in full, are [`editor-prompt.md`](editor-prompt.md).
+
+`feed.xml` is built from the editions by `scripts/build_feed.py`, which needs only the Python standard
+library, and a workflow rebuilds it after every push that touches an edition, the index, the builder or the
+workflow itself. Two commands check that all of it holds:
+
+- `python3 scripts/build_feed.py --check` exits 0 when the committed feed is what the builder would write and
+  `index.html` still links the feed, and 1 otherwise. Until the first edition exists the feed is a valid, empty
+  document, so this passes from the start.
+- `python3 -m unittest discover -s scripts -p "test_*.py"` runs the tests: the feed builder, the index's link,
+  and the agreement between the editor's prompt and the index.
+
+## Before The Daily Paper
+
+Two papers came first. Both are kept as archives, frozen as of December 19, 2026:
+
+- [The Anomaly Ledger](https://wink-.github.io/anomaly-ledger/) covered what changed across Anomaly on GitHub ·
+  [its feed](https://wink-.github.io/anomaly-ledger/feed.xml)
+- [The Bookmark Ledger](https://wink-.github.io/Twitter-bookmarks/newspaper/) was the nightly newspaper from
+  Rob's bookmarks · [its feed](https://wink-.github.io/Twitter-bookmarks/newspaper/feed.xml)

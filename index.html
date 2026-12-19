@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Daily Paper — Archive</title>
+<link rel="alternate" type="application/atom+xml" title="The Daily Paper" href="feed.xml">
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  html { background: #f4efe4; }
+  body {
+    margin: 0; background: #f4efe4; color: #1b1a17;
+    font-family: Georgia, "Times New Roman", Times, serif; line-height: 1.55;
+  }
+  .paper { max-width: 780px; margin: 0 auto; padding: 32px 22px 60px; }
+  .masthead { text-align: center; border-bottom: 4px double #1b1a17; padding-bottom: 18px; margin-bottom: 10px; }
+  .kicker { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: #7a1f1f; margin: 0 0 8px; }
+  h1 { margin: 0; font-size: clamp(34px, 7vw, 60px); letter-spacing: 2px; text-transform: uppercase; line-height: 1.05; }
+  .tagline { font-style: italic; color: #5a5344; margin: 10px auto 0; max-width: 58ch; font-size: 15px; }
+  .subscribe { font-size: 14px; margin: 12px 0 0; }
+  h2 { font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: #7a1f1f; border-top: 3px solid #1b1a17; padding-top: 8px; margin: 34px 0 14px; }
+  ol.editions { list-style: none; margin: 0; padding: 0; }
+  li.edition { border-bottom: 1px solid #d9d2c0; padding: 14px 0 16px; }
+  li.editions-empty { color: #5a5344; font-style: italic; padding: 14px 0; border-bottom: 1px solid #d9d2c0; }
+  .edition-date { margin: 0 0 4px; font-size: 12.5px; letter-spacing: 1px; text-transform: uppercase; color: #5a5344; font-variant-numeric: tabular-nums; }
+  li.edition h3 { margin: 0 0 6px; font-size: 20px; line-height: 1.3; }
+  .dek { margin: 0; color: #3d382f; font-size: 15px; }
+  ul.archives { margin: 0; padding-left: 20px; }
+  ul.archives li { margin: 6px 0; }
+  a { color: #7a1f1f; text-decoration: none; border-bottom: 1px dotted #7a1f1f; }
+  a:hover { border-bottom-style: solid; }
+  footer { margin-top: 40px; font-size: 12.5px; color: #5a5344; border-top: 1px solid #c9c1ac; padding-top: 12px; }
+  @media (max-width: 520px) {
+    .paper { padding: 22px 16px 40px; }
+    li.edition h3 { font-size: 18px; }
+  }
+  @media print {
+    html, body { background: #fff; }
+    .paper { max-width: none; padding: 0; }
+    a { color: #1b1a17; border-bottom: none; }
+    li.edition { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="paper">
+  <header class="masthead">
+    <p class="kicker">Anomaly on GitHub · Rob's X bookmarks</p>
+    <h1>The Daily Paper</h1>
+    <p class="tagline">One edition each morning at 7:00 America/New_York: what changed across Anomaly on GitHub in the last 24 hours, and what Rob bookmarked.</p>
+    <p class="subscribe"><a href="feed.xml">Subscribe with the Atom feed</a></p>
+  </header>
+
+  <section aria-labelledby="editions">
+    <h2 id="editions">Editions</h2>
+    <!--
+      The night editor adds each new edition directly below the START line, newest first, as:
+        <li class="edition">
+          <p class="edition-date">Weekday, Month D, YYYY</p>
+          <h3><a href="YYYY-MM-DD.html">The lead headline</a></h3>
+          <p class="dek">The lead's dek.</p>
+        </li>
+      The first time, it also removes the "coming soon" item below. Nothing else in this file
+      changes: the Atom link in the head is what lets readers and the feed check find the feed.
+    -->
+    <ol class="editions">
+      <!-- DAILY_PAPER_EDITIONS_START -->
+      <li class="editions-empty">First edition coming soon.</li>
+      <!-- DAILY_PAPER_EDITIONS_END -->
+    </ol>
+  </section>
+
+  <section aria-labelledby="before">
+    <h2 id="before">Before The Daily Paper</h2>
+    <p>Two papers came first. Both are kept as archives, frozen as of December 19, 2026.</p>
+    <ul class="archives">
+      <li><a href="https://wink-.github.io/anomaly-ledger/">The Anomaly Ledger</a>, what changed across Anomaly on GitHub · <a href="https://wink-.github.io/anomaly-ledger/feed.xml">its feed</a></li>
+      <li><a href="https://wink-.github.io/Twitter-bookmarks/newspaper/">The Bookmark Ledger</a>, the nightly newspaper from Rob's bookmarks · <a href="https://wink-.github.io/Twitter-bookmarks/newspaper/feed.xml">its feed</a></li>
+    </ul>
+  </section>
+
+  <footer>
+    Published each morning by the Oracle Newsroom · <a href="https://github.com/wink-/daily-paper">wink-/daily-paper</a>
+  </footer>
+</div>
+</body>
+</html>
