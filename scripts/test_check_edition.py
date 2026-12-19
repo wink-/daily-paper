@@ -207,6 +207,12 @@ class Sandbox(unittest.TestCase):
         editions, _ = build_feed.collect(self.root)
         (self.root / build_feed.FEED_FILE).write_text(build_feed.render_feed(editions), encoding="utf-8")
 
+    def before_a_push(self, day: dt.date) -> None:
+        """A new edition and its entry in the index, as the editor leaves them before committing: the feed is
+        not rebuilt until the workflow runs after the push."""
+        self.edition(day)
+        self.index()
+
     def publish(self, *days: dt.date) -> None:
         for day in days:
             self.edition(day)
@@ -738,6 +744,43 @@ class CommandLineTest(Sandbox):
         with contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(checker.main(["--check", "--root", str(self.root / "nowhere")]), 2)
 
+    def test_before_a_push_the_full_check_names_the_feed_and_skip_feed_passes(self):
+        self.publish(D1)
+        self.before_a_push(D2)
+        code, out, err = self.run_check()
+        self.assertEqual((code, out), (1, ""))
+        self.assertEqual(err, "feed.xml\n  feed\n    the feed has no entry for 2026-12-20.html\n"
+                              f"1 problem(s) in 1 file(s) under {self.root}\n")
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = checker.main(["--check", "--skip-feed", "--root", str(self.root)])
+        self.assertEqual((code, err.getvalue()), (0, ""))
+        self.assertEqual(out.getvalue(), "OK: 2 editions (2026-12-19 to 2026-12-20); the index lists each newest first "
+                              "with its headline and dek; feed.xml was not checked\n")
+
+    def test_skip_feed_still_reports_the_editions_and_the_index(self):
+        self.publish(D1)
+        self.before_a_push(D2)
+        self.rewrite(D2, '<a href="index.html">Every edition</a>', "<span>Every edition</span>")
+        footer = self.line_of(D2, "<footer>")
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = checker.main(["--check", "--skip-feed", "--root", str(self.root)])
+        self.assertEqual(code, 1)
+        self.assertIn(f"line {footer}: the footer does not link index.html", err.getvalue())
+        self.assertNotIn("feed.xml", err.getvalue())
+
+    def test_skip_feed_does_not_read_the_feed(self):
+        # A feed file that is not XML at all: nothing to the check before a push, everything to the full one.
+        self.publish(D1)
+        (self.root / build_feed.FEED_FILE).write_text("<html>", encoding="utf-8")
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = checker.main(["--check", "--skip-feed", "--root", str(self.root)])
+        self.assertEqual((code, err.getvalue()), (0, ""))
+        self.assertIn("feed.xml was not checked", out.getvalue())
+        self.assertIn("the feed is not well-formed XML", "\n".join(self.problems()))
+
     def test_problems_are_grouped_by_file_with_a_count_and_the_command_exits_one(self):
         self.publish(D1)
         empty = self.rewrite(D1, "<h2>Top Stories</h2>\n    " + STORY, "<h2>Top Stories</h2>")
@@ -792,6 +835,23 @@ class RepositoryTest(unittest.TestCase):
                      '<article class="lead">', '<p class="dek">', '<p class="kicker">', "editor-note",
                      '<div class="numbers">', "The Daily Paper — Month D, YYYY", "DAILY_PAPER_EDITIONS_START"):
             self.assertIn(text, prompt, text)
+
+    def test_the_prompt_runs_the_checker_before_the_commit_with_the_feed_left_out(self):
+        # Before a push the feed has no entry for the new edition yet, so the full check cannot pass there.
+        # The prompt must run the one command that can, and must not send the editor to the builder's check.
+        prompt = (REPOSITORY / "editor-prompt.md").read_text(encoding="utf-8")
+        self.assertIn("python3 scripts/check_edition.py --check --skip-feed", prompt)
+        self.assertNotIn("check_edition.py --check`", prompt, "the prompt never asks for the full check before a commit")
+        self.assertEqual(prompt.count("build_feed.py --check"), 1, "named once, to say it is not run before a commit")
+        self.assertIn("`build_feed.py --check` is not run before a commit", prompt)
+        self.assertIn("five checks on the finished edition", prompt)
+
+    def test_the_repository_passes_before_a_push_too(self):
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = checker.main(["--check", "--skip-feed"])
+        self.assertEqual(code, 0, err.getvalue())
+        self.assertIn("feed.xml was not checked", out.getvalue())
 
     def test_the_workflow_runs_the_check(self):
         workflow = read_block_yaml(REPOSITORY / ".github" / "workflows" / "feed.yml")

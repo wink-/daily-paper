@@ -49,7 +49,8 @@ Three commands check that all of it holds:
   newest first, with its date, headline and dek, and when the feed carries one entry per edition with the
   lead's title, summary and link. It exits 1 otherwise, naming each problem with its file and line. It reads
   nothing from the network and holds no view of the facts: whether an edition is true is the editor's own
-  check, step 8 of the prompt.
+  check, step 8 of the prompt. Before a push the workflow has not yet rebuilt the feed for the new edition,
+  so the prompt runs it with `--skip-feed`, which leaves `feed.xml` out.
 - `python3 -m unittest discover -s scripts -p "test_*.py"` runs the tests: the feed builder, the index's link,
   the edition checker, the agreement between the editor's prompt and the index, and the prompt's rule that
   Rob's GitHub covers public repositories only.
