@@ -298,6 +298,9 @@ class FeedTest(Sandbox):
             self.assertEqual(len(feed.findall(f"{ATOM}{tag}")), 1, tag)
         self.assertEqual(feed.findtext(f"{ATOM}title"), "The Daily Paper")
         self.assertEqual(feed.findtext(f"{ATOM}id"), URL)
+        subtitle = feed.findtext(f"{ATOM}subtitle") or ""
+        for source in ("Anomaly on GitHub", "Rob's GitHub", "Rob's X bookmarks"):
+            self.assertIn(source, subtitle, "the subtitle names all three sources")
         self.assertEqual(feed.findtext(f"{ATOM}author/{ATOM}name"), "Oracle Newsroom")
         links = {(link.get("rel"), link.get("type")): link.get("href") for link in feed.findall(f"{ATOM}link")}
         self.assertEqual(links, {
@@ -494,6 +497,18 @@ class RepositoryTest(unittest.TestCase):
         self.assertLess(index.index("DAILY_PAPER_EDITIONS_START"), index.index("DAILY_PAPER_EDITIONS_END"))
         for what in ("Add The Daily Paper for", "git pull --ff-only origin main", 'class="edition"'):
             self.assertIn(what, prompt)
+
+    def test_the_editor_prompt_keeps_robs_github_to_public_repositories(self):
+        # The paper is public. The prompt's third part must be built on the one public listing, forbid anything
+        # else, and carry the check that enforces it; a later edit that drops one of those would be a leak.
+        prompt = (REPOSITORY / "editor-prompt.md").read_text(encoding="utf-8")
+        for must in ('gh api "users/wink-/repos?type=public&sort=pushed&direction=desc&per_page=100"',
+                     "not `gh api user/repos`", "is:public", "--jq .private", "covers public repositories only",
+                     "Never name, quote, link or describe a private repository", "do not read, name, quote or link a private repository",
+                     "Rob's GitHub — The window in numbers", "Rob's GitHub — Open threads &amp; next"):
+            self.assertIn(must, prompt, must)
+        sections = [line.split(".")[0][3:] for line in prompt.splitlines() if line.startswith("## ")]
+        self.assertEqual(sections, [str(n) for n in range(1, 12)], "eleven sections, numbered in order")
 
     def test_the_workflow_keeps_its_contract(self):
         workflow = read_block_yaml(REPOSITORY / ".github" / "workflows" / "feed.yml")
