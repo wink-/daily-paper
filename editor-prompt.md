@@ -108,12 +108,18 @@ Change nothing else in `index.html`. Not its head, whose `<link rel="alternate" 
 
 ## 8. Check what you wrote
 
-Before you commit, four checks on the finished edition, each made against the API and not from memory:
+Before you commit, five checks on the finished edition. The first four are each made against the API and not from
+memory; the last reads the files:
 
 - **Every GitHub link resolves.** For each `github.com/…` link in the file: `gh api repos/OWNER/REPO/pulls/N` for a pull request, `gh api repos/OWNER/REPO/issues/N` for an issue, `gh api repos/OWNER/REPO/releases/tags/TAG` for a release, `gh api repos/OWNER/REPO/commits/SHA` for a commit, `gh api repos/OWNER/REPO` for a repository. A link that answers 404 is wrong: find the right number in the release notes or in the API, or drop the words it supports. Copy a pull request's number whole; a digit left off turns it into another item's number.
 - **Each figure in a numbers box comes from its own count.** Anomaly's box and Rob's box are counted separately. A commit total is the sum of the per-repository counts: add them up once more before writing it. When two lines of one box carry the same number, make sure one count was not written into the other line.
 - **An issue is open or closed as the API says.** Ask `gh api repos/OWNER/REPO/issues/N --jq .state` before calling an issue open, closed or merged. That goes for the lab's own issues under `wink-/…` as well.
 - **Rob's GitHub names public repositories only.** For every repository named, linked or counted under a `Rob's GitHub` heading, `gh api repos/OWNER/REPO --jq .private` says `false`. If one does not, remove it and everything said about it.
+- **The page keeps the paper's shape.** Run `python3 scripts/check_edition.py --check --skip-feed`. It reads the new
+  edition, the earlier editions and `index.html`, contacts nothing, and must exit 0 after printing a line that begins
+  `OK`. If it reports problems, each names its file and its line: repair the edition or the index, then run it again.
+  The feed is left out because a workflow rebuilds it from the editions after your push. For the same reason
+  `build_feed.py --check` is not run before a commit: until that rebuild, it reports the new edition missing.
 
 ## 9. Commit and push
 

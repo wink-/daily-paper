@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check The Daily Paper's editions, its archive index and its feed against the paper's shape.
 
-    python3 scripts/check_edition.py --check [--root DIR]
+    python3 scripts/check_edition.py --check [--skip-feed] [--root DIR]
 
 Reads the repository and nothing else: no network, and no clock beyond a file name. Writes
 nothing. Exits 0 when it finds no problem, 1 when it finds one, 2 when it cannot run.
@@ -28,6 +28,10 @@ well-formed Atom document with one entry per edition whose title, summary and li
 Whether the feed on disk is what the builder would write is the builder's own `--check`; this script
 does not repeat it. It does reuse the builder for what both read the same way: which files are
 editions, and each lead's headline and dek.
+
+Before a push, a workflow has not yet rebuilt the feed for the new edition, so the full check would
+report the feed and nothing else. `--skip-feed` leaves the feed out, and the editor's prompt runs the
+check that way before committing. The workflow runs the full check.
 
 Only the standard library is used.
 """
@@ -734,8 +738,9 @@ def check_feed(root: Path, leads: dict[dt.date, Lead | None], days: list[dt.date
 # The command.
 
 
-def check(root: Path) -> Report:
-    """Everything that is wrong with the editions, the index and the feed under `root`."""
+def check(root: Path, skip_feed: bool = False) -> Report:
+    """Everything that is wrong with the editions, the index and the feed under `root`; with
+    `skip_feed`, the editions and the index only."""
     report = Report()
     days, warnings = feed.edition_days(root)
     for warning in warnings:
@@ -748,28 +753,34 @@ def check(root: Path) -> Report:
         report.add(feed.INDEX_FILE, "index", f"{feed.INDEX_FILE} is missing: the archive index lists every edition")
     else:
         check_index(root, leads, days, report)
-    if not (root / feed.FEED_FILE).is_file():
-        report.add(feed.FEED_FILE, "feed", f"{feed.FEED_FILE} is missing: run `python3 scripts/build_feed.py` and commit the result")
-    else:
-        check_feed(root, leads, days, report)
+    if not skip_feed:  # before a push, the workflow has not rebuilt the feed for the new edition yet
+        if not (root / feed.FEED_FILE).is_file():
+            report.add(feed.FEED_FILE, "feed", f"{feed.FEED_FILE} is missing: run `python3 scripts/build_feed.py` and commit the result")
+        else:
+            check_feed(root, leads, days, report)
     # The report reads in the order a reader meets the files: editions, then the index, then the feed.
     report.findings = {name: report.findings[name] for name in sorted(report.findings,
                       key=lambda name: (0, name) if feed.EDITION_NAME.match(name) else (1 if name == feed.INDEX_FILE else 2, name))}
     return report
 
 
-def summarize(days: list[dt.date]) -> str:
+def summarize(days: list[dt.date], feed_checked: bool = True) -> str:
+    listed = "the index lists each newest first with its headline and dek"
     if not days:
-        return "no edition yet; the index and the feed are in order"
+        return "no edition yet; the index and the feed are in order" if feed_checked else "no edition yet; the index is in order"
     span = days[0].isoformat() if len(days) == 1 else f"{days[-1].isoformat()} to {days[0].isoformat()}"
     count = f"{len(days)} edition{'s' if len(days) != 1 else ''}"
-    return f"OK: {count} ({span}); the index lists each newest first with its headline and dek, and {feed.FEED_FILE} carries each"
+    if feed_checked:
+        return f"OK: {count} ({span}); {listed}, and {feed.FEED_FILE} carries each"
+    return f"OK: {count} ({span}); {listed}; {feed.FEED_FILE} was not checked"
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=f"Check the editions, the index and the feed of {PAPER} against the paper's shape.")
     parser.add_argument("--check", action="store_true", required=True,
                         help="the only mode: write nothing, and exit 1 when something is wrong")
+    parser.add_argument("--skip-feed", action="store_true",
+                        help="leave feed.xml out: before a push, the workflow has not rebuilt it for the new edition yet")
     parser.add_argument("--root", type=Path, default=feed.default_root(),
                         help="the directory holding the editions (default: the repository this script is in)")
     args = parser.parse_args(argv)
@@ -777,12 +788,12 @@ def main(argv: list[str] | None = None) -> int:
     if not root.is_dir():
         print(f"error: {root} is not a directory", file=sys.stderr)
         return 2
-    report = check(root)
+    report = check(root, skip_feed=args.skip_feed)
     if report.findings:
         print(report.render(root), file=sys.stderr)
         return 1
     days, _ = feed.edition_days(root)
-    print(summarize(sorted(days, reverse=True)))
+    print(summarize(sorted(days, reverse=True), not args.skip_feed))
     return 0
 
 
