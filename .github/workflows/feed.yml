@@ -1,20 +1,24 @@
 name: Feed
 
 # Rebuilds feed.xml, the Atom feed of The Daily Paper, from the editions, and commits it to main when
-# it changed. Runs only when a push or a pull request touches an edition, the index, the builder or
-# this file. The bot's own commit changes feed.xml alone, which is not among them, so it never starts
+# it changed. Runs only when a push or a pull request touches an edition, the index, the builder, the
+# editor's prompt or this file. The bot's own commit changes feed.xml alone, which is not among them, so it never starts
 # a run. With no edition yet the feed is a valid empty document, so this passes before the first one.
+# Before anything is committed it also holds every edition, the index and the feed to the paper's
+# shape (scripts/check_edition.py).
 on:
   push:
     branches: [main]
     paths:
       - "*.html"
       - "scripts/**"
+      - "editor-prompt.md"
       - ".github/workflows/feed.yml"
   pull_request:
     paths:
       - "*.html"
       - "scripts/**"
+      - "editor-prompt.md"
       - ".github/workflows/feed.yml"
 
 # Write access to the repository contents, for the one step that commits the rebuilt feed to main.
@@ -50,6 +54,10 @@ jobs:
       - name: The rebuilt feed is current and the index links it
         if: github.event_name == 'push'
         run: python3 scripts/build_feed.py --check
+      # Each edition in the shape the editor's prompt asks for, the index with one entry per edition
+      # newest first, and the feed with entries that match the leads. On a pull request and on a push.
+      - name: Every edition, the index and the feed keep the paper's shape
+        run: python3 scripts/check_edition.py --check
       - name: Test
         run: python3 -m unittest discover -s scripts -p "test_*.py"
       - name: Commit the feed to main when it changed
