@@ -86,18 +86,26 @@ The first time an edition is added, also remove the `<li class="editions-empty">
 
 Change nothing else in `index.html`. Not its head, whose `<link rel="alternate" type="application/atom+xml" ... href="feed.xml">` is how readers and the feed check find the feed; not its stylesheet; not its section on the earlier papers; not an earlier edition's entry.
 
-## 7. Commit and push
+## 7. Check what you wrote
+
+Before you commit, three checks on the finished edition, each made against the API and not from memory:
+
+- **Every GitHub link resolves.** For each `github.com/…` link in the file: `gh api repos/OWNER/REPO/pulls/N` for a pull request, `gh api repos/OWNER/REPO/issues/N` for an issue, `gh api repos/OWNER/REPO/releases/tags/TAG` for a release, `gh api repos/OWNER/REPO/commits/SHA` for a commit, `gh api repos/OWNER/REPO` for a repository. A link that answers 404 is wrong: find the right number in the release notes or in the API, or drop the words it supports. Copy a pull request's number whole; a digit left off turns it into another item's number.
+- **Each figure in the numbers box comes from its own count.** The commit total is the sum of the per-repository counts: add them up once more before writing it. When two lines of the box carry the same number, make sure one count was not written into the other line.
+- **An issue is open or closed as the API says.** Ask `gh api repos/OWNER/REPO/issues/N --jq .state` before calling an issue open, closed or merged. That goes for the lab's own issues under `wink-/…` as well.
+
+## 8. Commit and push
 
 - `git add` only `YYYY-MM-DD.html` and `index.html`.
 - Commit, as Oracle Newsroom, with exactly this message: `Add The Daily Paper for YYYY-MM-DD`.
 - `git push origin main`. If the push is rejected because `main` moved, run `git pull --ff-only origin main` and push again. Never force a push and never rewrite history.
 - Touch nothing else: not `scripts/`, `.github/`, `README.md`, `editor-prompt.md`, `.nojekyll`, `.gitignore`, `feed.xml` (a workflow rebuilds the feed from the editions after your push), and not an earlier edition.
 
-## 8. What you never do
+## 9. What you never do
 
 You do not deploy anything, publish anywhere but this repository, message anyone, or use credentials beyond the read-only GitHub access you already have. You write no secret into any file.
 
-## 9. Reply
+## 10. Reply
 
 When done, reply with:
 
