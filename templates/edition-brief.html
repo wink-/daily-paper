@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Daily Paper — {{Month D, YYYY}}</title>
+<link rel="alternate" type="application/json" href="data/{{YYYY-MM-DD}}.json">
+<link rel="alternate" type="text/markdown" href="{{YYYY-MM-DD}}.md">
+<style>
+/* The Daily Paper: the brief.
+   The editor inlines this file verbatim into every edition's <style>, and scripts/check_edition.py
+   holds each new edition to it, byte for byte. Change the look here, nowhere else.
+   No font, image or other resource is loaded: the page carries everything it shows. */
+
+:root {
+  color-scheme: light dark;
+  --bg: #f4f5f7;
+  --paper: #ffffff;
+  --ink: #15181d;
+  --muted: #59616e;
+  --rule: #d8dce3;
+  --chip: #eef1f5;
+  --link: #0b4f9e;
+  --accent: #b3261e;
+  --anomaly: #b45309;
+  --vercel: #1d4ed8;
+  --rob: #047857;
+  --bookmarks: #6d28d9;
+  --try: #0e7490;
+  --adopt: #15803d;
+  --test: #1d4ed8;
+  --watch: #b45309;
+  --park: #6b7280;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1014;
+    --paper: #15181d;
+    --ink: #e5e8ee;
+    --muted: #9aa2af;
+    --rule: #2a2f38;
+    --chip: #1f242c;
+    --link: #8ab4f8;
+    --accent: #f28b82;
+    --anomaly: #fbbf24;
+    --vercel: #93c5fd;
+    --rob: #6ee7b7;
+    --bookmarks: #c4b5fd;
+    --try: #67e8f9;
+    --adopt: #4ade80;
+    --test: #93c5fd;
+    --watch: #fcd34d;
+    --park: #9ca3af;
+  }
+}
+
+html { box-sizing: border-box; }
+
+*, *::before, *::after { box-sizing: inherit; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.42 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-text-size-adjust: 100%;
+}
+
+article.paper {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 12px 18px 40px;
+  background: var(--paper);
+}
+
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------------------------------------------------------------------------------------------
+   The header: wordmark, dateline, links, section navigation, the day in numbers.
+   ------------------------------------------------------------------------------------------ */
+
+header.masthead {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 16px;
+  align-items: baseline;
+  padding-bottom: 8px;
+  border-bottom: 3px double var(--rule);
+}
+
+header.masthead h1 {
+  grid-column: 1;
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+header.masthead h1::after {
+  content: "Daily intelligence brief";
+  margin-left: 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  vertical-align: 2px;
+}
+
+header.masthead p.tagline {
+  grid-column: 1;
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+header.masthead p.paper-links {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  margin: 0;
+  font-size: 0.84rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+header.masthead p.dateline {
+  grid-column: 1 / -1;
+  margin: 6px 0 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+header.masthead p.dateline b { color: var(--ink); font-weight: 600; }
+
+header.masthead nav.toc {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin-top: 6px;
+}
+
+header.masthead nav.toc a {
+  padding: 2px 9px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--ink);
+}
+
+header.masthead nav.toc a:hover { border-color: var(--muted); text-decoration: none; }
+header.masthead nav.toc a[href="#signals"] { border-color: var(--accent); }
+header.masthead nav.toc a[href="#anomaly"] { border-color: var(--anomaly); }
+header.masthead nav.toc a[href="#vercel"] { border-color: var(--vercel); }
+header.masthead nav.toc a[href="#rob"] { border-color: var(--rob); }
+header.masthead nav.toc a[href="#bookmarks"] { border-color: var(--bookmarks); }
+header.masthead nav.toc a[href="#try-next"] { border-color: var(--try); }
+
+ul.kpis {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(136px, 1fr));
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+ul.kpis li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--chip);
+}
+
+.kpi-value { font-size: 1.3rem; font-weight: 750; letter-spacing: -0.02em; }
+.kpi-label { font-size: 0.76rem; color: var(--muted); }
+
+/* ---------------------------------------------------------------------------------------------
+   Sections and their groups.
+   ------------------------------------------------------------------------------------------ */
+
+section, aside.editor-note { margin-top: 14px; }
+
+section > h2, aside.editor-note > h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  padding-bottom: 3px;
+  font-size: 0.94rem;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--rule);
+}
+
+section > h2::before, aside.editor-note > h2::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+section#anomaly > h2::before { background: var(--anomaly); }
+section#vercel > h2::before { background: var(--vercel); }
+section#rob > h2::before { background: var(--rob); }
+section#bookmarks > h2::before { background: var(--bookmarks); }
+section#try-next > h2::before { background: var(--try); }
+
+section > h2 small, aside.editor-note > h2 small {
+  margin-left: auto;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--muted);
+}
+
+h3 {
+  margin: 10px 0 4px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+h4 { margin: 6px 0 2px; font-size: 0.88rem; font-weight: 700; }
+section p, aside.editor-note p, footer p { margin: 0 0 5px; }
+section ul:not(.kpis):not(.cards):not(.signals), section ol:not(.themes):not(.try-next) { margin: 4px 0; padding-left: 20px; }
+section li { margin-bottom: 2px; }
+
+.quiet { color: var(--muted); font-style: italic; }
+
+/* ---------------------------------------------------------------------------------------------
+   The lead.
+   ------------------------------------------------------------------------------------------ */
+
+article.lead {
+  margin-top: 14px;
+  padding: 2px 0 2px 14px;
+  border-left: 4px solid var(--accent);
+}
+
+article.lead p.kicker {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+article.lead h2 {
+  margin: 2px 0 4px;
+  font-size: clamp(20px, 2.6vw, 28px);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+p.dek { margin: 0 0 8px; font-size: 1rem; color: var(--muted); }
+p.byline { margin: 0 0 8px; font-size: 0.8rem; color: var(--muted); }
+
+article.lead .body {
+  font-size: 0.94rem;
+  columns: 2;
+  column-gap: 28px;
+  column-rule: 1px solid var(--rule);
+}
+
+article.lead .body p { margin: 0 0 6px; }
+
+/* ---------------------------------------------------------------------------------------------
+   Numbers boxes, tables and cards.
+   ------------------------------------------------------------------------------------------ */
+
+div.numbers {
+  margin: 6px 0 4px;
+  padding: 6px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--chip);
+}
+
+div.numbers h3 {
+  margin: 0 0 2px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+div.numbers ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.86rem;
+  columns: 2;
+  column-gap: 28px;
+}
+
+div.numbers li { margin: 0 0 2px; break-inside: avoid; }
+div.numbers strong { font-size: 1rem; }
+
+table.grid {
+  width: 100%;
+  margin: 4px 0 6px;
+  font-size: 0.83rem;
+  border-collapse: collapse;
+}
+
+table.grid th, table.grid td {
+  padding: 3px 10px 3px 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+table.grid th {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+table.grid td.num, table.grid th.num { text-align: right; white-space: nowrap; }
+table.grid tbody tr:nth-child(even) { background: var(--chip); }
+
+ul.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 6px;
+  margin: 4px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--paper);
+  break-inside: avoid;
+}
+
+.card h4 { margin: 0 0 2px; font-size: 0.9rem; }
+.card p { margin: 0 0 3px; }
+.card p.src { font-size: 0.78rem; color: var(--muted); }
+.why { font-size: 0.82rem; color: var(--muted); }
+.why strong { color: var(--ink); }
+
+/* ---------------------------------------------------------------------------------------------
+   Signals, angles and the bookmarks ledger.
+   ------------------------------------------------------------------------------------------ */
+
+ul.signals {
+  margin: 4px 0;
+  padding: 0;
+  font-size: 0.9rem;
+  list-style: none;
+}
+
+ul.signals li { padding: 4px 0 4px 8px; border-bottom: 1px dashed var(--rule); }
+
+.angle {
+  display: inline-block;
+  padding: 0 7px;
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.6;
+  color: #ffffff;
+  border-radius: 999px;
+  background: var(--park);
+}
+
+.angle.adopt, [data-angle="adopt"] > .angle { background: var(--adopt); }
+.angle.test, [data-angle="test"] > .angle { background: var(--test); }
+.angle.watch, [data-angle="watch"] > .angle { background: var(--watch); }
+.angle.park, [data-angle="park"] > .angle { background: var(--park); }
+
+/* The ledger: one row for every card of the bookmarks archive, most useful first. */
+table.ledger { margin: 4px 0 6px; font-size: 0.8rem; }
+table.ledger th, table.ledger td { padding: 3px 8px 3px 0; }
+table.ledger td.n { color: var(--muted); font-weight: 750; white-space: nowrap; }
+table.ledger td.who { white-space: nowrap; }
+table.ledger td.kind, table.ledger td.media { white-space: nowrap; color: var(--muted); }
+table.ledger td.verdict { white-space: nowrap; }
+table.ledger td.angle-text { min-width: 24ch; }
+table.ledger tr[data-verdict="park"] td { color: var(--muted); }
+table.ledger tr[data-verdict="park"] td.who a { color: var(--muted); }
+table.ledger tr[data-verdict="park"] .angle { opacity: 0.75; }
+p.verdicts { margin: 4px 0; font-size: 0.82rem; color: var(--muted); }
+p.verdicts b { color: var(--ink); }
+ul.signals .kind { color: var(--muted); font-weight: 700; }
+
+.tag {
+  display: inline-block;
+  margin: 0 3px 2px 0;
+  padding: 0 7px;
+  font-size: 0.7rem;
+  line-height: 1.6;
+  color: var(--muted);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--chip);
+}
+
+p.tag-index { margin: 4px 0; font-size: 0.8rem; color: var(--muted); }
+p.tag-index b { color: var(--ink); }
+
+ol.themes { margin: 4px 0; padding-left: 20px; font-size: 0.9rem; }
+ol.themes li { margin-bottom: 4px; }
+ol.themes li b { font-weight: 700; }
+
+/* ---------------------------------------------------------------------------------------------
+   Lab angles: what to try next.
+   ------------------------------------------------------------------------------------------ */
+
+ol.try-next {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 6px;
+  margin: 4px 0;
+  padding: 0;
+  font-size: 0.85rem;
+  list-style: none;
+  counter-reset: try;
+}
+
+ol.try-next > li {
+  padding: 6px 10px;
+  border: 1px solid var(--rule);
+  border-left-width: 3px;
+  border-left-color: var(--park);
+  border-radius: 8px;
+  background: var(--paper);
+  break-inside: avoid;
+  counter-increment: try;
+}
+
+ol.try-next > li[data-angle="adopt"] { border-left-color: var(--adopt); }
+ol.try-next > li[data-angle="test"] { border-left-color: var(--test); }
+ol.try-next > li[data-angle="watch"] { border-left-color: var(--watch); }
+ol.try-next > li h4::before { content: counter(try) ". "; color: var(--muted); }
+ol.try-next > li p { margin: 0 0 3px; }
+
+.effort {
+  display: inline-block;
+  padding: 0 7px;
+  font-size: 0.7rem;
+  font-weight: 750;
+  line-height: 1.6;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--chip);
+}
+
+/* ---------------------------------------------------------------------------------------------
+   The bottom line and the footer.
+   ------------------------------------------------------------------------------------------ */
+
+aside.editor-note {
+  padding-top: 2px;
+  font-size: 0.92rem;
+  border-top: 2px solid var(--rule);
+}
+
+aside.editor-note > h2 { border-bottom: none; }
+
+footer {
+  margin-top: 14px;
+  padding-top: 6px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  border-top: 1px solid var(--rule);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Narrow screens, and paper.
+   ------------------------------------------------------------------------------------------ */
+
+@media (max-width: 760px) {
+  article.paper { padding: 8px 10px 28px; }
+  header.masthead { grid-template-columns: 1fr; }
+  header.masthead p.paper-links { grid-column: 1; grid-row: auto; text-align: left; white-space: normal; }
+  ul.kpis { grid-template-columns: repeat(2, 1fr); }
+  article.lead .body, div.numbers ul { columns: 1; }
+  ol.try-next, ul.cards { grid-template-columns: 1fr; }
+  table.ledger thead { display: none; }
+  table.ledger, table.ledger tbody { display: block; }
+  table.ledger tr { display: block; padding: 6px 0; border-bottom: 1px solid var(--rule); }
+  table.ledger td { display: inline; padding: 0 8px 0 0; border: none; }
+  table.ledger td.what, table.ledger td.angle-text { display: block; }
+  table.grid { font-size: 0.78rem; }
+  table.grid th, table.grid td { padding-right: 6px; }
+}
+
+@media print {
+  body { background: #ffffff; color: #000000; font-size: 10pt; }
+  article.paper { max-width: none; padding: 0; background: #ffffff; }
+  a { color: #000000; text-decoration: none; }
+  header.masthead nav.toc, header.masthead p.paper-links { display: none; }
+  ol.try-next > li, .card, tr, div.numbers { break-inside: avoid; }
+  table.ledger { font-size: 8.5pt; }
+  h2, h3, h4 { break-after: avoid; }
+  section, aside.editor-note { margin-top: 10pt; }
+}
+</style>
+</head>
+<body>
+<!--
+  The Daily Paper, the brief: the shape of every edition from 2026-12-21 on. Start each edition
+  from this file. Fill every {{placeholder}}, repeat each marked block once per item, delete the
+  blocks a quiet day leaves empty (a group with nothing to say keeps its heading and says so in
+  one line), and delete these comments. scripts/check_edition.py holds the result to this shape
+  and to the style sheet above, which must stay exactly what templates/edition-brief.css holds.
+-->
+<article class="paper" data-layout="brief">
+  <header class="masthead">
+    <h1>The Daily Paper</h1>
+    <p class="tagline">{{Anomaly · Vercel · Rob's GitHub · Rob's X bookmarks}}</p>
+    <p class="paper-links"><a href="index.html">Archive</a> · <a href="feed.xml">Feed</a></p>
+    <p class="dateline"><b>{{Weekday, Month D, YYYY}}</b> · Anomaly and Vercel window: {{Mon D, HH:MM:SS UTC → Mon D, HH:MM:SS UTC}} · Rob's GitHub: {{the same window, N of M public repositories active}} · bookmarks: the {{YYYY-MM-DD}} archive, <span class="bookmark-count">{{N}}</span> cards</p>
+    <nav class="toc" aria-label="Sections">
+      <a href="#signals">Signals</a><a href="#anomaly">Anomaly</a><a href="#vercel">Vercel</a><a href="#rob">Rob's GitHub</a><a href="#bookmarks">Bookmarks</a><a href="#try-next">Try next</a><a href="#editors-note">Bottom line</a>
+    </nav>
+    <ul class="kpis">
+      <!-- Four to eight figures, each one copied from a numbers box below or from the bookmark count. -->
+      <li><b class="kpi-value">{{622}}</b><span class="kpi-label">{{Anomaly commits}}</span></li>
+    </ul>
+  </header>
+
+  <article class="lead">
+    <p class="kicker">{{One story, from any of the four parts}}</p>
+    <h2>{{The headline, one plain line of text}}</h2>
+    <p class="dek">{{The deck: one or two sentences that sum the lead up.}}</p>
+    <div class="body"><p>{{The lead, in two or three short paragraphs, with its links.}}</p></div>
+  </article>
+
+  <section id="signals">
+    <h2>Signals for us</h2>
+    <ul class="signals">
+      <!-- Three to five worth tracking. Each says its kind in data-signal: convergence, use, motion, price or number. -->
+      <li data-signal="{{convergence}}"><span class="kind">Convergence</span> {{[claim] what the sources say. [ours] what we read into it for us.}} <a href="{{a link to what it cites}}">{{link</a></li>
+    </ul>
+  </section>
+
+  <section id="anomaly">
+    <h2>Anomaly Watch <small>{{110 public repositories · 18 pushed in the window}}</small></h2>
+    <div class="numbers">
+      <h3>The Anomaly window in numbers (verified via the GitHub API)</h3>
+      <ul>
+        <li><strong>{{110}}</strong> public repos scanned · <strong>{{18}}</strong> pushed in the window · <strong>{{0}}</strong> new</li>
+        <li><strong>{{622}}</strong> commits on default branches</li>
+      </ul>
+    </div>
+    <table class="grid activity">
+      <thead><tr><th>Repository</th><th class="num">Commits</th><th class="num">PRs opened</th><th class="num">PRs merged</th><th class="num">Issues opened</th><th class="num">Releases</th></tr></thead>
+      <tbody>
+        <!-- One row for each repository pushed in the window, busiest first. When its README changed, link that commit in its cell. -->
+        <tr><td><a href="https://github.com/anomalyco/{{repo}}">{{repo}}</a></td><td class="num">{{229}}</td><td class="num">{{147}}</td><td class="num">{{140}}</td><td class="num">{{9}}</td><td class="num">{{0}}</td></tr>
+      </tbody>
+    </table>
+    <h3>Anomaly Watch — OpenCode &amp; Rune</h3>
+    <ul class="cards">
+      <li class="card"><h4>{{Item}}</h4><p>{{What changed, in a sentence or two.}}</p><p class="src">{{repo · <a href="{{link}}">PR</a>}}</p><p class="why"><strong>Why it matters</strong> {{to us.}}</p></li>
+    </ul>
+    <h3>Anomaly Watch — Releases &amp; PRs</h3>
+    <p class="quiet">{{Nothing to report in this group today.}}</p>
+    <h3>Anomaly Watch — Tools &amp; Libraries</h3>
+    <h3>Anomaly Watch — Upstream for Our Lab</h3>
+    <h3>Anomaly Watch — What to Watch</h3>
+  </section>
+
+  <section id="vercel">
+    <h2>Vercel Watch <small>{{248 public repositories · 11 pushed in the window}}</small></h2>
+    <div class="numbers">
+      <h3>The Vercel window in numbers (verified via the GitHub API)</h3>
+      <ul>
+        <li><strong>{{248}}</strong> public repos scanned · <strong>{{11}}</strong> pushed in the window · <strong>{{0}}</strong> new</li>
+      </ul>
+    </div>
+    <table class="grid activity">
+      <thead><tr><th>Repository</th><th class="num">Commits</th><th class="num">PRs opened</th><th class="num">PRs merged</th><th class="num">Issues opened</th><th class="num">Releases</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://github.com/vercel/{{repo}}">{{repo}}</a></td><td class="num">{{35}}</td><td class="num">{{15}}</td><td class="num">{{37}}</td><td class="num">{{3}}</td><td class="num">{{0}}</td></tr>
+      </tbody>
+    </table>
+    <h3>Vercel Watch — Next.js, Turborepo &amp; AI SDK</h3>
+    <h3>Vercel Watch — Releases &amp; PRs</h3>
+    <h3>Vercel Watch — Tools &amp; Libraries</h3>
+    <h3>Vercel Watch — Leading edge for us</h3>
+    <h3>Vercel Watch — What to Watch</h3>
+  </section>
+
+  <section id="rob">
+    <h2>Rob's GitHub <small>{{7 active public repositories}}</small></h2>
+    <h3>Rob's GitHub — The window in numbers</h3>
+    <div class="numbers">
+      <h3>Rob's public GitHub in the window (verified via the GitHub API)</h3>
+      <ul>
+        <li><strong>{{112}}</strong> public repositories in the listing; <strong>{{20}}</strong> forks, left out of every count</li>
+        <li><strong>{{7}}</strong> public repositories active in the window</li>
+      </ul>
+    </div>
+    <table class="grid activity">
+      <thead><tr><th>Repository</th><th class="num">Commits</th><th class="num">PRs opened</th><th class="num">PRs merged</th><th class="num">Issues opened</th><th class="num">Releases</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://github.com/wink-/{{repo}}">{{repo}}</a></td><td class="num">{{35}}</td><td class="num">{{1}}</td><td class="num">{{1}}</td><td class="num">{{0}}</td><td class="num">{{0}}</td></tr>
+      </tbody>
+    </table>
+    <h3>Rob's GitHub — What Rob is building</h3>
+    <ul class="cards"><li class="card"><h4>{{Project}}</h4><p>{{What moved.}}</p><p class="src">{{repo · <a href="{{link}}">PR</a>}}</p></li></ul>
+    <h3>Rob's GitHub — Shipped &amp; merged</h3>
+    <h3>Rob's GitHub — Open threads &amp; next</h3>
+  </section>
+
+  <section id="bookmarks">
+    <h2>From the Bookmarks <small>{{24 cards from the 2026-12-20 archive}}</small></h2>
+    <h3>Themes</h3>
+    <ol class="themes">
+      <!-- Three to five. Each names the cards it draws on by their number in the digest below. -->
+      <li><b>{{Theme}}</b> {{What the cards together say.}} (<a href="#bm-01">1</a>, <a href="#bm-04">4</a>)</li>
+    </ol>
+    <h3>Every card</h3>
+    <p class="verdicts">Verdicts: <span class="verdict-count" data-verdict="test">{{4}}</span> Test · <span class="verdict-count" data-verdict="watch">{{11}}</span> Watch · <span class="verdict-count" data-verdict="adopt">{{0}}</span> Adopt · <span class="verdict-count" data-verdict="park">{{9}}</span> Park</p>
+    <p class="tag-index">Tags: <span class="tag" data-count="{{7}}">{{agents}}</span> <span class="tag" data-count="{{2}}">{{vercel}}</span></p>
+    <table class="grid ledger">
+      <thead><tr><th>#</th><th>Who</th><th>What</th><th>Kind</th><th>Media</th><th>For us</th><th>Angle</th></tr></thead>
+      <tbody>
+        <!-- One row for every card of the archive. python3 scripts/parse_cards.py ARCHIVE --ledger writes the rows: number, handle, link and media from the archive. Fill the gist, the kind, the verdict and the angle, then sort the rows: Test, Watch, Adopt, Park; within a verdict tool, release and benchmark, then how-to and showcase, then the rest; within a kind, the archive's order. -->
+        <tr id="bm-01" data-verdict="{{watch}}" data-kind="{{hardware}}">
+          <td class="n">#01</td>
+          <td class="who"><a class="handle" href="{{https://x.com/HANDLE/status/ID}}">@{{handle}}</a></td>
+          <td class="what">{{The gist, in the author's terms: 14 words at most.}}</td>
+          <td class="kind">{{hardware}}</td>
+          <td class="media">{{{{—}}}}</td>
+          <td class="verdict"><b class="angle {{watch}}">{{Watch}}</b></td>
+          <td class="angle-text">{{[claim] what the author says. [ours] what we read into it for us: 12 words at most.}}</td>
+        </tr>
+      </tbody>
+    </table>
+    <h3>Threads to Watch</h3>
+  </section>
+
+  <section id="try-next">
+    <h2>Lab angles: try next</h2>
+    <ol class="try-next">
+      <!-- At most two in an edition, each from a Test row of the ledger, each time-boxed, its pass or fail written before it starts. A day with no test says so in a line. -->
+      <li class="try" data-angle="test">
+        <h4>{{The test}}</h4>
+        <p class="hypothesis"><strong>Hypothesis</strong> {{what we expect, and why.}}</p>
+        <p class="pass-fail"><strong>Passes when</strong> {{the result we would call a pass.}} <strong>Fails when</strong> {{the result we would call a fail.}}</p>
+        <p class="from">From <a href="#bm-22">{{card 22}}</a></p>
+        <p class="effort-line"><span class="effort" data-size="{{S}}">{{S}} · about {{two hours}}</span> <b class="angle test">Test</b></p>
+      </li>
+    </ol>
+  </section>
+
+  <aside class="editor-note" id="editors-note">
+    <h2>Editor's Note</h2>
+    <p>{{The bottom line, in the editor's own voice: short.}}</p>
+    <p class="method">{{Method: how each part was gathered and checked.}}</p>
+  </aside>
+  <footer>
+    <p><a href="index.html">Every edition</a> · Published each morning by the Oracle Newsroom · <a href="https://github.com/wink-/daily-paper">wink-/daily-paper</a></p>
+  </footer>
+</article>
+</body>
+</html>

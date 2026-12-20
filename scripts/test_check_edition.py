@@ -26,7 +26,7 @@ import check_edition as checker  # noqa: E402
 from test_build_feed import read_block_yaml  # noqa: E402  (the reader of the workflow file)
 
 REPOSITORY = Path(__file__).resolve().parent.parent
-D1, D2, D3 = dt.date(2026, 12, 19), dt.date(2026, 12, 20), dt.date(2026, 12, 21)
+D0, D1, D2, D3 = dt.date(2026, 12, 18), dt.date(2026, 12, 19), dt.date(2026, 12, 20), dt.date(2026, 12, 21)
 LINK = '<link rel="alternate" type="application/atom+xml" title="The Daily Paper" href="feed.xml">'
 HEADLINE, DEK = "A Headline for the Lead", "A dek that sums the lead up."
 QUIET = "<p>Nothing to report in this section today.</p>"
@@ -244,11 +244,12 @@ class SoundRepositoryTest(Sandbox):
                               "and feed.xml carries each\n")
 
     def test_editions_newest_first_pass(self):
-        self.publish(D3, D1, D2)
+        # Three editions in the paper's earlier layout, all before the brief; from 2026-12-21 an edition is a brief.
+        self.publish(D2, D0, D1)
         self.assertEqual(self.problems(), [])
         code, out, _ = self.run_check()
         self.assertEqual(code, 0, out)
-        self.assertIn("OK: 3 editions (2026-12-19 to 2026-12-21)", out)
+        self.assertIn("OK: 3 editions (2026-12-18 to 2026-12-20)", out)
 
     def test_no_edition_yet_passes_with_the_coming_soon_item(self):
         self.index(entries="", empty_state='  <li class="editions-empty">First edition coming soon.</li>\n')
@@ -823,17 +824,22 @@ class RepositoryTest(unittest.TestCase):
         self.assertGreaterEqual(len(days), 1, "the first edition is published; none until then")
 
     def test_the_checker_and_the_prompt_ask_for_the_same_paper(self):
-        # The checker holds an edition to the prompt's shape. If the prompt changes a heading, this
-        # fails until the checker follows; if the checker changes one, it fails until the prompt does.
+        # The checker holds a brief to the prompt's shape. If the prompt changes a heading, this fails until
+        # the checker follows; if the checker changes one, it fails until the prompt does.
         prompt = (REPOSITORY / "editor-prompt.md").read_text(encoding="utf-8")
-        for name in checker.ANOMALY:
+        for name in (*checker.ANOMALY, *checker.VERCEL, *checker.ROB):
+            self.assertIn(name.replace("&", "&amp;"), prompt, name)  # a group's title, as the markup writes it
+        for name in checker.BRIEF_SECTIONS:
             self.assertIn(name, prompt, name)
-        for must in ("Rob's GitHub — The window in numbers", "Rob's GitHub — What Rob is building",
-                     "Rob's GitHub — Shipped &amp; merged", "Rob's GitHub — Open threads &amp; next"):
+        for name in checker.BOOKMARK_GROUPS:
+            self.assertIn(name, prompt, name)
+        for must in ("Rob's GitHub — The window in numbers", "Rob's GitHub — Shipped &amp; merged"):
             self.assertIn(must, prompt, must)
-        for text in ("Top Stories", "From the Bookmarks", *checker.BOOKMARK_THREADS, "Editor's Note",
-                     '<article class="lead">', '<p class="dek">', '<p class="kicker">', "editor-note",
-                     '<div class="numbers">', "The Daily Paper — Month D, YYYY", "DAILY_PAPER_EDITIONS_START"):
+        for text in ('<article class="lead">', '<p class="dek">', '<p class="kicker">', "editor-note", '<div class="numbers">',
+                     'data-layout="brief"', '<nav class="toc">', '<ul class="kpis">', '<ul class="signals">',
+                     '<table class="grid activity">', '<table class="grid ledger">', '<ol class="themes">', '<ol class="try-next">',
+                     'class="verdicts"', 'class="verdict-count"', "templates/edition-brief.css", "The Daily Paper — Month D, YYYY",
+                     "DAILY_PAPER_EDITIONS_START", "parse_cards.py ARCHIVE.html --ledger"):
             self.assertIn(text, prompt, text)
 
     def test_the_prompt_runs_the_checker_before_the_commit_with_the_feed_left_out(self):

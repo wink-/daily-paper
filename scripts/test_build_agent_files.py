@@ -1,0 +1,208 @@
+#!/usr/bin/env python3
+"""Tests for build_agent_files.py, the paper's files for agents. Offline.
+
+Most tests publish a brief (built as test_brief_edition builds it) or one of the paper's two earlier
+editions in a temporary directory, build the files, and read them back. One reads this repository.
+
+Run from the repository:  python3 -m unittest discover -s scripts -p "test_*.py" -v
+"""
+
+from __future__ import annotations
+
+import contextlib
+import datetime as dt
+import io
+import json
+import shutil
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # for a direct run; discovery adds it anyway
+import build_agent_files as agent  # noqa: E402
+import build_feed  # noqa: E402
+import test_brief_edition as briefs  # noqa: E402
+
+REPOSITORY = Path(__file__).resolve().parent.parent
+DAY = briefs.DAY
+EARLIER = dt.date(2026, 12, 20)
+SITE = build_feed.SITE_URL.rstrip("/")  # the feed's base ends in a slash; a file is joined to it with one
+
+
+class Built(unittest.TestCase):
+    """A temporary directory with a published brief, its files built; the ways to read them."""
+
+    def setUp(self) -> None:
+        self.root = Path(briefs.tempfile.mkdtemp(prefix="daily-paper-agents-test-"))
+        self.addCleanup(shutil.rmtree, self.root, ignore_errors=True)
+
+    def publish(self, *days: dt.date) -> None:
+        pages = {DAY: briefs.brief(DAY), EARLIER: briefs.brief(EARLIER)}
+        leads = {}
+        for day in days:
+            (self.root / f"{day.isoformat()}.html").write_text(pages[day], encoding="utf-8")
+            leads[day] = (briefs.HEADLINE, briefs.DEK)
+        entries = "".join(briefs.entry(day, *leads[day]) for day in sorted(leads, reverse=True))
+        (self.root / build_feed.INDEX_FILE).write_text(briefs.index(entries), encoding="utf-8")
+        editions, _ = build_feed.collect(self.root)
+        (self.root / build_feed.FEED_FILE).write_text(build_feed.render_feed(editions), encoding="utf-8")
+        self.written, _ = agent.write(self.root)
+
+    def read(self, name: str):
+        text = (self.root / name).read_text(encoding="utf-8")
+        return json.loads(text) if name.endswith(".json") else text
+
+    def run_check(self) -> tuple[int, str, str]:
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = agent.main(["--check", "--root", str(self.root)])
+        return code, out.getvalue(), err.getvalue()
+
+
+class EditionFilesTest(Built):
+    def setUp(self) -> None:
+        super().setUp()
+        self.publish(DAY)
+
+    def test_one_edition_gives_its_two_files_and_the_site_s(self):
+        day = DAY.isoformat()
+        self.assertEqual(set(self.written), {f"data/{day}.json", f"{day}.md", "index.json", "latest.json", "latest.md", "llms.txt",
+                                             "llms-full.txt", "robots.txt", "sitemap.xml"})
+        self.assertEqual(agent.check(self.root), [])
+        code, out, err = self.run_check()
+        self.assertEqual((code, err), (0, ""))
+        self.assertIn("OK: 9 files", out)
+
+    def test_the_json_holds_the_edition_as_data(self):
+        data = self.read(f"data/{DAY.isoformat()}.json")
+        self.assertEqual(data["schema_version"], 1)
+        self.assertEqual((data["layout"], data["date"], data["published_at"]), ("brief", DAY.isoformat(), f"{DAY.isoformat()}T00:00:00Z"))
+        self.assertEqual((data["headline"], data["dek"]), (briefs.HEADLINE, briefs.DEK))
+        self.assertEqual((data["window"]["start"], data["window"]["end"]), ("2026-12-20T12:00:10Z", "2026-12-21T12:00:10Z"))
+        self.assertEqual(data["links"], {"html": f"{SITE}/{DAY.isoformat()}.html", "json": f"{SITE}/data/{DAY.isoformat()}.json",
+                                         "markdown": f"{SITE}/{DAY.isoformat()}.md", "feed": f"{SITE}/feed.xml", "index": f"{SITE}/index.html"})
+        self.assertEqual([section["id"] for section in data["sections"]],
+                         ["signals", "anomaly", "vercel", "rob", "bookmarks", "try-next", "editors-note"])
+        numbers = next(block for section in data["sections"] for block in section["blocks"] if block["type"] == "numbers")
+        self.assertEqual(numbers["lines"][0]["figures"][:2], [{"value": "110", "label": "public repos scanned"}, {"value": "2", "label": "pushed in the window"}])
+        table = next(block for block in data["sections"][1]["blocks"] if block.get("kind") == "activity")
+        self.assertEqual(table["rows"][0][0], {"text": "rune", "href": "https://github.com/anomalyco/rune"})
+        self.assertEqual(data["kpis"][0], {"value": "229", "label": "Anomaly commits"})
+
+    def test_the_ledger_keeps_the_claim_apart_from_our_read(self):
+        bookmarks = self.read(f"data/{DAY.isoformat()}.json")["bookmarks"]
+        self.assertEqual((bookmarks["archive_date"], bookmarks["cards"]), ("2026-12-20", 3))
+        self.assertEqual(bookmarks["verdict_counts"], {"test": 1, "watch": 1, "adopt": 0, "park": 1})
+        first, parked = bookmarks["ledger"][0], bookmarks["ledger"][2]
+        self.assertEqual((first["n"], first["handle"], first["url"], first["for_us"], first["kind"], first["tags"]),
+                         (2, "@rauchg", "https://x.com/rauchg/status/1002", "test", "pricing", ["vercel"]))
+        self.assertEqual(first["angle"], {"claim": "zero data retention, any coding agent.", "ours": "could fund the night editor",
+                                          "text": "[claim] zero data retention, any coding agent. [ours] could fund the night editor"})
+        self.assertEqual(parked["media"], {"text": "\N{FRAME WITH PICTURE}1", "images": 1, "video": False})
+        self.assertEqual(parked["angle"]["claim"], "")
+        self.assertEqual([(theme["title"], theme["cards"]) for theme in bookmarks["themes"]][:1], [("Agents get a computer", [1, 2])])
+        self.assertEqual(bookmarks["tag_index"], {"vercel": 1})
+
+    def test_the_signals_and_the_test_come_through(self):
+        data = self.read(f"data/{DAY.isoformat()}.json")
+        self.assertEqual([(signal["kind"], signal["ours"]) for signal in data["signals"]][:1], [("price", "count one edition's tokens first. link")])
+        (try_item,) = data["try_next"]
+        self.assertEqual((try_item["title"], try_item["from_cards"], try_item["effort"]), ("Count the night editor's tokens", [2], {"size": "S", "text": "S \u00b7 about thirty minutes"}))
+        self.assertIn("Passes when", try_item["pass_fail"])
+        self.assertIn("Fails when", try_item["pass_fail"])
+
+    def test_the_markdown_is_the_edition_in_text(self):
+        markdown = self.read(f"{DAY.isoformat()}.md")
+        self.assertTrue(markdown.startswith(f"# The Daily Paper — December 21, 2026\n\n**{briefs.HEADLINE}**\n"), markdown[:120])
+        for wanted in (f"*{briefs.DEK}*", "[claim]", "| For us |", "[@rauchg](https://x.com/rauchg/status/1002)",
+                       "[rune](https://github.com/anomalyco/rune)", "## From the Bookmarks", "## Editor's Note"):
+            self.assertIn(wanted, markdown)
+        self.assertEqual(self.read("latest.md"), markdown)
+        self.assertEqual(self.read("latest.json"), self.read(f"data/{DAY.isoformat()}.json"))
+
+    def test_building_again_changes_nothing(self):
+        written, unchanged = agent.write(self.root)
+        self.assertEqual((written, unchanged), ([], 9))
+        again = agent.render(agent.collect(self.root)[0])
+        self.assertEqual({name: (self.root / name).read_text(encoding="utf-8") for name in again}, again)
+
+
+class CurrentTest(Built):
+    def test_before_a_push_the_new_edition_s_files_are_named_missing(self):
+        self.publish(EARLIER)
+        (self.root / f"{DAY.isoformat()}.html").write_text(briefs.brief(DAY), encoding="utf-8")
+        problems = agent.check(self.root)
+        self.assertIn(f"data/{DAY.isoformat()}.json is missing: run `python3 scripts/build_agent_files.py` and commit the result", problems)
+        self.assertIn(f"{DAY.isoformat()}.md is missing: run `python3 scripts/build_agent_files.py` and commit the result", problems)
+        self.assertIn("index.json is out of date: it is not what the editions give", problems)
+
+    def test_a_file_that_is_not_what_the_editions_give_is_named_and_the_command_exits_one(self):
+        self.publish(DAY)
+        (self.root / "latest.md").write_text("# something else\n", encoding="utf-8")
+        self.assertIn("latest.md is out of date: it is not what the editions give", agent.check(self.root))
+        code, _, err = self.run_check()
+        self.assertEqual(code, 1)
+        self.assertIn("latest.md is out of date", err)
+
+    def test_a_file_no_edition_gives_is_named(self):
+        self.publish(DAY)
+        (self.root / "data").mkdir(exist_ok=True)
+        (self.root / "data" / "2026-01-01.json").write_text("{}", encoding="utf-8")
+        self.assertIn("data/2026-01-01.json is left over: no edition gives it", agent.check(self.root))
+
+
+class SiteTest(Built):
+    def setUp(self) -> None:
+        super().setUp()
+        self.publish(DAY, EARLIER)
+
+    def test_the_index_lists_every_edition_newest_first(self):
+        index = self.read("index.json")
+        self.assertEqual([edition["date"] for edition in index["editions"]], [DAY.isoformat(), EARLIER.isoformat()])
+        self.assertEqual(index["editions"][1]["markdown"], f"{SITE}/{EARLIER.isoformat()}.md")
+        self.assertEqual(index["updated_at"], f"{DAY.isoformat()}T00:00:00Z")
+
+    def test_the_guide_is_short_and_names_the_way_in(self):
+        guide = self.read("llms.txt")
+        self.assertLessEqual(guide.count("\n"), 40)
+        for wanted in (f"{SITE}/latest.json", f"{SITE}/latest.md", f"{SITE}/index.json", f"{SITE}/llms-full.txt", f"{SITE}/sitemap.xml",
+                       f"{SITE}/YYYY-MM-DD.md", f"{SITE}/data/YYYY-MM-DD.json", "[claim]", "Update schedule"):
+            self.assertIn(wanted, guide)
+
+    def test_the_full_text_holds_every_edition_under_its_date_oldest_first(self):
+        full = self.read("llms-full.txt")
+        self.assertLess(full.index(f"edition {EARLIER.isoformat()}"), full.index(f"edition {DAY.isoformat()}"))
+        self.assertEqual(full.count("\n# The Daily Paper — "), 2)
+
+    def test_the_sitemap_and_robots_name_everything(self):
+        sitemap = self.read("sitemap.xml")
+        for day in (DAY, EARLIER):
+            for path in (f"{day.isoformat()}.html", f"{day.isoformat()}.md", f"data/{day.isoformat()}.json"):
+                self.assertIn(f"<loc>{SITE}/{path}</loc><lastmod>{day.isoformat()}</lastmod>", sitemap)
+        self.assertIn(f"<loc>{SITE}/latest.json</loc>", sitemap)
+        self.assertIn(f"<loc>{SITE}/feed.xml</loc>", sitemap)
+        self.assertEqual(self.read("robots.txt"), f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+
+
+class EarlierLayoutTest(Built):
+    def test_an_edition_in_the_earlier_layout_gives_its_files_with_no_ledger(self):
+        old = build_feed.read_edition(REPOSITORY / "2026-12-19.html", dt.date(2026, 12, 19))
+        day = dt.date(2026, 12, 19)
+        (self.root / f"{day.isoformat()}.html").write_text((REPOSITORY / "2026-12-19.html").read_text(encoding="utf-8"), encoding="utf-8")
+        (self.root / build_feed.INDEX_FILE).write_text(briefs.index(briefs.entry(day, old.title, old.summary)), encoding="utf-8")
+        (self.root / build_feed.FEED_FILE).write_text("<feed/>", encoding="utf-8")
+        agent.write(self.root)
+        data = self.read(f"data/{day.isoformat()}.json")
+        self.assertEqual((data["layout"], data["headline"], data["bookmarks"]["cards"]), ("legacy", old.title, 0))
+        self.assertIn("Top Stories", [section["title"] for section in data["sections"]])
+        self.assertEqual(data["window"]["start"], "2026-12-18T14:44:45Z")  # what that dateline names
+        self.assertIn(f"**{old.title}**", self.read(f"{day.isoformat()}.md"))
+
+
+class RepositoryTest(unittest.TestCase):
+    def test_the_repository_s_files_for_agents_are_what_its_editions_give(self):
+        self.assertEqual(agent.check(REPOSITORY), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

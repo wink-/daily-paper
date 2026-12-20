@@ -1,11 +1,14 @@
 # The Daily Paper
 
-A daily paper in three parts: what changed across [Anomaly](https://github.com/anomalyco) on GitHub in the last 24
-hours, what happened on Rob's own GitHub in that time, and what Rob bookmarked on X, synthesized into one edition
-each morning.
+A daily intelligence brief in four parts: what changed across [Anomaly](https://github.com/anomalyco) and
+[Vercel](https://github.com/vercel) on GitHub in the last 24 hours, what happened on Rob's own GitHub in that
+time, and what Rob bookmarked on X — one edition each morning, dense and written for use.
 
 - **Read it:** https://wink-.github.io/daily-paper/
 - **Subscribe:** [Atom feed](https://wink-.github.io/daily-paper/feed.xml), one entry per edition.
+- **For agents:** [llms.txt](https://wink-.github.io/daily-paper/llms.txt) is the short guide; the latest edition as
+  [JSON](https://wink-.github.io/daily-paper/latest.json) or [Markdown](https://wink-.github.io/daily-paper/latest.md);
+  every edition as [data](https://wink-.github.io/daily-paper/index.json).
 - **Schedule:** one edition at 7:00 AM America/New_York. It is dated for that morning and published as
   `YYYY-MM-DD.html` in this repository.
 
@@ -13,47 +16,73 @@ each morning.
 
 | Part | Window | Source |
 |---|---|---|
-| Anomaly Watch | The 24 hours ending when the edition is compiled, in UTC; the edition names both ends | `anomalyco` on GitHub, read through its API: commits, releases, pull requests, issues, new repositories and README changes |
-| Rob's GitHub | The same 24 hours | The public repositories of the [`wink-`](https://github.com/wink-) account, read through its API: active and new repositories, commits, pull requests, issues and releases |
+| Anomaly Watch | The 24 hours ending when the edition is compiled, in UTC; the edition names both ends | `anomalyco` on GitHub, read through its API: commits, releases, pull requests, issues, new repositories |
+| Vercel Watch | The same 24 hours | `vercel` on GitHub, read the same way: Next.js, Turborepo, the AI SDK and the rest |
+| Rob's GitHub | The same 24 hours | The public repositories of the [`wink-`](https://github.com/wink-) account, read through its API |
 | From the Bookmarks | The latest bookmark archive on or before the edition date | The `YYYY-MM-DD.html` archive pages of [`wink-/Twitter-bookmarks`](https://github.com/wink-/Twitter-bookmarks) |
 
-Each edition opens with a lead story and its deck, then runs, in this order:
+Every edition is a brief, from 2026-12-21 on:
 
-- **Top Stories**
-- **Anomaly Watch:** OpenCode & Rune · Releases & PRs · Tools & Libraries · Upstream for Our Lab · What to Watch
-- **Rob's GitHub:** The window in numbers · What Rob is building · Shipped & merged · Open threads & next
-- **From the Bookmarks:** the themes · Threads to Watch · One Thing to Try Tomorrow
-- **Editor's Note**
+- a header with the date, the window, the section links, and a ribbon of figures;
+- the **lead**, then **Signals for us**: three to five worth tracking, each labelled `[claim]` (what a source
+  says) and `[ours]` (what we read into it);
+- **Anomaly Watch** and **Vercel Watch**, each with its numbers box, a table of its active repositories and five
+  groups of items; **Rob's GitHub** with the same and four groups;
+- **From the Bookmarks**: the themes, then a ledger with one row for every card of the day's archive — its
+  handle and link, a gist in the author's terms, a kind, its media as text, and a verdict (**Test**, **Watch**,
+  **Adopt**, **Park**) with an angle that keeps the claim apart from our read. Park is a fine answer;
+- **Lab angles: try next**: at most two time-boxed tests, each from a Test row, with its pass or fail written
+  first; and the **Editor's Note**.
 
 A quiet day is reported as a quiet day. Every claim links to its source, on GitHub or on X, and nothing is
-invented. The Rob's GitHub part covers public repositories only: a private repository is never read, named or
-linked.
+invented: a number inside a bookmark is its author's. The Rob's GitHub part covers public repositories only: a
+private repository is never read, named or linked. The two editions before 2026-12-21 keep the paper's earlier
+layout and are still held to it.
+
+## Files for agents
+
+Besides the HTML and the feed, every edition exists as data and as text, built from the editions by
+`scripts/build_agent_files.py` (standard library only) and committed by the workflow after each push:
+
+| File | What it holds |
+|---|---|
+| `data/YYYY-MM-DD.json` | The edition as data (`schema_version` 1): headline, dek, window, lead, sections as blocks, the ribbon, the signals, the bookmark ledger with `for_us` and `angle.claim` / `angle.ours`, the tests, and full addresses |
+| `YYYY-MM-DD.md` | The edition as Markdown |
+| `latest.json`, `latest.md` | The newest edition's two files |
+| `index.json` | Every edition, newest first: date, headline, dek and its addresses |
+| `llms.txt` | A short guide to the site: where to start, the address patterns, the field notes, the schedule |
+| `llms-full.txt` | Every edition's Markdown, oldest first, each under its date |
+| `robots.txt`, `sitemap.xml` | For crawlers: everything may be fetched; every address is listed |
+
+The same editions give the same files, byte for byte. Each edition's head links its own JSON and Markdown.
 
 ## How it is made
 
-An automation plays the night editor: it gathers the three sources read-only, writes the edition and adds it to
+An automation plays the night editor: it gathers the four sources read-only, writes the edition and adds it to
 [this archive](https://wink-.github.io/daily-paper/), then commits those two files. The instructions it follows,
-in full, are [`editor-prompt.md`](editor-prompt.md).
+in full, are [`editor-prompt.md`](editor-prompt.md). It starts each edition from
+[`templates/edition-brief.html`](templates/edition-brief.html) and inlines
+[`templates/edition-brief.css`](templates/edition-brief.css) whole, so every edition looks the same; it reads the
+bookmark archive with [`scripts/parse_cards.py`](scripts/parse_cards.py), so every card's number, handle, link and
+media are the archive's own.
 
-`feed.xml` is built from the editions by `scripts/build_feed.py`, which needs only the Python standard
-library, and a workflow rebuilds it after every push that touches an edition, the index, the builder or the
-workflow itself. On the same runs it holds the editions, the index and the feed to the paper's shape.
-Three commands check that all of it holds:
+A workflow then rebuilds `feed.xml` (`scripts/build_feed.py`) and the files for agents, commits them, and holds
+everything to the paper's shape. Four commands check that all of it holds:
 
+- `python3 scripts/check_edition.py --check` exits 0 when every edition has the shape the prompt asks for — the
+  brief's header, sections, groups, numbers boxes, activity tables, ledger, signals and tests, and its style sheet
+  equal to the template's —, when the index lists each edition once, newest first, with its date, headline and
+  dek, and when the feed carries one entry per edition with the lead's title, summary and link. It exits 1
+  otherwise, naming each problem with its file and line. It reads nothing from the network and holds no view of
+  the facts: whether an edition is true is the editor's own check, step 9 of the prompt. Before a push the
+  workflow has not yet rebuilt the feed or written the new edition's files for agents, so the prompt runs it with
+  `--skip-feed`.
 - `python3 scripts/build_feed.py --check` exits 0 when the committed feed is what the builder would write and
-  `index.html` still links the feed, and 1 otherwise. Until the first edition exists the feed is a valid, empty
-  document, so this passes from the start.
-- `python3 scripts/check_edition.py --check` exits 0 when every edition has the shape the prompt asks for
-  (one lead with its headline and dek, the sections in order and none of them empty, nothing that runs or
-  loads from outside the page, every relative link resolving), when the index lists each edition once,
-  newest first, with its date, headline and dek, and when the feed carries one entry per edition with the
-  lead's title, summary and link. It exits 1 otherwise, naming each problem with its file and line. It reads
-  nothing from the network and holds no view of the facts: whether an edition is true is the editor's own
-  check, step 8 of the prompt. Before a push the workflow has not yet rebuilt the feed for the new edition,
-  so the prompt runs it with `--skip-feed`, which leaves `feed.xml` out.
-- `python3 -m unittest discover -s scripts -p "test_*.py"` runs the tests: the feed builder, the index's link,
-  the edition checker, the agreement between the editor's prompt and the index, and the prompt's rule that
-  Rob's GitHub covers public repositories only.
+  `index.html` still links the feed.
+- `python3 scripts/build_agent_files.py --check` exits 0 when the files for agents are what the editions give.
+- `python3 -m unittest discover -s scripts -p "test_*.py"` runs the tests: the feed builder, the edition checker
+  in both layouts, the files for agents, the bookmark parser, the agreement between the editor's prompt, the
+  index and the workflow, and the prompt's rule that Rob's GitHub covers public repositories only.
 
 ## Before The Daily Paper
 

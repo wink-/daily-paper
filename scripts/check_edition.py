@@ -25,6 +25,16 @@ for (`editor-prompt.md`), because the feed and the index rely on it:
 per edition, newest first, each with the edition's date, headline and dek. `feed.xml` is held to a
 well-formed Atom document with one entry per edition whose title, summary and link are the lead's.
 
+An edition comes in one of two layouts. From 2026-12-21 on it is a brief, `<article class="paper"
+data-layout="brief">`: the paper's style sheet (`templates/edition-brief.css`) inlined whole; a
+header with a table of contents, links to the archive and the feed, and a ribbon of figures copied
+from the numbers boxes; the lead; then the sections Signals for us; Anomaly Watch and Vercel
+Watch, each with its numbers box, its table of active repositories and its five groups; Rob's
+GitHub with its numbers box, its table and its four groups; From the Bookmarks, with three to five
+themes and one digest entry for every card of the archive, the source's claim apart from our read;
+Lab angles: try next; and the Editor's Note. The two editions before that date keep the earlier
+layout, and are still held to it.
+
 Whether the feed on disk is what the builder would write is the builder's own `--check`; this script
 does not repeat it. It does reuse the builder for what both read the same way: which files are
 editions, and each lead's headline and dek.
@@ -39,6 +49,7 @@ Only the standard library is used.
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import datetime as dt
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
@@ -66,6 +77,47 @@ SECTIONS = (
 ROB_NUMBERS = SECTIONS[1 + len(ANOMALY)]  # the one Rob's GitHub section that carries the numbers box
 BOOKMARK_THREADS = ("Threads to Watch", "One Thing to Try Tomorrow")
 EDITOR_NOTE = "Editor's Note"
+
+# The brief, the layout of every edition from this date on. The editions before it keep the earlier
+# layout, and are still held to it.
+BRIEF_SINCE = dt.date(2026, 12, 21)
+BRIEF_LAYOUT = "brief"
+BRIEF_CSS = Path("templates") / "edition-brief.css"  # inlined whole into every brief
+VERCEL = ("Next.js, Turborepo & AI SDK", "Releases & PRs", "Tools & Libraries", "Leading edge for us", "What to Watch")
+BRIEF_SECTIONS = ("Signals for us", "Anomaly Watch", "Vercel Watch", "Rob's GitHub", "From the Bookmarks", "Lab angles: try next")
+BRIEF_IDS = {"Signals for us": "signals", "Anomaly Watch": "anomaly", "Vercel Watch": "vercel", "Rob's GitHub": "rob",
+             "From the Bookmarks": "bookmarks", "Lab angles: try next": "try-next"}
+ORGANIZATIONS = (  # the section title, the GitHub organization it covers, what its numbers box names, its groups
+    ("Anomaly Watch", "anomalyco", "Anomaly", tuple(f"Anomaly Watch — {name}" for name in ANOMALY)),
+    ("Vercel Watch", "vercel", "Vercel", tuple(f"Vercel Watch — {name}" for name in VERCEL)),
+)
+ROB_GROUPS = tuple(f"Rob's GitHub — {name}" for name in ROB)
+BOOKMARK_GROUPS = ("Themes", "Every card", "Threads to Watch")
+VERDICTS = ("test", "watch", "adopt", "park")  # what a card is to us, most useful first: the order of the ledger
+VERDICT_WORDS = {"test": "Test", "watch": "Watch", "adopt": "Adopt", "park": "Park"}
+KINDS = ("tool", "release", "benchmark", "how-to", "showcase", "opinion", "news", "list", "pricing", "hardware", "off-topic")
+KIND_RANK = {"tool": 0, "release": 0, "benchmark": 0, "how-to": 1, "showcase": 1, "opinion": 2, "news": 2, "list": 2,
+             "pricing": 3, "hardware": 3, "off-topic": 3}  # a thing one can run outranks a thing one reads about
+TAGS = ("agents", "computer-use", "worktrees", "opencode", "rune", "baku", "blood", "rattle", "vercel", "models", "web",
+        "mobile", "3d", "trading", "homestead", "career")
+SIGNAL_KINDS = ("convergence", "use", "motion", "price", "number")  # what makes a signal worth tracking
+EFFORTS = ("S", "M", "L")
+SIGNALS = (3, 5)  # how many a brief holds, at least and at most
+SIGNAL_WORDS = 40
+THEMES = (3, 5)
+TRIES = (0, 2)  # a brief proposes at most two tests
+KPIS = (4, 8)
+LEDGER_COLUMNS = 7
+GIST_WORDS = 14
+ANGLE_WORDS = 12
+CARD_ID = re.compile(r"^bm-(\d{2,})$")
+WHOLE_NUMBER = re.compile(r"\d+")
+TABLE_CELL = re.compile(r"(\d+|-|–|—)")
+PICTURE = "\N{FRAME WITH PICTURE}"
+PLAY = "\N{BLACK RIGHT-POINTING TRIANGLE}"
+DASH = "\N{EM DASH}"
+MEDIA = re.compile(r"(?:%s\d*|%s)(?:\s+(?:%s\d*|%s))*|%s" % (PICTURE, PLAY, PICTURE, PLAY, DASH))  # a card's media, as text
+STAMP = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?(?:Z|[+-]\d{2}:\d{2})")
 
 # Elements a self-contained page of the paper has no use for: each runs code, frames another page,
 # takes input, or is a common place for a beacon.
@@ -386,86 +438,8 @@ def is_index_link(href: str) -> bool:
     return reference(href) == feed.INDEX_FILE
 
 
-def check_edition(path: Path, day: dt.date, root: Path, report: Report) -> Lead | None:
-    """One edition against the shape; its lead when the lead could be read."""
-    file = path.name
-    doc, problems = parse_page(path.read_text(encoding="utf-8", errors="replace"))
-    for line, message in problems:
-        report.add(file, "structure", message, line)
-
-    title = doc.first("title")
-    wanted = f"{PAPER} — {long_date(day)}"
-    if title is None:
-        report.add(file, "masthead", f"the page has no <title>; it should be {wanted}")
-    elif title.text() != wanted:
-        report.add(file, "masthead", f"the <title> is \"{title.text()}\"; it should be \"{wanted}\"", title.line)
-
-    papers = doc.find_all("article", "paper")
-    if len(papers) != 1:
-        report.add(file, "structure", f"the page must hold exactly one <article class=\"paper\">; it holds {len(papers)}",
-                   papers[0].line if papers else None)
-        if not papers:
-            return None
-    paper = papers[0]
-
-    masthead = paper.first("header", "masthead")
-    if masthead is None:
-        report.add(file, "masthead", "the paper has no <header class=\"masthead\">")
-    else:
-        heading = masthead.first("h1")
-        if heading is None:
-            report.add(file, "masthead", "the masthead has no <h1>", masthead.line)
-        elif fold(heading.text()) != PAPER:
-            report.add(file, "masthead", f"the masthead's <h1> is \"{heading.text()}\"; it should be \"{PAPER}\"", heading.line)
-        dateline = masthead.first(cls="dateline")
-        if dateline is None:
-            report.add(file, "masthead", "the masthead has no dateline: an element of class \"dateline\"", masthead.line)
-        else:
-            text = fold(dateline.text())
-            line = dateline.line
-            if long_date(day) not in text:
-                report.add(file, "masthead", f"the dateline does not name the edition's date, {long_date(day)}", line)
-            named = WEEKDAY.search(text)
-            if named and text[named.start():named.end() + len(long_date(day))] != full_date(day):
-                report.add(file, "masthead", f"the dateline names a weekday that does not go with the date; it should read {full_date(day)}", line)
-            if "UTC" not in text:
-                report.add(file, "masthead", "the dateline gives no window in UTC", line)
-            if "Rob's GitHub" not in text:
-                report.add(file, "masthead", "the dateline does not name Rob's GitHub", line)
-            if not re.search(r"\b\d{4}-\d{2}-\d{2}\b", text):
-                report.add(file, "masthead", "the dateline gives no date for the bookmarks' source", line)
-
-    # The lead: its kicker, its one headline, its dek, in that order.
-    lead: Lead | None = None
-    leads = paper.find_all("article", "lead")
-    if len(leads) != 1:
-        report.add(file, "lead", f"the paper must hold exactly one <article class=\"lead\">; it holds {len(leads)}",
-                   leads[0].line if leads else None)
-    else:
-        story = leads[0]
-        kicker = story.first("p", "kicker")
-        headlines = story.find_all("h2")
-        deks = story.find_all("p", "dek")
-        if len(headlines) != 1:
-            report.add(file, "lead", f"the lead must hold exactly one <h2>, its headline; it holds {len(headlines)}",
-                       headlines[0].line if headlines else story.line)
-        if len(deks) != 1:
-            report.add(file, "lead", f"the lead must hold exactly one <p class=\"dek\">; it holds {len(deks)}",
-                       deks[0].line if deks else story.line)
-        if kicker is None:
-            report.add(file, "lead", "the lead has no <p class=\"kicker\">", story.line)
-        if len(headlines) == 1 and len(deks) == 1:
-            headline, dek = headlines[0], deks[0]
-            if not headline.text():
-                report.add(file, "lead", "the headline is empty", headline.line)
-            if not dek.text():
-                report.add(file, "lead", "the dek is empty", dek.line)
-            order = [node.line for node in (kicker, headline, dek) if node is not None]
-            if order != sorted(order):
-                report.add(file, "lead", "the lead holds its kicker, headline and dek out of order", story.line)
-            if headline.text() and dek.text():
-                lead = Lead(headline.text(), dek.text())
-
+def check_legacy_sections(report: Report, file: str, paper: Node, leads: list[Node]) -> None:
+    """The sections of an edition in the paper's earlier layout, the two before the brief."""
     # The sections, in order, each in its own element, none of them empty. The paper's section headings
     # are its <h2>s that are not the lead's; they must be the expected ones, each once, in the expected order.
     expected = list(SECTIONS) + [EDITOR_NOTE]
@@ -521,6 +495,628 @@ def check_edition(path: Path, day: dt.date, root: Path, report: Report) -> Lead 
             if name not in names:
                 report.add(file, "sections", f'From the Bookmarks has no subsection "{name}"', bookmarks.line)
 
+
+def within(ancestor: Node, node: Node) -> bool:
+    """Whether `node` lies under `ancestor`, `ancestor` itself included."""
+    return any(candidate is node for candidate in ancestor.walk())
+
+
+def items_of(node: Node) -> list[Node]:
+    """The <li> elements `node` holds directly: a list's own items, not those of a list inside one of them."""
+    return [child for child in node.children if isinstance(child, Node) and child.tag == "li"]
+
+
+def rows_of(node: Node) -> list[Node]:
+    """The <tr> elements `node` holds directly."""
+    return [child for child in node.children if isinstance(child, Node) and child.tag == "tr"]
+
+
+def heading_text(node: Node) -> str:
+    """A section's title as its heading writes it, without the aside a brief may set to its right."""
+    return fold(node.text(without=tuple(node.find_all("small"))))
+
+
+def text_after(section: Node, heading: Node, group_headings: list[Node]) -> str:
+    """The text that follows `heading` inside `section`, up to the next group heading: the title of a numbers
+    box is an <h3> too, and it ends nothing."""
+    parts: list[str] = []
+    collecting = False
+    for node in section.walk():
+        if node is heading:
+            collecting = True
+        elif collecting and any(node is other for other in group_headings):
+            break
+        elif collecting:
+            parts.extend(child.data for child in node.children if isinstance(child, Text))
+    return norm("".join(parts))
+
+
+def words(text: str) -> int:
+    """How many words a piece of text holds, its labels left out."""
+    return len([word for word in norm(text).split() if word not in ("[claim]", "[ours]")])
+
+
+def split_claim(text: str) -> tuple[str, str]:
+    """What a labelled text says the source claims, and what it says we read into it."""
+    text = norm(text)
+    claim = ours = ""
+    if "[claim]" in text:
+        claim = text.split("[claim]", 1)[1]
+        if "[ours]" in claim:
+            claim, ours = claim.split("[ours]", 1)
+    elif "[ours]" in text:
+        ours = text.split("[ours]", 1)[1]
+    return norm(claim), norm(ours)
+
+
+def cited_cards(node: Node) -> set[int]:
+    """The cards of the ledger a piece of the page cites, by their number in the archive."""
+    found = set()
+    for anchor in node.find_all("a"):
+        match = re.match(r"#bm-(\d+)", norm(anchor.attrs.get("href", "")))
+        if match:
+            found.add(int(match.group(1)))
+    return found
+
+
+def check_angle(report: Report, file: str, item: Node, what: str) -> str | None:
+    """A card or a try says what it is to us: in `data-angle`, and in one badge that agrees with it."""
+    angle = item.attrs.get("data-angle", "")
+    if angle not in VERDICTS:
+        report.add(file, "angles", f'{what} says what it is to us in data-angle, one of {", ".join(VERDICTS)}; it says "{angle}"', item.line)
+    badges = item.find_all(cls="angle")
+    if len(badges) != 1:
+        report.add(file, "angles", f'{what} holds one element of class "angle" that names its verdict; it holds {len(badges)}', item.line)
+    elif angle in VERDICTS and fold(badges[0].text()) != VERDICT_WORDS[angle]:
+        report.add(file, "angles", f'{what} is "{VERDICT_WORDS[angle]}" in data-angle and "{badges[0].text()}" in its badge; the two agree',
+                   badges[0].line)
+    return angle if angle in VERDICTS else None
+
+
+def check_brief(report: Report, file: str, doc: Node, paper: Node, root: Path, day: dt.date, leads: list[Node]) -> None:
+    """A brief against its shape: its style sheet, its header, its sections and their groups, its numbers,
+    its ledger of every bookmark, its signals and its tests."""
+    # The style sheet, inlined whole.
+    sheets = [node for node in doc.walk() if node.tag == "style"]
+    css_file = root / BRIEF_CSS
+    if not css_file.is_file():
+        css_file = Path(__file__).resolve().parent.parent / BRIEF_CSS
+    if len(sheets) != 1:
+        report.add(file, "style", f"a brief holds exactly one <style>, the paper's style sheet inlined whole; it holds {len(sheets)}",
+                   sheets[0].line if sheets else None)
+    elif not css_file.is_file():
+        report.add(file, "style", f"{BRIEF_CSS} is missing, so the brief's style cannot be held to it", sheets[0].line)
+    else:
+        written = "".join(data for data, _ in sheets[0].texts()).strip()
+        wanted = css_file.read_text(encoding="utf-8").strip()
+        if written != wanted:
+            first = next((i for i, (a, b) in enumerate(zip(wanted.splitlines(), written.splitlines())) if a != b), 0)
+            report.add(file, "style", f"the <style> is not {BRIEF_CSS} as the repository holds it: the editor inlines the file whole "
+                       "and changes nothing in it", sheets[0].line + 1 + first)
+
+    # The page's own files for agents, linked from its head.
+    alternates = {(norm(node.attrs.get("type", "")), reference(node.attrs.get("href", "")))
+                  for node in doc.find_all("link") if "alternate" in node.attrs.get("rel", "").split()}
+    for kind, target in (("application/json", f"data/{day.isoformat()}.json"), ("text/markdown", f"{day.isoformat()}.md")):
+        if (kind, target) not in alternates:
+            report.add(file, "links", f'the head does not link this edition\'s {kind} file: <link rel="alternate" type="{kind}" href="{target}">')
+
+    # The header: a table of contents that reaches every section, the archive and the feed, and the day in numbers.
+    masthead = paper.first("header", "masthead")
+    bookmark_count = None
+    if masthead is not None:
+        count = masthead.first(cls="bookmark-count")
+        if count is not None and WHOLE_NUMBER.fullmatch(norm(count.text())):
+            bookmark_count = norm(count.text())
+        held = {reference(a.attrs.get("href", "")) for a in masthead.find_all("a")}
+        for wanted_link, what in ((feed.INDEX_FILE, "the archive index"), (feed.FEED_FILE, "the feed")):
+            if wanted_link not in held:
+                report.add(file, "header", f"the masthead does not link {wanted_link}, {what}", masthead.line)
+    tocs = paper.find_all("nav", "toc")
+    if len(tocs) != 1:
+        report.add(file, "header", f'the brief holds exactly one <nav class="toc">, its table of contents; it holds {len(tocs)}',
+                   tocs[0].line if tocs else None)
+    elif masthead is None or not within(masthead, tocs[0]):
+        report.add(file, "header", "the table of contents sits in the masthead", tocs[0].line)
+    else:
+        links = {norm(a.attrs.get("href", "")) for a in tocs[0].find_all("a")}
+        for title, ident in BRIEF_IDS.items():
+            if f"#{ident}" not in links:
+                report.add(file, "header", f"the table of contents does not link #{ident}, {title}", tocs[0].line)
+    kpi_values: dict[str, int] = {}
+    ribbons = paper.find_all("ul", "kpis")
+    if len(ribbons) != 1:
+        report.add(file, "header", f'the brief holds exactly one <ul class="kpis">, its ribbon of figures; it holds {len(ribbons)}',
+                   ribbons[0].line if ribbons else None)
+    elif masthead is None or not within(masthead, ribbons[0]):
+        report.add(file, "header", "the ribbon of figures sits in the masthead", ribbons[0].line)
+    else:
+        figures_listed = items_of(ribbons[0])
+        if not KPIS[0] <= len(figures_listed) <= KPIS[1]:
+            report.add(file, "header", f"the ribbon holds {len(figures_listed)} figures; it holds {KPIS[0]} to {KPIS[1]}", ribbons[0].line)
+        for item in figures_listed:
+            values, labels = item.find_all(cls="kpi-value"), item.find_all(cls="kpi-label")
+            if len(values) != 1 or len(labels) != 1:
+                report.add(file, "header", 'a figure of the ribbon holds one element of class "kpi-value" and one of class "kpi-label"; '
+                           f"this one holds {len(values)} and {len(labels)}", item.line)
+                continue
+            value = norm(values[0].text())
+            if not WHOLE_NUMBER.fullmatch(value):
+                report.add(file, "header", f'the ribbon\'s figure "{value}" is not a whole number', values[0].line)
+            else:
+                kpi_values[value] = values[0].line
+            if not labels[0].text():
+                report.add(file, "header", "a figure of the ribbon has no label", item.line)
+
+    # The sections, in order, each in its own element with its own id, none of them empty.
+    lead_headlines = leads[0].find_all("h2") if leads else []
+    titled = [(node, heading_text(node)) for node in paper.find_all("h2") if not any(node is h for h in lead_headlines)]
+    found = [text for _, text in titled]
+    expected = list(BRIEF_SECTIONS) + [EDITOR_NOTE]
+    for wanted_title in expected:
+        if wanted_title not in found:
+            report.add(file, "sections", f'no section is headed "{wanted_title}"')
+    unique = list(dict.fromkeys(found))
+    if [text for text in unique if text in expected] != [text for text in expected if text in unique]:
+        report.add(file, "sections", "the sections are out of order; the brief runs: " + "; ".join(found))
+    by_title: dict[str, Node] = {}
+    for node, text in titled:
+        if text not in expected:
+            report.add(file, "sections", f'"{text}" is not a section of the brief', node.line)
+        elif text in by_title:
+            report.add(file, "sections", f'"{text}" is headed twice, at lines {by_title[text].line} and {node.line}; a section is headed once', node.line)
+        else:
+            by_title[text] = node
+    holders: dict[str, Node] = {}
+    for title_text, node in by_title.items():
+        holder = holder_of(paper, node)
+        if holder is None:
+            continue
+        ident = BRIEF_IDS.get(title_text)
+        if ident is not None:
+            right = holder.tag == "section" and holder.attrs.get("id") == ident
+            where = f'<section id="{ident}">'
+        else:
+            right = holder.tag == "aside" and holder.has_class("editor-note")
+            where = '<aside class="editor-note">'
+        if not right:
+            named = f'<{holder.tag}' + (f' id="{holder.attrs["id"]}">' if holder.attrs.get("id") else ">")
+            report.add(file, "sections", f'"{title_text}" sits in {named}; it belongs in {where}', node.line)
+        else:
+            holders[title_text] = holder
+        if not holder.text(without=(node,)):
+            report.add(file, "sections", f'"{title_text}" is empty: a section with nothing to say says so in a line', node.line)
+    if leads and leads[0].find_all("h3"):
+        report.add(file, "sections", "the lead holds no <h3>: its groups are titled inside the sections", leads[0].find_all("h3")[0].line)
+
+    # The three numbers boxes: one for Anomaly, one for Vercel, one for Rob's GitHub, each before its section's groups.
+    order = {id(node): index for index, node in enumerate(paper.walk())}
+    boxes = paper.find_all("div", "numbers")
+    figures: set[str] = set()
+    titles: list[str] = []
+    if len(boxes) != 3:
+        report.add(file, "numbers", 'a brief holds three <div class="numbers">, one for Anomaly, one for Vercel and one for Rob\'s GitHub; '
+                   f"it holds {len(boxes)}", boxes[0].line if boxes else None)
+    group_h3s = [node for node in paper.find_all("h3") if not any(within(box, node) for box in boxes)]
+    for box in boxes:
+        home = [title for title, holder in holders.items() if within(holder, box)]
+        title_node = box.first("h3")
+        lines = box.find_all("li")
+        if title_node is None:
+            report.add(file, "numbers", "the numbers box has no <h3> to title it", box.line)
+        else:
+            titles.append(fold(title_node.text()))
+        if box.first("ul") is None or not lines:
+            report.add(file, "numbers", "the numbers box holds no list of figures", box.line)
+        for line in lines:
+            counted = [strong for strong in line.find_all("strong") if WHOLE_NUMBER.fullmatch(norm(strong.text()))]
+            if not counted:
+                report.add(file, "numbers", "a line of a numbers box counts with <strong> around each figure, as <strong>18</strong> pushed", line.line)
+            figures.update(norm(strong.text()) for strong in counted)
+        named = next((word for word in ("Anomaly", "Vercel", "Rob") if title_node is not None and word in fold(title_node.text())), None)
+        if title_node is not None and named is None:
+            report.add(file, "numbers", "the numbers box's title names its half: Anomaly, Vercel or Rob", title_node.line)
+        if len(home) != 1:
+            report.add(file, "numbers", 'a numbers box sits in one section: "Anomaly Watch", "Vercel Watch" or "Rob\'s GitHub"', box.line)
+        elif named is not None and {"Anomaly Watch": "Anomaly", "Vercel Watch": "Vercel", "Rob's GitHub": "Rob"}[home[0]] != named:
+            report.add(file, "numbers", f"a numbers box titled for {named} sits in \"{home[0]}\"", box.line)
+        elif home[0] == "Rob's GitHub":
+            first = next((node for node in group_h3s if within(holders[home[0]], node) and fold(node.text()) == ROB_GROUPS[0]), None)
+            second = next((node for node in group_h3s if within(holders[home[0]], node) and fold(node.text()) == ROB_GROUPS[1]), None)
+            if first is not None and order[id(box)] < order[id(first)]:
+                report.add(file, "numbers", f"Rob's numbers box sits under \"{ROB_GROUPS[0]}\"", box.line)
+            if second is not None and order[id(box)] > order[id(second)]:
+                report.add(file, "numbers", f"Rob's numbers box sits above \"{ROB_GROUPS[1]}\"", box.line)
+        else:
+            first = next((node for node in group_h3s if within(holders[home[0]], node)), None)
+            if first is not None and order[id(box)] > order[id(first)]:
+                report.add(file, "numbers", "the numbers box comes before the section's groups", box.line)
+    if len(set(titles)) != len(titles):
+        report.add(file, "numbers", "two numbers boxes carry the same title; each half counts its own", boxes[0].line if boxes else None)
+
+    # The activity table of each half: a row for every repository the numbers box counts.
+    for title_text, owner in (("Anomaly Watch", "anomalyco"), ("Vercel Watch", "vercel"), ("Rob's GitHub", "wink-")):
+        holder = holders.get(title_text)
+        if holder is None:
+            continue
+        tables = holder.find_all("table", "activity")
+        if len(tables) != 1:
+            report.add(file, "activity", f'"{title_text}" holds exactly one <table class="grid activity">, a row for each repository '
+                       f"active in the window; it holds {len(tables)}", holder.line)
+            continue
+        table = tables[0]
+        head, body = table.first("thead"), table.first("tbody")
+        columns = head.find_all("th") if head is not None else []
+        rows = rows_of(body) if body is not None else []
+        if head is None or body is None or len(columns) < 3:
+            report.add(file, "activity", "the table has a <thead> of at least three <th> and a <tbody> of rows", table.line)
+            continue
+        prefix = f"https://github.com/{owner}/"
+        for row in rows:
+            cells = row.find_all("td")
+            if len(cells) != len(columns):
+                report.add(file, "activity", f"a row of the table holds {len(cells)} cells; its head has {len(columns)} columns", row.line)
+                continue
+            link = cells[0].first("a")
+            href = norm(link.attrs.get("href", "")) if link is not None else ""
+            if not href.startswith(prefix) or not cells[0].text():
+                report.add(file, "activity", f"the first cell of a row names a repository of {owner}, as a link to {prefix}REPO", row.line)
+            for cell in cells[1:]:
+                if not TABLE_CELL.fullmatch(norm(cell.text())):
+                    report.add(file, "activity", f'the cell "{norm(cell.text())}" is not a count: a whole number, or a dash for none', cell.line)
+        box = next((node for node in boxes if within(holder, node)), None)
+        if box is not None:
+            text = fold(box.text())
+            match = re.search(r"(\d+)\s+public repositories active", text) if owner == "wink-" else re.search(r"(\d+)\s+pushed", text)
+            if match is None:
+                report.add(file, "activity", 'the numbers box does not say how many repositories the table lists: "<strong>N</strong> pushed" '
+                           'for an organization, "<strong>N</strong> public repositories active" for Rob\'s GitHub', box.line)
+            elif int(match.group(1)) != len(rows):
+                report.add(file, "activity", f"the numbers box counts {match.group(1)} repositories and the table lists {len(rows)} rows", table.line)
+
+    # The ribbon's figures are the boxes' figures, or the bookmark count.
+    for value, line in kpi_values.items():
+        if value not in figures and value != bookmark_count:
+            report.add(file, "header", f"the ribbon's figure {value} is in no numbers box: each figure of the ribbon is copied from one, "
+                       "or is the bookmark count", line)
+
+    # The groups: each section's, in order, each once, none of them empty; no other <h3> anywhere.
+    groups = {ORGANIZATIONS[0][0]: ORGANIZATIONS[0][3], ORGANIZATIONS[1][0]: ORGANIZATIONS[1][3],
+              "Rob's GitHub": ROB_GROUPS, "From the Bookmarks": BOOKMARK_GROUPS}
+    per_section: dict[str, list[tuple[Node, str]]] = {title: [] for title in holders}
+    for node in group_h3s:
+        home = [title for title, holder in holders.items() if within(holder, node)]
+        if len(home) != 1:
+            report.add(file, "groups", "every <h3> of a brief is the title of a group inside a section, or the title of a numbers box", node.line)
+            continue
+        per_section[home[0]].append((node, fold(node.text())))
+    for title_text, holder in holders.items():
+        wanted = groups.get(title_text, ())
+        got = [text for _, text in per_section[title_text]]
+        for name in wanted:
+            if name not in got:
+                report.add(file, "groups", f'"{title_text}" has no group "{name}"', holder.line)
+        unique = list(dict.fromkeys(got))
+        if [text for text in unique if text in wanted] != [text for text in wanted if text in unique]:
+            report.add(file, "groups", f'the groups of "{title_text}" are out of order; the section runs: ' + "; ".join(got), holder.line)
+        seen: set[str] = set()
+        for node, text in per_section[title_text]:
+            if text not in wanted:
+                report.add(file, "groups", f'"{text}" is not a group of "{title_text}"', node.line)
+            elif text in seen:
+                report.add(file, "groups", f'"{text}" is titled twice in "{title_text}"; a group is titled once', node.line)
+            seen.add(text)
+            if text in wanted and not text_after(holder, node, group_h3s):
+                report.add(file, "groups", f'"{text}" is empty: a group with nothing to say says so in a line', node.line)
+
+    # Signals for us: three to five worth tracking, each labelled as the source's claim and as our read.
+    holder = holders.get("Signals for us")
+    if holder is not None:
+        lists = holder.find_all("ul", "signals")
+        if len(lists) != 1:
+            report.add(file, "signals", f'"Signals for us" holds exactly one <ul class="signals">; it holds {len(lists)}', holder.line)
+        else:
+            signals = items_of(lists[0])
+            if not SIGNALS[0] <= len(signals) <= SIGNALS[1]:
+                report.add(file, "signals", f'"Signals for us" holds {len(signals)} signals; it holds {SIGNALS[0]} to {SIGNALS[1]}', lists[0].line)
+            for index, signal in enumerate(signals, 1):
+                kind = signal.attrs.get("data-signal", "")
+                if kind not in SIGNAL_KINDS:
+                    report.add(file, "signals", f'signal {index} says its kind in data-signal, one of {", ".join(SIGNAL_KINDS)}; it says "{kind}"',
+                               signal.line)
+                text = norm(signal.text())
+                claim, ours = split_claim(text)
+                if not claim or not ours:
+                    report.add(file, "signals", f"signal {index} labels what the source claims with [claim] and what we read into it with [ours]", signal.line)
+                if words(text) > SIGNAL_WORDS:
+                    report.add(file, "signals", f"signal {index} holds {words(text)} words; it holds {SIGNAL_WORDS} at most", signal.line)
+                if not signal.find_all("a"):
+                    report.add(file, "signals", f"signal {index} links what it cites", signal.line)
+
+    # From the Bookmarks: the themes, and the ledger, one row for every card of the archive.
+    holder = holders.get("From the Bookmarks")
+    row_verdict: dict[int, str] = {}
+    if holder is not None:
+        ledgers, themes, counts = holder.find_all("table", "ledger"), holder.find_all("ol", "themes"), holder.first("p", "verdicts")
+        numbers_seen: list[int] = []
+        if len(ledgers) != 1:
+            report.add(file, "ledger", f'"From the Bookmarks" holds exactly one <table class="grid ledger">, a row for every card of the archive; '
+                       f"it holds {len(ledgers)}", holder.line)
+        else:
+            table = ledgers[0]
+            head, body = table.first("thead"), table.first("tbody")
+            columns = head.find_all("th") if head is not None else []
+            rows = rows_of(body) if body is not None else []
+            if head is None or body is None or len(columns) != LEDGER_COLUMNS:
+                report.add(file, "ledger", f"the ledger has a <thead> of {LEDGER_COLUMNS} <th> and a <tbody> of rows", table.line)
+            if bookmark_count is not None and len(rows) != int(bookmark_count):
+                report.add(file, "ledger", f"the archive holds {bookmark_count} cards and the ledger has {len(rows)} rows: every card gets one", table.line)
+            posts: set[str] = set()
+            previous: tuple[int, int, int] | None = None
+            for index, row in enumerate(rows, 1):
+                cells = row.find_all("td")
+                match = CARD_ID.match(row.attrs.get("id", ""))
+                number = int(match.group(1)) if match else None
+                if number is None:
+                    report.add(file, "ledger", f'row {index} of the ledger has id "{row.attrs.get("id", "")}"; it is "bm-NN", NN the card\'s '
+                               "number in the archive", row.line)
+                else:
+                    numbers_seen.append(number)
+                verdict = row.attrs.get("data-verdict", "")
+                if verdict not in VERDICTS:
+                    report.add(file, "ledger", f'row {index} of the ledger says its verdict in data-verdict, one of {", ".join(VERDICT_WORDS[v] for v in VERDICTS)} '
+                               f'in lower case; it says "{verdict}"', row.line)
+                elif number is not None:
+                    row_verdict[number] = verdict
+                kind = row.attrs.get("data-kind", "")
+                if kind not in KINDS:
+                    report.add(file, "ledger", f'row {index} of the ledger says its kind in data-kind, one of {", ".join(KINDS)}; it says "{kind}"', row.line)
+                if len(cells) != LEDGER_COLUMNS:
+                    report.add(file, "ledger", f"a row of the ledger holds {LEDGER_COLUMNS} cells; this one holds {len(cells)}", row.line)
+                    continue
+                number_cell, who, gist, kind_cell, media, verdict_cell, angle = cells
+                if number is not None and norm(number_cell.text()) != f"#{number:02d}":
+                    report.add(file, "ledger", f'the first cell of row {index} is the card\'s number in the archive, "#{number:02d}"; it reads '
+                               f'"{number_cell.text()}"', number_cell.line)
+                link = who.first("a", "handle")
+                href = norm(link.attrs.get("href", "")) if link is not None else ""
+                handle = norm(link.text()) if link is not None else ""
+                if (not re.match(r"https://(x|twitter)\.com/[^/\s]+/status/\d+", href) or not handle.startswith("@")
+                        or href.split("/status/")[0].rsplit("/", 1)[-1].lower() != handle[1:].lower()):
+                    report.add(file, "ledger", f'the second cell of row {index} is the author\'s handle, linked to the post: '
+                               '<a class="handle" href="https://x.com/HANDLE/status/ID">@HANDLE</a>', who.line)
+                if href in posts:
+                    report.add(file, "ledger", f"row {index} links a post an earlier row links: each card of the archive is one row", who.line)
+                posts.add(href)
+                if not gist.text():
+                    report.add(file, "ledger", f"row {index} has no gist", gist.line)
+                elif words(gist.text()) > GIST_WORDS:
+                    report.add(file, "ledger", f"the gist of row {index} holds {words(gist.text())} words; it holds {GIST_WORDS} at most", gist.line)
+                named = norm(kind_cell.text()).split()
+                if not named or named[0] != kind:
+                    report.add(file, "ledger", f"the fourth cell of row {index} names its kind first, as data-kind does", kind_cell.line)
+                tags = kind_cell.find_all(cls="tag")
+                if len(tags) > 3:
+                    report.add(file, "ledger", f"row {index} carries at most three tags; it carries {len(tags)}", kind_cell.line)
+                for tag in tags:
+                    if norm(tag.text()) not in TAGS:
+                        report.add(file, "ledger", f'"{norm(tag.text())}" is not one of the paper\'s tags: {", ".join(TAGS)}', tag.line)
+                if not MEDIA.fullmatch(norm(media.text())):
+                    report.add(file, "ledger", f'the fifth cell of row {index} shows the card\'s media as text, "\N{FRAME WITH PICTURE}2 '
+                               f'\N{BLACK RIGHT-POINTING TRIANGLE}" or "\N{EM DASH}"; it reads "{media.text()}"', media.line)
+                badges = verdict_cell.find_all(cls="angle")
+                if len(badges) != 1:
+                    report.add(file, "ledger", f'the sixth cell of row {index} holds one badge of class "angle" that names its verdict', verdict_cell.line)
+                elif verdict in VERDICTS and fold(badges[0].text()) != VERDICT_WORDS[verdict]:
+                    report.add(file, "ledger", f'row {index} is "{VERDICT_WORDS[verdict]}" in data-verdict and "{badges[0].text()}" in its badge; '
+                               "the two agree", badges[0].line)
+                text = norm(angle.text())
+                claim, ours = split_claim(text)
+                if words(text) > ANGLE_WORDS:
+                    report.add(file, "ledger", f"the angle of row {index} holds {words(text)} words; it holds {ANGLE_WORDS} at most: when it cannot be "
+                               "said in them, the card is Watch or Park", angle.line)
+                if verdict == "park":
+                    if not text.startswith("\N{EM DASH}"):
+                        report.add(file, "ledger", f'a Park row says what little it has to say after a dash, or only a dash; row {index} reads '
+                                   f'"{text[:40]}"', angle.line)
+                elif not claim or not ours:
+                    report.add(file, "ledger", f"the angle of row {index} labels what the author claims with [claim] and what we read into it with [ours]",
+                               angle.line)
+                if verdict in VERDICTS and kind in KINDS and number is not None:
+                    key = (VERDICTS.index(verdict), KIND_RANK[kind], number)
+                    if previous is not None and key < previous:
+                        report.add(file, "ledger", f"row {index} is out of order: the ledger runs Test, Watch, Adopt, Park; within a verdict tool, "
+                                   "release and benchmark, then how-to and showcase, then the rest; within a kind, the archive's order", row.line)
+                    previous = key
+            if bookmark_count is not None and sorted(numbers_seen) != list(range(1, int(bookmark_count) + 1)):
+                report.add(file, "ledger", f"the archive numbers its cards 1 to {bookmark_count}; the ledger's rows are numbered "
+                           f"{', '.join(f'#{n:02d}' for n in sorted(numbers_seen))}", table.line)
+        if counts is None:
+            report.add(file, "ledger", 'the ledger is summed up in a <p class="verdicts">: how many rows carry each verdict', holder.line)
+        else:
+            for verdict in VERDICTS:
+                named = [node for node in counts.find_all(cls="verdict-count") if node.attrs.get("data-verdict") == verdict]
+                held = sum(1 for value in row_verdict.values() if value == verdict)
+                if len(named) != 1 or not WHOLE_NUMBER.fullmatch(norm(named[0].text())):
+                    report.add(file, "ledger", f'the verdict counts give one whole number for {VERDICT_WORDS[verdict]}: '
+                               f'<span class="verdict-count" data-verdict="{verdict}">N</span>', counts.line)
+                elif int(norm(named[0].text())) != held:
+                    report.add(file, "ledger", f"the counts say {norm(named[0].text())} {VERDICT_WORDS[verdict]} and the ledger holds {held}", named[0].line)
+        card_numbers: set[int] = set()
+        if len(ledgers) == 1:
+            card_numbers = {int(m.group(1)) for row in rows_of(ledgers[0].first("tbody") or ledgers[0])
+                            if (m := CARD_ID.match(row.attrs.get("id", "")))}
+        if len(themes) != 1:
+            report.add(file, "themes", f'"From the Bookmarks" holds exactly one <ol class="themes">; it holds {len(themes)}', holder.line)
+        else:
+            named = items_of(themes[0])
+            if not THEMES[0] <= len(named) <= THEMES[1]:
+                report.add(file, "themes", f'"From the Bookmarks" holds {len(named)} themes; it holds {THEMES[0]} to {THEMES[1]}', themes[0].line)
+            for index, theme in enumerate(named, 1):
+                title = theme.first("b")
+                if title is None or not title.text():
+                    report.add(file, "themes", f"theme {index} is named in a <b>", theme.line)
+                cites = cited_cards(theme)
+                if len(cites) < 2:
+                    report.add(file, "themes", f"theme {index} names the cards it draws on: two at least, as links to #bm-NN", theme.line)
+                for number in sorted(cites):
+                    if number not in card_numbers:
+                        report.add(file, "themes", f"theme {index} cites card {number:02d}, which is no row of the ledger", theme.line)
+        index = holder.first("p", "tag-index")
+        if index is not None and len(ledgers) == 1:
+            used = Counter(norm(tag.text()) for tag in ledgers[0].find_all(cls="tag"))
+            listed = {norm(tag.text()): tag for tag in index.find_all(cls="tag")}
+            for name, tag in listed.items():
+                claimed = norm(tag.attrs.get("data-count", ""))
+                if not WHOLE_NUMBER.fullmatch(claimed):
+                    report.add(file, "tag index", 'each tag of the index carries its count, as <span class="tag" data-count="4">agents</span>', tag.line)
+                elif int(claimed) != used.get(name, 0):
+                    report.add(file, "tag index", f'the index counts {claimed} cards tagged "{name}"; the ledger holds {used.get(name, 0)}', tag.line)
+            for name in used:
+                if name not in listed:
+                    report.add(file, "tag index", f'"{name}" tags a card of the ledger and is missing from the index', index.line)
+
+    # Lab angles: try next: at most two tests, each with its hypothesis, its pass or fail, its time box, and the Test row it comes from.
+    holder = holders.get("Lab angles: try next")
+    if holder is not None:
+        lists = holder.find_all("ol", "try-next")
+        if len(lists) > 1:
+            report.add(file, "try next", f'"Lab angles: try next" holds at most one <ol class="try-next">; it holds {len(lists)}', holder.line)
+        else:
+            tries = items_of(lists[0]) if lists else []
+            if len(tries) > TRIES[1]:
+                report.add(file, "try next", f'"Lab angles: try next" holds at most {TRIES[1]} tests in an edition; it holds {len(tries)}', holder.line)
+            for index, try_item in enumerate(tries, 1):
+                verdict = check_angle(report, file, try_item, f"try {index}")
+                if verdict is not None and verdict != "test":
+                    report.add(file, "try next", f'try {index} is a test: a thing to adopt goes in the ledger as Adopt, and a thing to watch as Watch',
+                               try_item.line)
+                title = try_item.first("h4")
+                if title is None or not title.text():
+                    report.add(file, "try next", f"try {index} is titled in an <h4>", try_item.line)
+                for cls in ("hypothesis", "pass-fail"):
+                    part = try_item.first(cls=cls)
+                    if part is None or not part.text():
+                        report.add(file, "try next", f'try {index} has no {cls}: an element of class "{cls}" with something in it', try_item.line)
+                condition = try_item.first(cls="pass-fail")
+                if condition is not None and not (re.search(r"(?i)\bpass", condition.text()) and re.search(r"(?i)\bfail", condition.text())):
+                    report.add(file, "try next", f"the pass-fail of try {index} says what passes and what fails, written before the test starts", condition.line)
+                effort = try_item.first(cls="effort")
+                if effort is None:
+                    report.add(file, "try next", f'try {index} says its time box in an element of class "effort"', try_item.line)
+                else:
+                    if effort.attrs.get("data-size", "") not in EFFORTS:
+                        report.add(file, "try next", f'the effort of try {index} is S, M or L, in data-size; it says "{effort.attrs.get("data-size", "")}"',
+                                   effort.line)
+                    if not effort.text():
+                        report.add(file, "try next", f"the effort of try {index} says how long, in hours or days", effort.line)
+                from_cards = cited_cards(try_item)
+                if not any(row_verdict.get(number) == "test" for number in from_cards):
+                    report.add(file, "try next", f"try {index} comes from a Test row of the ledger, and links it: at most two tests in an edition, "
+                               "each from the Test rows", try_item.line)
+
+
+def check_edition(path: Path, day: dt.date, root: Path, report: Report, pending: frozenset[str] = frozenset()) -> Lead | None:
+    """One edition against the shape; its lead when the lead could be read. A reference in `pending` may name a file that is
+    not there yet: before a push, the workflow has not written this edition's files for agents."""
+    file = path.name
+    doc, problems = parse_page(path.read_text(encoding="utf-8", errors="replace"))
+    for line, message in problems:
+        report.add(file, "structure", message, line)
+
+    title = doc.first("title")
+    wanted = f"{PAPER} — {long_date(day)}"
+    if title is None:
+        report.add(file, "masthead", f"the page has no <title>; it should be {wanted}")
+    elif title.text() != wanted:
+        report.add(file, "masthead", f"the <title> is \"{title.text()}\"; it should be \"{wanted}\"", title.line)
+
+    papers = doc.find_all("article", "paper")
+    if len(papers) != 1:
+        report.add(file, "structure", f"the page must hold exactly one <article class=\"paper\">; it holds {len(papers)}",
+                   papers[0].line if papers else None)
+        if not papers:
+            return None
+    paper = papers[0]
+    layout = paper.attrs.get("data-layout")
+
+    masthead = paper.first("header", "masthead")
+    if masthead is None:
+        report.add(file, "masthead", "the paper has no <header class=\"masthead\">")
+    else:
+        heading = masthead.first("h1")
+        if heading is None:
+            report.add(file, "masthead", "the masthead has no <h1>", masthead.line)
+        elif fold(heading.text()) != PAPER:
+            report.add(file, "masthead", f"the masthead's <h1> is \"{heading.text()}\"; it should be \"{PAPER}\"", heading.line)
+        dateline = masthead.first(cls="dateline")
+        if dateline is None:
+            report.add(file, "masthead", "the masthead has no dateline: an element of class \"dateline\"", masthead.line)
+        else:
+            text = fold(dateline.text())
+            line = dateline.line
+            if long_date(day) not in text:
+                report.add(file, "masthead", f"the dateline does not name the edition's date, {long_date(day)}", line)
+            named = WEEKDAY.search(text)
+            if named and text[named.start():named.end() + len(long_date(day))] != full_date(day):
+                report.add(file, "masthead", f"the dateline names a weekday that does not go with the date; it should read {full_date(day)}", line)
+            if "UTC" not in text:
+                report.add(file, "masthead", "the dateline gives no window in UTC", line)
+            if "Rob's GitHub" not in text:
+                report.add(file, "masthead", "the dateline does not name Rob's GitHub", line)
+            if not re.search(r"\b\d{4}-\d{2}-\d{2}\b", text):
+                report.add(file, "masthead", "the dateline gives no date for the bookmarks' source", line)
+            if layout == BRIEF_LAYOUT:
+                if "Vercel" not in text:
+                    report.add(file, "masthead", "the dateline does not name Vercel", line)
+                count = dateline.first(cls="bookmark-count")
+                if count is None or not WHOLE_NUMBER.fullmatch(norm(count.text())):
+                    report.add(file, "masthead", 'the dateline gives no bookmark count: an element of class "bookmark-count" holding a whole number', line)
+
+    # The lead: its kicker, its one headline, its dek, in that order.
+    lead: Lead | None = None
+    leads = paper.find_all("article", "lead")
+    if len(leads) != 1:
+        report.add(file, "lead", f"the paper must hold exactly one <article class=\"lead\">; it holds {len(leads)}",
+                   leads[0].line if leads else None)
+    else:
+        story = leads[0]
+        kicker = story.first("p", "kicker")
+        headlines = story.find_all("h2")
+        deks = story.find_all("p", "dek")
+        if len(headlines) != 1:
+            report.add(file, "lead", f"the lead must hold exactly one <h2>, its headline; it holds {len(headlines)}",
+                       headlines[0].line if headlines else story.line)
+        if len(deks) != 1:
+            report.add(file, "lead", f"the lead must hold exactly one <p class=\"dek\">; it holds {len(deks)}",
+                       deks[0].line if deks else story.line)
+        if kicker is None:
+            report.add(file, "lead", "the lead has no <p class=\"kicker\">", story.line)
+        if len(headlines) == 1 and len(deks) == 1:
+            headline, dek = headlines[0], deks[0]
+            if not headline.text():
+                report.add(file, "lead", "the headline is empty", headline.line)
+            if not dek.text():
+                report.add(file, "lead", "the dek is empty", dek.line)
+            order = [node.line for node in (kicker, headline, dek) if node is not None]
+            if order != sorted(order):
+                report.add(file, "lead", "the lead holds its kicker, headline and dek out of order", story.line)
+            if headline.text() and dek.text():
+                lead = Lead(headline.text(), dek.text())
+
+    # The sections: in the layout the edition declares.
+    layout = paper.attrs.get("data-layout")
+    if layout == BRIEF_LAYOUT:
+        check_brief(report, file, doc, paper, root, day, leads)
+    elif layout is None and day < BRIEF_SINCE:
+        check_legacy_sections(report, file, paper, leads)
+    elif layout is None:
+        report.add(file, "layout", f"an edition dated {day.isoformat()} is a brief: <article class=\"paper\" data-layout=\"brief\">; "
+                   f"the paper's earlier layout ended with {BRIEF_SINCE}", paper.line)
+    else:
+        report.add(file, "layout", f'data-layout="{layout}" names no layout of the paper: a brief declares "{BRIEF_LAYOUT}", '
+                   f"and an edition before {BRIEF_SINCE} declares none", paper.line)
+
     # The footer links the index.
     footers = paper.find_all("footer")
     if len(footers) != 1:
@@ -562,6 +1158,8 @@ def check_edition(path: Path, day: dt.date, root: Path, report: Report) -> Lead 
                     report.add(file, "external", f'<{node.tag} {name}="{value.strip()}"> loads it from outside the paper', line)
                     break  # one report for the attribute, with its value as written
                 problem = resolves(root, candidate, ids)
+                if problem and candidate in pending:
+                    continue
                 if problem:
                     report.add(file, "links", f'<{node.tag} {name}="{candidate}"> does not resolve: {problem}', line)
         if node.tag == "a" and href:
@@ -747,8 +1345,11 @@ def check(root: Path, skip_feed: bool = False) -> Report:
         report.add(Path(warning.split(" ", 1)[0]).name, "editions", warning)
     days.sort(reverse=True)
     leads: dict[dt.date, Lead | None] = {}
+    pending: frozenset[str] = frozenset()
+    if skip_feed:  # the workflow writes each edition's files for agents after the push, as it rebuilds the feed
+        pending = frozenset(path for day in days for path in (f"data/{day.isoformat()}.json", f"{day.isoformat()}.md"))
     for day in sorted(days):  # oldest first: the order a reader meets them
-        leads[day] = check_edition(root / f"{day.isoformat()}.html", day, root, report)
+        leads[day] = check_edition(root / f"{day.isoformat()}.html", day, root, report, pending)
     if not (root / feed.INDEX_FILE).is_file():
         report.add(feed.INDEX_FILE, "index", f"{feed.INDEX_FILE} is missing: the archive index lists every edition")
     else:
