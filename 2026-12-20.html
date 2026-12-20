@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Daily Paper — December 20, 2026</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  html { background: #f4efe4; }
+  body {
+    margin: 0; background: #f4efe4; color: #1b1a17;
+    font-family: Georgia, "Times New Roman", Times, serif;
+    line-height: 1.55; font-size: 16px;
+  }
+  article.paper {
+    max-width: 1060px; margin: 0 auto; padding: 28px 30px 56px;
+    background: #fdfcf7; border-left: 1px solid #d9d2c0; border-right: 1px solid #d9d2c0;
+  }
+  a { color: #7a1f1f; text-decoration: none; border-bottom: 1px dotted #7a1f1f; }
+  a:hover { border-bottom-style: solid; }
+  header.masthead { text-align: center; border-bottom: 4px double #1b1a17; padding-bottom: 14px; }
+  header.masthead .kicker { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: #7a1f1f; margin: 0 0 6px; }
+  header.masthead h1 {
+    margin: 0; font-size: clamp(34px, 7vw, 62px); font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase; line-height: 1.05;
+  }
+  .dateline {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px;
+    border-bottom: 1px solid #1b1a17; margin-top: 12px; padding: 8px 2px 0;
+    font-size: 12.5px; text-transform: uppercase; letter-spacing: 1px; color: #3d382f;
+  }
+  article.lead { padding: 22px 0 10px; border-bottom: 1px solid #c9c1ac; }
+  article.lead p.kicker, section > h2 {
+    font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; color: #7a1f1f;
+    border-top: 3px solid #1b1a17; display: inline-block; padding-top: 4px; margin: 0 0 10px;
+  }
+  article.lead h2 { font-size: clamp(26px, 4.5vw, 40px); line-height: 1.15; margin: 4px 0 10px; font-weight: 700; }
+  p.dek { font-size: 19px; font-style: italic; color: #453f31; margin: 0 0 12px; line-height: 1.45; }
+  p.byline { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: #5a5344; margin: 0 0 14px; }
+  article.lead .body { column-count: 2; column-gap: 34px; column-rule: 1px solid #d9d2c0; }
+  article.lead .body p { margin: 0 0 12px; }
+  p.dropcap::first-letter {
+    float: left; font-size: 52px; line-height: 0.86; padding: 4px 8px 0 0; font-weight: 700; color: #7a1f1f;
+  }
+  .numbers { border: 2px solid #1b1a17; padding: 14px 16px; margin: 16px 0 6px; font-size: 13.5px; background: #f4efe4; }
+  .numbers h3 { margin: 0 0 8px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+  .numbers ul { margin: 0; padding: 0; list-style: none; column-count: 3; column-gap: 24px; }
+  .numbers li { padding: 2px 0; break-inside: avoid; }
+  .numbers strong { font-size: 15px; }
+  section { margin-top: 26px; }
+  section > h2 { font-size: 15px; margin-bottom: 14px; display: block; }
+  .stories { column-count: 3; column-gap: 30px; column-rule: 1px solid #d9d2c0; }
+  article.story { break-inside: avoid; margin: 0 0 20px; padding-bottom: 14px; border-bottom: 1px solid #e3ddcb; }
+  article.story:last-child { border-bottom: none; }
+  article.story h3 { font-size: 19px; line-height: 1.25; margin: 0 0 4px; }
+  article.story .src { font-size: 11.5px; text-transform: uppercase; letter-spacing: 1px; color: #7a1f1f; margin: 0 0 8px; }
+  article.story p { margin: 0 0 10px; font-size: 14.5px; }
+  blockquote {
+    margin: 8px 0 10px; padding: 6px 12px; border-left: 3px solid #7a1f1f;
+    font-style: italic; color: #453f31; font-size: 14px;
+  }
+  .why { font-size: 13px; background: #f0ebde; padding: 8px 10px; border: 1px solid #d9d2c0; }
+  .why strong { text-transform: uppercase; font-size: 11px; letter-spacing: 1.5px; color: #7a1f1f; }
+  .why p { margin: 4px 0 0; }
+  ul.bulletin { margin: 0; padding: 0 0 0 18px; }
+  ul.bulletin li { margin: 0 0 8px; font-size: 14px; break-inside: avoid; }
+  aside.editor-note {
+    margin-top: 30px; border: 2px solid #1b1a17; padding: 16px 18px; background: #f4efe4;
+    font-size: 15px;
+  }
+  aside.editor-note h2 { margin-top: 0; }
+  aside.editor-note p { margin: 0 0 10px; }
+  footer { margin-top: 34px; border-top: 4px double #1b1a17; padding-top: 12px; font-size: 12.5px; color: #5a5344; }
+  footer p { margin: 0 0 8px; }
+  @media (max-width: 920px) {
+    article.paper { padding: 20px 16px 40px; }
+    article.lead .body, .stories, .numbers ul { column-count: 1; }
+  }
+  @media print {
+    html, body { background: #fff; font-size: 11.5pt; }
+    article.paper { max-width: none; border: none; background: #fff; padding: 0; }
+    article.story, .numbers li, ul.bulletin li { break-inside: avoid; }
+    a { color: #1b1a17; border-bottom: none; }
+    a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8.5pt; color: #555; }
+  }
+</style>
+</head>
+<body>
+<article class="paper">
+
+  <header class="masthead">
+    <p class="kicker">Anomaly on GitHub · Rob's GitHub · Rob's X bookmarks · One edition each morning</p>
+    <h1>The Daily Paper</h1>
+    <div class="dateline">
+      <span>Sunday, December 20, 2026</span>
+      <span>Anomaly window: Dec 19, 12:00:10 UTC → Dec 20, 12:00:10 UTC</span>
+      <span>Rob's GitHub, same window: 7 of 112 public repositories active</span>
+      <span>Bookmarks: the 2026-12-19 archive — 24 cards</span>
+    </div>
+  </header>
+
+  <article class="lead">
+    <p class="kicker">Both halves, one loop</p>
+    <h2>OpenCode Puts GUI Plugins on the Web, and the Lab Verified the Release Before Midnight</h2>
+    <p class="dek">Two releases in ten hours: 2.6.5 rebinding the composer, 2.6.6 running GUI plugins in a browser tab and against remote servers — while on Rob's side of the paper, proofkit and sidebar-dividers were verified against 2.6.5 and merged by 23:51 UTC, two and a half hours after it shipped.</p>
+    <p class="byline">From the Anomaly watch and Rob's GitHub</p>
+    <div class="body">
+      <p class="dropcap">OpenCode shipped twice in this window. <a href="https://github.com/anomalyco/opencode/releases/tag/v2.6.5">v2.6.5</a> landed at 21:22 UTC with configurable prompt shortcuts — all five send and newline actions rebindable (<a href="https://github.com/anomalyco/opencode/pull/73023">#73023</a>). <a href="https://github.com/anomalyco/opencode/releases/tag/v2.6.6">v2.6.6</a> followed at 07:28 with the change the lab has been waiting for: <em>"GUI plugins on Web and remote servers"</em> — experimental GUI plugins now run in OpenCode Web and against remote servers in Desktop, isolated per server, with bundles fetched once through a new <code>include=files</code> plugin API with extension, symlink, and size checks (<a href="https://github.com/anomalyco/opencode/pull/73679">#73679</a>, <a href="https://github.com/anomalyco/opencode/pull/73713">#73713</a>).</p>
+      <p>On the other side of this paper, the loop had already closed once: at 23:41 UTC — two and a half hours after 2.6.5 shipped — proofkit's SDK was bumped and the released tag verified (<a href="https://github.com/wink-/opencode-proofkit/pull/36">#36</a>), and sidebar-dividers' contract allowlist was refreshed the same minute (<a href="https://github.com/wink-/opencode-sidebar-dividers/pull/5">#5</a>). Both merged at 23:51. 2.6.6 now moves the target again — the sidebar's headers and grouping were also reworked (<a href="https://github.com/anomalyco/opencode/pull/73717">#73717</a>) — and the second verification pass is the lab's next move.</p>
+    </div>
+    <div class="numbers">
+      <h3>The Anomaly window in numbers (verified via the GitHub API)</h3>
+      <ul>
+        <li><strong>110</strong> public repos scanned · <strong>18</strong> pushed · <strong>0</strong> new</li>
+        <li><strong>622</strong> commits on default branches</li>
+        <li><strong>734</strong> PRs opened · <strong>620</strong> merged · <strong>75</strong> closed unmerged</li>
+        <li><strong>312</strong> issues opened · <strong>184</strong> issues closed</li>
+        <li><strong>10</strong> releases (8 stable, 2 prerelease)</li>
+        <li><strong>24</strong> bookmarked posts read, from the 2026-12-19 archive</li>
+      </ul>
+    </div>
+  </article>
+
+  <section>
+    <h2>Top Stories</h2>
+    <div class="stories">
+
+      <article class="story">
+        <h3>Darkline's Sixth Release in Two Days Adds Tabs — and the Crowd Keeps Testing</h3>
+        <p class="src">Darkline · <a href="https://github.com/anomalyco/darkline/releases/tag/v1.1.2">v1.1.2</a> · <a href="https://github.com/anomalyco/darkline/releases/tag/v1.1.3">v1.1.3</a> · <a href="https://github.com/anomalyco/darkline/releases/tag/v1.2.0">v1.2.0</a></p>
+        <p>Three more releases landed after Friday's triple: <a href="https://github.com/anomalyco/darkline/releases/tag/v1.1.2">1.1.2</a> shared ICC transforms across threads to cut memory on graphics-heavy PDFs; <a href="https://github.com/anomalyco/darkline/releases/tag/v1.1.3">1.1.3</a> reused decoded soft masks for a <em>"over 20x"</em> speedup on high-resolution slides; and <a href="https://github.com/anomalyco/darkline/releases/tag/v1.2.0">1.2.0</a> added horizontal-or-vertical tabs with a collapsible icon rail. Two more iOS TestFlight betas went up. That is six releases in roughly 34 hours since 1.0, and the users noticed — Rob's bookmarks carry kmdr celebrating <em>"Darkline web mobile! PDFs for mobile browsers"</em> (<a href="https://x.com/kmdrfx/status/2134412270595621198">the post</a>) with a screen recording.</p>
+        <div class="why"><strong>Why it matters</strong>
+        <p>Six releases in two days with a public changelog this specific is a team converting launch attention into fixes before the attention fades — and 38 new issues in the window say the users are holding up their side.</p></div>
+      </article>
+
+      <article class="story">
+        <h3>Nightmail's Rust Origin Starts Sending</h3>
+        <p class="src">Nightmail · <a href="https://github.com/anomalyco/nightmail/pull/1443">#1443</a></p>
+        <p>The cutover reached the hardest path: <em>"enable NIGHTMAIL_ORIGIN_SENDS=on for direct/batch sends"</em> (<a href="https://github.com/anomalyco/nightmail/pull/1443">#1443</a>), the campaign send and schedule launch path ported (<a href="https://github.com/anomalyco/nightmail/pull/1436">#1436</a>), shadow sends enabled behind a raised CPU cap (<a href="https://github.com/anomalyco/nightmail/pull/1440">#1440</a>), and Rust dispatch partitions extended to us-east-2 (<a href="https://github.com/anomalyco/nightmail/pull/1446">#1446</a>). Reads went to production Friday; sends are the revenue path, and they are now routing. Off GitHub, Nightmail's own author posted <em>"subtenants, now in nightmail.dev"</em> (<a href="https://x.com/ryanvogel/status/2134365938619388413">vogel's post</a>).</p>
+        <div class="why"><strong>Why it matters</strong>
+        <p>Reads are reversible; sends touch deliverability and money. Rolling them behind sample rates, shadow traffic, and partitions is the disciplined version of a scary migration.</p></div>
+      </article>
+
+      <article class="story">
+        <h3>Wrath, the Home-Automation Research Platform, Grows a Plugin System</h3>
+        <p class="src">Wrath · <a href="https://github.com/anomalyco/wrath/pull/139">#139</a> · <a href="https://github.com/anomalyco/wrath/pull/136">#136</a></p>
+        <p>Wrath's 23 commits built the third leg of a plugin platform: scaffolding via <code>wrath plugins new</code> (<a href="https://github.com/anomalyco/wrath/pull/139">#139</a>), <em>"single-file index.js user plugins, receive-only MQTT, and shared DSMR helper"</em> (<a href="https://github.com/anomalyco/wrath/pull/136">#136</a>), an offline fixture runner for plugin tests (<a href="https://github.com/anomalyco/wrath/pull/138">#138</a>), folder errors surfaced with catalog refresh (<a href="https://github.com/anomalyco/wrath/pull/137">#137</a>), and authoritative cloud discovery that <em>"fail[s] closed on malformed replies"</em> (<a href="https://github.com/anomalyco/wrath/pull/145">#145</a>). A honesty pass fixed <em>"22 factual mismatches across README, docs, and integration catalog"</em> (<a href="https://github.com/anomalyco/wrath/pull/129">#129</a>).</p>
+        <div class="why"><strong>Why it matters</strong>
+        <p>Everything-for-a-plugin arrived in one day — scaffold, spec, offline test runner, failure surfacing — the same skeleton that makes OpenCode's plugin ecosystem trustworthy.</p></div>
+      </article>
+
+      <article class="story">
+        <h3>Isocast 0.0.11 Gets Its Tagged Release — Mac, Linux, and a Windows Preview</h3>
+        <p class="src">Isocast · <a href="https://github.com/anomalyco/isocast/releases/tag/v0.0.11">v0.0.11</a></p>
+        <p>Yesterday's release commit became a tagged GitHub release at 19:10 UTC: <a href="https://github.com/anomalyco/isocast/releases/tag/v0.0.11">v0.0.11 Alpha</a> ships <em>"for Apple silicon Macs (macOS 14 or later), Linux, and an unsigned Windows x64 preview installer"</em> — the first Windows artifact, delivered through the Release workflow PR merged into the release. On a Mac it updates in-app; on Linux there are distribution packages.</p>
+        <div class="why"><strong>Why it matters</strong>
+        <p>A release commit without artifacts is a claim; tagged assets for three operating systems are a product. The lab's own releases should clear the same bar.</p></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Anomaly Watch — OpenCode &amp; Rune</h2>
+    <div class="stories">
+
+      <article class="story">
+        <h3>After 2.6.6: Remote Plugin Hardening and a Web Bundle Diet</h3>
+        <p class="src">OpenCode · <code>dev</code> branch</p>
+        <p>The 183 post-release commits went straight at the new frontier: <em>"harden remote plugin host and app-half scoping"</em> (<a href="https://github.com/anomalyco/opencode/pull/73886">#73886</a>) and <em>"scope Workspace service calls to plugin origin server"</em> (<a href="https://github.com/anomalyco/opencode/pull/73856">#73856</a>) tighten exactly the per-server isolation 2.6.6 introduced. The web client is being split out of its initial wasm bundle piece by piece — find bar, transcript index, picker overlays, automations. Twelve Rune pins this window, including one labelled <em>"Wave 14 perf bundle"</em> (<a href="https://github.com/anomalyco/opencode/pull/73866">#73866</a>).</p>
+        <div class="why"><strong>Why it matters</strong>
+        <p>Shipping a platform feature and hardening it the same day is the difference between a demo and a surface — and every hardening commit is a rule our lab's plugins will live under.</p></div>
+      </article>
+
+      <article class="story">
+        <h3>Rune Grinds the Frame Budget: SWAR Strings and Fast Huffman</h3>
+        <p class="src">Rune · <code>dev</code> branch</p>
+        <p>Rune absorbed 229 commits, 147 of them performance: borrow-free SWAR string scanning with a two-digit integer LUT in rune-json (<a href="https://github.com/anomalyco/rune/pull/10597">#10597</a>), a guarded 64-bit fast Huffman path in its zlib inflater (<a href="https://github.com/anomalyco/rune/pull/10604">#10604</a>), and offscreen empty subtree reuse across spatial cull shifts (<a href="https://github.com/anomalyco/rune/pull/10600">#10600</a>). Generic builders for drawers, navigation stacks, docks, and wheel pickers were outlined (<a href="https://github.com/anomalyco/rune/pull/10601">#10601</a>). anomaly-rune-ui bumped its pin twice (<a href="https://github.com/anomalyco/anomaly-rune-ui">commits</a>).</p>
+        <div class="why"><strong>Why it matters</strong>
+        <p>The perf work is now organized into numbered waves that downstream consumes on a clock — the mechanization our rune-factory standing rule anticipates.</p></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Anomaly Watch — Releases &amp; PRs</h2>
+    <div class="stories">
+      <article class="story">
+        <ul class="bulletin">
+          <li><strong>OpenCode Mobile</strong> — two App Store train releases: <a href="https://github.com/anomalyco/opencode-mobile/releases/tag/ios/v0.572.1">v0.572.1</a> (perf-script fix) and <a href="https://github.com/anomalyco/opencode-mobile/releases/tag/ios/v0.573.0">v0.573.0</a> (coalesced snapshot refreshes, project/model caching, home prefetch).</li>
+          <li><strong>Darkline</strong> — two more internal iOS TestFlight betas (<a href="https://github.com/anomalyco/darkline/releases/tag/ios-beta-6ebcd4d61fcd">6ebcd4d6</a>, <a href="https://github.com/anomalyco/darkline/releases/tag/ios-beta-9709f6dc7c79">9709f6dc</a>); 29 PRs updated and 38 issues opened in the window.</li>
+          <li><strong>Spaceman</strong>, the macOS tiling WM — a focus fix (<a href="https://github.com/anomalyco/spaceman/pull/992">#992</a>), a focus test with observations (<a href="https://github.com/anomalyco/spaceman/pull/996">#996</a>), and a Rune bump with a codebase quality pass (<a href="https://github.com/anomalyco/spaceman/pull/997">#997</a>).</li>
+          <li><strong>Browse</strong> — Firefox upload support documented with emulation and settings gaps listed (<a href="https://github.com/anomalyco/browse/pull/622">#622</a>, a README change).</li>
+          <li><strong>Quiet but moving:</strong> homebrew-tap pushed two commits (<a href="https://github.com/anomalyco/homebrew-tap">tap</a>); tear one; psychoscript and deadbolt carried updated PRs without new commits; opentui-index refreshed package facts (<a href="https://github.com/anomalyco/opentui-index">opentui-index</a>).</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Anomaly Watch — Tools &amp; Libraries</h2>
+    <div class="stories">
+
+      <article class="story">
+        <h3>models.dev: Zen Adds Three, and GLM Gets an Ultra-Fast Route</h3>
+        <p class="src">models.dev · <code>dev</code> branch</p>
+        <p>The Zen catalog grew by Nemotron 3.5 Super VL (<a href="https://github.com/anomalyco/models.dev/pull/17351">#17351</a>), Hy4 (<a href="https://github.com/anomalyco/models.dev/pull/17350">#17350</a>), and MiniMax M3.1 Flash (<a href="https://github.com/anomalyco/models.dev/pull/17349">#17349</a>). The GLM 5.3 Flash and Kimi K3.1 Pro Fast pair reached the opencode-go plan (<a href="https://github.com/anomalyco/models.dev/pull/17346">#17346</a>) and Fireworks listed a <em>"GLM 5.3 Flash Ultra-fast route"</em> (<a href="https://github.com/anomalyco/models.dev/pull/17332">#17332</a>); DeepInfra and Hugging Face picked up Muse-Glimmer-1.5-30B (<a href="https://github.com/anomalyco/models.dev/pull/17333">#17333</a>). Eighty-six commits in all, mostly syncs.</p>
+        <div class="why"><strong>Why it matters</strong>
+        <p>The fast-model pair the lab runs on keeps widening its distribution — same models, more doors, which matters when a lab eval needs capacity in a specific region.</p></div>
+      </article>
+
+      <article class="story">
+        <h3>Hex Turns Its Capture Work Into a Screenshots Suite</h3>
+        <p class="src">Hex · <code>dev</code> branch</p>
+        <p>The dictation app spent the window on its visual side: screenshots and saved recordings browsed <em>"in one timeline"</em> (<a href="https://github.com/anomalyco/hex/pull/4214">#4214</a>), trimming and microphone-plus-system audio mixing in the native editor (<a href="https://github.com/anomalyco/hex/pull/4177">#4177</a>), a Quick Access card redesign (<a href="https://github.com/anomalyco/hex/pull/4175">#4175</a>), full-size Annotate keyframes decoded on the GPU on Windows (<a href="https://github.com/anomalyco/hex/pull/4217">#4217</a>), and Chinese dictation on Android (<a href="https://github.com/anomalyco/hex/pull/4212">#4212</a>).</p>
+        <div class="why"><strong>Why it matters</strong>
+        <p>Dictation plus capture plus annotation in one app is becoming an agent-observation toolkit — the recording side of what the lab does with screenshots today.</p></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Anomaly Watch — Upstream for Our Lab</h2>
+    <div class="stories">
+
+      <article class="story">
+        <h3>2.6.6 Moves the Verification Target — Again, on Purpose</h3>
+        <p class="src">OpenCode · watch items for proofkit and sidebar-dividers</p>
+        <p>The lab's Friday-night verification of 2.6.5 (<a href="https://github.com/wink-/opencode-proofkit/pull/36">proofkit#36</a>, <a href="https://github.com/wink-/opencode-sidebar-dividers/pull/5">sidebar-dividers#5</a>) was correct and already superseded: 2.6.6 changes where GUI plugins run (Web and remote servers, isolated per server, <a href="https://github.com/anomalyco/opencode/pull/73679">#73679</a>) and reworks the sidebar's headers and grouping — collapsible Pinned and Projects headers, indented rows with a guide rail (<a href="https://github.com/anomalyco/opencode/pull/73717">#73717</a>). Both lab verification issues (<a href="https://github.com/wink-/opencode-proofkit/issues/6">proofkit#6</a>, <a href="https://github.com/wink-/opencode-sidebar-dividers/issues/1">sidebar-dividers#1</a>) need their second pass against 2.6.6.</p>
+        <div class="why"><strong>Why it matters</strong>
+        <p>Two releases in ten hours is the environment the lab planned for: verify against releases, expect the target to move, and keep the pass small enough to repeat.</p></div>
+      </article>
+
+      <article class="story">
+        <h3>Rune's Waves Meet the Lab's Rule</h3>
+        <p class="src">Rune · dependency velocity</p>
+        <p>OpenCode Desktop pinned twelve Rune SHAs this window, one of them a numbered <em>"Wave 14 perf bundle"</em> (<a href="https://github.com/anomalyco/opencode/pull/73866">#73866</a>) — Rune's perf work now ships in consumable batches. On Rob's side, rune-factory already re-pinned to d8452f85 with a GPU-verified Windows run and taught <code>rf trial</code> to carry a starter's changes across a pin (<a href="https://github.com/wink-/rune-factory/pull/4">#4</a>, <a href="https://github.com/wink-/rune-factory/pull/5">#5</a>) — the standing rule's mechanics being built while the velocity continues.</p>
+        <div class="why"><strong>Why it matters</strong>
+        <p>Upstream organizes its churn into waves; the lab's answer is a scripted re-pin and re-eval. Both halves of that sentence now exist.</p></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Anomaly Watch — What to Watch</h2>
+    <div class="stories">
+      <article class="story">
+        <ul class="bulletin">
+          <li><strong>OpenCode</strong> — the remote-plugin hardening commits landing on <code>dev</code> point to a 2.6.7 shaped by whatever 2.6.6's Web-plugin users find first.</li>
+          <li><strong>Nightmail</strong> — shadow sends and the us-east-2 partitions are staging for full send cutover; watch the sample-rate knobs.</li>
+          <li><strong>Darkline</strong> — 1.2.0's tabs-and-rail rework is the biggest interface change since 1.0; expect fast follow-ups.</li>
+          <li><strong>Isocast</strong> — the unsigned Windows installer's first user reports, and the <a href="https://github.com/anomalyco/isocast/issues/355">10-bit recording issue</a> still waiting on a reply.</li>
+          <li><strong>Wrath</strong> — a plugin system this fresh will grow its first third-party plugins; the offline fixture runner is the tool to watch.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Rob's GitHub — The window in numbers</h2>
+    <div class="numbers">
+      <h3>Rob's GitHub, Dec 19 12:00:10 UTC → Dec 20 12:00:10 UTC (public repositories only)</h3>
+      <ul>
+        <li><strong>112</strong> public repositories in the listing; <strong>20</strong> are forks, left out of every count below</li>
+        <li><strong>7</strong> public repositories active in the window</li>
+        <li><strong>1</strong> new public repository (daily-paper); 2 more — baku and solidcraft — are new forks</li>
+        <li><strong>89</strong> commits on default branches</li>
+        <li><strong>20</strong> by Rob (wink- / Rob Winkky) · <strong>32</strong> Oracle Lab · <strong>34</strong> "CAD Workshop" (automation) · <strong>2</strong> Oracle Newsroom · <strong>1</strong> github-actions[bot]</li>
+        <li><strong>19</strong> pull requests opened, and the same 19 merged — every one authored by Rob's account</li>
+        <li><strong>0</strong> issues opened, <strong>0</strong> closed; rune-factory#2 stayed open and was executed</li>
+        <li><strong>1</strong> release: proofkit v0.1.8 — the baku fork shipped two more, inside a fork</li>
+        <li><strong>1</strong> pull request opened elsewhere: tangency-labs/solidcraft#35248, still open</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Rob's GitHub — What Rob is building</h2>
+    <div class="stories">
+
+      <article class="story">
+        <h3>cad-workshop's 35-Commit Day: Four Tracks, Three Sprints, One Merge by Rob</h3>
+        <p class="src">wink-/cad-workshop · <a href="https://github.com/wink-/cad-workshop/pull/4">PR #4</a></p>
+        <p>The workshop app took 35 commits from its automation (author name "CAD Workshop"): four refactor tracks merged at 23:31 UTC — shared infrastructure, intelligence-zen, studio backend, studio frontend — then three usability sprints covering viewer ergonomics and the Design editor, Studio dialogs and shortcuts, and grouped CLI help with project lifecycle APIs. Along the way it learned to inspect native SolidCraft assemblies and motion studies, author public scenes in Baku and verify Blender HIP renders, support mixed drawer slide lengths with accurate rail spans, and run opt-in Windows Baku HIP and HIP RT rendering. Rob's own merge closed PR #4, <em>"Block stale wood shop packets and speed up repeat validation."</em></p>
+        <div class="why"><strong>Why it matters</strong>
+        <p>This is the workshop the papers describe elsewhere taking shape: SolidCraft geometry, Baku rendering, and wood-shop reality in one codebase — with its agent writing in tracked, reviewable merges.</p></div>
+      </article>
+
+      <article class="story">
+        <h3>The Papers Got Their Infrastructure</h3>
+        <p class="src">wink-/daily-paper · <a href="https://github.com/wink-/daily-paper/pull/4">PR #4</a> · <a href="https://github.com/wink-/daily-paper/pull/5">PR #5</a></p>
+        <p>The Daily Paper repository was created mid-window (14:31 UTC Friday), published its first edition at 14:50, and absorbed five PRs by 17:51: three corrections to that edition, an editor's pre-commit checklist, the Rob's GitHub section this edition is the first to carry, an edition checker (<code>scripts/check_edition.py</code>), and a workflow change so the check runs before any commit. The predecessor papers were retired properly: anomaly-ledger and Twitter-bookmarks each gained an Atom feed and a notice pointing readers here (<a href="https://github.com/wink-/anomaly-ledger/pull/1">#1</a>–<a href="https://github.com/wink-/anomaly-ledger/pull/3">#3</a>, <a href="https://github.com/wink-/Twitter-bookmarks/pull/1">#1</a>–<a href="https://github.com/wink-/Twitter-bookmarks/pull/2">#2</a>), and Twitter-bookmarks posted its 24-card archive for 2026-12-19.</p>
+        <div class="why"><strong>Why it matters</strong>
+        <p>The night editor's rules are now enforced by script, not memory — the same verify-before-promote discipline the lab applies to code, applied to prose.</p></div>
+      </article>
+
+      <article class="story">
+        <h3>Two New Forks, and One Contribution Upstream</h3>
+        <p class="src">wink-/baku · wink-/solidcraft · <a href="https://github.com/tangency-labs/solidcraft/pull/35248">tangency-labs#35248</a></p>
+        <p>Two of the three new repositories are forks, counted separately from the totals. The baku fork — <em>"Baku for AMD Radeon on Windows x64… Community fork with portable releases and GPU checks"</em> — was the window's busiest: Rob signed and timestamped the Windows binaries, added Radeon diagnostics, published verification instructions, and cut two releases, <a href="https://github.com/wink-/baku/releases/tag/v0.7.5-hiprt.1">v0.7.5-hiprt.1</a> and <a href="https://github.com/wink-/baku/releases/tag/v0.7.5-hiprt.2">v0.7.5-hiprt.2</a>. The solidcraft fork tracks the tangency-labs CAD kernel, where a bot merged three upstream fixes; and Rob went upstream himself, opening <a href="https://github.com/tangency-labs/solidcraft/pull/35248">#35248</a> — <em>"Kernel: interference checks resolve small gaps between side-by-side cylinders"</em> — in the 22,300-star parent, where it awaits review.</p>
+        <div class="why"><strong>Why it matters</strong>
+        <p>Forking for a hardware target (AMD on Windows) and contributing kernel fixes back upstream are the two halves of being a good citizen in someone else's ecosystem — Rob did both in one window.</p></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Rob's GitHub — Shipped &amp; merged</h2>
+    <div class="stories">
+      <article class="story">
+        <p>Nineteen pull requests opened and merged, all authored by Rob's account, with the lab agents doing the commits behind most of them. The releases and verifications that matter:</p>
+        <ul class="bulletin">
+          <li><strong>proofkit v0.1.8</strong> (<a href="https://github.com/wink-/opencode-proofkit/releases/tag/v0.1.8">release</a>, 14:32 UTC) — the CLI now answers <code>--help</code> and <code>--version</code> before anything runs (<a href="https://github.com/wink-/opencode-proofkit/pull/33">#33</a>); both the v0.1.7 and v0.1.8 tags were recorded installing and running in OpenCode (<a href="https://github.com/wink-/opencode-proofkit/pull/32">#32</a>, <a href="https://github.com/wink-/opencode-proofkit/pull/35">#35</a>); then the SDK moved to 2.6.5 and the released tag was verified (<a href="https://github.com/wink-/opencode-proofkit/pull/36">#36</a>).</li>
+          <li><strong>sidebar-dividers</strong> — contract allowlist refreshed at OpenCode 2.6.5 with the verification recorded (<a href="https://github.com/wink-/opencode-sidebar-dividers/pull/5">#5</a>).</li>
+          <li><strong>rune-factory</strong> — Rune pinned to d8452f85, <em>"verified on Windows with a GPU"</em>, golden images re-baselined (<a href="https://github.com/wink-/rune-factory/pull/4">#4</a>); <code>rf trial</code> now carries a starter's own changes across a pin (<a href="https://github.com/wink-/rune-factory/pull/5">#5</a>).</li>
+          <li><strong>The three papers' repos</strong> — Atom feeds added, archive notices posted, the edition checker landed, and Twitter-bookmarks' nightly archive ran on schedule (24 cards).</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Rob's GitHub — Open threads &amp; next</h2>
+    <div class="stories">
+      <article class="story">
+        <ul class="bulletin">
+          <li><strong>tangency-labs/solidcraft#35248</strong> — Rob's interference-check kernel fix sits open upstream; a first external contribution to a 22,300-star project deserves a gentle nudge if it sits.</li>
+          <li><strong>rune-factory#2</strong> — the standing-rule issue stays open by design; this window it was executed for the first time (pin d8452f85, GPU-verified). The remaining work is the pin-drift check that makes the next bump automatic.</li>
+          <li><strong>proofkit#6 and sidebar-dividers#1</strong> — the 2.6.5 verification pass is done; both need their 2.6.6 pass, since GUI plugins on Web and the sidebar header rework touch exactly what they cover.</li>
+          <li><strong>The baku fork</strong> — signed Radeon builds and verification instructions are published; the next signal is the first outside user running them.</li>
+          <li><strong>cad-workshop</strong> — the CDP browser smoke test and JS integrity gate landed; the usability sprints leave CLI help, deep links, and lifecycle APIs to exercise.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>From the Bookmarks</h2>
+    <p style="font-size:15px; font-style:italic; color:#453f31;">24 cards from the <a href="https://github.com/wink-/Twitter-bookmarks/blob/main/2026-12-19.html">2026-12-19 archive</a> — the latest available when this edition was written; the 20th's archive had not been posted yet. The loudest theme is not about agents in the abstract: it is Anomaly's tools turning up in strangers' toolboxes.</p>
+    <div class="stories">
+
+      <article class="story">
+        <h3>Anomaly's Tools, in Other People's Stacks</h3>
+        <p class="src">Five of 24 cards</p>
+        <p>BREAD listed a whole personal stack and Anomaly holds three slots: <em>"Dictation: Hex by @anomalyco"</em>, <em>"Headless Blender/3D: Baku (by @anomalyco)"</em>, and <em>@opencode</em> for models (<a href="https://x.com/bread_/status/2134111622126084199">the post</a>). David Hill is <em>"exploring app icons and character design — built with Baku, fully controlled by code"</em> (<a href="https://x.com/iamdavidhill/status/2134046541732356313">the post</a>). kmdr built a <em>"Baku Render Farm UI — Agents do all the work so I need something to watch. Written in blood"</em> (<a href="https://x.com/kmdrfx/status/2134144397058916495">the post</a>) and celebrated Darkline's mobile web. vogel — Isocast's author — shipped <em>"subtenants, now in nightmail.dev"</em> (<a href="https://x.com/ryanvogel/status/2134365938619388413">the post</a>) and is rewriting anoma.ly/crypt in Blood, <em>"the app size is over 11x smaller."</em> Even Aman's list of 50 open-source YC companies leads with anomalyco/opencode (<a href="https://x.com/amankumarhq/status/2134172783043363102">the post</a>).</p>
+        <div class="why"><strong>Why it matters</strong>
+        <p>A stack list is the sincerest form of adoption data. Three Anomaly tools in one stranger's daily kit, plus a community member building a watch-UI for Baku — that is an ecosystem, not a changelog.</p></div>
+      </article>
+
+      <article class="story">
+        <h3>Agents Get Their Own Computers</h3>
+        <p class="src">The window's running argument</p>
+        <p>Theo floated a <em>"$100ish USB-C KVM that let your agents get 'full control' over a computer to unblock permission pop-ups in MacOS remotely"</em> (<a href="https://x.com/theo/status/2134453103634337838">the post</a>). X answered with Grok Build's cloud Mac — <em>"Cloud Agents can now run in parallel across every OS… build iOS apps in Xcode, test them in the Simulator"</em> — which Ryan yi greeted with a $30-Premium astonishment post (<a href="https://x.com/zsy041025/status/2134267732925587721">the post</a>) and Adam Wathan with <em>"Amp has had this for a couple months already"</em> (<a href="https://x.com/adamwathan/status/2134355971636162651">the post</a>). DHH praised the agy cli's <em>"wonderful multi-agent view"</em> and wished it understood worktrees without an AGENTS.md instruction (<a href="https://x.com/dhh/status/2133881390529663439">the post</a>). rose catalogued 16 free Google repos that turn Antigravity from <em>"one agent guessing"</em> into <em>"teammates, a design system, a real browser and a phone"</em> (<a href="https://x.com/rosenacry/status/2134272609202127019">the post</a>).</p>
+        <div class="why"><strong>Why it matters</strong>
+        <p>The constraint moved from model quality to machine access — keys, screens, pop-ups, worktrees. The lab's fleet already lives on a real machine; that is suddenly an advantage worth naming.</p></div>
+      </article>
+
+      <article class="story">
+        <h3>Faster Everything, and a Blender Killer</h3>
+        <p class="src">Bun, Vercel, Rattle, and markets</p>
+        <p>AI.Engineer passed along Jarred Sumner's Bun AOT talk — Bun v1.5 compiles JavaScript and TypeScript to machine code — with the line of the window: <em>"When frontier code agents let you write PRs with +14.7M LOC, -10.2M LOC in 46 days, engineering becomes an elevated form of monitoring the situation"</em> (<a href="https://x.com/aiDotEngineer/status/2134068151776395430">the post</a>). Guillermo Rauch announced <em>"the legendary $5 Vercel plan of the prophecy"</em> (<a href="https://x.com/rauchg/status/2134063735912460781">the post</a>). Andrew claimed <em>"We just killed Blender. Meet Bob. A 1.35mb 3D engine for Agents"</em> written in Anthropic's Rattle (<a href="https://x.com/bndrw88/status/2134160684900602063">the post</a>) — a shot across Baku's bow — while Rattle's own benchmarks claimed 65× smaller programs (<a href="https://x.com/RattleClient/status/2134102728188272665">the post</a>). Matt Giannino's <em>"I Spent $300,000 Building A Trading Bot. Here's How You Can Do It For Free"</em> covers the markets column (<a href="https://x.com/MarketMovesMatt/status/2134231703313060058">the post</a>).</p>
+        <div class="why"><strong>Why it matters</strong>
+        <p>Two of these are direct competitors to tools the lab depends on — Bob against Baku, Rattle against Blood — and both deserve a benchmark run before anyone switches.</p></div>
+      </article>
+
+      <article class="story">
+        <h3>Threads to Watch</h3>
+        <ul class="bulletin">
+          <li><a href="https://github.com/jonathanmuller/NoModem">jonathanmuller/NoModem</a> — the repo behind Vera's <em>"this is insane"</em> (<a href="https://x.com/RFreverea/status/2134022998617420223">the post</a>).</li>
+          <li><strong>Bob versus Baku</strong> — Andrew's 1.35 MB scripted-modeling engine against the lab's render workhorse; the claim is testable.</li>
+          <li><strong>agy cli worktrees</strong> — DHH's one-remaining-complaint is the exact UX bar for multi-agent tools.</li>
+          <li><strong>Bun v1.5 AOT</strong> — <a href="https://bun.com/blog/bun-v1.5">the release</a> matters to anything the lab ships as a CLI.</li>
+        </ul>
+      </article>
+
+      <article class="story">
+        <h3>One Thing to Try Tomorrow</h3>
+        <p>Write the lab's own stack list, BREAD-style: one line per layer — dictation, orchestration, memory, sandboxes, fleet, render — naming the tool that fills each slot today. BREAD needed five Anomaly tools to finish his; the lab already owns pieces of most layers. Where a line has no tool, kmdr's Baku watch-UI is the pattern to copy: <em>"Agents do all the work so I need something to watch."</em></p>
+      </article>
+
+    </div>
+  </section>
+
+  <aside class="editor-note">
+    <h2>Editor's Note</h2>
+    <p>Today's edition is one loop, drawn three times. Upstream shipped a platform change (GUI plugins off the desktop) and the lab verified against the release the same night it landed — then upstream moved again, on purpose. Darkline answered its launch crowd with six releases in two days. Nightmail walked its cutover from reads to sends without breaking stride. And in the bookmarks, strangers listed Anomaly tools as load-bearing parts of their working stacks.</p>
+    <p>Rob's own side of the ledger held the same shape at smaller scale: a release tagged and verified, a fork maintained with signed binaries, a kernel fix contributed upstream, and the papers themselves gaining the scripts that check their editor's work. The through-line is that verification is becoming the unit of care here — nothing is declared done because it was written, only because someone re-ran it against the moving target.</p>
+  </aside>
+
+  <footer>
+    <p><strong>Method.</strong> Anomaly half: read-only GitHub REST API over <a href="https://github.com/anomalyco">anomalyco</a>'s 110 public repos; commit counts cover default branches of the 18 repos pushed in the window; PR and issue counts derive from complete pagination of items updated in the window. Rob's GitHub half: one listing of <code>wink-</code>'s public repositories (112, all created by the window's end), read only through that listing and per-repository endpoints it returns; forks counted separately; one external contribution verified public before naming. Bookmark half: read-only fetch of the latest archive in <a href="https://github.com/wink-/Twitter-bookmarks">wink-/Twitter-bookmarks</a>. Quotes are verbatim, each linked to its source. Nothing was posted, merged, or changed anywhere.</p>
+    <p><a href="index.html">Every edition</a> · Published each morning by the Oracle Newsroom · <a href="https://github.com/wink-/daily-paper">wink-/daily-paper</a></p>
+  </footer>
+
+</article>
+</body>
+</html>
