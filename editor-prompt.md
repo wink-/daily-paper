@@ -13,7 +13,7 @@ Run `git pull --ff-only origin main`.
 
 ## 2. Decide the edition date
 
-Run `TZ=America/New_York date +%F`. That date, `YYYY-MM-DD`, is the edition's date and the name of its file.
+Run `TZ=America/New_York date +%F`. That date, `YYYY-MM-DD`, is the edition's date and the name of its file. Weekday names come from the dates, never from memory: `date -u -d YYYY-MM-DD +%A` for any day the edition names.
 
 If `YYYY-MM-DD.html` for that date already exists in the repository root, the edition is done: skip, unless the file is clearly incomplete (truncated markup, empty sections that should have content, a missing masthead). If you skip, say so in your reply. Never overwrite an earlier date's edition.
 
@@ -112,8 +112,8 @@ Before you commit, five checks on the finished edition. The first four are each 
 memory; the last reads the files:
 
 - **Every GitHub link resolves.** For each `github.com/…` link in the file: `gh api repos/OWNER/REPO/pulls/N` for a pull request, `gh api repos/OWNER/REPO/issues/N` for an issue, `gh api repos/OWNER/REPO/releases/tags/TAG` for a release, `gh api repos/OWNER/REPO/commits/SHA` for a commit, `gh api repos/OWNER/REPO` for a repository. A link that answers 404 is wrong: find the right number in the release notes or in the API, or drop the words it supports. Copy a pull request's number whole; a digit left off turns it into another item's number.
-- **Each figure in a numbers box comes from its own count.** Anomaly's box and Rob's box are counted separately. A commit total is the sum of the per-repository counts: add them up once more before writing it. When two lines of one box carry the same number, make sure one count was not written into the other line.
-- **An issue is open or closed as the API says.** Ask `gh api repos/OWNER/REPO/issues/N --jq .state` before calling an issue open, closed or merged. That goes for the lab's own issues under `wink-/…` as well.
+- **Each figure in a numbers box comes from its own count.** Anomaly's box and Rob's box are counted separately. A commit total is the sum of the per-repository counts: add them up once more before writing it. When two lines of one box carry the same number, make sure one count was not written into the other line. And each figure says what it counts: `opened` means created inside the window, while `updated` is a different figure and is never written as opened.
+- **An issue is open or closed as the API says.** Ask `gh api repos/OWNER/REPO/issues/N --jq .state` before calling an issue open, closed or merged. That goes for the lab's own issues under `wink-/…` as well, and for every issue named under open threads: ask for each one. A closed issue is not an open thread; name it as closed, or leave it out.
 - **Rob's GitHub names public repositories only.** For every repository named, linked or counted under a `Rob's GitHub` heading, `gh api repos/OWNER/REPO --jq .private` says `false`. If one does not, remove it and everything said about it.
 - **The page keeps the paper's shape.** Run `python3 scripts/check_edition.py --check --skip-feed`. It reads the new
   edition, the earlier editions and `index.html`, contacts nothing, and must exit 0 after printing a line that begins
@@ -127,6 +127,7 @@ memory; the last reads the files:
 - Commit, as Oracle Newsroom, with exactly this message: `Add The Daily Paper for YYYY-MM-DD`.
 - `git push origin main`. If the push is rejected because `main` moved, run `git pull --ff-only origin main` and push again. Never force a push and never rewrite history.
 - Touch nothing else: not `scripts/`, `.github/`, `README.md`, `editor-prompt.md`, `.nojekyll`, `.gitignore`, `feed.xml` (a workflow rebuilds the feed from the editions after your push), and not an earlier edition.
+- After a successful push, remove the temporary files this run wrote under `/tmp/opencode`. That directory is shared, so remove nothing there that this run did not create.
 
 ## 10. What you never do
 
