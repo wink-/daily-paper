@@ -46,7 +46,7 @@ Rob's half summarizes the day on Rob's own GitHub account, `wink-`, over the sam
 
 **The paper is public, so this part covers public repositories only.**
 
-- Take the repositories from one listing: `gh api "users/wink-/repos?type=public&sort=pushed&direction=desc&per_page=100"`. It runs to more than one page: read every page (`gh api --paginate "users/wink-/repos?type=public&sort=pushed&direction=desc&per_page=100"`). Read nothing else: not `gh api user/repos`, not `gh repo list wink-`, not any endpoint of a repository that listing does not return.
+- Take the repositories from one listing: `gh api "users/wink-/repos?type=public&sort=pushed&direction=desc&per_page=100"`. It runs to more than one page: read every page (`gh api --paginate "users/wink-/repos?type=public&sort=pushed&direction=desc&per_page=100"`). Read nothing else: not `gh api user/repos`, not `gh repo list wink-`, not any endpoint of a repository that listing does not return, except the two calls that **Elsewhere**, below, allows in a repository that is not Rob's.
 - Never name, quote, link or describe a private repository, or anything in one. If a commit, pull request or issue turns out to belong to a private repository, leave it out without saying that it exists.
 
 Cover:
@@ -54,7 +54,7 @@ Cover:
 1. **Active repositories.** Those the listing shows with a push since the window began (`pushed_at` at or after its start). Read each to see whether it was active inside the window: commits on its default branch (`repos/wink-/REPO/commits?sha=BRANCH&since=START&until=END`), pull requests created, merged or closed in the window (`repos/wink-/REPO/pulls?state=all&sort=updated&direction=desc`), issues opened or closed in it (`repos/wink-/REPO/issues?state=all&sort=updated&direction=desc`, without the pull requests), and releases published in it (`repos/wink-/REPO/releases`). A repository pushed since the window began but idle inside it is not counted.
 2. **New public repositories:** `created_at` inside the window.
 3. **Forks** are left out of the totals. Say how many the listing holds, and whether one was active in the window.
-4. **Elsewhere.** Pull requests and issues Rob opened in public repositories that are not his: `gh api -X GET search/issues -f "q=author:wink- is:pr is:public created:START..END"`, and the same with `is:issue`. Keep a hit only after `gh api repos/OWNER/REPO --jq .private` says `false`.
+4. **Elsewhere.** Pull requests and issues Rob opened in public repositories that are not his: `gh api -X GET search/issues -f "q=author:wink- is:pr is:public created:START..END"`, and the same with `is:issue`. Keep a hit only after `gh api repos/OWNER/REPO --jq .private` says `false`. That repository is not in the listing above, and these are the only calls to make in it: this check, and once it says `false`, the hit's own `gh api repos/OWNER/REPO/pulls/N` or `issues/N`, which the link check in section 9 asks for. Nothing else of it is read.
 5. **Who did what.** Rob's own commits, merges, pull requests and issues are the `wink-` account's. His repositories also carry work by his agents and automations (Oracle Lab, Oracle Newsroom, `github-actions[bot]`). Count all of it, attribute each commit by the name on it, and keep the two apart in what you write.
 
 Verify every fact against the API response you have in hand. Say how many public repositories the listing holds, counted to the window's end: those with `created_at` up to it. A quiet day is reported as a quiet day.

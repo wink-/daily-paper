@@ -507,6 +507,29 @@ class SelfContainedTest(Sandbox):
         self.rewrite(D1, 'url("paper.png")', 'url("data:image/png;base64,iVBORw0KGgo=")')
         self.assertEqual(self.problems(), [])
 
+    def test_an_image_is_read_by_the_rules_of_its_attribute(self):
+        # A `srcset` names several files, each followed by a descriptor; the other attributes name one. A data URL
+        # holds commas of its own. Read as one comma-separated list, a good edition was failed for files
+        # "1x", "2x" and "iVBORw0KGgo=".
+        (self.root / "paper.png").write_bytes(b"\x89PNG")
+        (self.root / "paper@2x.png").write_bytes(b"\x89PNG")
+        for element in ('<img src="paper.png" srcset="paper.png 1x, paper@2x.png 2x" alt="">',
+                        '<img src="data:image/png;base64,iVBORw0KGgo=" alt="">',
+                        '<img srcset="data:image/png;base64,iVBORw0KGgo= 1x, data:image/png;base64,iVBORw0KGgQ= 2x" alt="">'):
+            with self.subTest(element=element):
+                self.whole_again(D1)
+                self.rewrite(D1, "</footer>", element + "</footer>")
+                self.assertEqual(self.problems(), [])
+        for element, message in (
+            ('<img src="missing.png" alt="">', '<img src="missing.png"> does not resolve: "missing.png" is not a file in the repository'),
+            ('<img src="paper.png" srcset="paper.png 1x, missing.png 2x" alt="">',
+             '<img srcset="paper.png 1x, missing.png 2x"> does not resolve: "missing.png" is not a file in the repository'),
+        ):
+            with self.subTest(element=element):
+                self.whole_again(D1)
+                line = self.rewrite(D1, "</footer>", element + "</footer>")
+                self.only(message, line)
+
     def test_every_relative_link_resolves(self):
         for element, message in (
             ('<a href="missing.html">A source</a>', '<a href="missing.html"> does not resolve: "missing.html" is not a file in the repository'),
