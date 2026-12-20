@@ -144,11 +144,12 @@ def list_of(node: checker.Node) -> dict:
     return {"type": "list", "ordered": node.tag == "ol", "items": items}
 
 
-def blocks_of(node: checker.Node) -> list[dict]:
-    """What a section holds, in order, as blocks an agent can read: numbers, tables, lists and prose."""
+def blocks_of(node: checker.Node, skip: frozenset[checker.Node] = frozenset()) -> list[dict]:
+    """What a section holds, in order, as blocks an agent can read: numbers, tables, lists and prose. The elements in
+    `skip` are left out: a story's title, once it has named the story."""
     out: list[dict] = []
     for child in node.children:
-        if isinstance(child, checker.Text):
+        if isinstance(child, checker.Text) or child in skip:
             continue
         tag = child.tag
         if tag == "h2":
@@ -167,9 +168,13 @@ def blocks_of(node: checker.Node) -> list[dict]:
             out.append(list_of(child))
         elif tag == "article":
             title = child.first("h3")
-            if title is not None:
+            if title is not None:  # a story: its title once, then what it holds
                 out.append({"type": "heading", "level": 3, "text": title.text()})
-            out.extend(blocks_of(child))
+            out.extend(blocks_of(child, frozenset({title}) if title is not None else frozenset()))
+        elif tag == "div" and child.has_class("why"):  # "Why it matters" and its text, as one line
+            label = child.first("strong")
+            text = f"{label.text()}: {child.text(without=(label,))}" if label is not None else child.text()
+            out.append({"type": "paragraph", "text": text, "links": links_of(child)})
         elif tag in ("p", "blockquote", "div", "aside", "dl", "pre"):
             if child.find_all("p") or child.find_all("ul") or child.find_all("table") or child.find_all("article"):
                 out.extend(blocks_of(child))
@@ -255,7 +260,7 @@ def read(path: Path) -> dict:
     layout = paper.attrs.get("data-layout") or "legacy"
     kicker = lead.first("p", "kicker")
     byline = lead.first("p", "byline")
-    body = lead.first(cls="body") or lead
+    deck = lead.first("p", "dek")
     sections = []
     for node in paper.children:
         if isinstance(node, checker.Node) and node.tag == "section":
@@ -274,10 +279,10 @@ def read(path: Path) -> dict:
         "published_at": feed.stamp(day),
         "layout": layout,
         "headline": lead.first("h2").text(),
-        "dek": lead.first("p", "dek").text(),
+        "dek": deck.text(),
         "kicker": kicker.text() if kicker is not None else "",
         "window": window_of(dateline_text, day),
-        "lead": [rich(paragraph) for paragraph in body.find_all("p") if not any(paragraph.has_class(name) for name in ("kicker", "dek", "byline"))],
+        "lead": blocks_of(lead, frozenset(node for node in (kicker, deck, byline, lead.first("h2")) if node is not None)),
         "sections": sections,
         "editor_note": note.text(without=(note.first("h2"),)) if note is not None and note.first("h2") is not None else (note.text() if note is not None else ""),
         "links": {"html": url(f"{day.isoformat()}.html"), "json": url(f"{DATA_DIR}/{day.isoformat()}.json"),
@@ -357,8 +362,8 @@ def markdown(edition: dict) -> str:
         out.append(f"_{edition['kicker']}_\n")
     out.append(f"Edition: {edition['links']['html']} · Data: {edition['links']['json']}\n")
     out.append(f"Window: {edition['window']['text']}\n")
-    for paragraph in edition["lead"]:
-        out.append(md_links(paragraph["text"], paragraph["links"], day) + "\n")
+    for block in edition["lead"]:
+        md_block(block, day, out)
     for section in edition["sections"]:
         out.append(f"## {section['title']}\n")
         for block in section["blocks"]:
@@ -388,7 +393,7 @@ def guide(days: list[dt.date]) -> str:
     latest = f"- Latest edition, {days[0].isoformat()}: {url('latest.json')} (JSON) · {url('latest.md')} (Markdown)\n" if days else ""
     return f"""# {feed.FEED_TITLE}
 
-> {feed.FEED_SUBTITLE}, with Vercel on GitHub from 2026-12-21: a daily intelligence brief. Written by an automation as the night editor.
+> A daily intelligence brief in four parts: Anomaly and Vercel on GitHub, Rob's public GitHub, and Rob's X bookmarks, in one edition each morning. Written by an automation as the night editor. Vercel joined on {BRIEF_SINCE}; the editions before that have three parts.
 
 ## Start here
 - Human page: {url('')}

@@ -14,6 +14,7 @@
  },
  "lead": [
   {
+   "type": "paragraph",
    "text": "OpenCode shipped twice in this window. v2.6.5 landed at 21:22 UTC with configurable prompt shortcuts — all five send and newline actions rebindable (#73023). v2.6.6 followed at 07:28 with the change the lab has been waiting for: \"GUI plugins on Web and remote servers\" — experimental GUI plugins now run in OpenCode Web and against remote servers in Desktop, isolated per server, with bundles fetched once through a new include=files plugin API with extension, symlink, and size checks (#73679, #73713).",
    "links": [
     {
@@ -39,6 +40,7 @@
    ]
   },
   {
+   "type": "paragraph",
    "text": "On the other side of this paper, the loop had already closed once: at 23:41 UTC — two and a half hours after 2.6.5 shipped — proofkit's SDK was bumped and the released tag verified (#36), and sidebar-dividers' contract allowlist was refreshed the same minute (#5). Both merged at 23:51. 2.6.6 now moves the target again — the sidebar's headers and grouping were also reworked (#73717) — and the second verification pass is the lab's next move.",
    "links": [
     {
@@ -54,6 +56,87 @@
      "href": "https://github.com/anomalyco/opencode/pull/73717"
     }
    ]
+  },
+  {
+   "type": "numbers",
+   "title": "The Anomaly window in numbers (verified via the GitHub API)",
+   "kind": "numbers",
+   "lines": [
+    {
+     "text": "110 public repos scanned · 18 pushed · 0 new",
+     "figures": [
+      {
+       "value": "110",
+       "label": "public repos scanned"
+      },
+      {
+       "value": "18",
+       "label": "pushed"
+      },
+      {
+       "value": "0",
+       "label": "new"
+      }
+     ]
+    },
+    {
+     "text": "622 commits on default branches",
+     "figures": [
+      {
+       "value": "622",
+       "label": "commits on default branches"
+      }
+     ]
+    },
+    {
+     "text": "734 PRs opened · 620 merged · 75 closed unmerged",
+     "figures": [
+      {
+       "value": "734",
+       "label": "PRs opened"
+      },
+      {
+       "value": "620",
+       "label": "merged"
+      },
+      {
+       "value": "75",
+       "label": "closed unmerged"
+      }
+     ]
+    },
+    {
+     "text": "312 issues opened · 184 issues closed",
+     "figures": [
+      {
+       "value": "312",
+       "label": "issues opened"
+      },
+      {
+       "value": "184",
+       "label": "issues closed"
+      }
+     ]
+    },
+    {
+     "text": "10 releases (8 stable, 2 prerelease)",
+     "figures": [
+      {
+       "value": "10",
+       "label": "releases (8 stable, 2 prerelease)"
+      }
+     ]
+    },
+    {
+     "text": "24 bookmarked posts read, from the 2026-12-19 archive",
+     "figures": [
+      {
+       "value": "24",
+       "label": "bookmarked posts read, from the 2026-12-19 archive"
+      }
+     ]
+    }
+   ]
   }
  ],
  "sections": [
@@ -61,11 +144,6 @@
    "id": "",
    "title": "Top Stories",
    "blocks": [
-    {
-     "type": "heading",
-     "level": 3,
-     "text": "Darkline's Sixth Release in Two Days Adds Tabs — and the Crowd Keeps Testing"
-    },
     {
      "type": "heading",
      "level": 3,
@@ -113,18 +191,8 @@
     },
     {
      "type": "paragraph",
-     "text": "Why it matters",
+     "text": "Why it matters: Six releases in two days with a public changelog this specific is a team converting launch attention into fixes before the attention fades — and 21 new issues in the window say the users are holding up their side.",
      "links": []
-    },
-    {
-     "type": "paragraph",
-     "text": "Six releases in two days with a public changelog this specific is a team converting launch attention into fixes before the attention fades — and 21 new issues in the window say the users are holding up their side.",
-     "links": []
-    },
-    {
-     "type": "heading",
-     "level": 3,
-     "text": "Nightmail's Rust Origin Starts Sending"
     },
     {
      "type": "heading",
@@ -169,18 +237,8 @@
     },
     {
      "type": "paragraph",
-     "text": "Why it matters",
+     "text": "Why it matters: Reads are reversible; sends touch deliverability and money. Rolling them behind sample rates, shadow traffic, and partitions is the disciplined version of a scary migration.",
      "links": []
-    },
-    {
-     "type": "paragraph",
-     "text": "Reads are reversible; sends touch deliverability and money. Rolling them behind sample rates, shadow traffic, and partitions is the disciplined version of a scary migration.",
-     "links": []
-    },
-    {
-     "type": "heading",
-     "level": 3,
-     "text": "Wrath, the Home-Automation Research Platform, Grows a Plugin System"
     },
     {
      "type": "heading",
@@ -233,18 +291,8 @@
     },
     {
      "type": "paragraph",
-     "text": "Why it matters",
+     "text": "Why it matters: Everything-for-a-plugin arrived in one day — scaffold, spec, offline test runner, failure surfacing — the same skeleton that makes OpenCode's plugin ecosystem trustworthy.",
      "links": []
-    },
-    {
-     "type": "paragraph",
-     "text": "Everything-for-a-plugin arrived in one day — scaffold, spec, offline test runner, failure surfacing — the same skeleton that makes OpenCode's plugin ecosystem trustworthy.",
-     "links": []
-    },
-    {
-     "type": "heading",
-     "level": 3,
-     "text": "Isocast 0.0.11 Gets Its Tagged Release — Mac, Linux, and a Windows Preview"
     },
     {
      "type": "heading",
@@ -273,12 +321,7 @@
     },
     {
      "type": "paragraph",
-     "text": "Why it matters",
-     "links": []
-    },
-    {
-     "type": "paragraph",
-     "text": "A release commit without artifacts is a claim; tagged assets for three operating systems are a product. The lab's own releases should clear the same bar.",
+     "text": "Why it matters: A release commit without artifacts is a claim; tagged assets for three operating systems are a product. The lab's own releases should clear the same bar.",
      "links": []
     }
    ]
@@ -287,11 +330,6 @@
    "id": "",
    "title": "Anomaly Watch — OpenCode & Rune",
    "blocks": [
-    {
-     "type": "heading",
-     "level": 3,
-     "text": "After 2.6.6: Remote Plugin Hardening and a Web Bundle Diet"
-    },
     {
      "type": "heading",
      "level": 3,
@@ -322,18 +360,8 @@
     },
     {
      "type": "paragraph",
-     "text": "Why it matters",
+     "text": "Why it matters: Shipping a platform feature and hardening it the same day is the difference between a demo and a surface — and every hardening commit is a rule our lab's plugins will live under.",
      "links": []
-    },
-    {
-     "type": "paragraph",
-     "text": "Shipping a platform feature and hardening it the same day is the difference between a demo and a surface — and every hardening commit is a rule our lab's plugins will live under.",
-     "links": []
-    },
-    {
-     "type": "heading",
-     "level": 3,
-     "text": "Rune Grinds the Frame Budget: SWAR Strings and Fast Huffman"
     },
     {
      "type": "heading",
@@ -373,12 +401,7 @@
     },
     {
      "type": "paragraph",
-     "text": "Why it matters",
-     "links": []
-    },
-    {
-     "type": "paragraph",
-     "text": "The perf work is now organized into numbered waves that downstream consumes on a clock — the mechanization our rune-factory standing rule anticipates.",
+     "text": "Why it matters: The perf work is now organized into numbered waves that downstream consumes on a clock — the mechanization our rune-factory standing rule anticipates.",
      "links": []
     }
    ]
@@ -470,11 +493,6 @@
      "text": "models.dev: Zen Adds Three, and GLM Gets an Ultra-Fast Route"
     },
     {
-     "type": "heading",
-     "level": 3,
-     "text": "models.dev: Zen Adds Three, and GLM Gets an Ultra-Fast Route"
-    },
-    {
      "type": "paragraph",
      "text": "models.dev · dev branch",
      "links": []
@@ -511,18 +529,8 @@
     },
     {
      "type": "paragraph",
-     "text": "Why it matters",
+     "text": "Why it matters: The fast-model pair the lab runs on keeps widening its distribution — same models, more doors, which matters when a lab eval needs capacity in a specific region.",
      "links": []
-    },
-    {
-     "type": "paragraph",
-     "text": "The fast-model pair the lab runs on keeps widening its distribution — same models, more doors, which matters when a lab eval needs capacity in a specific region.",
-     "links": []
-    },
-    {
-     "type": "heading",
-     "level": 3,
-     "text": "Hex Turns Its Capture Work Into a Screenshots Suite"
     },
     {
      "type": "heading",
@@ -562,12 +570,7 @@
     },
     {
      "type": "paragraph",
-     "text": "Why it matters",
-     "links": []
-    },
-    {
-     "type": "paragraph",
-     "text": "Dictation plus capture plus annotation in one app is becoming an agent-observation toolkit — the recording side of what the lab does with screenshots today.",
+     "text": "Why it matters: Dictation plus capture plus annotation in one app is becoming an agent-observation toolkit — the recording side of what the lab does with screenshots today.",
      "links": []
     }
    ]
@@ -576,11 +579,6 @@
    "id": "",
    "title": "Anomaly Watch — Upstream for Our Lab",
    "blocks": [
-    {
-     "type": "heading",
-     "level": 3,
-     "text": "2.6.6 Moves the Verification Target — Again, on Purpose"
-    },
     {
      "type": "heading",
      "level": 3,
@@ -623,18 +621,8 @@
     },
     {
      "type": "paragraph",
-     "text": "Why it matters",
+     "text": "Why it matters: Two releases in ten hours is the environment the lab planned for: verify against releases, expect the target to move, and keep the pass small enough to repeat.",
      "links": []
-    },
-    {
-     "type": "paragraph",
-     "text": "Two releases in ten hours is the environment the lab planned for: verify against releases, expect the target to move, and keep the pass small enough to repeat.",
-     "links": []
-    },
-    {
-     "type": "heading",
-     "level": 3,
-     "text": "Rune's Waves Meet the Lab's Rule"
     },
     {
      "type": "heading",
@@ -666,12 +654,7 @@
     },
     {
      "type": "paragraph",
-     "text": "Why it matters",
-     "links": []
-    },
-    {
-     "type": "paragraph",
-     "text": "Upstream organizes its churn into waves; the lab's answer is a scripted re-pin and re-eval. Both halves of that sentence now exist.",
+     "text": "Why it matters: Upstream organizes its churn into waves; the lab's answer is a scripted re-pin and re-eval. Both halves of that sentence now exist.",
      "links": []
     }
    ]
@@ -841,11 +824,6 @@
      "text": "cad-workshop's 35-Commit Day: Four Tracks, Three Sprints, One Merge by Rob"
     },
     {
-     "type": "heading",
-     "level": 3,
-     "text": "cad-workshop's 35-Commit Day: Four Tracks, Three Sprints, One Merge by Rob"
-    },
-    {
      "type": "paragraph",
      "text": "wink-/cad-workshop · PR #4",
      "links": [
@@ -862,18 +840,8 @@
     },
     {
      "type": "paragraph",
-     "text": "Why it matters",
+     "text": "Why it matters: This is the workshop the papers describe elsewhere taking shape: SolidCraft geometry, Baku rendering, and wood-shop reality in one codebase — with its agent writing in tracked, reviewable merges.",
      "links": []
-    },
-    {
-     "type": "paragraph",
-     "text": "This is the workshop the papers describe elsewhere taking shape: SolidCraft geometry, Baku rendering, and wood-shop reality in one codebase — with its agent writing in tracked, reviewable merges.",
-     "links": []
-    },
-    {
-     "type": "heading",
-     "level": 3,
-     "text": "The Papers Got Their Infrastructure"
     },
     {
      "type": "heading",
@@ -918,18 +886,8 @@
     },
     {
      "type": "paragraph",
-     "text": "Why it matters",
+     "text": "Why it matters: The night editor's rules are now enforced by script, not memory — the same verify-before-promote discipline the lab applies to code, applied to prose.",
      "links": []
-    },
-    {
-     "type": "paragraph",
-     "text": "The night editor's rules are now enforced by script, not memory — the same verify-before-promote discipline the lab applies to code, applied to prose.",
-     "links": []
-    },
-    {
-     "type": "heading",
-     "level": 3,
-     "text": "Two New Forks, and One Contribution Upstream"
     },
     {
      "type": "heading",
@@ -966,12 +924,7 @@
     },
     {
      "type": "paragraph",
-     "text": "Why it matters",
-     "links": []
-    },
-    {
-     "type": "paragraph",
-     "text": "Forking for a hardware target (AMD on Windows) and contributing kernel fixes back upstream are the two halves of being a good citizen in someone else's ecosystem — Rob did both in one window.",
+     "text": "Why it matters: Forking for a hardware target (AMD on Windows) and contributing kernel fixes back upstream are the two halves of being a good citizen in someone else's ecosystem — Rob did both in one window.",
      "links": []
     }
    ]
@@ -1096,11 +1049,6 @@
      "text": "Anomaly's Tools, in Other People's Stacks"
     },
     {
-     "type": "heading",
-     "level": 3,
-     "text": "Anomaly's Tools, in Other People's Stacks"
-    },
-    {
      "type": "paragraph",
      "text": "Five of 24 cards",
      "links": []
@@ -1133,18 +1081,8 @@
     },
     {
      "type": "paragraph",
-     "text": "Why it matters",
+     "text": "Why it matters: A stack list is the sincerest form of adoption data. Three Anomaly tools in one stranger's daily kit, plus a community member building a watch-UI for Baku — that is an ecosystem, not a changelog.",
      "links": []
-    },
-    {
-     "type": "paragraph",
-     "text": "A stack list is the sincerest form of adoption data. Three Anomaly tools in one stranger's daily kit, plus a community member building a watch-UI for Baku — that is an ecosystem, not a changelog.",
-     "links": []
-    },
-    {
-     "type": "heading",
-     "level": 3,
-     "text": "Agents Get Their Own Computers"
     },
     {
      "type": "heading",
@@ -1184,18 +1122,8 @@
     },
     {
      "type": "paragraph",
-     "text": "Why it matters",
+     "text": "Why it matters: The constraint moved from model quality to machine access — keys, screens, pop-ups, worktrees. The lab's fleet already lives on a real machine; that is suddenly an advantage worth naming.",
      "links": []
-    },
-    {
-     "type": "paragraph",
-     "text": "The constraint moved from model quality to machine access — keys, screens, pop-ups, worktrees. The lab's fleet already lives on a real machine; that is suddenly an advantage worth naming.",
-     "links": []
-    },
-    {
-     "type": "heading",
-     "level": 3,
-     "text": "Faster Everything, and a Blender Killer"
     },
     {
      "type": "heading",
@@ -1235,18 +1163,8 @@
     },
     {
      "type": "paragraph",
-     "text": "Why it matters",
+     "text": "Why it matters: Two of these are direct competitors to tools the lab depends on — Bob against Baku, Rattle against Blood — and both deserve a benchmark run before anyone switches.",
      "links": []
-    },
-    {
-     "type": "paragraph",
-     "text": "Two of these are direct competitors to tools the lab depends on — Bob against Baku, Rattle against Blood — and both deserve a benchmark run before anyone switches.",
-     "links": []
-    },
-    {
-     "type": "heading",
-     "level": 3,
-     "text": "Threads to Watch"
     },
     {
      "type": "heading",
@@ -1288,11 +1206,6 @@
        ]
       }
      ]
-    },
-    {
-     "type": "heading",
-     "level": 3,
-     "text": "One Thing to Try Tomorrow"
     },
     {
      "type": "heading",

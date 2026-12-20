@@ -54,7 +54,8 @@ Besides the HTML and the feed, every edition exists as data and as text, built f
 | `llms-full.txt` | Every edition's Markdown, oldest first, each under its date |
 | `robots.txt`, `sitemap.xml` | For crawlers: everything may be fetched; every address is listed |
 
-The same editions give the same files, byte for byte. Each edition's head links its own JSON and Markdown.
+The same editions give the same files, byte for byte. Each edition's head links its own JSON and Markdown, and
+[the archive index](index.html), which wears the brief's style sheet, links them where a reader sees them.
 
 ## How it is made
 

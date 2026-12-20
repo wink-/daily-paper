@@ -14,6 +14,7 @@ from __future__ import annotations
 import contextlib
 import datetime as dt
 import io
+import re
 import shutil
 import sys
 import tempfile
@@ -580,6 +581,16 @@ class RepositoryTest(unittest.TestCase):
 
     def test_the_repository_s_two_earlier_editions_still_pass(self):
         self.assertEqual(len(checker.check(REPOSITORY)), 0)
+
+    def test_the_archive_index_wears_the_brief_s_style_sheet(self):
+        # The index inlines the same file the editions do, so the two cannot drift apart unnoticed.
+        page = (REPOSITORY / build_feed.INDEX_FILE).read_text(encoding="utf-8")
+        self.assertIn(CSS.strip(), page)
+
+    def test_the_archive_index_shows_agents_their_way_in(self):
+        page = (REPOSITORY / build_feed.INDEX_FILE).read_text(encoding="utf-8")
+        for name in ("llms.txt", "index.json", "latest.json", "latest.md"):
+            self.assertRegex(page, rf'<a href="{re.escape(name)}">[^<]*{re.escape(name)}', name)
 
 
 def without(page: str, ident: str) -> str:

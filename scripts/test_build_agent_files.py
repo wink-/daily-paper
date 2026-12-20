@@ -185,6 +185,30 @@ class SiteTest(Built):
 
 
 class EarlierLayoutTest(Built):
+    def test_a_story_is_written_once_in_the_earlier_layout(self):
+        # An edition of the earlier layout keeps each story in an <article> whose <h3> is its title: the title named
+        # the story, and then the walk through the story named it again, so every heading came out twice.
+        for day, story in ((dt.date(2026, 12, 19), "Nightmail's Rust Origin Ramp"), (dt.date(2026, 12, 20), "Darkline's Sixth Release in Two Days")):
+            with self.subTest(day=day):
+                editions, _ = agent.collect(REPOSITORY)
+                edition = next(e for e in editions if e["date"] == day.isoformat())
+                headings = [block["text"] for section in edition["sections"] for block in section["blocks"] if block["type"] == "heading"]
+                self.assertEqual(len(headings), len(set(headings)), "a heading that comes twice")
+                self.assertEqual(sum(1 for h in headings if h.startswith(story)), 1, story)
+                markdown = agent.markdown(edition)
+                self.assertEqual(sum(1 for line in markdown.splitlines() if line.startswith(f"### {story}")), 1)
+                self.assertEqual(markdown.count("### One Thing to Try Tomorrow\n"), 1)
+                self.assertIn("\nWhy it matters: ", markdown)
+
+    def test_the_lead_of_the_earlier_layout_keeps_its_numbers_box(self):
+        # That layout sets the Anomaly numbers box beside the lead's prose, inside the lead: it belongs to the lead.
+        editions, _ = agent.collect(REPOSITORY)
+        edition = next(e for e in editions if e["date"] == "2026-12-20")
+        numbers = [block for block in edition["lead"] if block["type"] == "numbers"]
+        self.assertEqual(len(numbers), 1)
+        self.assertEqual(numbers[0]["lines"][1]["figures"], [{"value": "622", "label": "commits on default branches"}])
+        self.assertIn("- 622 commits on default branches\n", agent.markdown(edition))
+
     def test_an_edition_in_the_earlier_layout_gives_its_files_with_no_ledger(self):
         old = build_feed.read_edition(REPOSITORY / "2026-12-19.html", dt.date(2026, 12, 19))
         day = dt.date(2026, 12, 19)

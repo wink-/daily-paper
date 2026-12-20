@@ -14,6 +14,7 @@
  },
  "lead": [
   {
+   "type": "paragraph",
    "text": "The announcement came first: on December 18 at 8:32 AM ET, Anomaly's account posted that \"darkline is now open source — it's a 100% free pdf viewer and editor that works across mac, linux, windows, web and mcp,\" signing off with \"seeya adobe\" (the post, with a demo video). It is the item Rob bookmarked, and it is also the loudest story on the organization's own scoreboard — one story told in both halves of this paper.",
    "links": [
     {
@@ -23,6 +24,7 @@
    ]
   },
   {
+   "type": "paragraph",
    "text": "Then the repository did the talking. The 1.0.0 tag landed at 20:13 UTC with embedded-image copy/save (#397) and MIT and Apache-2.0 license files (#423). 1.1.0 followed at 01:52 — dark pages that keep photos natural, a touch-first mobile web reader with a 1.9× selection loupe, and a PDF/A & PDF/UA standards inspector with \"undoable fixes and guided alt text\" (#430). 1.1.1 fixed split-screen overflow (#449) and form filling \"so IRS forms fill cleanly.\"",
    "links": [
     {
@@ -56,11 +58,80 @@
    ]
   },
   {
+   "type": "paragraph",
    "text": "The follow-through is the part that reads like confidence: within hours, \"eliminate 19 veraPDF PDF/UA false positives\" (#479) — the accessibility-repair work being validated against the reference PDF/A checker, in public. Fifty-five commits, 59 merged PRs, and 41 new issues in the window say the audience arrived and the team is answering in real time.",
    "links": [
     {
      "text": "#479",
      "href": "https://github.com/anomalyco/darkline/pull/479"
+    }
+   ]
+  },
+  {
+   "type": "numbers",
+   "title": "The Anomaly window in numbers (verified via the GitHub API)",
+   "kind": "numbers",
+   "lines": [
+    {
+     "text": "110 public repos scanned · 18 pushed · 0 new",
+     "figures": [
+      {
+       "value": "110",
+       "label": "public repos scanned"
+      },
+      {
+       "value": "18",
+       "label": "pushed"
+      },
+      {
+       "value": "0",
+       "label": "new"
+      }
+     ]
+    },
+    {
+     "text": "1,052 commits on default branches",
+     "figures": []
+    },
+    {
+     "text": "1,184 PRs opened · 1,051 merged · 95 closed unmerged",
+     "figures": [
+      {
+       "value": "95",
+       "label": "closed unmerged"
+      }
+     ]
+    },
+    {
+     "text": "410 issues opened · 363 issues closed",
+     "figures": [
+      {
+       "value": "410",
+       "label": "issues opened"
+      },
+      {
+       "value": "363",
+       "label": "issues closed"
+      }
+     ]
+    },
+    {
+     "text": "7 releases (5 stable, 2 prerelease)",
+     "figures": [
+      {
+       "value": "7",
+       "label": "releases (5 stable, 2 prerelease)"
+      }
+     ]
+    },
+    {
+     "text": "3 bookmarked posts read, from the 2026-12-18 archive",
+     "figures": [
+      {
+       "value": "3",
+       "label": "bookmarked posts read, from the 2026-12-18 archive"
+      }
+     ]
     }
    ]
   }
@@ -70,11 +141,6 @@
    "id": "",
    "title": "Top Stories",
    "blocks": [
-    {
-     "type": "heading",
-     "level": 3,
-     "text": "Nightmail's Rust Origin Ramps to Half of Production Traffic"
-    },
     {
      "type": "heading",
      "level": 3,
@@ -118,18 +184,8 @@
     },
     {
      "type": "paragraph",
-     "text": "Why it matters",
+     "text": "Why it matters: A rewrite that reaches production and immediately doubles its traffic share is a migration managed with a dial, not a leap — the pattern every risky cutover in the lab should imitate.",
      "links": []
-    },
-    {
-     "type": "paragraph",
-     "text": "A rewrite that reaches production and immediately doubles its traffic share is a migration managed with a dial, not a leap — the pattern every risky cutover in the lab should imitate.",
-     "links": []
-    },
-    {
-     "type": "heading",
-     "level": 3,
-     "text": "Isocast 0.0.11 Lands Five PRs and a Second Operating System"
     },
     {
      "type": "heading",
@@ -174,18 +230,8 @@
     },
     {
      "type": "paragraph",
-     "text": "Why it matters",
+     "text": "Why it matters: Three weeks of stacked PRs became one release, and the platform list doubled — the moment a Mac-only tool starts courting a wider user base is when its issue tracker becomes a public contract.",
      "links": []
-    },
-    {
-     "type": "paragraph",
-     "text": "Three weeks of stacked PRs became one release, and the platform list doubled — the moment a Mac-only tool starts courting a wider user base is when its issue tracker becomes a public contract.",
-     "links": []
-    },
-    {
-     "type": "heading",
-     "level": 3,
-     "text": "Gemini Helium's Rollout Day, Watched From Outside Too"
     },
     {
      "type": "heading",
@@ -229,18 +275,8 @@
     },
     {
      "type": "paragraph",
-     "text": "Why it matters",
+     "text": "Why it matters: A model going from announcement to four provider catalogs to a swarm recipe in Rob's reading in under a day — the fast-catalog pipeline is now setting the tempo for how people build.",
      "links": []
-    },
-    {
-     "type": "paragraph",
-     "text": "A model going from announcement to four provider catalogs to a swarm recipe in Rob's reading in under a day — the fast-catalog pipeline is now setting the tempo for how people build.",
-     "links": []
-    },
-    {
-     "type": "heading",
-     "level": 3,
-     "text": "OpenCode Makes Performance a Release Gate"
     },
     {
      "type": "heading",
@@ -281,12 +317,7 @@
     },
     {
      "type": "paragraph",
-     "text": "Why it matters",
-     "links": []
-    },
-    {
-     "type": "paragraph",
-     "text": "Daily perf sprints only stay daily if regressions get caught automatically; this converts a 360-commit-a-day habit into a sustainable one, and gives Strobe a flagship-scale customer.",
+     "text": "Why it matters: Daily perf sprints only stay daily if regressions get caught automatically; this converts a 360-commit-a-day habit into a sustainable one, and gives Strobe a flagship-scale customer.",
      "links": []
     }
    ]
@@ -295,11 +326,6 @@
    "id": "",
    "title": "Anomaly Watch — OpenCode & Rune",
    "blocks": [
-    {
-     "type": "heading",
-     "level": 3,
-     "text": "OpenCode Desktop: 362 Commits, 37 More Rune Pins"
-    },
     {
      "type": "heading",
      "level": 3,
@@ -338,18 +364,8 @@
     },
     {
      "type": "paragraph",
-     "text": "Why it matters",
+     "text": "Why it matters: The released plugin contract (1.22, in v2.6.4) is stable while UI churn continues — the distinction our lab's verification issues are built on.",
      "links": []
-    },
-    {
-     "type": "paragraph",
-     "text": "The released plugin contract (1.22, in v2.6.4) is stable while UI churn continues — the distinction our lab's verification issues are built on.",
-     "links": []
-    },
-    {
-     "type": "heading",
-     "level": 3,
-     "text": "Rune: Eyes, Ears, and a Dual-GPU Sunset"
     },
     {
      "type": "heading",
@@ -397,12 +413,7 @@
     },
     {
      "type": "paragraph",
-     "text": "Why it matters",
-     "links": []
-    },
-    {
-     "type": "paragraph",
-     "text": "Cross-platform capture plus frame-latency instrumentation is the substrate for screen-aware agents — and every Rune fix reaches OpenCode Desktop within hours through its pin bumps.",
+     "text": "Why it matters: Cross-platform capture plus frame-latency instrumentation is the substrate for screen-aware agents — and every Rune fix reaches OpenCode Desktop within hours through its pin bumps.",
      "links": []
     }
    ]
@@ -538,11 +549,6 @@
      "text": "models.dev: A Muse Comes to Azure, Prices Learn Expiry Dates"
     },
     {
-     "type": "heading",
-     "level": 3,
-     "text": "models.dev: A Muse Comes to Azure, Prices Learn Expiry Dates"
-    },
-    {
      "type": "paragraph",
      "text": "models.dev · dev branch",
      "links": []
@@ -571,18 +577,8 @@
     },
     {
      "type": "paragraph",
-     "text": "Why it matters",
+     "text": "Why it matters: Promotional prices stored with expiry dates, not as flat rates — the catalog is learning to represent how model pricing actually behaves.",
      "links": []
-    },
-    {
-     "type": "paragraph",
-     "text": "Promotional prices stored with expiry dates, not as flat rates — the catalog is learning to represent how model pricing actually behaves.",
-     "links": []
-    },
-    {
-     "type": "heading",
-     "level": 3,
-     "text": "Baku's Farm Mesh Grows Self-Healing — and Symlink-Safe"
     },
     {
      "type": "heading",
@@ -618,18 +614,8 @@
     },
     {
      "type": "paragraph",
-     "text": "Why it matters",
+     "text": "Why it matters: Throughput and healing arrived together with a security pass — symlink-safe secret handling is exactly the review a distributed render farm needs before it runs anywhere untrusted.",
      "links": []
-    },
-    {
-     "type": "paragraph",
-     "text": "Throughput and healing arrived together with a security pass — symlink-safe secret handling is exactly the review a distributed render farm needs before it runs anywhere untrusted.",
-     "links": []
-    },
-    {
-     "type": "heading",
-     "level": 3,
-     "text": "Tear Hardens for a Growing Family of Callers"
     },
     {
      "type": "heading",
@@ -665,12 +651,7 @@
     },
     {
      "type": "paragraph",
-     "text": "Why it matters",
-     "links": []
-    },
-    {
-     "type": "paragraph",
-     "text": "OpenCode core already commits Tear simulation models by name; protocol bounds and multi-language parity are what you pay down before more of the org leans on you.",
+     "text": "Why it matters: OpenCode core already commits Tear simulation models by name; protocol bounds and multi-language parity are what you pay down before more of the org leans on you.",
      "links": []
     }
    ]
@@ -679,11 +660,6 @@
    "id": "",
    "title": "Anomaly Watch — Upstream for Our Lab",
    "blocks": [
-    {
-     "type": "heading",
-     "level": 3,
-     "text": "A Quiet Plugin Contract, a Loud Sidebar"
-    },
     {
      "type": "heading",
      "level": 3,
@@ -730,18 +706,8 @@
     },
     {
      "type": "paragraph",
-     "text": "Why it matters",
+     "text": "Why it matters: Verify against releases, watch dev for direction — this window is the case study for why the lab draws that line.",
      "links": []
-    },
-    {
-     "type": "paragraph",
-     "text": "Verify against releases, watch dev for direction — this window is the case study for why the lab draws that line.",
-     "links": []
-    },
-    {
-     "type": "heading",
-     "level": 3,
-     "text": "Seventy-Four Rune Pins in Two Days"
     },
     {
      "type": "heading",
@@ -769,12 +735,7 @@
     },
     {
      "type": "paragraph",
-     "text": "Why it matters",
-     "links": []
-    },
-    {
-     "type": "paragraph",
-     "text": "At this velocity, the choice is not whether to re-pin but whether re-pinning is scripted. The rule makes it scripted.",
+     "text": "Why it matters: At this velocity, the choice is not whether to re-pin but whether re-pinning is scripted. The rule makes it scripted.",
      "links": []
     }
    ]
@@ -921,11 +882,6 @@
      "text": "proofkit: From a First Commit to v0.1.8 in Under Twenty Hours"
     },
     {
-     "type": "heading",
-     "level": 3,
-     "text": "proofkit: From a First Commit to v0.1.8 in Under Twenty Hours"
-    },
-    {
      "type": "paragraph",
      "text": "opencode-proofkit · created in the window · 66 commits · 33 pull requests · 9 releases",
      "links": []
@@ -986,12 +942,7 @@
     },
     {
      "type": "paragraph",
-     "text": "Why it matters",
-     "links": []
-    },
-    {
-     "type": "paragraph",
-     "text": "Nine tagged releases in under twenty hours is a pace. What steadies it is that the tool was asked for its own proof along the way: proofkit runs on itself in CI, and v0.1.6 and v0.1.7 are each recorded as installed and run inside OpenCode as released tags (#28, #32).",
+     "text": "Why it matters: Nine tagged releases in under twenty hours is a pace. What steadies it is that the tool was asked for its own proof along the way: proofkit runs on itself in CI, and v0.1.6 and v0.1.7 are each recorded as installed and run inside OpenCode as released tags (#28, #32).",
      "links": [
       {
        "text": "#28",
@@ -1002,11 +953,6 @@
        "href": "https://github.com/wink-/opencode-proofkit/pull/32"
       }
      ]
-    },
-    {
-     "type": "heading",
-     "level": 3,
-     "text": "cad-workshop: A Staged Rollout for Two New CAD Adapters"
     },
     {
      "type": "heading",
@@ -1062,18 +1008,8 @@
     },
     {
      "type": "paragraph",
-     "text": "Why it matters",
+     "text": "Why it matters: This is the hardware-and-CAD line of Rob's work, and every commit in it is his own. Its centerpiece is a rollout in stages under a persistent controller: a written state that outlives any single step, the same concern the day's bookmarks press for agents.",
      "links": []
-    },
-    {
-     "type": "paragraph",
-     "text": "This is the hardware-and-CAD line of Rob's work, and every commit in it is his own. Its centerpiece is a rollout in stages under a persistent controller: a written state that outlives any single step, the same concern the day's bookmarks press for agents.",
-     "links": []
-    },
-    {
-     "type": "heading",
-     "level": 3,
-     "text": "Three New Public Repositories, and the Papers Move Into One"
     },
     {
      "type": "heading",
@@ -1125,18 +1061,8 @@
     },
     {
      "type": "paragraph",
-     "text": "Why it matters",
+     "text": "Why it matters: What the Anomaly Ledger and the bookmarks archive recorded separately is now one paper with an index, a feed and an address: the one this edition begins.",
      "links": []
-    },
-    {
-     "type": "paragraph",
-     "text": "What the Anomaly Ledger and the bookmarks archive recorded separately is now one paper with an index, a feed and an address: the one this edition begins.",
-     "links": []
-    },
-    {
-     "type": "heading",
-     "level": 3,
-     "text": "meta-prompt: A Bake-off for Swarm Design"
     },
     {
      "type": "heading",
@@ -1168,12 +1094,7 @@
     },
     {
      "type": "paragraph",
-     "text": "Why it matters",
-     "links": []
-    },
-    {
-     "type": "paragraph",
-     "text": "The evening's commits and the evening's reading agree: the bookmarks below carry a recipe for benchmarking five designs with a Helium swarm, and this is a prompt for grading such a bake-off, committed that same day.",
+     "text": "Why it matters: The evening's commits and the evening's reading agree: the bookmarks below carry a recipe for benchmarking five designs with a Helium swarm, and this is a prompt for grading such a bake-off, committed that same day.",
      "links": []
     }
    ]
@@ -1356,11 +1277,6 @@
      "text": "Herding Agents with a Status File"
     },
     {
-     "type": "heading",
-     "level": 3,
-     "text": "Herding Agents with a Status File"
-    },
-    {
      "type": "paragraph",
      "text": "Paweł Huryn · @PawelHuryn, Dec 17",
      "links": [
@@ -1382,18 +1298,8 @@
     },
     {
      "type": "paragraph",
-     "text": "Why it matters",
+     "text": "Why it matters: The lab runs its own fleet of agents; the pattern to steal is not the skill but the invariant — a written state that outlives any single context window.",
      "links": []
-    },
-    {
-     "type": "paragraph",
-     "text": "The lab runs its own fleet of agents; the pattern to steal is not the skill but the invariant — a written state that outlives any single context window.",
-     "links": []
-    },
-    {
-     "type": "heading",
-     "level": 3,
-     "text": "The Darkline Post, From the Outside"
     },
     {
      "type": "heading",
@@ -1417,18 +1323,8 @@
     },
     {
      "type": "paragraph",
-     "text": "Why it matters",
+     "text": "Why it matters: Launch copy and release cadence told the same story within hours; that alignment is rare and worth copying for lab promotions.",
      "links": []
-    },
-    {
-     "type": "paragraph",
-     "text": "Launch copy and release cadence told the same story within hours; that alignment is rare and worth copying for lab promotions.",
-     "links": []
-    },
-    {
-     "type": "heading",
-     "level": 3,
-     "text": "A Swarm Recipe for Helium"
     },
     {
      "type": "heading",
@@ -1452,18 +1348,8 @@
     },
     {
      "type": "paragraph",
-     "text": "Why it matters",
+     "text": "Why it matters: Design-space exploration by cheap parallel swarm, judgment by a stronger thread — a workflow the lab can run against rune-factory's next pin bump.",
      "links": []
-    },
-    {
-     "type": "paragraph",
-     "text": "Design-space exploration by cheap parallel swarm, judgment by a stronger thread — a workflow the lab can run against rune-factory's next pin bump.",
-     "links": []
-    },
-    {
-     "type": "heading",
-     "level": 3,
-     "text": "Threads to Watch"
     },
     {
      "type": "heading",
@@ -1493,11 +1379,6 @@
        ]
       }
      ]
-    },
-    {
-     "type": "heading",
-     "level": 3,
-     "text": "One Thing to Try Tomorrow"
     },
     {
      "type": "heading",

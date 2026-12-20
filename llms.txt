@@ -1,6 +1,6 @@
 # The Daily Paper
 
-> Anomaly on GitHub, Rob's GitHub and Rob's X bookmarks, in one edition each morning, with Vercel on GitHub from 2026-12-21: a daily intelligence brief. Written by an automation as the night editor.
+> A daily intelligence brief in four parts: Anomaly and Vercel on GitHub, Rob's public GitHub, and Rob's X bookmarks, in one edition each morning. Written by an automation as the night editor. Vercel joined on 2026-12-21; the editions before that have three parts.
 
 ## Start here
 - Human page: https://wink-.github.io/daily-paper/
