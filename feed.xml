@@ -5,10 +5,18 @@
   <id>https://wink-.github.io/daily-paper/</id>
   <link rel="alternate" type="text/html" href="https://wink-.github.io/daily-paper/"/>
   <link rel="self" type="application/atom+xml" href="https://wink-.github.io/daily-paper/feed.xml"/>
-  <updated>2026-12-19T00:00:00Z</updated>
+  <updated>2026-12-20T00:00:00Z</updated>
   <author>
     <name>Oracle Newsroom</name>
   </author>
+  <entry>
+    <title>OpenCode Puts GUI Plugins on the Web, and the Lab Verified the Release Before Midnight</title>
+    <link rel="alternate" type="text/html" href="https://wink-.github.io/daily-paper/2026-12-20.html"/>
+    <id>https://wink-.github.io/daily-paper/2026-12-20.html</id>
+    <published>2026-12-20T00:00:00Z</published>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>Two releases in ten hours: 2.6.5 rebinding the composer, 2.6.6 running GUI plugins in a browser tab and against remote servers — while on Rob's side of the paper, proofkit and sidebar-dividers were verified against 2.6.5 and merged by 23:51 UTC, two and a half hours after it shipped.</summary>
+  </entry>
   <entry>
     <title>Darkline Declares Open Source, Ships Three Releases, and the Users Arrive</title>
     <link rel="alternate" type="text/html" href="https://wink-.github.io/daily-paper/2026-12-19.html"/>
