@@ -368,6 +368,25 @@ def reference(value: str) -> str:
     return norm(value).removeprefix("./").split("#", 1)[0].split("?", 1)[0]
 
 
+def resource_urls(name: str, value: str) -> list[str]:
+    """The addresses a resource attribute names. One, in every attribute but `srcset`: there each candidate is an
+    address followed by its descriptors ("paper.png 1x, paper.png 2x"), and the candidates are separated by commas.
+    A data URL holds commas of its own: in one address it is left whole, and in a `srcset` its pieces are joined
+    again, up to the space before its descriptor."""
+    if name != "srcset":
+        return [value.strip()]
+    urls, rest = [], value.split(",")
+    while rest:
+        candidate, rest = rest[0].strip(), rest[1:]
+        while candidate.startswith("data:") and len(candidate.split()) < 2 and rest:
+            candidate += "," + rest[0].strip()
+            rest = rest[1:]
+        words = candidate.split()
+        if words:
+            urls.append(words[0].rstrip(","))
+    return urls
+
+
 def resolves(root: Path, value: str, ids: set[str]) -> str | None:
     """Why a relative reference does not resolve inside the repository; None when it does.
 
@@ -1149,10 +1168,9 @@ def check_edition(path: Path, day: dt.date, root: Path, report: Report, pending:
         if href and node.tag not in NO_LOAD and not (node.tag == "link" and outside(href)):
             references.append(("href", href))  # <use>, <image>, and a <link> to something in the repository
         for name, value in references:
-            for candidate in [reference(part) for part in value.split(",") if part.strip()]:
-                if not candidate:
-                    continue
-                if candidate.startswith("data:"):
+            for url in resource_urls(name, value):
+                candidate = reference(url)
+                if not candidate or candidate.startswith("data:"):
                     continue
                 if outside(candidate):
                     report.add(file, "external", f'<{node.tag} {name}="{value.strip()}"> loads it from outside the paper', line)
@@ -1161,7 +1179,8 @@ def check_edition(path: Path, day: dt.date, root: Path, report: Report, pending:
                 if problem and candidate in pending:
                     continue
                 if problem:
-                    report.add(file, "links", f'<{node.tag} {name}="{candidate}"> does not resolve: {problem}', line)
+                    # the attribute as written: a `srcset` names several addresses, and this one of them is the one
+                    report.add(file, "links", f'<{node.tag} {name}="{value.strip()}"> does not resolve: {problem}', line)
         if node.tag == "a" and href:
             scheme = SCHEME.match(norm(href))
             if scheme and scheme.group(0)[:-1].lower() not in ANCHOR_SCHEMES:

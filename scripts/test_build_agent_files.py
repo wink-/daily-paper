@@ -13,20 +13,36 @@ import contextlib
 import datetime as dt
 import io
 import json
+import re
 import shutil
 import sys
 import unittest
+from collections.abc import Iterator
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # for a direct run; discovery adds it anyway
 import build_agent_files as agent  # noqa: E402
 import build_feed  # noqa: E402
+import check_edition as checker  # noqa: E402
 import test_brief_edition as briefs  # noqa: E402
 
 REPOSITORY = Path(__file__).resolve().parent.parent
 DAY = briefs.DAY
 EARLIER = dt.date(2026, 12, 20)
 SITE = build_feed.SITE_URL.rstrip("/")  # the feed's base ends in a slash; a file is joined to it with one
+
+
+def hrefs_in(value) -> Iterator[str]:
+    """Every link's address in a JSON reading, wherever it sits: a block's, a list item's, a theme's, a table cell's."""
+    if isinstance(value, dict):
+        for key, item in value.items():
+            if key == "href" and item:
+                yield item
+            else:
+                yield from hrefs_in(item)
+    elif isinstance(value, list):
+        for item in value:
+            yield from hrefs_in(item)
 
 
 class Built(unittest.TestCase):
@@ -111,6 +127,19 @@ class EditionFilesTest(Built):
         self.assertIn("Passes when", try_item["pass_fail"])
         self.assertIn("Fails when", try_item["pass_fail"])
 
+    def test_links_in_the_json_are_full_addresses(self):
+        # The page links a signal, a theme and a test to one of its own cards by a fragment alone, "#bm-02", as its
+        # template writes it. Left that way in the JSON, the link leads nowhere outside the page: the page's own
+        # address goes in front of it, as the Markdown always had. An address that is full already stays.
+        data = self.read(f"data/{DAY.isoformat()}.json")
+        page = f"{SITE}/{DAY.isoformat()}.html"
+        self.assertEqual([link["href"] for signal in data["signals"] for link in signal["links"]], [f"{page}#bm-02", f"{page}#anomaly", f"{page}#bm-01"])
+        self.assertEqual([theme["links"] for theme in data["bookmarks"]["themes"]][:1],
+                         [[{"text": "1", "href": f"{page}#bm-01"}, {"text": "2", "href": f"{page}#bm-02"}]])
+        self.assertEqual(data["try_next"][0]["links"], [{"text": "card 2", "href": f"{page}#bm-02"}])
+        self.assertEqual([href for href in hrefs_in(data) if not href.startswith("https://")], [])
+        self.assertIn(f"From [card 2]({page}#bm-02)", self.read(f"{DAY.isoformat()}.md"))
+
     def test_the_markdown_is_the_edition_in_text(self):
         markdown = self.read(f"{DAY.isoformat()}.md")
         self.assertTrue(markdown.startswith(f"# The Daily Paper — December 21, 2026\n\n**{briefs.HEADLINE}**\n"), markdown[:120])
@@ -125,6 +154,33 @@ class EditionFilesTest(Built):
         self.assertEqual((written, unchanged), ([], 9))
         again = agent.render(agent.collect(self.root)[0])
         self.assertEqual({name: (self.root / name).read_text(encoding="utf-8") for name in again}, again)
+
+
+class WindowTest(Built):
+    def test_a_window_is_read_in_the_edition_s_year(self):
+        window = agent.window_of("Dec 20, 12:00:10 UTC → Dec 21, 12:00:10 UTC", DAY)
+        self.assertEqual(window, {"text": "Dec 20, 12:00:10 UTC → Dec 21, 12:00:10 UTC", "start": "2026-12-20T12:00:10Z", "end": "2026-12-21T12:00:10Z"})
+
+    def test_the_edition_of_new_year_s_day_opens_its_window_in_the_year_before(self):
+        # The dateline gives no year, and each end was read in the edition's year: for January 1, 2027 a window
+        # from December 31 came out as opening eleven months after it closed.
+        new_year = dt.date(2027, 1, 1)
+        page = briefs.brief(new_year).replace("Dec 20, 12:00:10 UTC → Dec 21, 12:00:10 UTC", "Dec 31, 12:00:10 UTC → Jan 1, 12:00:10 UTC")
+        (self.root / f"{new_year.isoformat()}.html").write_text(page, encoding="utf-8")
+        window = agent.read(self.root / f"{new_year.isoformat()}.html")["window"]
+        self.assertEqual(window, {"text": "Dec 31, 12:00:10 UTC → Jan 1, 12:00:10 UTC", "start": "2026-12-31T12:00:10Z", "end": "2027-01-01T12:00:10Z"})
+
+    def test_every_other_window_is_read_as_it_is_written(self):
+        # Only December to January is the turn of a year. A window that closes before it opens at any other time
+        # is a slip in the edition, and it stays visible as one.
+        for line, day, start, end in (
+            ("Jan 1, 12:00:10 UTC → Jan 2, 12:00:10 UTC", dt.date(2027, 1, 2), "2027-01-01T12:00:10Z", "2027-01-02T12:00:10Z"),
+            ("Dec 30, 12:00:10 UTC → Dec 31, 12:00:10 UTC", dt.date(2026, 12, 31), "2026-12-30T12:00:10Z", "2026-12-31T12:00:10Z"),
+            ("Dec 20, 12:00:10 UTC → Dec 19, 12:00:10 UTC", DAY, "2026-12-20T12:00:10Z", "2026-12-19T12:00:10Z"),
+        ):
+            with self.subTest(line=line):
+                window = agent.window_of(line, day)
+                self.assertEqual((window["start"], window["end"]), (start, end))
 
 
 class CurrentTest(Built):
@@ -226,6 +282,19 @@ class EarlierLayoutTest(Built):
 class RepositoryTest(unittest.TestCase):
     def test_the_repository_s_files_for_agents_are_what_its_editions_give(self):
         self.assertEqual(agent.check(REPOSITORY), [])
+
+    def test_the_links_the_brief_s_template_makes_to_its_cards_become_addresses_of_the_page(self):
+        # The template links a theme to the cards it draws on, and a test to the card it comes from, by a fragment
+        # alone. Read from the template's own lines, each becomes the address of the edition's page and that anchor.
+        template = (REPOSITORY / "templates" / "edition-brief.html").read_text(encoding="utf-8")
+        lines = [line for line in template.splitlines() if 'href="#bm-' in line]
+        self.assertTrue(lines, "the template links nothing to a card by a fragment")
+        page = f"{SITE}/{DAY.isoformat()}.html"
+        for line in lines:
+            with self.subTest(line=line.strip()[:70]):
+                doc, _ = checker.parse_page(f'<article class="paper"><section><div>{line}</div></section></article>')
+                anchors = re.findall(r'href="(#[^"]+)"', line)
+                self.assertEqual([link["href"] for link in agent.links_of(doc.first("div"), DAY)], [page + anchor for anchor in anchors])
 
 
 if __name__ == "__main__":

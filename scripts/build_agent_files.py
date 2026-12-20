@@ -60,12 +60,6 @@ def section_named(paper: checker.Node, ident: str) -> checker.Node | None:
     return next((node for node in paper.find_all("section") if node.attrs.get("id") == ident), None)
 
 
-def links_of(node: checker.Node) -> list[dict[str, str]]:
-    """Every link under `node`, in order, as the text shown and where it goes."""
-    return [{"text": checker.norm(anchor.text()), "href": checker.norm(anchor.attrs.get("href", ""))}
-            for anchor in node.find_all("a") if anchor.attrs.get("href")]
-
-
 def absolute(href: str, day: dt.date) -> str:
     """A link as a full address: one inside the site is joined to it, a fragment to this edition's page."""
     if checker.outside(href) or checker.SCHEME.match(href):
@@ -75,21 +69,35 @@ def absolute(href: str, day: dt.date) -> str:
     return url(page) + (f"#{fragment}" if fragment else "")
 
 
-def rich(node: checker.Node) -> dict:
-    return {"text": node.text(), "links": links_of(node)}
+def links_of(node: checker.Node, day: dt.date) -> list[dict[str, str]]:
+    """Every link under `node`, in order, as the text shown and where it goes. The address is a full one: the
+    page writes a link to one of its own cards as "#bm-02", which leads nowhere outside the page."""
+    return [{"text": checker.norm(anchor.text()), "href": absolute(checker.norm(anchor.attrs.get("href", "")), day)}
+            for anchor in node.find_all("a") if anchor.attrs.get("href")]
+
+
+def rich(node: checker.Node, day: dt.date) -> dict:
+    return {"text": node.text(), "links": links_of(node, day)}
 
 
 def window_of(dateline: str, day: dt.date) -> dict:
-    """The window the dateline names, as written and, when it can be read, as instants."""
+    """The window the dateline names, as written and, when it can be read, as instants. The dateline gives no
+    year: each end is read in the edition's year, except that a window which opens in December and closes in
+    January closes in the edition's year and opens in the one before."""
     found = WINDOW.search(dateline)
     out = {"text": found.group(0) if found else dateline, "start": None, "end": None}
-    if found:
-        for key, stamp in zip(("start", "end"), found.groups()):
-            try:
-                moment = dt.datetime.strptime(f"{stamp} {day.year}", "%b %d, %H:%M:%S UTC %Y").replace(tzinfo=dt.timezone.utc)
-                out[key] = moment.isoformat().replace("+00:00", "Z")
-            except ValueError:
-                pass
+    moments: list[dt.datetime | None] = [None, None]
+    for index, stamp in enumerate(found.groups() if found else ()):
+        try:
+            moments[index] = dt.datetime.strptime(f"{stamp} {day.year}", "%b %d, %H:%M:%S UTC %Y").replace(tzinfo=dt.timezone.utc)
+        except ValueError:
+            pass
+    opening, closing = moments
+    if opening is not None and closing is not None and opening.month == 12 and closing.month == 1:
+        moments[0] = opening.replace(year=day.year - 1)
+    for key, moment in zip(("start", "end"), moments):
+        if moment is not None:
+            out[key] = moment.isoformat().replace("+00:00", "Z")
     return out
 
 
@@ -117,7 +125,7 @@ def figures_of(line: checker.Node) -> list[dict[str, str]]:
     return out
 
 
-def table_of(node: checker.Node) -> dict:
+def table_of(node: checker.Node, day: dt.date) -> dict:
     head = node.first("thead")
     body = node.first("tbody")
     columns = [cell.text() for cell in head.find_all("th")] if head is not None else []
@@ -126,25 +134,25 @@ def table_of(node: checker.Node) -> dict:
         cells = []
         for cell in row.find_all("td"):
             first = cell.first("a")
-            cells.append({"text": cell.text(), "href": first.attrs.get("href", "") if first is not None else ""})
+            cells.append({"text": cell.text(), "href": absolute(first.attrs.get("href", ""), day) if first is not None else ""})
         rows.append(cells)
     return {"type": "table", "kind": " ".join(name for name in node.classes if name != "grid"), "columns": columns, "rows": rows}
 
 
-def list_of(node: checker.Node) -> dict:
+def list_of(node: checker.Node, day: dt.date) -> dict:
     items = []
     for item in checker.items_of(node):
         text = checker.Node("li", {}, item.line)
         text.children = [child for child in item.children if not (isinstance(child, checker.Node) and child.tag in ("ul", "ol"))]
-        nested = [list_of(child) for child in item.children if isinstance(child, checker.Node) and child.tag in ("ul", "ol")]
-        entry = rich(text)
+        nested = [list_of(child, day) for child in item.children if isinstance(child, checker.Node) and child.tag in ("ul", "ol")]
+        entry = rich(text, day)
         if nested:
             entry["items"] = nested[0]["items"]
         items.append(entry)
     return {"type": "list", "ordered": node.tag == "ol", "items": items}
 
 
-def blocks_of(node: checker.Node, skip: frozenset[checker.Node] = frozenset()) -> list[dict]:
+def blocks_of(node: checker.Node, day: dt.date, skip: frozenset[checker.Node] = frozenset()) -> list[dict]:
     """What a section holds, in order, as blocks an agent can read: numbers, tables, lists and prose. The elements in
     `skip` are left out: a story's title, once it has named the story."""
     out: list[dict] = []
@@ -163,29 +171,29 @@ def blocks_of(node: checker.Node, skip: frozenset[checker.Node] = frozenset()) -
             out.append({"type": "numbers", "title": title.text() if title is not None else "", "kind": "numbers",
                         "lines": [{"text": line.text(), "figures": figures_of(line)} for line in child.find_all("li")]})
         elif tag == "table":
-            out.append(table_of(child))
+            out.append(table_of(child, day))
         elif tag in ("ul", "ol"):
-            out.append(list_of(child))
+            out.append(list_of(child, day))
         elif tag == "article":
             title = child.first("h3")
             if title is not None:  # a story: its title once, then what it holds
                 out.append({"type": "heading", "level": 3, "text": title.text()})
-            out.extend(blocks_of(child, frozenset({title}) if title is not None else frozenset()))
+            out.extend(blocks_of(child, day, frozenset({title}) if title is not None else frozenset()))
         elif tag == "div" and child.has_class("why"):  # "Why it matters" and its text, as one line
             label = child.first("strong")
             text = f"{label.text()}: {child.text(without=(label,))}" if label is not None else child.text()
-            out.append({"type": "paragraph", "text": text, "links": links_of(child)})
+            out.append({"type": "paragraph", "text": text, "links": links_of(child, day)})
         elif tag in ("p", "blockquote", "div", "aside", "dl", "pre"):
             if child.find_all("p") or child.find_all("ul") or child.find_all("table") or child.find_all("article"):
-                out.extend(blocks_of(child))
+                out.extend(blocks_of(child, day))
             else:
-                out.append({"type": "paragraph", **rich(child)})
+                out.append({"type": "paragraph", **rich(child, day)})
         else:
-            out.append({"type": "paragraph", **rich(child)})
+            out.append({"type": "paragraph", **rich(child, day)})
     return out
 
 
-def ledger_of(section: checker.Node) -> dict:
+def ledger_of(section: checker.Node, day: dt.date) -> dict:
     """The bookmarks of a brief: the archive they come from, every card as a row, the themes and the counts."""
     table = section.first("table", "ledger")
     out: dict = {"archive_date": None, "cards": 0, "verdict_counts": {}, "themes": [], "ledger": [], "tag_index": {}}
@@ -217,25 +225,25 @@ def ledger_of(section: checker.Node) -> dict:
         for theme in checker.items_of(themes):
             title = theme.first("b")
             out["themes"].append({"title": title.text() if title is not None else "", "text": theme.text(), "cards": sorted(checker.cited_cards(theme)),
-                                  "links": links_of(theme)})
+                                  "links": links_of(theme, day)})
     index = section.first("p", "tag-index")
     if index is not None:
         out["tag_index"] = {checker.norm(tag.text()): int(tag.attrs.get("data-count", "0")) for tag in index.find_all(cls="tag")}
     return out
 
 
-def signals_of(section: checker.Node | None) -> list[dict]:
+def signals_of(section: checker.Node | None, day: dt.date) -> list[dict]:
     out = []
-    lists = section.find_all("ul", "signals")
+    lists = section.find_all("ul", "signals") if section is not None else []
     for signal in checker.items_of(lists[0]) if lists else []:
         claim, ours = checker.split_claim(signal.text())
-        out.append({"kind": signal.attrs.get("data-signal", ""), "text": checker.norm(signal.text()), "claim": claim, "ours": ours, "links": links_of(signal)})
+        out.append({"kind": signal.attrs.get("data-signal", ""), "text": checker.norm(signal.text()), "claim": claim, "ours": ours, "links": links_of(signal, day)})
     return out
 
 
-def tries_of(section: checker.Node | None) -> list[dict]:
+def tries_of(section: checker.Node | None, day: dt.date) -> list[dict]:
     out = []
-    lists = section.find_all("ol", "try-next")
+    lists = section.find_all("ol", "try-next") if section is not None else []
     for try_item in checker.items_of(lists[0]) if lists else []:
         def part(name: str) -> str:
             found = try_item.first(cls=name)
@@ -244,7 +252,7 @@ def tries_of(section: checker.Node | None) -> list[dict]:
         title = try_item.first("h4")
         out.append({"title": title.text() if title is not None else "", "hypothesis": part("hypothesis"), "pass_fail": part("pass-fail"),
                     "effort": {"size": effort.attrs.get("data-size", "") if effort is not None else "", "text": part("effort")},
-                    "from_cards": sorted(checker.cited_cards(try_item)), "links": links_of(try_item)})
+                    "from_cards": sorted(checker.cited_cards(try_item)), "links": links_of(try_item, day)})
     return out
 
 
@@ -266,11 +274,11 @@ def read(path: Path) -> dict:
         if isinstance(node, checker.Node) and node.tag == "section":
             title = node.first("h2")
             if title is not None:
-                sections.append({"id": node.attrs.get("id", ""), "title": checker.heading_text(title), "blocks": blocks_of(node)})
+                sections.append({"id": node.attrs.get("id", ""), "title": checker.heading_text(title), "blocks": blocks_of(node, day)})
     note = paper.first("aside", "editor-note")
     if note is not None:
         title = note.first("h2")
-        sections.append({"id": note.attrs.get("id", "editors-note"), "title": title.text() if title is not None else checker.EDITOR_NOTE, "blocks": blocks_of(note)})
+        sections.append({"id": note.attrs.get("id", "editors-note"), "title": title.text() if title is not None else checker.EDITOR_NOTE, "blocks": blocks_of(note, day)})
     by_id = {section["id"]: section for section in sections}
     out = {
         "schema_version": SCHEMA_VERSION,
@@ -282,7 +290,7 @@ def read(path: Path) -> dict:
         "dek": deck.text(),
         "kicker": kicker.text() if kicker is not None else "",
         "window": window_of(dateline_text, day),
-        "lead": blocks_of(lead, frozenset(node for node in (kicker, deck, byline, lead.first("h2")) if node is not None)),
+        "lead": blocks_of(lead, day, frozenset(node for node in (kicker, deck, byline, lead.first("h2")) if node is not None)),
         "sections": sections,
         "editor_note": note.text(without=(note.first("h2"),)) if note is not None and note.first("h2") is not None else (note.text() if note is not None else ""),
         "links": {"html": url(f"{day.isoformat()}.html"), "json": url(f"{DATA_DIR}/{day.isoformat()}.json"),
@@ -296,10 +304,10 @@ def read(path: Path) -> dict:
     bookmarks = section_named(paper, "bookmarks")
     if bookmarks is not None:  # a brief
         found = ARCHIVE_DATE.search(dateline_text)
-        out["bookmarks"] = ledger_of(bookmarks)
+        out["bookmarks"] = ledger_of(bookmarks, day)
         out["bookmarks"]["archive_date"] = found.group(1) if found else None
-        out["signals"] = signals_of(section_named(paper, "signals"))
-        out["try_next"] = tries_of(section_named(paper, "try-next"))
+        out["signals"] = signals_of(section_named(paper, "signals"), day)
+        out["try_next"] = tries_of(section_named(paper, "try-next"), day)
     else:  # the paper's earlier layout: its bookmarks are prose in its sections, not a ledger
         out["bookmarks"] = {"archive_date": None, "cards": 0, "verdict_counts": {}, "themes": [], "ledger": [], "tag_index": {}}
     return out
@@ -316,20 +324,21 @@ def md(text: str) -> str:
     return text.replace("|", "\\|")
 
 
-def md_links(text: str, links: list[dict[str, str]], day: dt.date) -> str:
-    """Prose as Markdown: each link's shown text becomes a link to its full address, in order."""
+def md_links(text: str, links: list[dict[str, str]]) -> str:
+    """Prose as Markdown: each link's shown text becomes a link to its full address, in order. The links come from
+    the reading of the edition, where every address was made a full one."""
     out, rest = [], text
     for link in links:
         shown = link["text"]
         at = rest.find(shown) if shown else -1
         if at == -1:
             continue
-        out.append(md(rest[:at]) + f"[{md(shown)}]({absolute(link['href'], day)})")
+        out.append(md(rest[:at]) + f"[{md(shown)}]({link['href']})")
         rest = rest[at + len(shown):]
     return "".join(out) + md(rest)
 
 
-def md_block(block: dict, day: dt.date, out: list[str]) -> None:
+def md_block(block: dict, out: list[str]) -> None:
     kind = block["type"]
     if kind == "heading":
         out.append(f"{'#' * block['level']} {block['text']}\n")
@@ -341,18 +350,18 @@ def md_block(block: dict, day: dt.date, out: list[str]) -> None:
         out.append("| " + " | ".join(md(cell) for cell in block["columns"]) + " |")
         out.append("|" + "---|" * len(block["columns"]))
         for row in block["rows"]:
-            cells = [f"[{md(cell['text'])}]({absolute(cell['href'], day)})" if cell["href"] else md(cell["text"]) for cell in row]
+            cells = [f"[{md(cell['text'])}]({cell['href']})" if cell["href"] else md(cell["text"]) for cell in row]
             out.append("| " + " | ".join(cells) + " |")
         out.append("")
     elif kind == "list":
         for index, item in enumerate(block["items"], 1):
             out.append(f"{index}. " if block["ordered"] else "- ")
-            out[-1] += md_links(item["text"], item["links"], day)
+            out[-1] += md_links(item["text"], item["links"])
             for nested in item.get("items", []):
-                out.append(f"  - {md_links(nested['text'], nested['links'], day)}")
+                out.append(f"  - {md_links(nested['text'], nested['links'])}")
         out.append("")
     elif kind == "paragraph" and block["text"]:
-        out.append(md_links(block["text"], block["links"], day) + "\n")
+        out.append(md_links(block["text"], block["links"]) + "\n")
 
 
 def markdown(edition: dict) -> str:
@@ -363,11 +372,11 @@ def markdown(edition: dict) -> str:
     out.append(f"Edition: {edition['links']['html']} · Data: {edition['links']['json']}\n")
     out.append(f"Window: {edition['window']['text']}\n")
     for block in edition["lead"]:
-        md_block(block, day, out)
+        md_block(block, out)
     for section in edition["sections"]:
         out.append(f"## {section['title']}\n")
         for block in section["blocks"]:
-            md_block(block, day, out)
+            md_block(block, out)
     return "\n".join(out).rstrip() + "\n"
 
 
