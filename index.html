@@ -5,55 +5,566 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Daily Paper — Archive</title>
 <link rel="alternate" type="application/atom+xml" title="The Daily Paper" href="feed.xml">
+<link rel="alternate" type="application/json" title="The Daily Paper: every edition as data" href="index.json">
+<link rel="alternate" type="text/markdown" title="The Daily Paper: the latest edition as Markdown" href="latest.md">
 <style>
-  :root { color-scheme: light; }
-  * { box-sizing: border-box; }
-  html { background: #f4efe4; }
-  body {
-    margin: 0; background: #f4efe4; color: #1b1a17;
-    font-family: Georgia, "Times New Roman", Times, serif; line-height: 1.55;
+/* The Daily Paper: the brief.
+   The editor inlines this file verbatim into every edition's <style>, and scripts/check_edition.py
+   holds each new edition to it, byte for byte. Change the look here, nowhere else.
+   No font, image or other resource is loaded: the page carries everything it shows. */
+
+:root {
+  color-scheme: light dark;
+  --bg: #f4f5f7;
+  --paper: #ffffff;
+  --ink: #15181d;
+  --muted: #59616e;
+  --rule: #d8dce3;
+  --chip: #eef1f5;
+  --link: #0b4f9e;
+  --accent: #b3261e;
+  --anomaly: #b45309;
+  --vercel: #1d4ed8;
+  --rob: #047857;
+  --bookmarks: #6d28d9;
+  --try: #0e7490;
+  --adopt: #15803d;
+  --test: #1d4ed8;
+  --watch: #b45309;
+  --park: #6b7280;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1014;
+    --paper: #15181d;
+    --ink: #e5e8ee;
+    --muted: #9aa2af;
+    --rule: #2a2f38;
+    --chip: #1f242c;
+    --link: #8ab4f8;
+    --accent: #f28b82;
+    --anomaly: #fbbf24;
+    --vercel: #93c5fd;
+    --rob: #6ee7b7;
+    --bookmarks: #c4b5fd;
+    --try: #67e8f9;
+    --adopt: #4ade80;
+    --test: #93c5fd;
+    --watch: #fcd34d;
+    --park: #9ca3af;
   }
-  .paper { max-width: 780px; margin: 0 auto; padding: 32px 22px 60px; }
-  .masthead { text-align: center; border-bottom: 4px double #1b1a17; padding-bottom: 18px; margin-bottom: 10px; }
-  .kicker { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: #7a1f1f; margin: 0 0 8px; }
-  h1 { margin: 0; font-size: clamp(34px, 7vw, 60px); letter-spacing: 2px; text-transform: uppercase; line-height: 1.05; }
-  .tagline { font-style: italic; color: #5a5344; margin: 10px auto 0; max-width: 58ch; font-size: 15px; }
-  .subscribe { font-size: 14px; margin: 12px 0 0; }
-  h2 { font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: #7a1f1f; border-top: 3px solid #1b1a17; padding-top: 8px; margin: 34px 0 14px; }
-  ol.editions { list-style: none; margin: 0; padding: 0; }
-  li.edition { border-bottom: 1px solid #d9d2c0; padding: 14px 0 16px; }
-  li.editions-empty { color: #5a5344; font-style: italic; padding: 14px 0; border-bottom: 1px solid #d9d2c0; }
-  .edition-date { margin: 0 0 4px; font-size: 12.5px; letter-spacing: 1px; text-transform: uppercase; color: #5a5344; font-variant-numeric: tabular-nums; }
-  li.edition h3 { margin: 0 0 6px; font-size: 20px; line-height: 1.3; }
-  .dek { margin: 0; color: #3d382f; font-size: 15px; }
-  ul.archives { margin: 0; padding-left: 20px; }
-  ul.archives li { margin: 6px 0; }
-  a { color: #7a1f1f; text-decoration: none; border-bottom: 1px dotted #7a1f1f; }
-  a:hover { border-bottom-style: solid; }
-  footer { margin-top: 40px; font-size: 12.5px; color: #5a5344; border-top: 1px solid #c9c1ac; padding-top: 12px; }
-  @media (max-width: 520px) {
-    .paper { padding: 22px 16px 40px; }
-    li.edition h3 { font-size: 18px; }
-  }
-  @media print {
-    html, body { background: #fff; }
-    .paper { max-width: none; padding: 0; }
-    a { color: #1b1a17; border-bottom: none; }
-    li.edition { break-inside: avoid; }
-  }
+}
+
+html { box-sizing: border-box; }
+
+*, *::before, *::after { box-sizing: inherit; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.42 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-text-size-adjust: 100%;
+}
+
+article.paper {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 12px 18px 40px;
+  background: var(--paper);
+}
+
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------------------------------------------------------------------------------------------
+   The header: wordmark, dateline, links, section navigation, the day in numbers.
+   ------------------------------------------------------------------------------------------ */
+
+header.masthead {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 16px;
+  align-items: baseline;
+  padding-bottom: 8px;
+  border-bottom: 3px double var(--rule);
+}
+
+header.masthead h1 {
+  grid-column: 1;
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+header.masthead h1::after {
+  content: "Daily intelligence brief";
+  margin-left: 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  vertical-align: 2px;
+}
+
+header.masthead p.tagline {
+  grid-column: 1;
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+header.masthead p.paper-links {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  margin: 0;
+  font-size: 0.84rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+header.masthead p.dateline {
+  grid-column: 1 / -1;
+  margin: 6px 0 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+header.masthead p.dateline b { color: var(--ink); font-weight: 600; }
+
+header.masthead nav.toc {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin-top: 6px;
+}
+
+header.masthead nav.toc a {
+  padding: 2px 9px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--ink);
+}
+
+header.masthead nav.toc a:hover { border-color: var(--muted); text-decoration: none; }
+header.masthead nav.toc a[href="#signals"] { border-color: var(--accent); }
+header.masthead nav.toc a[href="#anomaly"] { border-color: var(--anomaly); }
+header.masthead nav.toc a[href="#vercel"] { border-color: var(--vercel); }
+header.masthead nav.toc a[href="#rob"] { border-color: var(--rob); }
+header.masthead nav.toc a[href="#bookmarks"] { border-color: var(--bookmarks); }
+header.masthead nav.toc a[href="#try-next"] { border-color: var(--try); }
+
+ul.kpis {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(136px, 1fr));
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+ul.kpis li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--chip);
+}
+
+.kpi-value { font-size: 1.3rem; font-weight: 750; letter-spacing: -0.02em; }
+.kpi-label { font-size: 0.76rem; color: var(--muted); }
+
+/* ---------------------------------------------------------------------------------------------
+   Sections and their groups.
+   ------------------------------------------------------------------------------------------ */
+
+section, aside.editor-note { margin-top: 14px; }
+
+section > h2, aside.editor-note > h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  padding-bottom: 3px;
+  font-size: 0.94rem;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--rule);
+}
+
+section > h2::before, aside.editor-note > h2::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+section#anomaly > h2::before { background: var(--anomaly); }
+section#vercel > h2::before { background: var(--vercel); }
+section#rob > h2::before { background: var(--rob); }
+section#bookmarks > h2::before { background: var(--bookmarks); }
+section#try-next > h2::before { background: var(--try); }
+
+section > h2 small, aside.editor-note > h2 small {
+  margin-left: auto;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--muted);
+}
+
+h3 {
+  margin: 10px 0 4px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+h4 { margin: 6px 0 2px; font-size: 0.88rem; font-weight: 700; }
+section p, aside.editor-note p, footer p { margin: 0 0 5px; }
+section ul:not(.kpis):not(.cards):not(.signals), section ol:not(.themes):not(.try-next) { margin: 4px 0; padding-left: 20px; }
+section li { margin-bottom: 2px; }
+
+.quiet { color: var(--muted); font-style: italic; }
+
+/* ---------------------------------------------------------------------------------------------
+   The lead.
+   ------------------------------------------------------------------------------------------ */
+
+article.lead {
+  margin-top: 14px;
+  padding: 2px 0 2px 14px;
+  border-left: 4px solid var(--accent);
+}
+
+article.lead p.kicker {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+article.lead h2 {
+  margin: 2px 0 4px;
+  font-size: clamp(20px, 2.6vw, 28px);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+p.dek { margin: 0 0 8px; font-size: 1rem; color: var(--muted); }
+p.byline { margin: 0 0 8px; font-size: 0.8rem; color: var(--muted); }
+
+article.lead .body {
+  font-size: 0.94rem;
+  columns: 2;
+  column-gap: 28px;
+  column-rule: 1px solid var(--rule);
+}
+
+article.lead .body p { margin: 0 0 6px; }
+
+/* ---------------------------------------------------------------------------------------------
+   Numbers boxes, tables and cards.
+   ------------------------------------------------------------------------------------------ */
+
+div.numbers {
+  margin: 6px 0 4px;
+  padding: 6px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--chip);
+}
+
+div.numbers h3 {
+  margin: 0 0 2px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+div.numbers ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.86rem;
+  columns: 2;
+  column-gap: 28px;
+}
+
+div.numbers li { margin: 0 0 2px; break-inside: avoid; }
+div.numbers strong { font-size: 1rem; }
+
+table.grid {
+  width: 100%;
+  margin: 4px 0 6px;
+  font-size: 0.83rem;
+  border-collapse: collapse;
+}
+
+table.grid th, table.grid td {
+  padding: 3px 10px 3px 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+table.grid th {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+table.grid td.num, table.grid th.num { text-align: right; white-space: nowrap; }
+table.grid tbody tr:nth-child(even) { background: var(--chip); }
+
+ul.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 6px;
+  margin: 4px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--paper);
+  break-inside: avoid;
+}
+
+.card h4 { margin: 0 0 2px; font-size: 0.9rem; }
+.card p { margin: 0 0 3px; }
+.card p.src { font-size: 0.78rem; color: var(--muted); }
+.why { font-size: 0.82rem; color: var(--muted); }
+.why strong { color: var(--ink); }
+
+/* ---------------------------------------------------------------------------------------------
+   Signals, angles and the bookmarks ledger.
+   ------------------------------------------------------------------------------------------ */
+
+ul.signals {
+  margin: 4px 0;
+  padding: 0;
+  font-size: 0.9rem;
+  list-style: none;
+}
+
+ul.signals li { padding: 4px 0 4px 8px; border-bottom: 1px dashed var(--rule); }
+
+.angle {
+  display: inline-block;
+  padding: 0 7px;
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.6;
+  color: #ffffff;
+  border-radius: 999px;
+  background: var(--park);
+}
+
+.angle.adopt, [data-angle="adopt"] > .angle { background: var(--adopt); }
+.angle.test, [data-angle="test"] > .angle { background: var(--test); }
+.angle.watch, [data-angle="watch"] > .angle { background: var(--watch); }
+.angle.park, [data-angle="park"] > .angle { background: var(--park); }
+
+/* The ledger: one row for every card of the bookmarks archive, most useful first. */
+table.ledger { margin: 4px 0 6px; font-size: 0.8rem; }
+table.ledger th, table.ledger td { padding: 3px 8px 3px 0; }
+table.ledger td.n { color: var(--muted); font-weight: 750; white-space: nowrap; }
+table.ledger td.who { white-space: nowrap; }
+table.ledger td.kind, table.ledger td.media { white-space: nowrap; color: var(--muted); }
+table.ledger td.verdict { white-space: nowrap; }
+table.ledger td.angle-text { min-width: 24ch; }
+table.ledger tr[data-verdict="park"] td { color: var(--muted); }
+table.ledger tr[data-verdict="park"] td.who a { color: var(--muted); }
+table.ledger tr[data-verdict="park"] .angle { opacity: 0.75; }
+p.verdicts { margin: 4px 0; font-size: 0.82rem; color: var(--muted); }
+p.verdicts b { color: var(--ink); }
+ul.signals .kind { color: var(--muted); font-weight: 700; }
+
+.tag {
+  display: inline-block;
+  margin: 0 3px 2px 0;
+  padding: 0 7px;
+  font-size: 0.7rem;
+  line-height: 1.6;
+  color: var(--muted);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--chip);
+}
+
+p.tag-index { margin: 4px 0; font-size: 0.8rem; color: var(--muted); }
+p.tag-index b { color: var(--ink); }
+
+ol.themes { margin: 4px 0; padding-left: 20px; font-size: 0.9rem; }
+ol.themes li { margin-bottom: 4px; }
+ol.themes li b { font-weight: 700; }
+
+/* ---------------------------------------------------------------------------------------------
+   Lab angles: what to try next.
+   ------------------------------------------------------------------------------------------ */
+
+ol.try-next {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 6px;
+  margin: 4px 0;
+  padding: 0;
+  font-size: 0.85rem;
+  list-style: none;
+  counter-reset: try;
+}
+
+ol.try-next > li {
+  padding: 6px 10px;
+  border: 1px solid var(--rule);
+  border-left-width: 3px;
+  border-left-color: var(--park);
+  border-radius: 8px;
+  background: var(--paper);
+  break-inside: avoid;
+  counter-increment: try;
+}
+
+ol.try-next > li[data-angle="adopt"] { border-left-color: var(--adopt); }
+ol.try-next > li[data-angle="test"] { border-left-color: var(--test); }
+ol.try-next > li[data-angle="watch"] { border-left-color: var(--watch); }
+ol.try-next > li h4::before { content: counter(try) ". "; color: var(--muted); }
+ol.try-next > li p { margin: 0 0 3px; }
+
+.effort {
+  display: inline-block;
+  padding: 0 7px;
+  font-size: 0.7rem;
+  font-weight: 750;
+  line-height: 1.6;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--chip);
+}
+
+/* ---------------------------------------------------------------------------------------------
+   The bottom line and the footer.
+   ------------------------------------------------------------------------------------------ */
+
+aside.editor-note {
+  padding-top: 2px;
+  font-size: 0.92rem;
+  border-top: 2px solid var(--rule);
+}
+
+aside.editor-note > h2 { border-bottom: none; }
+
+footer {
+  margin-top: 14px;
+  padding-top: 6px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  border-top: 1px solid var(--rule);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Narrow screens, and paper.
+   ------------------------------------------------------------------------------------------ */
+
+@media (max-width: 760px) {
+  article.paper { padding: 8px 10px 28px; }
+  header.masthead { grid-template-columns: 1fr; }
+  header.masthead p.paper-links { grid-column: 1; grid-row: auto; text-align: left; white-space: normal; }
+  ul.kpis { grid-template-columns: repeat(2, 1fr); }
+  article.lead .body, div.numbers ul { columns: 1; }
+  ol.try-next, ul.cards { grid-template-columns: 1fr; }
+  table.ledger thead { display: none; }
+  table.ledger, table.ledger tbody { display: block; }
+  table.ledger tr { display: block; padding: 6px 0; border-bottom: 1px solid var(--rule); }
+  table.ledger td { display: inline; padding: 0 8px 0 0; border: none; }
+  table.ledger td.what, table.ledger td.angle-text { display: block; }
+  table.grid { font-size: 0.78rem; }
+  table.grid th, table.grid td { padding-right: 6px; }
+}
+
+@media print {
+  body { background: #ffffff; color: #000000; font-size: 10pt; }
+  article.paper { max-width: none; padding: 0; background: #ffffff; }
+  a { color: #000000; text-decoration: none; }
+  header.masthead nav.toc, header.masthead p.paper-links { display: none; }
+  ol.try-next > li, .card, tr, div.numbers { break-inside: avoid; }
+  table.ledger { font-size: 8.5pt; }
+  h2, h3, h4 { break-after: avoid; }
+  section, aside.editor-note { margin-top: 10pt; }
+}
+
+/* The archive index: the paper's style sheet above, and what an index needs beside it. The same
+   file is inlined into every edition; a test holds this copy to templates/edition-brief.css. */
+header.masthead h1::after { content: "Archive"; }
+section > h2 { margin-top: 8px; }
+ol.editions { list-style: none; margin: 0; padding: 0; }
+li.edition { padding: 8px 0; border-bottom: 1px solid var(--rule); }
+li.edition p.edition-date {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+li.edition h3 { margin: 1px 0 2px; font-size: 1.02rem; line-height: 1.3; }
+li.edition h3 a { color: var(--ink); }
+li.edition p.dek { margin: 0; font-size: 0.86rem; color: var(--muted); }
+li.editions-empty { padding: 8px 0; color: var(--muted); font-style: italic; }
+p.agents { margin: 6px 0 0; font-size: 0.82rem; color: var(--muted); }
+p.agents a { font-weight: 600; }
+ul.archives { margin: 4px 0; padding-left: 20px; font-size: 0.9rem; }
+ul.archives li { margin: 4px 0; }
 </style>
 </head>
 <body>
-<div class="paper">
+<article class="paper">
   <header class="masthead">
-    <p class="kicker">Anomaly on GitHub · Rob's GitHub · Rob's X bookmarks</p>
     <h1>The Daily Paper</h1>
-    <p class="tagline">One edition each morning at 7:00 America/New_York: what changed across Anomaly on GitHub in the last 24 hours, what Rob's own GitHub did, and what Rob bookmarked.</p>
-    <p class="subscribe"><a href="feed.xml">Subscribe with the Atom feed</a></p>
+    <p class="tagline">Anomaly · Vercel · Rob's GitHub · Rob's X bookmarks — every edition, newest first</p>
+    <p class="paper-links"><a href="feed.xml">Feed</a> · <a href="https://github.com/wink-/daily-paper">Repository</a></p>
+    <p class="dateline"><b>One edition each morning</b> · 07:00 America/New_York · Anomaly and Vercel on GitHub, Rob's GitHub and Rob's X bookmarks, in one brief</p>
   </header>
-
-  <section aria-labelledby="editions">
-    <h2 id="editions">Editions</h2>
+  <section id="editions">
+    <h2>Editions</h2>
+    <p class="agents">For agents: <a href="llms.txt">llms.txt</a> · <a href="index.json">index.json</a> · <a href="latest.json">latest.json</a> · <a href="latest.md">latest.md</a></p>
     <!--
       The night editor adds each new edition directly below the START line, newest first, as:
         <li class="edition">
@@ -79,19 +590,18 @@
       <!-- DAILY_PAPER_EDITIONS_END -->
     </ol>
   </section>
-
-  <section aria-labelledby="before">
-    <h2 id="before">Before The Daily Paper</h2>
+  <section id="before">
+    <h2>Before The Daily Paper</h2>
     <p>Two papers came first. Both are kept as archives, frozen as of December 19, 2026.</p>
     <ul class="archives">
       <li><a href="https://wink-.github.io/anomaly-ledger/">The Anomaly Ledger</a>, what changed across Anomaly on GitHub · <a href="https://wink-.github.io/anomaly-ledger/feed.xml">its feed</a></li>
       <li><a href="https://wink-.github.io/Twitter-bookmarks/newspaper/">The Bookmark Ledger</a>, the nightly newspaper from Rob's bookmarks · <a href="https://wink-.github.io/Twitter-bookmarks/newspaper/feed.xml">its feed</a></li>
     </ul>
   </section>
-
   <footer>
-    Published each morning by the Oracle Newsroom · <a href="https://github.com/wink-/daily-paper">wink-/daily-paper</a>
+    <p>Published each morning by the Oracle Newsroom · <a href="https://github.com/wink-/daily-paper">wink-/daily-paper</a></p>
+    <p>For agents: <a href="llms.txt">llms.txt</a> · <a href="index.json">index.json</a> · <a href="latest.json">latest.json</a> · <a href="latest.md">latest.md</a></p>
   </footer>
-</div>
+</article>
 </body>
 </html>

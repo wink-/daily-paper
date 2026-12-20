@@ -1,0 +1,1429 @@
+{
+ "schema_version": 1,
+ "paper": "The Daily Paper",
+ "date": "2026-12-19",
+ "published_at": "2026-12-19T00:00:00Z",
+ "layout": "legacy",
+ "headline": "Darkline Declares Open Source, Ships Three Releases, and the Users Arrive",
+ "dek": "Anomaly's own account announced it on X — \"seeya adobe\" — while on GitHub the PDF suite went 1.0 to 1.1.1 overnight, cleared 19 veraPDF accessibility false positives, and drew 41 new issues from a crowd that showed up.",
+ "kicker": "Both halves of today's paper, one story",
+ "window": {
+  "text": "Dec 18, 14:44:45 UTC → Dec 19, 14:44:45 UTC",
+  "start": "2026-12-18T14:44:45Z",
+  "end": "2026-12-19T14:44:45Z"
+ },
+ "lead": [
+  {
+   "type": "paragraph",
+   "text": "The announcement came first: on December 18 at 8:32 AM ET, Anomaly's account posted that \"darkline is now open source — it's a 100% free pdf viewer and editor that works across mac, linux, windows, web and mcp,\" signing off with \"seeya adobe\" (the post, with a demo video). It is the item Rob bookmarked, and it is also the loudest story on the organization's own scoreboard — one story told in both halves of this paper.",
+   "links": [
+    {
+     "text": "the post",
+     "href": "https://x.com/anomalyco/status/2133918292561789087"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "Then the repository did the talking. The 1.0.0 tag landed at 20:13 UTC with embedded-image copy/save (#397) and MIT and Apache-2.0 license files (#423). 1.1.0 followed at 01:52 — dark pages that keep photos natural, a touch-first mobile web reader with a 1.9× selection loupe, and a PDF/A & PDF/UA standards inspector with \"undoable fixes and guided alt text\" (#430). 1.1.1 fixed split-screen overflow (#449) and form filling \"so IRS forms fill cleanly.\"",
+   "links": [
+    {
+     "text": "1.0.0",
+     "href": "https://github.com/anomalyco/darkline/releases/tag/v1.0.0"
+    },
+    {
+     "text": "#397",
+     "href": "https://github.com/anomalyco/darkline/pull/397"
+    },
+    {
+     "text": "#423",
+     "href": "https://github.com/anomalyco/darkline/pull/423"
+    },
+    {
+     "text": "1.1.0",
+     "href": "https://github.com/anomalyco/darkline/releases/tag/v1.1.0"
+    },
+    {
+     "text": "#430",
+     "href": "https://github.com/anomalyco/darkline/pull/430"
+    },
+    {
+     "text": "1.1.1",
+     "href": "https://github.com/anomalyco/darkline/releases/tag/v1.1.1"
+    },
+    {
+     "text": "#449",
+     "href": "https://github.com/anomalyco/darkline/pull/449"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "The follow-through is the part that reads like confidence: within hours, \"eliminate 19 veraPDF PDF/UA false positives\" (#479) — the accessibility-repair work being validated against the reference PDF/A checker, in public. Fifty-five commits, 59 merged PRs, and 41 new issues in the window say the audience arrived and the team is answering in real time.",
+   "links": [
+    {
+     "text": "#479",
+     "href": "https://github.com/anomalyco/darkline/pull/479"
+    }
+   ]
+  },
+  {
+   "type": "numbers",
+   "title": "The Anomaly window in numbers (verified via the GitHub API)",
+   "kind": "numbers",
+   "lines": [
+    {
+     "text": "110 public repos scanned · 18 pushed · 0 new",
+     "figures": [
+      {
+       "value": "110",
+       "label": "public repos scanned"
+      },
+      {
+       "value": "18",
+       "label": "pushed"
+      },
+      {
+       "value": "0",
+       "label": "new"
+      }
+     ]
+    },
+    {
+     "text": "1,052 commits on default branches",
+     "figures": []
+    },
+    {
+     "text": "1,184 PRs opened · 1,051 merged · 95 closed unmerged",
+     "figures": [
+      {
+       "value": "95",
+       "label": "closed unmerged"
+      }
+     ]
+    },
+    {
+     "text": "410 issues opened · 363 issues closed",
+     "figures": [
+      {
+       "value": "410",
+       "label": "issues opened"
+      },
+      {
+       "value": "363",
+       "label": "issues closed"
+      }
+     ]
+    },
+    {
+     "text": "7 releases (5 stable, 2 prerelease)",
+     "figures": [
+      {
+       "value": "7",
+       "label": "releases (5 stable, 2 prerelease)"
+      }
+     ]
+    },
+    {
+     "text": "3 bookmarked posts read, from the 2026-12-18 archive",
+     "figures": [
+      {
+       "value": "3",
+       "label": "bookmarked posts read, from the 2026-12-18 archive"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "",
+   "title": "Top Stories",
+   "blocks": [
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Nightmail's Rust Origin Ramps to Half of Production Traffic"
+    },
+    {
+     "type": "paragraph",
+     "text": "Nightmail · #1414",
+     "links": [
+      {
+       "text": "#1414",
+       "href": "https://github.com/anomalyco/nightmail/pull/1414"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "text": "Twenty-four hours after enabling the Rust origin in production, the ramp began: \"raise NIGHTMAIL_ORIGIN_SAMPLE_RATE to 0.50\" (#1414, 14:26 UTC). The window that produced the ramp held 44 commits — the R5a–R5d write waves, R6a/R6b endpoint completion (#1411, #1412), canonical /v1/* routing (#1400), and SHA-256 key hashes replacing raw bearer tokens to origin (#1403).",
+     "links": [
+      {
+       "text": "#1414",
+       "href": "https://github.com/anomalyco/nightmail/pull/1414"
+      },
+      {
+       "text": "#1411",
+       "href": "https://github.com/anomalyco/nightmail/pull/1411"
+      },
+      {
+       "text": "#1412",
+       "href": "https://github.com/anomalyco/nightmail/pull/1412"
+      },
+      {
+       "text": "#1400",
+       "href": "https://github.com/anomalyco/nightmail/pull/1400"
+      },
+      {
+       "text": "#1403",
+       "href": "https://github.com/anomalyco/nightmail/pull/1403"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "text": "Why it matters: A rewrite that reaches production and immediately doubles its traffic share is a migration managed with a dial, not a leap — the pattern every risky cutover in the lab should imitate.",
+     "links": []
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Isocast 0.0.11 Lands Five PRs and a Second Operating System"
+    },
+    {
+     "type": "paragraph",
+     "text": "Isocast · release commit e2b4f98f16",
+     "links": [
+      {
+       "text": "e2b4f98f16",
+       "href": "https://github.com/anomalyco/isocast/commit/e2b4f98f16"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "text": "The OBS alternative shipped 0.0.11 at 12:45 UTC, landing all five pending PRs in one release commit: scenes as code with temporal transitions (#351), WGSL Shader ABI-1 filters (#352), consumer-aware idle pacer parking (#353), and an unsigned Windows installer in CI (#354). The README now reads \"for Mac and Linux\" — Ubuntu 24.04 and Debian 12 — and keeps its headline benchmark: 25–29% of a core where OBS used 58–71%. The project's first outside-user issue also arrived (#355, 10-bit recording).",
+     "links": [
+      {
+       "text": "#351",
+       "href": "https://github.com/anomalyco/isocast/pull/351"
+      },
+      {
+       "text": "#352",
+       "href": "https://github.com/anomalyco/isocast/pull/352"
+      },
+      {
+       "text": "#353",
+       "href": "https://github.com/anomalyco/isocast/pull/353"
+      },
+      {
+       "text": "#354",
+       "href": "https://github.com/anomalyco/isocast/pull/354"
+      },
+      {
+       "text": "#355",
+       "href": "https://github.com/anomalyco/isocast/issues/355"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "text": "Why it matters: Three weeks of stacked PRs became one release, and the platform list doubled — the moment a Mac-only tool starts courting a wider user base is when its issue tracker becomes a public contract.",
+     "links": []
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Gemini Helium's Rollout Day, Watched From Outside Too"
+    },
+    {
+     "type": "paragraph",
+     "text": "models.dev + the bookmarks",
+     "links": []
+    },
+    {
+     "type": "paragraph",
+     "text": "The catalog tracked Helium's whole rollout inside this window: Google (#17160, 17:28 UTC), the google-ai-plan (#17172), the OpenCode provider (#17196, 21:48), then GitHub Copilot (#17191) and Cloudflare AI Gateway (#17240) before 05:00. Rob's bookmarks caught the same wave from the outside — Patrick Toulme: \"Really excited about Gemini Helium. This model is really good for swarms too,\" with a recipe for spawning a Helium swarm to benchmark five designs in parallel (the post).",
+     "links": [
+      {
+       "text": "#17160",
+       "href": "https://github.com/anomalyco/models.dev/pull/17160"
+      },
+      {
+       "text": "#17172",
+       "href": "https://github.com/anomalyco/models.dev/pull/17172"
+      },
+      {
+       "text": "#17196",
+       "href": "https://github.com/anomalyco/models.dev/pull/17196"
+      },
+      {
+       "text": "#17191",
+       "href": "https://github.com/anomalyco/models.dev/pull/17191"
+      },
+      {
+       "text": "#17240",
+       "href": "https://github.com/anomalyco/models.dev/pull/17240"
+      },
+      {
+       "text": "the post",
+       "href": "https://x.com/PatrickToulme/status/2133967572584337560"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "text": "Why it matters: A model going from announcement to four provider catalogs to a swarm recipe in Rob's reading in under a day — the fast-catalog pipeline is now setting the tempo for how people build.",
+     "links": []
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "OpenCode Makes Performance a Release Gate"
+    },
+    {
+     "type": "paragraph",
+     "text": "OpenCode · #73443 + #73439",
+     "links": [
+      {
+       "text": "#73443",
+       "href": "https://github.com/anomalyco/opencode/pull/73443"
+      },
+      {
+       "text": "#73439",
+       "href": "https://github.com/anomalyco/opencode/pull/73439"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "text": "OpenCode's desktop landed \"add self-contained Strobe benchmark suite\" (#73443) and a \"cross-platform pre-release performance regression runner\" (#73439). Strobe is the organization's measurement tool — anomalyco/strobe, \"Measure and explain performance: web pages, Electron apps, Bun/Node, any process. Agent-native CLI + MCP.\" — and it now sits inside the flagship's release process.",
+     "links": [
+      {
+       "text": "#73443",
+       "href": "https://github.com/anomalyco/opencode/pull/73443"
+      },
+      {
+       "text": "#73439",
+       "href": "https://github.com/anomalyco/opencode/pull/73439"
+      },
+      {
+       "text": "anomalyco/strobe",
+       "href": "https://github.com/anomalyco/strobe"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "text": "Why it matters: Daily perf sprints only stay daily if regressions get caught automatically; this converts a 360-commit-a-day habit into a sustainable one, and gives Strobe a flagship-scale customer.",
+     "links": []
+    }
+   ]
+  },
+  {
+   "id": "",
+   "title": "Anomaly Watch — OpenCode & Rune",
+   "blocks": [
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "OpenCode Desktop: 362 Commits, 37 More Rune Pins"
+    },
+    {
+     "type": "paragraph",
+     "text": "OpenCode · dev branch",
+     "links": []
+    },
+    {
+     "type": "paragraph",
+     "text": "The campaign continues: FxHash and zstd work, capped wire-decode workers (#73521), and a search fix so hidden timed and until-reply sessions can still be found (#73528). The console docs added GLM 5.3 Fast and Kimi K3.1 Pro Fast to Zen (#73426), and bundled models.dev catalogs were refreshed (#73442). On the plugin front, packages/plugin saw no commits this window; the SDK path carried only the idle-locations fix (#72908).",
+     "links": [
+      {
+       "text": "#73521",
+       "href": "https://github.com/anomalyco/opencode/pull/73521"
+      },
+      {
+       "text": "#73528",
+       "href": "https://github.com/anomalyco/opencode/pull/73528"
+      },
+      {
+       "text": "#73426",
+       "href": "https://github.com/anomalyco/opencode/pull/73426"
+      },
+      {
+       "text": "#73442",
+       "href": "https://github.com/anomalyco/opencode/pull/73442"
+      },
+      {
+       "text": "#72908",
+       "href": "https://github.com/anomalyco/opencode/pull/72908"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "text": "Why it matters: The released plugin contract (1.22, in v2.6.4) is stable while UI churn continues — the distinction our lab's verification issues are built on.",
+     "links": []
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Rune: Eyes, Ears, and a Dual-GPU Sunset"
+    },
+    {
+     "type": "paragraph",
+     "text": "Rune · dev branch",
+     "links": []
+    },
+    {
+     "type": "paragraph",
+     "text": "Rune absorbed 399 commits. The new media-av subsystem brought screen capture to macOS (#10182), Windows (#10209), and Linux via PipeWire (#10216), plus live camera capture with a test fake (#10208). Scroll work turned surgical: \"persistent per-chunk GPU upload slices for 48 B pure scroll (EG1-PR5)\" (#10324). Android gained touch-to-presentation latency via FrameObservation (#10311), and the web build deprecated --dual-gpu preloads (#10320).",
+     "links": [
+      {
+       "text": "#10182",
+       "href": "https://github.com/anomalyco/rune/pull/10182"
+      },
+      {
+       "text": "#10209",
+       "href": "https://github.com/anomalyco/rune/pull/10209"
+      },
+      {
+       "text": "#10216",
+       "href": "https://github.com/anomalyco/rune/pull/10216"
+      },
+      {
+       "text": "#10208",
+       "href": "https://github.com/anomalyco/rune/pull/10208"
+      },
+      {
+       "text": "#10324",
+       "href": "https://github.com/anomalyco/rune/pull/10324"
+      },
+      {
+       "text": "#10311",
+       "href": "https://github.com/anomalyco/rune/pull/10311"
+      },
+      {
+       "text": "#10320",
+       "href": "https://github.com/anomalyco/rune/pull/10320"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "text": "Why it matters: Cross-platform capture plus frame-latency instrumentation is the substrate for screen-aware agents — and every Rune fix reaches OpenCode Desktop within hours through its pin bumps.",
+     "links": []
+    }
+   ]
+  },
+  {
+   "id": "",
+   "title": "Anomaly Watch — Releases & PRs",
+   "blocks": [
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      {
+       "text": "Hex 3.9.1 (release, 02:27 UTC) unblocked macOS 15 launches (#4144, fixed by weak-linking ScreenCaptureKit in #4145) and Windows CPU transcription (#4174). Follow-ups landed all morning: French hesitation removal — \"euh, heu\" (#4195), stutter and pause-repeat dropping (#4200), an Omnissa Horizon clipboard fix (#4203). The homebrew cask shipped the same night (homebrew-tap).",
+       "links": [
+        {
+         "text": "release",
+         "href": "https://github.com/anomalyco/hex/releases/tag/v3.9.1"
+        },
+        {
+         "text": "#4144",
+         "href": "https://github.com/anomalyco/hex/issues/4144"
+        },
+        {
+         "text": "#4145",
+         "href": "https://github.com/anomalyco/hex/pull/4145"
+        },
+        {
+         "text": "#4174",
+         "href": "https://github.com/anomalyco/hex/pull/4174"
+        },
+        {
+         "text": "#4195",
+         "href": "https://github.com/anomalyco/hex/pull/4195"
+        },
+        {
+         "text": "#4200",
+         "href": "https://github.com/anomalyco/hex/pull/4200"
+        },
+        {
+         "text": "#4203",
+         "href": "https://github.com/anomalyco/hex/pull/4203"
+        },
+        {
+         "text": "homebrew-tap",
+         "href": "https://github.com/anomalyco/homebrew-tap"
+        }
+       ]
+      },
+      {
+       "text": "Darkline cut two internal iOS TestFlight betas (813e9edb, 5dc463a) and closed 23 issues.",
+       "links": [
+        {
+         "text": "813e9edb",
+         "href": "https://github.com/anomalyco/darkline/releases/tag/ios-beta-813e9edb9330"
+        },
+        {
+         "text": "5dc463a",
+         "href": "https://github.com/anomalyco/darkline/releases/tag/ios-beta-5dc463a953e4"
+        }
+       ]
+      },
+      {
+       "text": "OpenCode Mobile published iOS v0.572.0 (teardown-deadlock fix, #312) with 20 further voice and share fixes on dev.",
+       "links": [
+        {
+         "text": "iOS v0.572.0",
+         "href": "https://github.com/anomalyco/opencode-mobile/releases/tag/ios/v0.572.0"
+        },
+        {
+         "text": "#312",
+         "href": "https://github.com/anomalyco/opencode-mobile/pull/312"
+        }
+       ]
+      },
+      {
+       "text": "Spaceman, the macOS tiling window manager (\"stable logical windows\", 976 stars), pushed a focus fix — \"stay on the current workspace when a desktop item is selected\" (#992) — with 8 issues opened in the window.",
+       "links": [
+        {
+         "text": "976 stars",
+         "href": "https://github.com/anomalyco/spaceman"
+        },
+        {
+         "text": "#992",
+         "href": "https://github.com/anomalyco/spaceman/pull/992"
+        }
+       ]
+      },
+      {
+       "text": "Also moving: opencode-drive's video-replay releases 3.0.1/3.1.0 (#205); psychoscript 0.10.3 prep (#420); wrath's Sunrun solar integration and iOS pairing (#120, #116); browse's click and capture fixes (#616, #615); an opentui-index facts refresh (opentui-index).",
+       "links": [
+        {
+         "text": "#205",
+         "href": "https://github.com/anomalyco/opencode-drive/pull/205"
+        },
+        {
+         "text": "#420",
+         "href": "https://github.com/anomalyco/psychoscript/pull/420"
+        },
+        {
+         "text": "#120",
+         "href": "https://github.com/anomalyco/wrath/pull/120"
+        },
+        {
+         "text": "#116",
+         "href": "https://github.com/anomalyco/wrath/pull/116"
+        },
+        {
+         "text": "#616",
+         "href": "https://github.com/anomalyco/browse/pull/616"
+        },
+        {
+         "text": "#615",
+         "href": "https://github.com/anomalyco/browse/pull/615"
+        },
+        {
+         "text": "opentui-index",
+         "href": "https://github.com/anomalyco/opentui-index"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "",
+   "title": "Anomaly Watch — Tools & Libraries",
+   "blocks": [
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "models.dev: A Muse Comes to Azure, Prices Learn Expiry Dates"
+    },
+    {
+     "type": "paragraph",
+     "text": "models.dev · dev branch",
+     "links": []
+    },
+    {
+     "type": "paragraph",
+     "text": "Alongside 100+ routine syncs, the catalog added Muse Wonder, Muse Spark 1.3, and Muse Ember 1.1 on Azure Foundry public preview (#17266), began modeling Gemini Flash introductory pricing \"as a dated promo\" (#17265), and priced GLM-5.3 Fast at \"2x non-discounted glm-5.3\" (#17258) after it and Kimi K3.1 Pro Fast joined Zen (#17243).",
+     "links": [
+      {
+       "text": "#17266",
+       "href": "https://github.com/anomalyco/models.dev/pull/17266"
+      },
+      {
+       "text": "#17265",
+       "href": "https://github.com/anomalyco/models.dev/pull/17265"
+      },
+      {
+       "text": "#17258",
+       "href": "https://github.com/anomalyco/models.dev/pull/17258"
+      },
+      {
+       "text": "#17243",
+       "href": "https://github.com/anomalyco/models.dev/pull/17243"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "text": "Why it matters: Promotional prices stored with expiry dates, not as flat rates — the catalog is learning to represent how model pricing actually behaves.",
+     "links": []
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Baku's Farm Mesh Grows Self-Healing — and Symlink-Safe"
+    },
+    {
+     "type": "paragraph",
+     "text": "Baku · dev branch",
+     "links": []
+    },
+    {
+     "type": "paragraph",
+     "text": "The headless Blender farm shipped an \"extreme throughput mesh (pipelined P2P, overlapped upload/prefetch, warm Linux child, shared-volume CAS)\" (#381) and an \"indestructible self-healing render mesh (offline outbox, 1-hop relay, health probes)\" (#379), with topology and transfer receipts streamed over BKU1 (#376). The latest commit tightened it further: \"replace asset_outside_root allowlist with symlink-safe secret denylist and pre-provision cloud preflight\" (#382).",
+     "links": [
+      {
+       "text": "#381",
+       "href": "https://github.com/anomalyco/baku/pull/381"
+      },
+      {
+       "text": "#379",
+       "href": "https://github.com/anomalyco/baku/pull/379"
+      },
+      {
+       "text": "#376",
+       "href": "https://github.com/anomalyco/baku/pull/376"
+      },
+      {
+       "text": "#382",
+       "href": "https://github.com/anomalyco/baku/pull/382"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "text": "Why it matters: Throughput and healing arrived together with a security pass — symlink-safe secret handling is exactly the review a distributed render farm needs before it runs anywhere untrusted.",
+     "links": []
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Tear Hardens for a Growing Family of Callers"
+    },
+    {
+     "type": "paragraph",
+     "text": "Tear · dev branch",
+     "links": []
+    },
+    {
+     "type": "paragraph",
+     "text": "Eighteen commits of robustness: Kotlin host transport and serve loop aligned with Rust/TS (#273), TS protocol rejecting lone surrogates and bounding frame depth (#248), Cloudflare responses streaming both ways (#271), workspace typechecks on TypeScript 7.1.2 (#262).",
+     "links": [
+      {
+       "text": "#273",
+       "href": "https://github.com/anomalyco/tear/pull/273"
+      },
+      {
+       "text": "#248",
+       "href": "https://github.com/anomalyco/tear/pull/248"
+      },
+      {
+       "text": "#271",
+       "href": "https://github.com/anomalyco/tear/pull/271"
+      },
+      {
+       "text": "#262",
+       "href": "https://github.com/anomalyco/tear/pull/262"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "text": "Why it matters: OpenCode core already commits Tear simulation models by name; protocol bounds and multi-language parity are what you pay down before more of the org leans on you.",
+     "links": []
+    }
+   ]
+  },
+  {
+   "id": "",
+   "title": "Anomaly Watch — Upstream for Our Lab",
+   "blocks": [
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "A Quiet Plugin Contract, a Loud Sidebar"
+    },
+    {
+     "type": "paragraph",
+     "text": "OpenCode · watch items for proofkit and sidebar-dividers",
+     "links": []
+    },
+    {
+     "type": "paragraph",
+     "text": "This window confirmed the plan behind our two verification issues. One of them closed inside the window — proofkit#6 — and the other, sidebar-dividers#1, stays open. The plugin surface that proofkit targets did not move: no packages/plugin commits, so the released contract 1.22 in v2.6.4 remains a stable target (proofkit#6). The sidebar, meanwhile, kept changing — sessions-first hierarchy (#73477) and hidden-session search (#73528) — which is why sidebar-dividers#1 tests against the release and watches dev.",
+     "links": [
+      {
+       "text": "proofkit#6",
+       "href": "https://github.com/wink-/opencode-proofkit/issues/6"
+      },
+      {
+       "text": "sidebar-dividers#1",
+       "href": "https://github.com/wink-/opencode-sidebar-dividers/issues/1"
+      },
+      {
+       "text": "v2.6.4",
+       "href": "https://github.com/anomalyco/opencode/releases/tag/v2.6.4"
+      },
+      {
+       "text": "proofkit#6",
+       "href": "https://github.com/wink-/opencode-proofkit/issues/6"
+      },
+      {
+       "text": "#73477",
+       "href": "https://github.com/anomalyco/opencode/pull/73477"
+      },
+      {
+       "text": "#73528",
+       "href": "https://github.com/anomalyco/opencode/pull/73528"
+      },
+      {
+       "text": "sidebar-dividers#1",
+       "href": "https://github.com/wink-/opencode-sidebar-dividers/issues/1"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "text": "Why it matters: Verify against releases, watch dev for direction — this window is the case study for why the lab draws that line.",
+     "links": []
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Seventy-Four Rune Pins in Two Days"
+    },
+    {
+     "type": "paragraph",
+     "text": "OpenCode Desktop + anomaly-rune-ui · dependency velocity",
+     "links": []
+    },
+    {
+     "type": "paragraph",
+     "text": "OpenCode Desktop bumped its Rune pin 37 more times this window, after 37 the day before; anomaly-rune-ui added two bumps of its own (commits). The standing rule — a Rune pin bump anywhere in our stack triggers a rune-factory re-evaluation — is now in the lab's evaluation standard, with rune-factory#2 tracking the pin-drift check that makes it mechanical.",
+     "links": [
+      {
+       "text": "commits",
+       "href": "https://github.com/anomalyco/anomaly-rune-ui"
+      },
+      {
+       "text": "rune-factory#2",
+       "href": "https://github.com/wink-/rune-factory/issues/2"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "text": "Why it matters: At this velocity, the choice is not whether to re-pin but whether re-pinning is scripted. The rule makes it scripted.",
+     "links": []
+    }
+   ]
+  },
+  {
+   "id": "",
+   "title": "Anomaly Watch — What to Watch",
+   "blocks": [
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      {
+       "text": "Nightmail — the next sample-rate step (0.5 → 1.0?) and the first cutover fallout, if any, in the issue tracker.",
+       "links": []
+      },
+      {
+       "text": "Isocast — a tagged GitHub Release object for 0.0.11 hasn't been published yet (the release is a commit and README today), and #355 awaits its first maintainer reply.",
+       "links": [
+        {
+         "text": "#355",
+         "href": "https://github.com/anomalyco/isocast/issues/355"
+        }
+       ]
+      },
+      {
+       "text": "OpenCode — with Strobe gates in place, watch for a 2.6.5 cut whose performance claims are actually measurable.",
+       "links": []
+      },
+      {
+       "text": "Rune — media-av is new; expect fix churn to reach OpenCode Desktop through daily pin bumps within hours.",
+       "links": []
+      },
+      {
+       "text": "Darkline — public veraPDF-clean claims will now be tested by users, not just CI; the 41 new issues are the start.",
+       "links": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "",
+   "title": "Rob's GitHub — The window in numbers",
+   "blocks": [
+    {
+     "type": "numbers",
+     "title": "Rob's public GitHub in the window (verified via the GitHub API)",
+     "kind": "numbers",
+     "lines": [
+      {
+       "text": "110 public repositories at the window's end · 8 active · 3 new",
+       "figures": [
+        {
+         "value": "110",
+         "label": "public repositories at the window's end"
+        },
+        {
+         "value": "8",
+         "label": "active"
+        },
+        {
+         "value": "3",
+         "label": "new"
+        }
+       ]
+      },
+      {
+       "text": "18 forks, none active in the window",
+       "figures": [
+        {
+         "value": "18",
+         "label": "forks, none active in the window"
+        }
+       ]
+      },
+      {
+       "text": "113 commits on default branches, 56 of them Rob's own",
+       "figures": [
+        {
+         "value": "113",
+         "label": "commits on default branches"
+        },
+        {
+         "value": "56",
+         "label": "of them Rob's own"
+        }
+       ]
+      },
+      {
+       "text": "40 PRs opened · 35 merged · 5 closed unmerged",
+       "figures": [
+        {
+         "value": "40",
+         "label": "PRs opened"
+        },
+        {
+         "value": "35",
+         "label": "merged"
+        },
+        {
+         "value": "5",
+         "label": "closed unmerged"
+        }
+       ]
+      },
+      {
+       "text": "3 issues opened · 1 closed · 9 releases",
+       "figures": [
+        {
+         "value": "3",
+         "label": "issues opened"
+        },
+        {
+         "value": "1",
+         "label": "closed"
+        },
+        {
+         "value": "9",
+         "label": "releases"
+        }
+       ]
+      },
+      {
+       "text": "0 PRs or issues in public repositories that are not Rob's",
+       "figures": [
+        {
+         "value": "0",
+         "label": "PRs or issues in public repositories that are not Rob's"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "",
+   "title": "Rob's GitHub — What Rob is building",
+   "blocks": [
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "proofkit: From a First Commit to v0.1.8 in Under Twenty Hours"
+    },
+    {
+     "type": "paragraph",
+     "text": "opencode-proofkit · created in the window · 66 commits · 33 pull requests · 9 releases",
+     "links": []
+    },
+    {
+     "type": "paragraph",
+     "text": "Rob opened the repository at 18:54 UTC on December 18 with one commit, \"feat: add /proof, a proof-of-work plugin for opencode\". v0.1.0 followed at 03:10 UTC and v0.1.8 at 14:32 the next day, with seven releases between. Of its 66 commits on main, 29 are Rob's own, the first and 28 merges, and 37 are Oracle Lab's. Rob opened all 33 pull requests; 28 were merged. By their titles, the day added an installable OpenCode plugin (#3), a reusable GitHub Action (#8), proofkit running on itself in CI (#9), a sticky comment on pull requests (#10), JUnit XML export (#12), a .proofkitignore file (#21), a card that says what it left out (#25), a setup fault reported as such (#29), and --help and --version (#33).",
+     "links": [
+      {
+       "text": "one commit",
+       "href": "https://github.com/wink-/opencode-proofkit/commit/cd5f2d8db8"
+      },
+      {
+       "text": "v0.1.0",
+       "href": "https://github.com/wink-/opencode-proofkit/releases/tag/v0.1.0"
+      },
+      {
+       "text": "v0.1.8",
+       "href": "https://github.com/wink-/opencode-proofkit/releases/tag/v0.1.8"
+      },
+      {
+       "text": "#3",
+       "href": "https://github.com/wink-/opencode-proofkit/pull/3"
+      },
+      {
+       "text": "#8",
+       "href": "https://github.com/wink-/opencode-proofkit/pull/8"
+      },
+      {
+       "text": "#9",
+       "href": "https://github.com/wink-/opencode-proofkit/pull/9"
+      },
+      {
+       "text": "#10",
+       "href": "https://github.com/wink-/opencode-proofkit/pull/10"
+      },
+      {
+       "text": "#12",
+       "href": "https://github.com/wink-/opencode-proofkit/pull/12"
+      },
+      {
+       "text": "#21",
+       "href": "https://github.com/wink-/opencode-proofkit/pull/21"
+      },
+      {
+       "text": "#25",
+       "href": "https://github.com/wink-/opencode-proofkit/pull/25"
+      },
+      {
+       "text": "#29",
+       "href": "https://github.com/wink-/opencode-proofkit/pull/29"
+      },
+      {
+       "text": "#33",
+       "href": "https://github.com/wink-/opencode-proofkit/pull/33"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "text": "Why it matters: Nine tagged releases in under twenty hours is a pace. What steadies it is that the tool was asked for its own proof along the way: proofkit runs on itself in CI, and v0.1.6 and v0.1.7 are each recorded as installed and run inside OpenCode as released tags (#28, #32).",
+     "links": [
+      {
+       "text": "#28",
+       "href": "https://github.com/wink-/opencode-proofkit/pull/28"
+      },
+      {
+       "text": "#32",
+       "href": "https://github.com/wink-/opencode-proofkit/pull/32"
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "cad-workshop: A Staged Rollout for Two New CAD Adapters"
+    },
+    {
+     "type": "paragraph",
+     "text": "cad-workshop · 16 commits, all Rob's own · no pull requests, no releases",
+     "links": []
+    },
+    {
+     "type": "paragraph",
+     "text": "Sixteen commits straight to main between 16:12 UTC on December 18 and 13:17 the next day, none through a pull request, every one Rob's own. The evening hardened what was already there, after dogfooding (cd1002d289), and added live Zen drafts, motion studies and multi-view design intake (f8f94f3d56). The night then built one construction, a staged rollout: a persistent four-stage slot rollout controller (aff0e5d255), neutral-exchange adapters for SolidCraft and Sculta (b941f30be8), and the wiring of both into the part workflow, the stack API and the CLI (9a0beea105). Each adapter was then brought to parity (a9e1df706f, cd8e9498db), and the day's last two commits fixed what that exposed (c26cd371d5) and verified cart motion and the CAD engine exports (26449a7dc6).",
+     "links": [
+      {
+       "text": "cd1002d289",
+       "href": "https://github.com/wink-/cad-workshop/commit/cd1002d289"
+      },
+      {
+       "text": "f8f94f3d56",
+       "href": "https://github.com/wink-/cad-workshop/commit/f8f94f3d56"
+      },
+      {
+       "text": "aff0e5d255",
+       "href": "https://github.com/wink-/cad-workshop/commit/aff0e5d255"
+      },
+      {
+       "text": "b941f30be8",
+       "href": "https://github.com/wink-/cad-workshop/commit/b941f30be8"
+      },
+      {
+       "text": "9a0beea105",
+       "href": "https://github.com/wink-/cad-workshop/commit/9a0beea105"
+      },
+      {
+       "text": "a9e1df706f",
+       "href": "https://github.com/wink-/cad-workshop/commit/a9e1df706f"
+      },
+      {
+       "text": "cd8e9498db",
+       "href": "https://github.com/wink-/cad-workshop/commit/cd8e9498db"
+      },
+      {
+       "text": "c26cd371d5",
+       "href": "https://github.com/wink-/cad-workshop/commit/c26cd371d5"
+      },
+      {
+       "text": "26449a7dc6",
+       "href": "https://github.com/wink-/cad-workshop/commit/26449a7dc6"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "text": "Why it matters: This is the hardware-and-CAD line of Rob's work, and every commit in it is his own. Its centerpiece is a rollout in stages under a persistent controller: a written state that outlives any single step, the same concern the day's bookmarks press for agents.",
+     "links": []
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Three New Public Repositories, and the Papers Move Into One"
+    },
+    {
+     "type": "paragraph",
+     "text": "opencode-proofkit · anomaly-ledger · daily-paper · created at 18:54, 01:40 and 14:31 UTC",
+     "links": []
+    },
+    {
+     "type": "paragraph",
+     "text": "Three public repositories date from the window. anomaly-ledger, created at 01:40 UTC on December 19, gained an Atom feed for its editions in #1 and a check that its index links it in #2, merged at 13:37 and 14:02 UTC. Twitter-bookmarks gained the newspaper's feed in #1 at 13:55, and its day's archive, three posts, was committed at 03:53 (2f0f0a72f4). daily-paper, created at 14:31 UTC, opened with an archive index, an empty feed, the feed's builder and the editor's prompt (67f80e55ba).",
+     "links": [
+      {
+       "text": "anomaly-ledger",
+       "href": "https://github.com/wink-/anomaly-ledger"
+      },
+      {
+       "text": "#1",
+       "href": "https://github.com/wink-/anomaly-ledger/pull/1"
+      },
+      {
+       "text": "#2",
+       "href": "https://github.com/wink-/anomaly-ledger/pull/2"
+      },
+      {
+       "text": "Twitter-bookmarks",
+       "href": "https://github.com/wink-/Twitter-bookmarks"
+      },
+      {
+       "text": "#1",
+       "href": "https://github.com/wink-/Twitter-bookmarks/pull/1"
+      },
+      {
+       "text": "2f0f0a72f4",
+       "href": "https://github.com/wink-/Twitter-bookmarks/commit/2f0f0a72f4"
+      },
+      {
+       "text": "daily-paper",
+       "href": "https://github.com/wink-/daily-paper"
+      },
+      {
+       "text": "67f80e55ba",
+       "href": "https://github.com/wink-/daily-paper/commit/67f80e55ba"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "text": "Why it matters: What the Anomaly Ledger and the bookmarks archive recorded separately is now one paper with an index, a feed and an address: the one this edition begins.",
+     "links": []
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "meta-prompt: A Bake-off for Swarm Design"
+    },
+    {
+     "type": "paragraph",
+     "text": "meta-prompt · 3 commits, all Rob's own · 19:24 to 20:10 UTC on December 18",
+     "links": []
+    },
+    {
+     "type": "paragraph",
+     "text": "Three commits in forty-six minutes, straight to main: a Swarms category and a swarm-design-bakeoff.md meta-prompt (e18fccbdc1), the same file refined from live grading (85e6e48972), and an external interface contract frozen for greenfield bake-offs (f5a310e73f).",
+     "links": [
+      {
+       "text": "e18fccbdc1",
+       "href": "https://github.com/wink-/meta-prompt/commit/e18fccbdc1"
+      },
+      {
+       "text": "85e6e48972",
+       "href": "https://github.com/wink-/meta-prompt/commit/85e6e48972"
+      },
+      {
+       "text": "f5a310e73f",
+       "href": "https://github.com/wink-/meta-prompt/commit/f5a310e73f"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "text": "Why it matters: The evening's commits and the evening's reading agree: the bookmarks below carry a recipe for benchmarking five designs with a Helium swarm, and this is a prompt for grading such a bake-off, committed that same day.",
+     "links": []
+    }
+   ]
+  },
+  {
+   "id": "",
+   "title": "Rob's GitHub — Shipped & merged",
+   "blocks": [
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      {
+       "text": "opencode-proofkit — nine releases from v0.1.0 at 03:10 UTC to v0.1.8 at 14:32, and 28 pull requests merged.",
+       "links": [
+        {
+         "text": "v0.1.0",
+         "href": "https://github.com/wink-/opencode-proofkit/releases/tag/v0.1.0"
+        },
+        {
+         "text": "v0.1.8",
+         "href": "https://github.com/wink-/opencode-proofkit/releases/tag/v0.1.8"
+        }
+       ]
+      },
+      {
+       "text": "opencode-sidebar-dividers — #2 verifies the OpenCode 2.6.4 sidebar contract, #3 tests and type-checks against it, #4 puts the docs log in order: merged at 03:14, 03:17 and 08:36 UTC.",
+       "links": [
+        {
+         "text": "#2",
+         "href": "https://github.com/wink-/opencode-sidebar-dividers/pull/2"
+        },
+        {
+         "text": "#3",
+         "href": "https://github.com/wink-/opencode-sidebar-dividers/pull/3"
+        },
+        {
+         "text": "#4",
+         "href": "https://github.com/wink-/opencode-sidebar-dividers/pull/4"
+        }
+       ]
+      },
+      {
+       "text": "rune-factory — #3 adds a Rune pin drift check and policy, merged at 03:36 UTC.",
+       "links": [
+        {
+         "text": "#3",
+         "href": "https://github.com/wink-/rune-factory/pull/3"
+        }
+       ]
+      },
+      {
+       "text": "anomaly-ledger — #1, an Atom feed for the editions, and #2, a check that the index links it: merged at 13:37 and 14:02 UTC.",
+       "links": [
+        {
+         "text": "#1",
+         "href": "https://github.com/wink-/anomaly-ledger/pull/1"
+        },
+        {
+         "text": "#2",
+         "href": "https://github.com/wink-/anomaly-ledger/pull/2"
+        }
+       ]
+      },
+      {
+       "text": "Twitter-bookmarks — #1, the newspaper's Atom feed, merged at 13:55 UTC.",
+       "links": [
+        {
+         "text": "#1",
+         "href": "https://github.com/wink-/Twitter-bookmarks/pull/1"
+        }
+       ]
+      },
+      {
+       "text": "Closed unmerged — five proofkit pull requests titled lab: probe or lab: prove (#13, #17, #22, #23, #26).",
+       "links": [
+        {
+         "text": "#13",
+         "href": "https://github.com/wink-/opencode-proofkit/pull/13"
+        },
+        {
+         "text": "#17",
+         "href": "https://github.com/wink-/opencode-proofkit/pull/17"
+        },
+        {
+         "text": "#22",
+         "href": "https://github.com/wink-/opencode-proofkit/pull/22"
+        },
+        {
+         "text": "#23",
+         "href": "https://github.com/wink-/opencode-proofkit/pull/23"
+        },
+        {
+         "text": "#26",
+         "href": "https://github.com/wink-/opencode-proofkit/pull/26"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "",
+   "title": "Rob's GitHub — Open threads & next",
+   "blocks": [
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      {
+       "text": "opencode-sidebar-dividers — #1, open since 01:50 UTC: verify against the OpenCode Desktop 2.6.4 sessions sidebar rebuild.",
+       "links": [
+        {
+         "text": "#1",
+         "href": "https://github.com/wink-/opencode-sidebar-dividers/issues/1"
+        }
+       ]
+      },
+      {
+       "text": "rune-factory — #2, open since the same minute and approved the same day: a Rune SHA or pin bump anywhere in the stack sets off a rune-factory re-evaluation. #3 added the drift check.",
+       "links": [
+        {
+         "text": "#2",
+         "href": "https://github.com/wink-/rune-factory/issues/2"
+        },
+        {
+         "text": "#3",
+         "href": "https://github.com/wink-/rune-factory/pull/3"
+        }
+       ]
+      },
+      {
+       "text": "opencode-proofkit — its verification issue, #6, Rob opened and closed inside the window, at 01:50 and 02:55 UTC; v0.1.8 is the newest release.",
+       "links": [
+        {
+         "text": "#6",
+         "href": "https://github.com/wink-/opencode-proofkit/issues/6"
+        },
+        {
+         "text": "v0.1.8",
+         "href": "https://github.com/wink-/opencode-proofkit/releases/tag/v0.1.8"
+        }
+       ]
+      },
+      {
+       "text": "cad-workshop — sixteen commits to main in a day and no release yet.",
+       "links": [
+        {
+         "text": "cad-workshop",
+         "href": "https://github.com/wink-/cad-workshop"
+        }
+       ]
+      },
+      {
+       "text": "The Daily Paper — this is its first edition; the next is due at 7:00 America/New_York.",
+       "links": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "",
+   "title": "From the Bookmarks",
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "Three cards from the 2026-12-18 archive — the latest available when this edition was written; the 19th's archive was not yet posted. Quiet by volume, loud by overlap: two of the three sit inside stories on the front page.",
+     "links": [
+      {
+       "text": "2026-12-18 archive",
+       "href": "https://github.com/wink-/Twitter-bookmarks/blob/main/2026-12-18.html"
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Herding Agents with a Status File"
+    },
+    {
+     "type": "paragraph",
+     "text": "Paweł Huryn · @PawelHuryn, Dec 17",
+     "links": [
+      {
+       "text": "@PawelHuryn, Dec 17",
+       "href": "https://x.com/PawelHuryn/status/2133653710509424958"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "text": "\"I run 5-6 orchestrator agents in pararell without losing my mind. The secret: I stopped reading and scrolling through the chats to understand what's going on.\" His fix is a free MIT skill, /flight-deck: agents maintain a status file that survives compaction — an orchestrator can work with a 300K context window — and update an artifact with status and decisions after every milestone.",
+     "links": [
+      {
+       "text": "/flight-deck",
+       "href": "https://github.com/phuryn/product-engineering/tree/main/agent-harness/skills/flight-deck"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "text": "Why it matters: The lab runs its own fleet of agents; the pattern to steal is not the skill but the invariant — a written state that outlives any single context window.",
+     "links": []
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "The Darkline Post, From the Outside"
+    },
+    {
+     "type": "paragraph",
+     "text": "Anomaly · @anomalyco, Dec 18",
+     "links": [
+      {
+       "text": "@anomalyco, Dec 18",
+       "href": "https://x.com/anomalyco/status/2133918292561789087"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "text": "The bookmark that anchors today's lead: \"darkline is now open source — it's a 100% free pdf viewer and editor that works across mac, linux, windows, web and mcp — seeya adobe.\" Worth noting how the announcement was written for escalation — a category rival named, a price named (100% free), every platform named — and how the repository's same-day triple release backed the words.",
+     "links": []
+    },
+    {
+     "type": "paragraph",
+     "text": "Why it matters: Launch copy and release cadence told the same story within hours; that alignment is rare and worth copying for lab promotions.",
+     "links": []
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "A Swarm Recipe for Helium"
+    },
+    {
+     "type": "paragraph",
+     "text": "Patrick C Toulme · @PatrickToulme, Dec 18",
+     "links": [
+      {
+       "text": "@PatrickToulme, Dec 18",
+       "href": "https://x.com/PatrickToulme/status/2133967572584337560"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "text": "Quoting Google's announcement — \"Built for speed and efficiency, it brings best-in-class intelligence across coding, reasoning, and complex workflows\" — Toulme shares a concrete pattern: with Gemini Neon as the main thread, \"spawn a large swarm of Gemini Helium to implement and benchmark 5 possible designs … Then you pick and decide which design and implementation is best and make a PR for me here.\"",
+     "links": []
+    },
+    {
+     "type": "paragraph",
+     "text": "Why it matters: Design-space exploration by cheap parallel swarm, judgment by a stronger thread — a workflow the lab can run against rune-factory's next pin bump.",
+     "links": []
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Threads to Watch"
+    },
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      {
+       "text": "The flight-deck skill — small, MIT, and aimed exactly at the lab's multi-agent failure mode.",
+       "links": [
+        {
+         "text": "flight-deck skill",
+         "href": "https://github.com/phuryn/product-engineering/tree/main/agent-harness/skills/flight-deck"
+        }
+       ]
+      },
+      {
+       "text": "The Helium swarm prompt — a reproducible recipe worth one experiment before the model's introductory pricing moves.",
+       "links": [
+        {
+         "text": "Helium swarm prompt",
+         "href": "https://x.com/PatrickToulme/status/2133967572584337560"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "One Thing to Try Tomorrow"
+    },
+    {
+     "type": "paragraph",
+     "text": "Give each lab orchestrator a flight-deck-style status artifact: one markdown file per agent, updated at every milestone, holding status and decisions so it survives compaction. The watchtower already observes the fleet from the outside; this gives each agent a voice that survives its own context window.",
+     "links": []
+    }
+   ]
+  },
+  {
+   "id": "editors-note",
+   "title": "Editor's Note",
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "Two papers merged into one this morning, and the seams barely showed. Darkline's day was the proof: a bookmark on one side, three releases on the other, same story. The pattern underneath the whole edition is follow-through — Nightmail cut over and then ramped to half of production before the news got old; Isocast turned three weeks of stacked PRs into one release; OpenCode turned its performance habit into a release gate; Darkline answered its launch crowd issue by issue.",
+     "links": []
+    },
+    {
+     "type": "paragraph",
+     "text": "The bookmarks were only three cards, but each one landed inside a GitHub story rather than beside it — a swarm recipe for a model the catalog shipped hours earlier, a launch post for a suite the releases verified. When the reading and the record agree this closely, the honest editorial line is simple: the org is shipping, and Rob's instincts about what matters are keeping pace with it.",
+     "links": []
+    }
+   ]
+  }
+ ],
+ "editor_note": "Two papers merged into one this morning, and the seams barely showed. Darkline's day was the proof: a bookmark on one side, three releases on the other, same story. The pattern underneath the whole edition is follow-through — Nightmail cut over and then ramped to half of production before the news got old; Isocast turned three weeks of stacked PRs into one release; OpenCode turned its performance habit into a release gate; Darkline answered its launch crowd issue by issue. The bookmarks were only three cards, but each one landed inside a GitHub story rather than beside it — a swarm recipe for a model the catalog shipped hours earlier, a launch post for a suite the releases verified. When the reading and the record agree this closely, the honest editorial line is simple: the org is shipping, and Rob's instincts about what matters are keeping pace with it.",
+ "links": {
+  "html": "https://wink-.github.io/daily-paper/2026-12-19.html",
+  "json": "https://wink-.github.io/daily-paper/data/2026-12-19.json",
+  "markdown": "https://wink-.github.io/daily-paper/2026-12-19.md",
+  "feed": "https://wink-.github.io/daily-paper/feed.xml",
+  "index": "https://wink-.github.io/daily-paper/index.html"
+ },
+ "byline": "From the Anomaly watch and Rob's bookmarks",
+ "bookmarks": {
+  "archive_date": null,
+  "cards": 0,
+  "verdict_counts": {},
+  "themes": [],
+  "ledger": [],
+  "tag_index": {}
+ }
+}

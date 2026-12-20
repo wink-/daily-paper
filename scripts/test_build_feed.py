@@ -508,11 +508,11 @@ class RepositoryTest(unittest.TestCase):
                      "Rob's GitHub — The window in numbers", "Rob's GitHub — Open threads &amp; next"):
             self.assertIn(must, prompt, must)
         sections = [line.split(".")[0][3:] for line in prompt.splitlines() if line.startswith("## ")]
-        self.assertEqual(sections, [str(n) for n in range(1, 12)], "eleven sections, numbered in order")
+        self.assertEqual(sections, [str(n) for n in range(1, 13)], "twelve sections, numbered in order")
 
     def test_the_workflow_keeps_its_contract(self):
         workflow = read_block_yaml(REPOSITORY / ".github" / "workflows" / "feed.yml")
-        paths = ["*.html", "scripts/**", "editor-prompt.md", ".github/workflows/feed.yml"]
+        paths = ["*.html", "scripts/**", "templates/**", "editor-prompt.md", ".github/workflows/feed.yml"]
         self.assertEqual(workflow["on"]["push"]["branches"], ["main"])
         self.assertEqual(workflow["on"]["push"]["paths"], paths)
         self.assertEqual(workflow["on"]["pull_request"]["paths"], paths)
@@ -525,23 +525,29 @@ class RepositoryTest(unittest.TestCase):
         order = [step["name"] for step in steps if "name" in step]
         self.assertEqual(order, [
             "A pull request commits the current feed and an index that links it",
+            "A pull request commits the current files for agents",
             "Rebuild the feed",
+            "Build the files for agents",
             "The rebuilt feed is current and the index links it",
             "Every edition, the index and the feed keep the paper's shape",
             "Test",
-            "Commit the feed to main when it changed",
+            "Commit the feed and the files for agents to main when they changed",
         ])
-        self.assertIn("pull_request", by_name[order[0]]["if"])
-        for name in order[1:3] + order[-1:]:
+        for name in order[:2]:
+            self.assertIn("pull_request", by_name[name]["if"])
+        for name in order[2:5] + order[-1:]:
             self.assertIn("push", by_name[name]["if"])
         self.assertNotIn("if", by_name["Test"])
         self.assertNotIn("if", by_name["Every edition, the index and the feed keep the paper's shape"])
         self.assertIn("check_edition.py --check", by_name["Every edition, the index and the feed keep the paper's shape"]["run"])
-        self.assertIn("--check", by_name[order[0]]["run"])
-        self.assertIn("--check", by_name[order[2]]["run"], "a push is checked before anything is committed")
+        for name in order[:2] + [order[4]]:
+            self.assertIn("--check", by_name[name]["run"])
+        # After a push the new edition's files for agents are written before the shape check reads the links to them.
+        self.assertLess(order.index("Build the files for agents"), order.index("Every edition, the index and the feed keep the paper's shape"))
+        self.assertIn("--check", by_name[order[4]]["run"], "a push is checked before anything is committed")
         self.assertIn("unittest", by_name["Test"]["run"])
         commit = by_name[order[-1]]["run"]
-        for part in ("git diff --quiet -- feed.xml", "git add feed.xml", "github-actions[bot]", "git push origin HEAD:main"):
+        for part in ("git status --porcelain", "git add -A", "github-actions[bot]", "git push origin HEAD:main"):
             self.assertIn(part, commit)
         self.assertNotIn("secrets.", (REPOSITORY / ".github" / "workflows" / "feed.yml").read_text(encoding="utf-8"))
 

@@ -1,0 +1,25 @@
+{
+ "schema_version": 1,
+ "paper": "The Daily Paper",
+ "updated_at": "2026-12-20T00:00:00Z",
+ "editions": [
+  {
+   "date": "2026-12-20",
+   "headline": "OpenCode Puts GUI Plugins on the Web, and the Lab Verified the Release Before Midnight",
+   "dek": "Two releases in ten hours: 2.6.5 rebinding the composer, 2.6.6 running GUI plugins in a browser tab and against remote servers — while on Rob's side of the paper, proofkit and sidebar-dividers were verified against 2.6.5 and merged by 23:51 UTC, two and a half hours after it shipped.",
+   "layout": "legacy",
+   "html": "https://wink-.github.io/daily-paper/2026-12-20.html",
+   "json": "https://wink-.github.io/daily-paper/data/2026-12-20.json",
+   "markdown": "https://wink-.github.io/daily-paper/2026-12-20.md"
+  },
+  {
+   "date": "2026-12-19",
+   "headline": "Darkline Declares Open Source, Ships Three Releases, and the Users Arrive",
+   "dek": "Anomaly's own account announced it on X — \"seeya adobe\" — while on GitHub the PDF suite went 1.0 to 1.1.1 overnight, cleared 19 veraPDF accessibility false positives, and drew 41 new issues from a crowd that showed up.",
+   "layout": "legacy",
+   "html": "https://wink-.github.io/daily-paper/2026-12-19.html",
+   "json": "https://wink-.github.io/daily-paper/data/2026-12-19.json",
+   "markdown": "https://wink-.github.io/daily-paper/2026-12-19.md"
+  }
+ ]
+}

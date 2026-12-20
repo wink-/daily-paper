@@ -1,23 +1,27 @@
 name: Feed
 
-# Rebuilds feed.xml, the Atom feed of The Daily Paper, from the editions, and commits it to main when
-# it changed. Runs only when a push or a pull request touches an edition, the index, the builder, the
-# editor's prompt or this file. The bot's own commit changes feed.xml alone, which is not among them, so it never starts
-# a run. With no edition yet the feed is a valid empty document, so this passes before the first one.
-# Before anything is committed it also holds every edition, the index and the feed to the paper's
-# shape (scripts/check_edition.py).
+# Rebuilds feed.xml, the Atom feed of The Daily Paper, and the paper's files for agents (the JSON and
+# the Markdown of each edition, index.json, latest.json, latest.md, llms.txt, llms-full.txt, robots.txt
+# and sitemap.xml) from the editions, and commits them to main when they changed. Runs only when a push
+# or a pull request touches an edition, the index, the builders, the editor's prompt, the brief's
+# template or this file. The bot's own commit changes what the builders write alone, which is not among
+# these paths, so it never starts a run. With no edition yet the feed is a valid empty document, so this
+# passes before the first one. Before anything is committed it also holds every edition, the index and
+# the feed to the paper's shape (scripts/check_edition.py).
 on:
   push:
     branches: [main]
     paths:
       - "*.html"
       - "scripts/**"
+      - "templates/**"
       - "editor-prompt.md"
       - ".github/workflows/feed.yml"
   pull_request:
     paths:
       - "*.html"
       - "scripts/**"
+      - "templates/**"
       - "editor-prompt.md"
       - ".github/workflows/feed.yml"
 
@@ -48,9 +52,18 @@ jobs:
       - name: A pull request commits the current feed and an index that links it
         if: github.event_name == 'pull_request'
         run: python3 scripts/build_feed.py --check
+      # The same for the files for agents: a pull request carries them current (scripts/build_agent_files.py).
+      - name: A pull request commits the current files for agents
+        if: github.event_name == 'pull_request'
+        run: python3 scripts/build_agent_files.py --check
       - name: Rebuild the feed
         if: github.event_name == 'push'
         run: python3 scripts/build_feed.py
+      # After a push the new edition's files for agents do not exist yet: written here, before the shape
+      # check reads the links to them in the edition's head.
+      - name: Build the files for agents
+        if: github.event_name == 'push'
+        run: python3 scripts/build_agent_files.py
       - name: The rebuilt feed is current and the index links it
         if: github.event_name == 'push'
         run: python3 scripts/build_feed.py --check
@@ -60,16 +73,18 @@ jobs:
         run: python3 scripts/check_edition.py --check
       - name: Test
         run: python3 -m unittest discover -s scripts -p "test_*.py"
-      - name: Commit the feed to main when it changed
+      # The editor commits an edition and the index only, so after a push the tree holds nothing but what the
+      # two builders wrote.
+      - name: Commit the feed and the files for agents to main when they changed
         if: github.event_name == 'push'
         run: |
-          if git diff --quiet -- feed.xml; then
-            echo "feed.xml is up to date with the editions."
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "feed.xml and the files for agents are up to date with the editions."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add feed.xml
-          git commit -m "Rebuild feed.xml"
+          git add -A
+          git commit -m "Rebuild feed.xml and the files for agents"
           git push origin HEAD:main
-          echo "Committed the rebuilt feed.xml to main."
+          echo "Committed the rebuilt feed.xml and the files for agents to main."
