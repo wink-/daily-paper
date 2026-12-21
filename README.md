@@ -1,8 +1,8 @@
 # The Daily Paper
 
-A daily intelligence brief in four parts: what changed across [Anomaly](https://github.com/anomalyco) and
-[Vercel](https://github.com/vercel) on GitHub in the last 24 hours, what happened on Rob's own GitHub in that
-time, and what Rob bookmarked on X — one edition each morning, dense and written for use.
+A daily intelligence brief in five parts: what changed across [Anomaly](https://github.com/anomalyco),
+[Vercel](https://github.com/vercel) and [Laravel](https://github.com/laravel) on GitHub in the last 24 hours, what happened
+on Rob's own GitHub in that time, and what Rob bookmarked on X — one edition each morning, dense and written for use.
 
 - **Read it:** https://wink-.github.io/daily-paper/
 - **Subscribe:** [Atom feed](https://wink-.github.io/daily-paper/feed.xml), one entry per edition.
@@ -18,16 +18,17 @@ time, and what Rob bookmarked on X — one edition each morning, dense and writt
 |---|---|---|
 | Anomaly Watch | The 24 hours ending when the edition is compiled, in UTC; the edition names both ends | `anomalyco` on GitHub, read through its API: commits, releases, pull requests, issues, new repositories |
 | Vercel Watch | The same 24 hours | `vercel` on GitHub, read the same way: Next.js, Turborepo, the AI SDK and the rest |
+| Laravel Watch | The same 24 hours | `laravel` on GitHub, read the same way: the framework and the packages around it, which our Laravel app is built on |
 | Rob's GitHub | The same 24 hours | The public repositories of the [`wink-`](https://github.com/wink-) account, read through its API |
 | From the Bookmarks | The latest bookmark archive on or before the edition date | The `YYYY-MM-DD.html` archive pages of [`wink-/Twitter-bookmarks`](https://github.com/wink-/Twitter-bookmarks) |
 
-Every edition is a brief, from 2026-12-21 on:
+Every edition is a brief, from 2026-12-21 on, with Laravel Watch from 2026-12-22:
 
 - a header with the date, the window, the section links, and a ribbon of figures;
 - the **lead**, then **Signals for us**: three to five worth tracking, each labelled `[claim]` (what a source
   says) and `[ours]` (what we read into it);
-- **Anomaly Watch** and **Vercel Watch**, each with its numbers box, a table of its active repositories and five
-  groups of items; **Rob's GitHub** with the same and four groups;
+- **Anomaly Watch**, **Vercel Watch** and **Laravel Watch**, each with its numbers box, a table of its active repositories
+  and five groups of items; **Rob's GitHub** with the same and four groups;
 - **From the Bookmarks**: the themes, then a ledger with one row for every card of the day's archive — its
   handle and link, a gist in the author's terms, a kind, its media as text, and a verdict (**Test**, **Watch**,
   **Adopt**, **Park**) with an angle that keeps the claim apart from our read. Park is a fine answer;
@@ -59,7 +60,7 @@ The same editions give the same files, byte for byte. Each edition's head links 
 
 ## How it is made
 
-An automation plays the night editor: it gathers the four sources read-only, writes the edition and adds it to
+An automation plays the night editor: it gathers the five sources read-only, writes the edition and adds it to
 [this archive](https://wink-.github.io/daily-paper/), then commits those two files. The instructions it follows,
 in full, are [`editor-prompt.md`](editor-prompt.md). It starts each edition from
 [`templates/edition-brief.html`](templates/edition-brief.html) and inlines
@@ -75,15 +76,16 @@ everything to the paper's shape. Four commands check that all of it holds:
   equal to the template's —, when the index lists each edition once, newest first, with its date, headline and
   dek, and when the feed carries one entry per edition with the lead's title, summary and link. It exits 1
   otherwise, naming each problem with its file and line. It reads nothing from the network and holds no view of
-  the facts: whether an edition is true is the editor's own check, step 9 of the prompt. Before a push the
+  the facts: whether an edition is true is the editor's own check, step 10 of the prompt. Before a push the
   workflow has not yet rebuilt the feed or written the new edition's files for agents, so the prompt runs it with
   `--skip-feed`.
 - `python3 scripts/build_feed.py --check` exits 0 when the committed feed is what the builder would write and
   `index.html` still links the feed.
 - `python3 scripts/build_agent_files.py --check` exits 0 when the files for agents are what the editions give.
 - `python3 -m unittest discover -s scripts -p "test_*.py"` runs the tests: the feed builder, the edition checker
-  in both layouts, the files for agents, the bookmark parser, the agreement between the editor's prompt, the
-  index and the workflow, and the prompt's rule that Rob's GitHub covers public repositories only.
+  in both layouts and in the brief's two shapes, with and without Laravel Watch, the files for agents, the bookmark
+  parser, the agreement between the editor's prompt, the index and the workflow, and the prompt's rule that Rob's
+  GitHub covers public repositories only.
 
 ## Before The Daily Paper
 

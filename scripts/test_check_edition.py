@@ -14,6 +14,7 @@ from __future__ import annotations
 import contextlib
 import datetime as dt
 import io
+import re
 import shutil
 import sys
 import tempfile
@@ -850,9 +851,9 @@ class RepositoryTest(unittest.TestCase):
         # The checker holds a brief to the prompt's shape. If the prompt changes a heading, this fails until
         # the checker follows; if the checker changes one, it fails until the prompt does.
         prompt = (REPOSITORY / "editor-prompt.md").read_text(encoding="utf-8")
-        for name in (*checker.ANOMALY, *checker.VERCEL, *checker.ROB):
+        for name in (*checker.ANOMALY, *checker.VERCEL, *checker.LARAVEL, *checker.ROB):
             self.assertIn(name.replace("&", "&amp;"), prompt, name)  # a group's title, as the markup writes it
-        for name in checker.BRIEF_SECTIONS:
+        for name in (*checker.BRIEF_SECTIONS, *checker.LARAVEL_BRIEF_IDS):
             self.assertIn(name, prompt, name)
         for name in checker.BOOKMARK_GROUPS:
             self.assertIn(name, prompt, name)
@@ -874,8 +875,41 @@ class RepositoryTest(unittest.TestCase):
         self.assertEqual(prompt.count("build_feed.py --check"), 1, "named once, to say it is not run before a commit")
         self.assertIn("`build_feed.py --check` is not run before a commit", prompt)
         self.assertIn("six checks on the finished edition", prompt)
-        section9 = prompt.split("## 9. ", 1)[1].split("## 10. ", 1)[0]
-        self.assertEqual(section9.count("\n- **"), 6, "section 9 holds the six checks it announces")
+        section10 = prompt.split("## 10. ", 1)[1].split("## 11. ", 1)[0]
+        self.assertEqual(section10.count("\n- **"), 6, "section 10 holds the six checks it announces")
+
+    def test_the_prompt_gathers_laravel_as_it_gathers_anomaly_and_vercel(self):
+        # Laravel Watch is the third organization, read the same way: the prompt must carry its listing, read to the
+        # last page, its window and its checks, and keep the paper public: the app it is watched for is never named.
+        prompt = (REPOSITORY / "editor-prompt.md").read_text(encoding="utf-8")
+        for must in ("## 5. Gather the Laravel half: the same window, the same treatment",
+                     'gh api "orgs/laravel/repos?type=public&sort=pushed&direction=desc&per_page=100" --paginate',
+                     'gh api "orgs/laravel/repos?sort=created&direction=desc&per_page=30"', "about 175 public repositories",
+                     "the window of section 3", "Count once, cache what you counted", "Laravel's own docs before any test is proposed",
+                     "the app stays unnamed", "our Laravel app", "never its name, and never name, read or link one of its repositories",
+                     "any private repository of the lab's, here or anywhere in the edition",
+                     "Anomaly, Vercel, Laravel or Rob",
+                     "`laravel` (h2 `Laravel Watch`)", "Anomaly's box, Vercel's box, Laravel's box and Rob's box are counted separately",
+                     "the same window as the three organizations", "the window in UTC for Anomaly, Vercel and Laravel",
+                     "from any of the five parts", "Anomaly's repositories, commits, pull requests and releases; Vercel's; Laravel's;",
+                     "`vercel`, `laravel`, `models`"):
+            self.assertIn(must, prompt, must)
+
+    def test_the_prompt_s_sections_are_numbered_and_cross_referenced(self):
+        # Thirteen sections. Every reference to one by number names the section it means; none is left over from
+        # the twelve the prompt had before Laravel Watch joined.
+        prompt = (REPOSITORY / "editor-prompt.md").read_text(encoding="utf-8")
+        sections = {int(line[3:].split(".", 1)[0]): line.split(". ", 1)[1] for line in prompt.splitlines() if line.startswith("## ")}
+        self.assertEqual(sorted(sections), list(range(1, 14)))
+        self.assertTrue(sections[3].startswith("Gather the Anomaly half"))
+        self.assertTrue(sections[7].startswith("Gather the bookmarks half"))
+        self.assertTrue(sections[10].startswith("Check what you wrote"))
+        for stale in ("two organizations", "four parts", "section 6 gives", "section 9 asks for"):
+            self.assertNotIn(stale, prompt, stale)
+        self.assertIn("the link check in section 10 asks for", prompt)
+        self.assertIn("in the order section 7 gives", prompt)
+        for number in re.findall(r"section (\d+)", prompt):
+            self.assertLessEqual(int(number), 13, "a reference to a section the prompt does not have")
 
     def test_the_prompt_asks_a_pull_requests_merge_a_first_s_history_and_a_read_back(self):
         # Three corrections of the 2026-12-21 edition: a pull request called merged that was only closed, a library
