@@ -1,8 +1,17 @@
 {
  "schema_version": 1,
  "paper": "The Daily Paper",
- "updated_at": "2026-12-20T00:00:00Z",
+ "updated_at": "2026-12-21T00:00:00Z",
  "editions": [
+  {
+   "date": "2026-12-21",
+   "headline": "Anomaly Begins Building on Blood",
+   "dek": "Crypt published the pinned Blood 0.0.4 toolchain it builds with in CI and shipped four releases in twelve hours, while thermite 0.0.5 arrived as a library that embeds plan-and-apply infrastructure code in a Blood workspace.",
+   "layout": "brief",
+   "html": "https://wink-.github.io/daily-paper/2026-12-21.html",
+   "json": "https://wink-.github.io/daily-paper/data/2026-12-21.json",
+   "markdown": "https://wink-.github.io/daily-paper/2026-12-21.md"
+  },
   {
    "date": "2026-12-20",
    "headline": "OpenCode Puts GUI Plugins on the Web, and the Lab Verified the Release Before Midnight",

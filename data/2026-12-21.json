@@ -1,0 +1,3493 @@
+{
+ "schema_version": 1,
+ "paper": "The Daily Paper",
+ "date": "2026-12-21",
+ "published_at": "2026-12-21T00:00:00Z",
+ "layout": "brief",
+ "headline": "Anomaly Begins Building on Blood",
+ "dek": "Crypt published the pinned Blood 0.0.4 toolchain it builds with in CI and shipped four releases in twelve hours, while thermite 0.0.5 arrived as a library that embeds plan-and-apply infrastructure code in a Blood workspace.",
+ "kicker": "Upstream for the lab",
+ "window": {
+  "text": "Dec 20, 12:00:03 UTC → Dec 21, 12:00:03 UTC",
+  "start": "2026-12-20T12:00:03Z",
+  "end": "2026-12-21T12:00:03Z"
+ },
+ "lead": [
+  {
+   "type": "paragraph",
+   "text": "Two Anomaly repositories put the Blood ecosystem into production use this window. Crypt's release pins \"Blood 0.0.4\" — bin/blood, a standard store, packages, and a SHA-256 manifest — as the exact toolchain that built Crypt 0.2.0 in CI, and crypt followed it with v0.2.3 at 03:04 UTC after v0.2.0 through v0.2.2 the day before. A project that publishes its build toolchain is a project that expects others to rebuild it.",
+   "links": [
+    {
+     "text": "Crypt's release",
+     "href": "https://github.com/anomalyco/crypt/releases/tag/toolchain-3e3a92ed-6ad85ad3a"
+    },
+    {
+     "text": "v0.2.3",
+     "href": "https://github.com/anomalyco/crypt/releases/tag/v0.2.3"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "Thermite, \"infrastructure as code for agents,\" shipped v0.0.5 with a blood/ library: a plan, a stage, an apply, and a journal — the vocabulary of a deploy tool, wired into a Blood workspace through provide blocks. Describe infrastructure in JavaScript; thermite shows what will change before it touches anything.",
+   "links": [
+    {
+     "text": "Thermite",
+     "href": "https://github.com/anomalyco/thermite"
+    },
+    {
+     "text": "v0.0.5",
+     "href": "https://github.com/anomalyco/thermite/releases/tag/v0.0.5"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "For the lab this is the day's headline fact: the Blood ecosystem now has an upstream consumer that pins it, tests against it, and builds products on it. Our own Blood-adjacent work gains a reference implementation to read, and thermite's stage-plan-apply loop is a shape worth comparing against the lab's deploy manifests before anyone writes a line.",
+   "links": []
+  }
+ ],
+ "sections": [
+  {
+   "id": "signals",
+   "title": "Signals for us",
+   "blocks": [
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      {
+       "text": "Convergence [claim] three unrelated builders shipped native UI kits for agent clients in one day: BetterUI's 75+ Rune components, Tern 1.0's no-Chromium toolkit, and card-based agent inboxes. [ours] our plugin UIs should assume components, not walls of text. card 9",
+       "links": [
+        {
+         "text": "card 9",
+         "href": "https://x.com/Anak1n_I/status/2134749227913826448"
+        }
+       ]
+      },
+      {
+       "text": "Use [claim] Vercel's AI SDK wave published @ai-sdk/harness-opencode 2.0.9, a maintained OpenCode harness. [ours] an official bridge from our agent to AI SDK 7 exists; track what it exposes. the release",
+       "links": [
+        {
+         "text": "the release",
+         "href": "https://github.com/vercel/ai/releases/tag/%40ai-sdk%2Fharness-opencode%402.0.9"
+        }
+       ]
+      },
+      {
+       "text": "Motion [claim] crypt published a pinned Blood 0.0.4 toolchain and thermite 0.0.5 embeds infrastructure code in Blood. [ours] production use of the Blood ecosystem upstream; keep lab pins moving with it. the toolchain release",
+       "links": [
+        {
+         "text": "the toolchain release",
+         "href": "https://github.com/anomalyco/crypt/releases/tag/toolchain-3e3a92ed-6ad85ad3a"
+        }
+       ]
+      },
+      {
+       "text": "Price [claim] Antigravity opened remote agents to free tiers the same day Grok advertised cloud Macs inside a $30 plan. [ours] remote agent compute is pricing toward zero; burst capacity for lab agents once APIs open. card 11",
+       "links": [
+        {
+         "text": "card 11",
+         "href": "https://x.com/_mohansolo/status/2134686491343569189"
+        }
+       ]
+      },
+      {
+       "text": "Number [claim] one Rune pin bump into OpenCode claims 16.6% faster first frame and 27.7 MiB less heap. [ours] a number we can re-measure when the lab next builds opencode from source. the pin bump",
+       "links": [
+        {
+         "text": "the pin bump",
+         "href": "https://github.com/anomalyco/opencode/pull/74158"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "anomaly",
+   "title": "Anomaly Watch",
+   "blocks": [
+    {
+     "type": "numbers",
+     "title": "The Anomaly window in numbers (verified via the GitHub API)",
+     "kind": "numbers",
+     "lines": [
+      {
+       "text": "110 public repos scanned · 18 pushed in the window · 0 new",
+       "figures": [
+        {
+         "value": "110",
+         "label": "public repos scanned"
+        },
+        {
+         "value": "18",
+         "label": "pushed in the window"
+        },
+        {
+         "value": "0",
+         "label": "new"
+        }
+       ]
+      },
+      {
+       "text": "834 commits on default branches",
+       "figures": [
+        {
+         "value": "834",
+         "label": "commits on default branches"
+        }
+       ]
+      },
+      {
+       "text": "979 pull requests opened · 832 merged",
+       "figures": [
+        {
+         "value": "979",
+         "label": "pull requests opened"
+        },
+        {
+         "value": "832",
+         "label": "merged"
+        }
+       ]
+      },
+      {
+       "text": "410 issues opened · 14 releases published",
+       "figures": [
+        {
+         "value": "410",
+         "label": "issues opened"
+        },
+        {
+         "value": "14",
+         "label": "releases published"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "kind": "activity",
+     "columns": [
+      "Repository",
+      "Commits",
+      "PRs opened",
+      "PRs merged",
+      "Issues opened",
+      "Releases"
+     ],
+     "rows": [
+      [
+       {
+        "text": "rune",
+        "href": "https://github.com/anomalyco/rune"
+       },
+       {
+        "text": "392",
+        "href": ""
+       },
+       {
+        "text": "415",
+        "href": ""
+       },
+       {
+        "text": "392",
+        "href": ""
+       },
+       {
+        "text": "84",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "opencode",
+        "href": "https://github.com/anomalyco/opencode"
+       },
+       {
+        "text": "258",
+        "href": ""
+       },
+       {
+        "text": "356",
+        "href": ""
+       },
+       {
+        "text": "258",
+        "href": ""
+       },
+       {
+        "text": "199",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "models.dev",
+        "href": "https://github.com/anomalyco/models.dev"
+       },
+       {
+        "text": "59",
+        "href": ""
+       },
+       {
+        "text": "76",
+        "href": ""
+       },
+       {
+        "text": "59",
+        "href": ""
+       },
+       {
+        "text": "44",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "opencode-mobile",
+        "href": "https://github.com/anomalyco/opencode-mobile"
+       },
+       {
+        "text": "28",
+        "href": ""
+       },
+       {
+        "text": "15",
+        "href": ""
+       },
+       {
+        "text": "28",
+        "href": ""
+       },
+       {
+        "text": "11",
+        "href": ""
+       },
+       {
+        "text": "4",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "baku",
+        "href": "https://github.com/anomalyco/baku"
+       },
+       {
+        "text": "26",
+        "href": ""
+       },
+       {
+        "text": "28",
+        "href": ""
+       },
+       {
+        "text": "26",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "darkline",
+        "href": "https://github.com/anomalyco/darkline"
+       },
+       {
+        "text": "21",
+        "href": ""
+       },
+       {
+        "text": "30",
+        "href": ""
+       },
+       {
+        "text": "24",
+        "href": ""
+       },
+       {
+        "text": "22",
+        "href": ""
+       },
+       {
+        "text": "4",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "wrath",
+        "href": "https://github.com/anomalyco/wrath"
+       },
+       {
+        "text": "16",
+        "href": ""
+       },
+       {
+        "text": "17",
+        "href": ""
+       },
+       {
+        "text": "16",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "hex",
+        "href": "https://github.com/anomalyco/hex"
+       },
+       {
+        "text": "14",
+        "href": ""
+       },
+       {
+        "text": "15",
+        "href": ""
+       },
+       {
+        "text": "14",
+        "href": ""
+       },
+       {
+        "text": "15",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "crypt",
+        "href": "https://github.com/anomalyco/crypt"
+       },
+       {
+        "text": "4",
+        "href": ""
+       },
+       {
+        "text": "7",
+        "href": ""
+       },
+       {
+        "text": "4",
+        "href": ""
+       },
+       {
+        "text": "14",
+        "href": ""
+       },
+       {
+        "text": "5",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "psychoscript",
+        "href": "https://github.com/anomalyco/psychoscript"
+       },
+       {
+        "text": "4",
+        "href": ""
+       },
+       {
+        "text": "9",
+        "href": ""
+       },
+       {
+        "text": "4",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "browse",
+        "href": "https://github.com/anomalyco/browse"
+       },
+       {
+        "text": "3",
+        "href": ""
+       },
+       {
+        "text": "4",
+        "href": ""
+       },
+       {
+        "text": "3",
+        "href": ""
+       },
+       {
+        "text": "4",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "anomaly-rune-ui",
+        "href": "https://github.com/anomalyco/anomaly-rune-ui"
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "tear",
+        "href": "https://github.com/anomalyco/tear"
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "3",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "thermite",
+        "href": "https://github.com/anomalyco/thermite"
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "nightmail",
+        "href": "https://github.com/anomalyco/nightmail"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "5",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "opentui-index",
+        "href": "https://github.com/anomalyco/opentui-index"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "spaceman",
+        "href": "https://github.com/anomalyco/spaceman"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "10",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "deadbolt",
+        "href": "https://github.com/anomalyco/deadbolt"
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ]
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Anomaly Watch — OpenCode & Rune"
+    },
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      {
+       "text": "An Orchestrator Agent Moves Into OpenCode ItselfThree open PRs add a built-in Orchestrator: the agent in core, /orchestrator onboarding in the TUI, and settings and onboarding in the desktop app — orchestration becoming a shipped surface, not a plugin.opencode · #74075, #74076, #74077Why it matters the lab runs multi-step work through opencode today; a built-in orchestrator changes what our own glue needs to do.",
+       "links": [
+        {
+         "text": "#74075",
+         "href": "https://github.com/anomalyco/opencode/pull/74075"
+        },
+        {
+         "text": "#74076",
+         "href": "https://github.com/anomalyco/opencode/pull/74076"
+        },
+        {
+         "text": "#74077",
+         "href": "https://github.com/anomalyco/opencode/pull/74077"
+        }
+       ]
+      },
+      {
+       "text": "Remote GUI Plugins Get a Gate, One Day After 2.6.6Following yesterday's GUI-plugin release: an opt-in flag for remote GUI plugins with the trust popup removed (#74017), file delivery moved to experimental routes (#74201), and a fix for plugin ui.fileTree loading and session scoping (#74000, merged).opencode · PRs #74017, #74201 open; #74000 mergedWhy it matters proofkit is exactly the kind of plugin this gate is for; the opt-in default decides whether our UI reaches other users.",
+       "links": [
+        {
+         "text": "#74017",
+         "href": "https://github.com/anomalyco/opencode/pull/74017"
+        },
+        {
+         "text": "#74201",
+         "href": "https://github.com/anomalyco/opencode/pull/74201"
+        },
+        {
+         "text": "#74000",
+         "href": "https://github.com/anomalyco/opencode/pull/74000"
+        }
+       ]
+      },
+      {
+       "text": "Rune Prints Numbers Into OpenCode All NightRune merged 392 PRs in the window; opencode bumped its Rune pin repeatedly with measurements attached: 16.6% faster first frame and 27.7 MiB less heap (#74158), 13.7% and 27.6 MiB (#74123), first frame down to 68.6 ms (#74186). Rune itself pipelined X11 startup (#11101) and reused the fontconfig catalog (#11102).opencode, rune · mergedWhy it matters every claim above is a lab re-measurement opportunity, and Rune is the toolkit under any UI work we do.",
+       "links": [
+        {
+         "text": "#74158",
+         "href": "https://github.com/anomalyco/opencode/pull/74158"
+        },
+        {
+         "text": "#74123",
+         "href": "https://github.com/anomalyco/opencode/pull/74123"
+        },
+        {
+         "text": "#74186",
+         "href": "https://github.com/anomalyco/opencode/pull/74186"
+        },
+        {
+         "text": "#11101",
+         "href": "https://github.com/anomalyco/rune/pull/11101"
+        },
+        {
+         "text": "#11102",
+         "href": "https://github.com/anomalyco/rune/pull/11102"
+        }
+       ]
+      },
+      {
+       "text": "Code Mode Changes Shape Under UsA proposal raises the Code Mode shell output cap to 4 MiB (#74292, open), while the standalone webfetch tool was removed outright (#74271, merged) — the tool surface the lab scripts against is being actively redrawn.opencode · #74292 open, #74271 mergedWhy it matters our automation reads webfetch and Code Mode output caps; both moved in one day.",
+       "links": [
+        {
+         "text": "#74292",
+         "href": "https://github.com/anomalyco/opencode/pull/74292"
+        },
+        {
+         "text": "#74271",
+         "href": "https://github.com/anomalyco/opencode/pull/74271"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Anomaly Watch — Releases & PRs"
+    },
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      {
+       "text": "Crypt: Four Releases and a Pinned Toolchainv0.2.0 through v0.2.3 in twelve hours — drawer overlap, resize, Keychain unlock, sync and security fixes — plus the Blood 0.2.0 build toolchain published with hashes.crypt · 5 releases, 7 PRs opened, 4 merged, 14 issues",
+       "links": [
+        {
+         "text": "v0.2.3",
+         "href": "https://github.com/anomalyco/crypt/releases/tag/v0.2.3"
+        },
+        {
+         "text": "Blood 0.2.0 build toolchain",
+         "href": "https://github.com/anomalyco/crypt/releases/tag/toolchain-3e3a92ed-6ad85ad3a"
+        }
+       ]
+      },
+      {
+       "text": "Darkline Learns to Sign PDFs1.4.0 adds PAdES B-B/B-T/B-LT/B-LTA signing with PKCS#12, PEM, DER, macOS Keychain, Windows Personal and PKCS#11 certificates, verifying in a local browser worker with zero uploads; 1.3.1 and 1.3.0 landed the same evening, with an iOS beta.darkline · 4 releases, 30 PRs opened, 24 merged",
+       "links": [
+        {
+         "text": "1.4.0",
+         "href": "https://github.com/anomalyco/darkline/releases/tag/v1.4.0"
+        },
+        {
+         "text": "1.3.1",
+         "href": "https://github.com/anomalyco/darkline/releases/tag/v1.3.1"
+        },
+        {
+         "text": "1.3.0",
+         "href": "https://github.com/anomalyco/darkline/releases/tag/v1.3.0"
+        },
+        {
+         "text": "iOS beta",
+         "href": "https://github.com/anomalyco/darkline/releases/tag/ios-beta-b65bf3445481"
+        }
+       ]
+      },
+      {
+       "text": "OpenCode Mobile Ships Four Builds; Thermite Tags Its FirstiOS v0.575.1 and v0.573.2, Android v0.9.13 and v0.9.12. Thermite v0.0.5 is its first release in the window. OpenCode itself published none today after yesterday's 2.6.6.opencode-mobile, thermite · 5 releases between them",
+       "links": [
+        {
+         "text": "v0.575.1",
+         "href": "https://github.com/anomalyco/opencode-mobile/releases/tag/ios%2Fv0.575.1"
+        },
+        {
+         "text": "v0.573.2",
+         "href": "https://github.com/anomalyco/opencode-mobile/releases/tag/ios%2Fv0.573.2"
+        },
+        {
+         "text": "v0.9.13",
+         "href": "https://github.com/anomalyco/opencode-mobile/releases/tag/android%2Fv0.9.13"
+        },
+        {
+         "text": "v0.9.12",
+         "href": "https://github.com/anomalyco/opencode-mobile/releases/tag/android%2Fv0.9.12"
+        },
+        {
+         "text": "Thermite v0.0.5",
+         "href": "https://github.com/anomalyco/thermite/releases/tag/v0.0.5"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Anomaly Watch — Tools & Libraries"
+    },
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      {
+       "text": "Baku Rebuilds Blender From the Inside26 merged PRs: the native SDNA scene engine and Rust library linker (#434), native asset, texture and image commands (#438), a standalone baku-lib SDK (#426), a Cycles worker built without Blender (#432), and a farm guard verified in Tear (#430).baku · 28 PRs opened, 26 mergedWhy it matters the lab's CAD and 3D plans run through Baku; the SDK split and the Blender-free worker change how we would call it.",
+       "links": [
+        {
+         "text": "#434",
+         "href": "https://github.com/anomalyco/baku/pull/434"
+        },
+        {
+         "text": "#438",
+         "href": "https://github.com/anomalyco/baku/pull/438"
+        },
+        {
+         "text": "#426",
+         "href": "https://github.com/anomalyco/baku/pull/426"
+        },
+        {
+         "text": "#432",
+         "href": "https://github.com/anomalyco/baku/pull/432"
+        },
+        {
+         "text": "#430",
+         "href": "https://github.com/anomalyco/baku/pull/430"
+        }
+       ]
+      },
+      {
+       "text": "models.dev Gets a Data-Quality Crowd59 commits, 76 PRs and 44 issues: readers audit prices and catalogs — five providers missing the required opencodeai field (#17446, open), cache-read prices exceeding input prices (#17449, open).models.dev · 44 issues openedWhy it matters opencode reads this catalog; its data quality is our model list's quality.",
+       "links": [
+        {
+         "text": "#17446",
+         "href": "https://github.com/anomalyco/models.dev/issues/17446"
+        },
+        {
+         "text": "#17449",
+         "href": "https://github.com/anomalyco/models.dev/issues/17449"
+        }
+       ]
+      },
+      {
+       "text": "The Long Tail Moved Toopsychoscript (the confined JS runtime) 4 commits; browse (the browser MCP) 3; hex (voice dictation) 14 commits and 15 fresh issues; wrath 16; tear 2; opentui-index 1; spaceman 1 commit and 10 issues; deadbolt two PRs opened (#502, #503) with no default-branch commits.8 repositories · counts in the table above",
+       "links": [
+        {
+         "text": "#502",
+         "href": "https://github.com/anomalyco/deadbolt/pull/502"
+        },
+        {
+         "text": "#503",
+         "href": "https://github.com/anomalyco/deadbolt/pull/503"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Anomaly Watch — Upstream for Our Lab"
+    },
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      {
+       "text": "What Thermite's Blood Library SaysThe embedding reference shows a host granting thermite filesystem, clock, network and process services through provide blocks, then driving stack.stage(name), plan(), apply(plan) and abort() as library calls. Our inference: the lab's deploy manifest ideas have an executable upstream shape now; worth reading before we build our own.thermite · v0.0.5",
+       "links": [
+        {
+         "text": "v0.0.5",
+         "href": "https://github.com/anomalyco/thermite/releases/tag/v0.0.5"
+        }
+       ]
+      },
+      {
+       "text": "Plugin Machinery the Lab Depends On MovedPlugin-host startup got faster (#74431, merged), but a reported leak remains open: plugin reloads leak Node resolve hooks and a failing watch can break a good load (#74420, open). opencode also proposed enriching LiteLLM models from models.dev (#74424, open) and bumping opentui to 0.9.19 (#74297, open).opencode · 2 merged, 2 openWhy it matters proofkit loads and reloads through this exact path.",
+       "links": [
+        {
+         "text": "#74431",
+         "href": "https://github.com/anomalyco/opencode/pull/74431"
+        },
+        {
+         "text": "#74420",
+         "href": "https://github.com/anomalyco/opencode/issues/74420"
+        },
+        {
+         "text": "#74424",
+         "href": "https://github.com/anomalyco/opencode/pull/74424"
+        },
+        {
+         "text": "#74297",
+         "href": "https://github.com/anomalyco/opencode/pull/74297"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Anomaly Watch — What to Watch"
+    },
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      {
+       "text": "The license proposal (open) would move opencode to MITNC-1.0, \"MIT + No Claude\". If it lands, redistribution terms for everything that embeds opencode change.",
+       "links": [
+        {
+         "text": "license proposal",
+         "href": "https://github.com/anomalyco/opencode/pull/74174"
+        }
+       ]
+      },
+      {
+       "text": "Nightmail's Rust client merged its first window PR, a sign-in failure path (#1458); deadbolt drew two PRs with no commits yet; hex's 15 new issues say dictation found users in a day.",
+       "links": [
+        {
+         "text": "#1458",
+         "href": "https://github.com/anomalyco/nightmail/pull/1458"
+        }
+       ]
+      },
+      {
+       "text": "Re-check tomorrow: whether the Orchestrator trio and the GUI-plugin gate merge, and whether Rune's pin numbers keep falling — the 68.6 ms first frame is now a published target.",
+       "links": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vercel",
+   "title": "Vercel Watch",
+   "blocks": [
+    {
+     "type": "numbers",
+     "title": "The Vercel window in numbers (verified via the GitHub API)",
+     "kind": "numbers",
+     "lines": [
+      {
+       "text": "248 public repos scanned · 11 pushed in the window · 0 new",
+       "figures": [
+        {
+         "value": "248",
+         "label": "public repos scanned"
+        },
+        {
+         "value": "11",
+         "label": "pushed in the window"
+        },
+        {
+         "value": "0",
+         "label": "new"
+        }
+       ]
+      },
+      {
+       "text": "39 commits on default branches",
+       "figures": [
+        {
+         "value": "39",
+         "label": "commits on default branches"
+        }
+       ]
+      },
+      {
+       "text": "98 pull requests opened · 39 merged",
+       "figures": [
+        {
+         "value": "98",
+         "label": "pull requests opened"
+        },
+        {
+         "value": "39",
+         "label": "merged"
+        }
+       ]
+      },
+      {
+       "text": "14 issues opened · 102 releases published, 100 of them the AI SDK monorepo wave",
+       "figures": [
+        {
+         "value": "14",
+         "label": "issues opened"
+        },
+        {
+         "value": "102",
+         "label": "releases published, 100 of them the AI SDK monorepo wave"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "kind": "activity",
+     "columns": [
+      "Repository",
+      "Commits",
+      "PRs opened",
+      "PRs merged",
+      "Issues opened",
+      "Releases"
+     ],
+     "rows": [
+      [
+       {
+        "text": "ai",
+        "href": "https://github.com/vercel/ai"
+       },
+       {
+        "text": "32",
+        "href": ""
+       },
+       {
+        "text": "46",
+        "href": ""
+       },
+       {
+        "text": "33",
+        "href": ""
+       },
+       {
+        "text": "3",
+        "href": ""
+       },
+       {
+        "text": "100",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "next.js",
+        "href": "https://github.com/vercel/next.js"
+       },
+       {
+        "text": "3",
+        "href": ""
+       },
+       {
+        "text": "14",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "workflow",
+        "href": "https://github.com/vercel/workflow"
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "3",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "eve",
+        "href": "https://github.com/vercel/eve"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "22",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "5",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "chat",
+        "href": "https://github.com/vercel/chat"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "4",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "board",
+        "href": "https://github.com/vercel/board"
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "3",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "vercel-plugin",
+        "href": "https://github.com/vercel/vercel-plugin"
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "7",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "sdk",
+        "href": "https://github.com/vercel/sdk"
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "sandbox",
+        "href": "https://github.com/vercel/sandbox"
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "vercel-py",
+        "href": "https://github.com/vercel/vercel-py"
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "vercel-rs",
+        "href": "https://github.com/vercel/vercel-rs"
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ]
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Vercel Watch — Next.js, Turborepo & AI SDK"
+    },
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      {
+       "text": "The AI SDK Published 100 Packages in One WaveBetween 23:36 and 23:42 UTC the monorepo released ai@7.1.16 on the 7 line and ai@5.0.302 on the 5 line, plus ~98 package releases — gateway, sandbox, workflow, code-mode, and a full harness-* family (harness-opencode@2.0.9). Version Packages PRs #26465 and #26489 merged; #26543 is already open for the next wave.ai · 100 releases, 33 PRs merged",
+       "links": [
+        {
+         "text": "ai@7.1.16",
+         "href": "https://github.com/vercel/ai/releases/tag/ai%407.1.16"
+        },
+        {
+         "text": "ai@5.0.302",
+         "href": "https://github.com/vercel/ai/releases/tag/ai%405.0.302"
+        },
+        {
+         "text": "harness-opencode@2.0.9",
+         "href": "https://github.com/vercel/ai/releases/tag/%40ai-sdk%2Fharness-opencode%402.0.9"
+        },
+        {
+         "text": "#26465",
+         "href": "https://github.com/vercel/ai/pull/26465"
+        },
+        {
+         "text": "#26489",
+         "href": "https://github.com/vercel/ai/pull/26489"
+        },
+        {
+         "text": "#26543",
+         "href": "https://github.com/vercel/ai/pull/26543"
+        }
+       ]
+      },
+      {
+       "text": "Next.js Ships Compact Manifests; Turborepo Stays QuietCanary v16.6.0-canary.28 carries compact production manifests (#103667, merged) and a fix for per-request memory over-retention in ReplayableNodeStream (#103642, merged). Open: Turbopack CSS Modules as mergeable ES modules (#103662) and replacing chunks that failed early (#103669). Turborepo did not push in the window.next.js · 14 PRs opened, 2 merged, 1 release",
+       "links": [
+        {
+         "text": "v16.6.0-canary.28",
+         "href": "https://github.com/vercel/next.js/releases/tag/v16.6.0-canary.28"
+        },
+        {
+         "text": "#103667",
+         "href": "https://github.com/vercel/next.js/pull/103667"
+        },
+        {
+         "text": "#103642",
+         "href": "https://github.com/vercel/next.js/pull/103642"
+        },
+        {
+         "text": "#103662",
+         "href": "https://github.com/vercel/next.js/pull/103662"
+        },
+        {
+         "text": "#103669",
+         "href": "https://github.com/vercel/next.js/pull/103669"
+        }
+       ]
+      },
+      {
+       "text": "Workflow Hardens Replay Across SDK Versionsworkflow@5.13.2 shipped after a fix that serializes hook wakes from older SDKs before replay (#6234, merged) — durability across version skew, exactly the property a long-running agent needs.workflow · 1 release, 2 merged",
+       "links": [
+        {
+         "text": "workflow@5.13.2",
+         "href": "https://github.com/vercel/workflow/releases/tag/workflow%405.13.2"
+        },
+        {
+         "text": "#6234",
+         "href": "https://github.com/vercel/workflow/pull/6234"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Vercel Watch — Releases & PRs"
+    },
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      {
+       "text": "The wave's totals: 100 releases in vercel/ai alone — every package on both maintained lines — against 39 merged PRs across all of Vercel's pushed repos.",
+       "links": [
+        {
+         "text": "vercel/ai",
+         "href": "https://github.com/vercel/ai"
+        }
+       ]
+      },
+      {
+       "text": "Generated SDK churn: VERCEL 1.28.80 (open) on the REST SDK; the sandbox image refresh (Ubuntu snapshot, Claude Code, fx, Vercel CLI) is PR #586 (open).",
+       "links": [
+        {
+         "text": "VERCEL 1.28.80",
+         "href": "https://github.com/vercel/sdk/pull/477"
+        },
+        {
+         "text": "#586",
+         "href": "https://github.com/vercel/sandbox/pull/586"
+        }
+       ]
+      },
+      {
+       "text": "AI SDK fixes that landed: MCP tool calls are no longer re-sent when they may already have run (#26533), harness declares out-of-band World writes (#26511) and reconnects interrupted World streams (#26512).",
+       "links": [
+        {
+         "text": "#26533",
+         "href": "https://github.com/vercel/ai/pull/26533"
+        },
+        {
+         "text": "#26511",
+         "href": "https://github.com/vercel/ai/pull/26511"
+        },
+        {
+         "text": "#26512",
+         "href": "https://github.com/vercel/ai/pull/26512"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Vercel Watch — Tools & Libraries"
+    },
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      {
+       "text": "Eve: 22 PRs in a Day Toward an Agent PlatformOpen PRs add dynamic webSearch with an Exa provider and a URL policy (#8122), requester-only responders on ask (#8130), workflow-returning defineDynamic() (#8129), an actor differential-testing fuzzer and /eve/v1 HTTP parity (#8110). Open issues benchmark a 15.7x snapshot-identity miss (#8125) and ask for on-demand schedules (#8127).eve · 22 PRs opened, 5 issues",
+       "links": [
+        {
+         "text": "#8122",
+         "href": "https://github.com/vercel/eve/pull/8122"
+        },
+        {
+         "text": "#8130",
+         "href": "https://github.com/vercel/eve/pull/8130"
+        },
+        {
+         "text": "#8129",
+         "href": "https://github.com/vercel/eve/pull/8129"
+        },
+        {
+         "text": "#8110",
+         "href": "https://github.com/vercel/eve/pull/8110"
+        },
+        {
+         "text": "#8125",
+         "href": "https://github.com/vercel/eve/issues/8125"
+        },
+        {
+         "text": "#8127",
+         "href": "https://github.com/vercel/eve/issues/8127"
+        }
+       ]
+      },
+      {
+       "text": "Board and Chat: The Agent Office Keeps GrowingBoard merged efficiency and coordination skills for its factory (#1153, merged — its only merge) and wants Sentry as a source (#1150, open). Chat merged a Slack dropdown fix (#1368) and took card-layout issues (#1369, #1370) plus a Slack bare-mentions bug (#1371, open).board, chat · 2 merged, 5 issues",
+       "links": [
+        {
+         "text": "#1153",
+         "href": "https://github.com/vercel/board/pull/1153"
+        },
+        {
+         "text": "#1150",
+         "href": "https://github.com/vercel/board/issues/1150"
+        },
+        {
+         "text": "#1368",
+         "href": "https://github.com/vercel/chat/pull/1368"
+        },
+        {
+         "text": "#1369",
+         "href": "https://github.com/vercel/chat/issues/1369"
+        },
+        {
+         "text": "#1370",
+         "href": "https://github.com/vercel/chat/issues/1370"
+        },
+        {
+         "text": "#1371",
+         "href": "https://github.com/vercel/chat/issues/1371"
+        }
+       ]
+      },
+      {
+       "text": "vercel-plugin Resyncs Its SkillsSeven open PRs pull workflow, ai-sdk, firewall, schedules, CI, backend and security skills back onto current docs (#559, #565) — a knowledge plugin kept fresh by automation.vercel-plugin · 7 PRs opened",
+       "links": [
+        {
+         "text": "#559",
+         "href": "https://github.com/vercel/vercel-plugin/pull/559"
+        },
+        {
+         "text": "#565",
+         "href": "https://github.com/vercel/vercel-plugin/pull/565"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Vercel Watch — Leading edge for us"
+    },
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      {
+       "text": "A Supported OpenCode Bridge Now Exists in the AI SDKThe @ai-sdk/harness-opencode package released at 2.0.9 alongside harnesses for Claude Code, Codex, Cursor and Grok Build — our inference, from the release list alone: Vercel treats opencode as a first-class agent backend. If it does what its name says, the lab's agents could call AI SDK tools without custom glue; that is worth checking against its README before any test.ai · harness-opencode@2.0.9",
+       "links": [
+        {
+         "text": "harness-opencode@2.0.9",
+         "href": "https://github.com/vercel/ai/releases/tag/%40ai-sdk%2Fharness-opencode%402.0.9"
+        }
+       ]
+      },
+      {
+       "text": "The Building Blocks Mirror the Lab's ShelfGateway 4.0.177, sandbox-vercel 1.0.221 and code-mode 2.0.16 released in the same wave. Their names map onto choices the lab already made — inference gateway, scratch execution, tool calls written as code. The useful comparison is not adoption but parity: what their sandbox gives that our worktree-plus-scratch does not.ai · code-mode@2.0.16, sandbox-vercel@1.0.221",
+       "links": [
+        {
+         "text": "code-mode@2.0.16",
+         "href": "https://github.com/vercel/ai/releases/tag/%40ai-sdk%2Fcode-mode%402.0.16"
+        },
+        {
+         "text": "sandbox-vercel@1.0.221",
+         "href": "https://github.com/vercel/ai/releases/tag/%40ai-sdk%2Fsandbox-vercel%401.0.221"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Vercel Watch — What to Watch"
+    },
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      {
+       "text": "vercel-py and vercel-rs pushed in the window with no default-branch commits — branch work; re-check when the Rust SDK starts merging.",
+       "links": []
+      },
+      {
+       "text": "Packaging changes with upgrade consequences: ai moved from dependencies to peerDependencies in otel (#26538, merged) and the browser bundle limit rose to 700 KB (#26541, merged).",
+       "links": [
+        {
+         "text": "#26538",
+         "href": "https://github.com/vercel/ai/pull/26538"
+        },
+        {
+         "text": "#26541",
+         "href": "https://github.com/vercel/ai/pull/26541"
+        }
+       ]
+      },
+      {
+       "text": "Open friction to follow: the tools-registry Parallel type conflicts with AI SDK 7 installs (#26544, open), and offline chunk failure can strand navigation on a Suspense fallback (#103668, open).",
+       "links": [
+        {
+         "text": "#26544",
+         "href": "https://github.com/vercel/ai/issues/26544"
+        },
+        {
+         "text": "#103668",
+         "href": "https://github.com/vercel/next.js/issues/103668"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rob",
+   "title": "Rob's GitHub",
+   "blocks": [
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Rob's GitHub — The window in numbers"
+    },
+    {
+     "type": "numbers",
+     "title": "Rob's public GitHub in the window (verified via the GitHub API)",
+     "kind": "numbers",
+     "lines": [
+      {
+       "text": "112 public repositories in the listing; 20 forks, left out of every count",
+       "figures": [
+        {
+         "value": "112",
+         "label": "public repositories in the listing"
+        },
+        {
+         "value": "20",
+         "label": "forks, left out of every count"
+        }
+       ]
+      },
+      {
+       "text": "3 public repositories active in the window",
+       "figures": [
+        {
+         "value": "3",
+         "label": "public repositories active in the window"
+        }
+       ]
+      },
+      {
+       "text": "20 commits on default branches",
+       "figures": [
+        {
+         "value": "20",
+         "label": "commits on default branches"
+        }
+       ]
+      },
+      {
+       "text": "4 pull requests opened · 4 merged",
+       "figures": [
+        {
+         "value": "4",
+         "label": "pull requests opened"
+        },
+        {
+         "value": "4",
+         "label": "merged"
+        }
+       ]
+      },
+      {
+       "text": "0 issues opened · 0 releases in his own repositories",
+       "figures": [
+        {
+         "value": "0",
+         "label": "issues opened"
+        },
+        {
+         "value": "0",
+         "label": "releases in his own repositories"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "kind": "activity",
+     "columns": [
+      "Repository",
+      "Commits",
+      "PRs opened",
+      "PRs merged",
+      "Issues opened",
+      "Releases"
+     ],
+     "rows": [
+      [
+       {
+        "text": "daily-paper",
+        "href": "https://github.com/wink-/daily-paper"
+       },
+       {
+        "text": "11",
+        "href": ""
+       },
+       {
+        "text": "4",
+        "href": ""
+       },
+       {
+        "text": "4",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "cad-workshop",
+        "href": "https://github.com/wink-/cad-workshop"
+       },
+       {
+        "text": "8",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "Twitter-bookmarks",
+        "href": "https://github.com/wink-/Twitter-bookmarks"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ]
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Rob's GitHub — What Rob is building"
+    },
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      {
+       "text": "cad-workshop: A Hardware-Aware Onboarding DayEight commits by the CAD Workshop automation: hardware-aware setup onboarding with a 30-second cancel countdown (plus the native Windows Baku pin bumped to 0.7.5-hiprt.3), shop fixtures and cut nesting, Imperial assembly docs, and two rounds of dogfood polish.cad-workshop · 8 commits, all \"CAD Workshop\"",
+       "links": [
+        {
+         "text": "plus the native Windows Baku pin bumped to 0.7.5-hiprt.3",
+         "href": "https://github.com/wink-/cad-workshop/commit/5ee49dbec32f874203abb833efe410d11f30196e"
+        }
+       ]
+      },
+      {
+       "text": "daily-paper: The Brief Went LiveEleven commits shipped the brief layout this paper now uses: PRs #8 (the brief with files for agents and a bookmark ledger) and #9 (review follow-ups) merged by Rob, with Oracle Lab authoring five commits, Oracle Newsroom one, and github-actions[bot] rebuilding the feed.daily-paper · 11 commits, 4 PRs opened and merged",
+       "links": [
+        {
+         "text": "#8",
+         "href": "https://github.com/wink-/daily-paper/pull/8"
+        },
+        {
+         "text": "#9",
+         "href": "https://github.com/wink-/daily-paper/pull/9"
+        }
+       ]
+      },
+      {
+       "text": "Twitter-bookmarks: Last Night's ArchiveThe nightly archive commit landed under Rob's own name: \"Bookmarks for 2026-12-20 (23 posts)\" — the 23 cards this edition digests below.Twitter-bookmarks · dfe4c37",
+       "links": [
+        {
+         "text": "dfe4c37",
+         "href": "https://github.com/wink-/Twitter-bookmarks/commit/dfe4c375246261b247a731c1ab734f649f65b36f"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Rob's GitHub — Shipped & merged"
+    },
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      {
+       "text": "All four pull requests of the window merged on daily-paper: #6 (12:45 UTC), #7 (12:45), #8 (17:48), #9 (20:22) — corrections, editor rules, the brief layout, and its review follow-ups.",
+       "links": [
+        {
+         "text": "#6",
+         "href": "https://github.com/wink-/daily-paper/pull/6"
+        },
+        {
+         "text": "#7",
+         "href": "https://github.com/wink-/daily-paper/pull/7"
+        },
+        {
+         "text": "#8",
+         "href": "https://github.com/wink-/daily-paper/pull/8"
+        },
+        {
+         "text": "#9",
+         "href": "https://github.com/wink-/daily-paper/pull/9"
+        }
+       ]
+      },
+      {
+       "text": "Left out of the totals because it is a fork, but active: wink-/baku pushed 14 commits, merged #1 and #2 (compact Windows Radeon packages, GPU-architecture checks), and published v0.7.5-hiprt.3 — the exact release cad-workshop pins.",
+       "links": [
+        {
+         "text": "wink-/baku",
+         "href": "https://github.com/wink-/baku"
+        },
+        {
+         "text": "#1",
+         "href": "https://github.com/wink-/baku/pull/1"
+        },
+        {
+         "text": "#2",
+         "href": "https://github.com/wink-/baku/pull/2"
+        },
+        {
+         "text": "v0.7.5-hiprt.3",
+         "href": "https://github.com/wink-/baku/releases/tag/v0.7.5-hiprt.3"
+        }
+       ]
+      },
+      {
+       "text": "Attribution across the 20 commits: CAD Workshop 8, Oracle Lab 5, Rob Winkky 4 (all merges), Oracle Newsroom 1, wink- 1, github-actions[bot] 1.",
+       "links": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Rob's GitHub — Open threads & next"
+    },
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      {
+       "text": "No issues were opened in Rob's public repositories in the window, and no pull requests remain open: every PR of the day was merged.",
+       "links": []
+      },
+      {
+       "text": "Elsewhere: search finds no pull requests or issues opened by wink- in public repositories that are not his in the window.",
+       "links": []
+      },
+      {
+       "text": "Next is on the lab side, below: the date-craft checker and a BetterUI smoke test — both cheap, both measurable against things this paper already measures.",
+       "links": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bookmarks",
+   "title": "From the Bookmarks",
+   "blocks": [
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Themes"
+    },
+    {
+     "type": "list",
+     "ordered": true,
+     "items": [
+      {
+       "text": "Agent interfaces go native. Three separate builders shipped UI kits for agent clients in one day — Rune components, a no-Chromium terminal toolkit, card-based inboxes — while Anomaly's own repos show the same bet from the inside. (9, 13, 19)",
+       "links": [
+        {
+         "text": "9",
+         "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-09"
+        },
+        {
+         "text": "13",
+         "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-13"
+        },
+        {
+         "text": "19",
+         "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-19"
+        }
+       ]
+      },
+      {
+       "text": "Verification moves into the agent's loop. Machine-checked machine code and a skill that checks date handling: the checks are becoming the product, not an afterthought. (1, 17)",
+       "links": [
+        {
+         "text": "1",
+         "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-01"
+        },
+        {
+         "text": "17",
+         "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-17"
+        }
+       ]
+      },
+      {
+       "text": "Remote agent fleets race to free. Google opened Antigravity swarms to free tiers and quoted each other about it; Vercel's eve and board push the same direction from the tooling side. (7, 11, 14)",
+       "links": [
+        {
+         "text": "7",
+         "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-07"
+        },
+        {
+         "text": "11",
+         "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-11"
+        },
+        {
+         "text": "14",
+         "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-14"
+        }
+       ]
+      },
+      {
+       "text": "Cheap silicon, cheap sensing. A $799 Snapdragon laptop, a $24 backup dish, $5 ESP32s doing eSIM and WiFi sensing: the price of lab-adjacent hardware keeps falling. (4, 8, 21)",
+       "links": [
+        {
+         "text": "4",
+         "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-04"
+        },
+        {
+         "text": "8",
+         "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-08"
+        },
+        {
+         "text": "21",
+         "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-21"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Every card"
+    },
+    {
+     "type": "paragraph",
+     "text": "Verdicts: 3 Test · 8 Watch · 0 Adopt · 12 Park",
+     "links": []
+    },
+    {
+     "type": "paragraph",
+     "text": "Tags: agents homestead opencode rune models blood web",
+     "links": []
+    },
+    {
+     "type": "table",
+     "kind": "ledger",
+     "columns": [
+      "#",
+      "Who",
+      "What",
+      "Kind",
+      "Media",
+      "For us",
+      "Angle"
+     ],
+     "rows": [
+      [
+       {
+        "text": "#01",
+        "href": ""
+       },
+       {
+        "text": "@ctatedev",
+        "href": "https://x.com/ctatedev/status/2134688774613291191"
+       },
+       {
+        "text": "zerolang verifies the arm64 machine code agents write, with fuzz and byte-offset errors",
+        "href": ""
+       },
+       {
+        "text": "tool agents blood",
+        "href": ""
+       },
+       {
+        "text": "🖼1 ▶",
+        "href": ""
+       },
+       {
+        "text": "Test",
+        "href": ""
+       },
+       {
+        "text": "[claim] agents' arm64 gets byte-checked before running [ours] same gate could test Blood codegen",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#09",
+        "href": ""
+       },
+       {
+        "text": "@Anak1n_I",
+        "href": "https://x.com/Anak1n_I/status/2134749227913826448"
+       },
+       {
+        "text": "BetterUI for OpenCode Rune: native cards, charts and forms, 75+ components, MIT",
+        "href": ""
+       },
+       {
+        "text": "tool opencode rune",
+        "href": ""
+       },
+       {
+        "text": "🖼1 ▶",
+        "href": ""
+       },
+       {
+        "text": "Test",
+        "href": ""
+       },
+       {
+        "text": "[claim] Rune apps get 75+ ready native components [ours] lift into proofkit views",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#17",
+        "href": ""
+       },
+       {
+        "text": "@batukrskl",
+        "href": "https://x.com/batukrskl/status/2134403446275023287"
+       },
+       {
+        "text": "/date-craft makes date inputs unambiguous and ships a checker for UTC off-by-one bugs",
+        "href": ""
+       },
+       {
+        "text": "tool agents web",
+        "href": ""
+       },
+       {
+        "text": "🖼1 ▶",
+        "href": ""
+       },
+       {
+        "text": "Test",
+        "href": ""
+       },
+       {
+        "text": "[claim] checker finds ambiguous date handling [ours] aim it at our window math",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#16",
+        "href": ""
+       },
+       {
+        "text": "@ryanrhughes",
+        "href": "https://x.com/ryanrhughes/status/2134402036615516611"
+       },
+       {
+        "text": "Omarchy plus one app replaced a Proxmox homelab, managed from a phone",
+        "href": ""
+       },
+       {
+        "text": "showcase homestead",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "Watch",
+        "href": ""
+       },
+       {
+        "text": "[claim] homelab collapsed into Omarchy plus MODC [ours] consolidation pattern for the house",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#03",
+        "href": ""
+       },
+       {
+        "text": "@vinicius2prg",
+        "href": "https://x.com/vinicius2prg/status/2134714326132969596"
+       },
+       {
+        "text": "Google's Model Specializer agent tunes foundation models, better in 76% of runs",
+        "href": ""
+       },
+       {
+        "text": "news models",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "Watch",
+        "href": ""
+       },
+       {
+        "text": "[claim] agent tuning improves models in 76% of runs [ours] watch catalog churn accelerate",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#07",
+        "href": ""
+       },
+       {
+        "text": "@JackWoth98",
+        "href": "https://x.com/JackWoth98/status/2134014841815724040"
+       },
+       {
+        "text": "Google's week: Gemini Agent, Lyria 4, Live Duplex, Antigravity, Helium, more",
+        "href": ""
+       },
+       {
+        "text": "news agents models",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "Watch",
+        "href": ""
+       },
+       {
+        "text": "[claim] remote agent swarms feel routine at Google [ours] convergence with eve and board",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#11",
+        "href": ""
+       },
+       {
+        "text": "@_mohansolo",
+        "href": "https://x.com/_mohansolo/status/2134686491343569189"
+       },
+       {
+        "text": "Antigravity remote agents open to free and trial users; swarm on Helium",
+        "href": ""
+       },
+       {
+        "text": "news agents",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "Watch",
+        "href": ""
+       },
+       {
+        "text": "[claim] remote agent fleets now cost nothing [ours] re-check when an API opens",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#13",
+        "href": ""
+       },
+       {
+        "text": "@acrogenesis",
+        "href": "https://x.com/acrogenesis/status/2134688106246799685"
+       },
+       {
+        "text": "From herdr to rex to t3code to tern with omp: leagues ahead",
+        "href": ""
+       },
+       {
+        "text": "opinion rune opencode",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "Watch",
+        "href": ""
+       },
+       {
+        "text": "[claim] tern renders diffs and diagrams without Chromium [ours] a Rune rival to track",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#15",
+        "href": ""
+       },
+       {
+        "text": "@LukeParkerDev",
+        "href": "https://x.com/LukeParkerDev/status/2134550077175923061"
+       },
+       {
+        "text": "What if the opencode server ran in 10 MB of RAM",
+        "href": ""
+       },
+       {
+        "text": "opinion opencode",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "Watch",
+        "href": ""
+       },
+       {
+        "text": "[claim] opencode server could fit 10 MB [ours] a number we could re-measure",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#04",
+        "href": ""
+       },
+       {
+        "text": "@dhh",
+        "href": "https://x.com/dhh/status/2134654514649292921"
+       },
+       {
+        "text": "$799 Asus Snapdragon X2 Elite laptop; claims M5-beating multi-core, good with Omarchy",
+        "href": ""
+       },
+       {
+        "text": "hardware homestead",
+        "href": ""
+       },
+       {
+        "text": "🖼1",
+        "href": ""
+       },
+       {
+        "text": "Watch",
+        "href": ""
+       },
+       {
+        "text": "[claim] $799 ARM beats M5 multi-core [ours] cheap lab node, unverified",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#21",
+        "href": ""
+       },
+       {
+        "text": "@vincent_koc",
+        "href": "https://x.com/vincent_koc/status/2134473088930844846"
+       },
+       {
+        "text": "$5 ESP32s act as LTE devices with eSIM and WiFi motion sensing",
+        "href": ""
+       },
+       {
+        "text": "hardware homestead agents",
+        "href": ""
+       },
+       {
+        "text": "🖼1",
+        "href": ""
+       },
+       {
+        "text": "Watch",
+        "href": ""
+       },
+       {
+        "text": "[claim] $5 chips do eSIM LTE and WiFi sensing [ours] cheap presence sensors",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#02",
+        "href": ""
+       },
+       {
+        "text": "@getinfinitary",
+        "href": "https://x.com/getinfinitary/status/2134787851237863585"
+       },
+       {
+        "text": "Infinitary 0.8.20 ships 784 changes; first mate calls reach stable releases",
+        "href": ""
+       },
+       {
+        "text": "release",
+        "href": ""
+       },
+       {
+        "text": "🖼4",
+        "href": ""
+       },
+       {
+        "text": "Park",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#19",
+        "href": ""
+       },
+       {
+        "text": "@techdufus",
+        "href": "https://x.com/techdufus/status/2134493312224489630"
+       },
+       {
+        "text": "stencil-hq/tern, the repository behind the Tern 1.0 thread",
+        "href": ""
+       },
+       {
+        "text": "tool",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "Park",
+        "href": ""
+       },
+       {
+        "text": "— the toolkit's repository",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#20",
+        "href": ""
+       },
+       {
+        "text": "@vincent_koc",
+        "href": "https://x.com/vincent_koc/status/2134473335358836777"
+       },
+       {
+        "text": "NoModem repository link; substance in the video",
+        "href": ""
+       },
+       {
+        "text": "tool",
+        "href": ""
+       },
+       {
+        "text": "▶",
+        "href": ""
+       },
+       {
+        "text": "Park",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#22",
+        "href": ""
+       },
+       {
+        "text": "@afterapex",
+        "href": "https://x.com/afterapex/status/2134497725022609476"
+       },
+       {
+        "text": "Model tapering and the nectere repository; substance in the video",
+        "href": ""
+       },
+       {
+        "text": "tool",
+        "href": ""
+       },
+       {
+        "text": "▶",
+        "href": ""
+       },
+       {
+        "text": "Park",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#05",
+        "href": ""
+       },
+       {
+        "text": "@BillDA",
+        "href": "https://x.com/BillDA/status/2134356598650749352"
+       },
+       {
+        "text": "Starlink Mini for $24 by stacking holiday promos; you own the hardware",
+        "href": ""
+       },
+       {
+        "text": "how-to",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "Park",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#08",
+        "href": ""
+       },
+       {
+        "text": "@xdadevelopers",
+        "href": "https://x.com/xdadevelopers/status/2134423596709630066"
+       },
+       {
+        "text": "Five ESP32 projects that make an old house smarter without opening walls",
+        "href": ""
+       },
+       {
+        "text": "how-to",
+        "href": ""
+       },
+       {
+        "text": "🖼1",
+        "href": ""
+       },
+       {
+        "text": "Park",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#18",
+        "href": ""
+       },
+       {
+        "text": "@pontusab",
+        "href": "https://x.com/pontusab/status/2134279369204158833"
+       },
+       {
+        "text": "Prompt: how to make your website 100/100 pagespeed; substance in the images",
+        "href": ""
+       },
+       {
+        "text": "how-to",
+        "href": ""
+       },
+       {
+        "text": "🖼1",
+        "href": ""
+       },
+       {
+        "text": "Park",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#06",
+        "href": ""
+       },
+       {
+        "text": "@duhlessAI",
+        "href": "https://x.com/duhlessAI/status/2134571988836393017"
+       },
+       {
+        "text": "Grok Build adds cloud Macs inside $30 X Premium; Elon one-person-company clip",
+        "href": ""
+       },
+       {
+        "text": "news",
+        "href": ""
+       },
+       {
+        "text": "🖼1 ▶",
+        "href": ""
+       },
+       {
+        "text": "Park",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#10",
+        "href": ""
+       },
+       {
+        "text": "@poteto",
+        "href": "https://x.com/poteto/status/2134680206749352047"
+       },
+       {
+        "text": "When you correct your agent, tell it to shift left",
+        "href": ""
+       },
+       {
+        "text": "opinion",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "Park",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#12",
+        "href": ""
+       },
+       {
+        "text": "@bobme",
+        "href": "https://x.com/bobme/status/2134458630007316767"
+       },
+       {
+        "text": "Apple Watch sensor alum builds an at-home inflammation test; 78% stat",
+        "href": ""
+       },
+       {
+        "text": "opinion",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "Park",
+        "href": ""
+       },
+       {
+        "text": "— at-home biomarkers",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#14",
+        "href": ""
+       },
+       {
+        "text": "@Saboo_Shubham_",
+        "href": "https://x.com/Saboo_Shubham_/status/2134703584382243290"
+       },
+       {
+        "text": "Antigravity remote agents for free tiers, quoted; lots more tomorrow",
+        "href": ""
+       },
+       {
+        "text": "news",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "Park",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#23",
+        "href": ""
+       },
+       {
+        "text": "@JoshuaSWarren",
+        "href": "https://x.com/JoshuaSWarren/status/2134455039699628194"
+       },
+       {
+        "text": "Teaser: a major leap forward in local AI performance, promised tomorrow",
+        "href": ""
+       },
+       {
+        "text": "news",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "Park",
+        "href": ""
+       },
+       {
+        "text": "— re-check tomorrow's archive",
+        "href": ""
+       }
+      ]
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Threads to Watch"
+    },
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      {
+       "text": "The native-kit race: BetterUI's repo is promised in the reply of card 9; Tern 1.0's post-1.0 pace decides whether it is a Rune alternative or a footnote (13, 19).",
+       "links": [
+        {
+         "text": "card 9",
+         "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-09"
+        },
+        {
+         "text": "13",
+         "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-13"
+        },
+        {
+         "text": "19",
+         "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-19"
+        }
+       ]
+      },
+      {
+       "text": "Antigravity's \"lots more to come tomorrow\" (11, 14): re-check in the next archive for an API or pricing change worth measuring.",
+       "links": [
+        {
+         "text": "11",
+         "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-11"
+        },
+        {
+         "text": "14",
+         "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-14"
+        }
+       ]
+      },
+      {
+       "text": "Two teases to resolve, not chase: the local-AI performance claim promised for tomorrow (23) and Luke Parker's 10 MB opencode server thought (15) — if either becomes a repo, it lands in a future ledger.",
+       "links": [
+        {
+         "text": "23",
+         "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-23"
+        },
+        {
+         "text": "15",
+         "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-15"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "try-next",
+   "title": "Lab angles: try next",
+   "blocks": [
+    {
+     "type": "list",
+     "ordered": true,
+     "items": [
+      {
+       "text": "Aim the /date-craft checker at this paper's date math Hypothesis the checker finds at least one real ambiguity or UTC off-by-one in the paper's scripts or editions; PR #9 already fixed one window bug here, so the ground is not clean. Passes when a confirmed finding from the checker is fixed and committed in a worktree. Fails when the checker runs clean across scripts/ and the latest edition with no real finding. From card 17 S · about two hours Test",
+       "links": [
+        {
+         "text": "card 17",
+         "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-17"
+        }
+       ]
+      },
+      {
+       "text": "Render three BetterUI cards in a scratch OpenCode plugin Hypothesis the MIT Rune component kit drops into a lab plugin without patching Rune internals, since it targets OpenCode's own UI runtime. Passes when three components render in a scratch plugin and a click-to-reply card returns a choice. Fails when components need Rune forks or break against the current dev build. From card 9 M · about half a day Test",
+       "links": [
+        {
+         "text": "card 9",
+         "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-09"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editors-note",
+   "title": "Editor's Note",
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "The quiet fact under today's noise: Anomaly now builds products on Blood, Vercel ships an OpenCode harness inside the AI SDK, and three strangers built UI kits for agent clients in one day. The lab sits at the intersection of all three; the cheapest moves today are the two tests above, not any adoption.",
+     "links": []
+    },
+    {
+     "type": "paragraph",
+     "text": "Method: gathered with read-only gh api GET calls in the window Dec 20 12:00:03 → Dec 21 12:00:03 UTC; per-repository counts from paginated scans of commits, PRs, issues and releases on default branches; Rob's half from the public-repository listing only, forks excluded from totals; bookmarks parsed from the 2026-12-20 archive with scripts/parse_cards.py (23 cards). Every GitHub link was resolved against the API, every cited issue's state re-checked, and the page held to scripts/check_edition.py before commit. No bookmark media was opened; card 18, 20 and 22 gists rest on the text alone.",
+     "links": []
+    }
+   ]
+  }
+ ],
+ "editor_note": "The quiet fact under today's noise: Anomaly now builds products on Blood, Vercel ships an OpenCode harness inside the AI SDK, and three strangers built UI kits for agent clients in one day. The lab sits at the intersection of all three; the cheapest moves today are the two tests above, not any adoption. Method: gathered with read-only gh api GET calls in the window Dec 20 12:00:03 → Dec 21 12:00:03 UTC; per-repository counts from paginated scans of commits, PRs, issues and releases on default branches; Rob's half from the public-repository listing only, forks excluded from totals; bookmarks parsed from the 2026-12-20 archive with scripts/parse_cards.py (23 cards). Every GitHub link was resolved against the API, every cited issue's state re-checked, and the page held to scripts/check_edition.py before commit. No bookmark media was opened; card 18, 20 and 22 gists rest on the text alone.",
+ "links": {
+  "html": "https://wink-.github.io/daily-paper/2026-12-21.html",
+  "json": "https://wink-.github.io/daily-paper/data/2026-12-21.json",
+  "markdown": "https://wink-.github.io/daily-paper/2026-12-21.md",
+  "feed": "https://wink-.github.io/daily-paper/feed.xml",
+  "index": "https://wink-.github.io/daily-paper/index.html"
+ },
+ "kpis": [
+  {
+   "value": "834",
+   "label": "Anomaly commits"
+  },
+  {
+   "value": "832",
+   "label": "Anomaly PRs merged"
+  },
+  {
+   "value": "98",
+   "label": "Vercel PRs opened"
+  },
+  {
+   "value": "102",
+   "label": "Vercel releases"
+  },
+  {
+   "value": "3",
+   "label": "Rob repos active"
+  },
+  {
+   "value": "23",
+   "label": "Bookmark cards"
+  }
+ ],
+ "bookmarks": {
+  "archive_date": "2026-12-20",
+  "cards": 23,
+  "verdict_counts": {
+   "test": 3,
+   "watch": 8,
+   "adopt": 0,
+   "park": 12
+  },
+  "themes": [
+   {
+    "title": "Agent interfaces go native.",
+    "text": "Agent interfaces go native. Three separate builders shipped UI kits for agent clients in one day — Rune components, a no-Chromium terminal toolkit, card-based inboxes — while Anomaly's own repos show the same bet from the inside. (9, 13, 19)",
+    "cards": [
+     9,
+     13,
+     19
+    ],
+    "links": [
+     {
+      "text": "9",
+      "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-09"
+     },
+     {
+      "text": "13",
+      "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-13"
+     },
+     {
+      "text": "19",
+      "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-19"
+     }
+    ]
+   },
+   {
+    "title": "Verification moves into the agent's loop.",
+    "text": "Verification moves into the agent's loop. Machine-checked machine code and a skill that checks date handling: the checks are becoming the product, not an afterthought. (1, 17)",
+    "cards": [
+     1,
+     17
+    ],
+    "links": [
+     {
+      "text": "1",
+      "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-01"
+     },
+     {
+      "text": "17",
+      "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-17"
+     }
+    ]
+   },
+   {
+    "title": "Remote agent fleets race to free.",
+    "text": "Remote agent fleets race to free. Google opened Antigravity swarms to free tiers and quoted each other about it; Vercel's eve and board push the same direction from the tooling side. (7, 11, 14)",
+    "cards": [
+     7,
+     11,
+     14
+    ],
+    "links": [
+     {
+      "text": "7",
+      "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-07"
+     },
+     {
+      "text": "11",
+      "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-11"
+     },
+     {
+      "text": "14",
+      "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-14"
+     }
+    ]
+   },
+   {
+    "title": "Cheap silicon, cheap sensing.",
+    "text": "Cheap silicon, cheap sensing. A $799 Snapdragon laptop, a $24 backup dish, $5 ESP32s doing eSIM and WiFi sensing: the price of lab-adjacent hardware keeps falling. (4, 8, 21)",
+    "cards": [
+     4,
+     8,
+     21
+    ],
+    "links": [
+     {
+      "text": "4",
+      "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-04"
+     },
+     {
+      "text": "8",
+      "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-08"
+     },
+     {
+      "text": "21",
+      "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-21"
+     }
+    ]
+   }
+  ],
+  "ledger": [
+   {
+    "n": 1,
+    "handle": "@ctatedev",
+    "url": "https://x.com/ctatedev/status/2134688774613291191",
+    "gist": "zerolang verifies the arm64 machine code agents write, with fuzz and byte-offset errors",
+    "kind": "tool",
+    "tags": [
+     "agents",
+     "blood"
+    ],
+    "media": {
+     "text": "🖼1 ▶",
+     "images": 1,
+     "video": true
+    },
+    "for_us": "test",
+    "angle": {
+     "claim": "agents' arm64 gets byte-checked before running",
+     "ours": "same gate could test Blood codegen",
+     "text": "[claim] agents' arm64 gets byte-checked before running [ours] same gate could test Blood codegen"
+    }
+   },
+   {
+    "n": 9,
+    "handle": "@Anak1n_I",
+    "url": "https://x.com/Anak1n_I/status/2134749227913826448",
+    "gist": "BetterUI for OpenCode Rune: native cards, charts and forms, 75+ components, MIT",
+    "kind": "tool",
+    "tags": [
+     "opencode",
+     "rune"
+    ],
+    "media": {
+     "text": "🖼1 ▶",
+     "images": 1,
+     "video": true
+    },
+    "for_us": "test",
+    "angle": {
+     "claim": "Rune apps get 75+ ready native components",
+     "ours": "lift into proofkit views",
+     "text": "[claim] Rune apps get 75+ ready native components [ours] lift into proofkit views"
+    }
+   },
+   {
+    "n": 17,
+    "handle": "@batukrskl",
+    "url": "https://x.com/batukrskl/status/2134403446275023287",
+    "gist": "/date-craft makes date inputs unambiguous and ships a checker for UTC off-by-one bugs",
+    "kind": "tool",
+    "tags": [
+     "agents",
+     "web"
+    ],
+    "media": {
+     "text": "🖼1 ▶",
+     "images": 1,
+     "video": true
+    },
+    "for_us": "test",
+    "angle": {
+     "claim": "checker finds ambiguous date handling",
+     "ours": "aim it at our window math",
+     "text": "[claim] checker finds ambiguous date handling [ours] aim it at our window math"
+    }
+   },
+   {
+    "n": 16,
+    "handle": "@ryanrhughes",
+    "url": "https://x.com/ryanrhughes/status/2134402036615516611",
+    "gist": "Omarchy plus one app replaced a Proxmox homelab, managed from a phone",
+    "kind": "showcase",
+    "tags": [
+     "homestead"
+    ],
+    "media": {
+     "text": "—",
+     "images": 0,
+     "video": false
+    },
+    "for_us": "watch",
+    "angle": {
+     "claim": "homelab collapsed into Omarchy plus MODC",
+     "ours": "consolidation pattern for the house",
+     "text": "[claim] homelab collapsed into Omarchy plus MODC [ours] consolidation pattern for the house"
+    }
+   },
+   {
+    "n": 3,
+    "handle": "@vinicius2prg",
+    "url": "https://x.com/vinicius2prg/status/2134714326132969596",
+    "gist": "Google's Model Specializer agent tunes foundation models, better in 76% of runs",
+    "kind": "news",
+    "tags": [
+     "models"
+    ],
+    "media": {
+     "text": "—",
+     "images": 0,
+     "video": false
+    },
+    "for_us": "watch",
+    "angle": {
+     "claim": "agent tuning improves models in 76% of runs",
+     "ours": "watch catalog churn accelerate",
+     "text": "[claim] agent tuning improves models in 76% of runs [ours] watch catalog churn accelerate"
+    }
+   },
+   {
+    "n": 7,
+    "handle": "@JackWoth98",
+    "url": "https://x.com/JackWoth98/status/2134014841815724040",
+    "gist": "Google's week: Gemini Agent, Lyria 4, Live Duplex, Antigravity, Helium, more",
+    "kind": "news",
+    "tags": [
+     "agents",
+     "models"
+    ],
+    "media": {
+     "text": "—",
+     "images": 0,
+     "video": false
+    },
+    "for_us": "watch",
+    "angle": {
+     "claim": "remote agent swarms feel routine at Google",
+     "ours": "convergence with eve and board",
+     "text": "[claim] remote agent swarms feel routine at Google [ours] convergence with eve and board"
+    }
+   },
+   {
+    "n": 11,
+    "handle": "@_mohansolo",
+    "url": "https://x.com/_mohansolo/status/2134686491343569189",
+    "gist": "Antigravity remote agents open to free and trial users; swarm on Helium",
+    "kind": "news",
+    "tags": [
+     "agents"
+    ],
+    "media": {
+     "text": "—",
+     "images": 0,
+     "video": false
+    },
+    "for_us": "watch",
+    "angle": {
+     "claim": "remote agent fleets now cost nothing",
+     "ours": "re-check when an API opens",
+     "text": "[claim] remote agent fleets now cost nothing [ours] re-check when an API opens"
+    }
+   },
+   {
+    "n": 13,
+    "handle": "@acrogenesis",
+    "url": "https://x.com/acrogenesis/status/2134688106246799685",
+    "gist": "From herdr to rex to t3code to tern with omp: leagues ahead",
+    "kind": "opinion",
+    "tags": [
+     "rune",
+     "opencode"
+    ],
+    "media": {
+     "text": "—",
+     "images": 0,
+     "video": false
+    },
+    "for_us": "watch",
+    "angle": {
+     "claim": "tern renders diffs and diagrams without Chromium",
+     "ours": "a Rune rival to track",
+     "text": "[claim] tern renders diffs and diagrams without Chromium [ours] a Rune rival to track"
+    }
+   },
+   {
+    "n": 15,
+    "handle": "@LukeParkerDev",
+    "url": "https://x.com/LukeParkerDev/status/2134550077175923061",
+    "gist": "What if the opencode server ran in 10 MB of RAM",
+    "kind": "opinion",
+    "tags": [
+     "opencode"
+    ],
+    "media": {
+     "text": "—",
+     "images": 0,
+     "video": false
+    },
+    "for_us": "watch",
+    "angle": {
+     "claim": "opencode server could fit 10 MB",
+     "ours": "a number we could re-measure",
+     "text": "[claim] opencode server could fit 10 MB [ours] a number we could re-measure"
+    }
+   },
+   {
+    "n": 4,
+    "handle": "@dhh",
+    "url": "https://x.com/dhh/status/2134654514649292921",
+    "gist": "$799 Asus Snapdragon X2 Elite laptop; claims M5-beating multi-core, good with Omarchy",
+    "kind": "hardware",
+    "tags": [
+     "homestead"
+    ],
+    "media": {
+     "text": "🖼1",
+     "images": 1,
+     "video": false
+    },
+    "for_us": "watch",
+    "angle": {
+     "claim": "$799 ARM beats M5 multi-core",
+     "ours": "cheap lab node, unverified",
+     "text": "[claim] $799 ARM beats M5 multi-core [ours] cheap lab node, unverified"
+    }
+   },
+   {
+    "n": 21,
+    "handle": "@vincent_koc",
+    "url": "https://x.com/vincent_koc/status/2134473088930844846",
+    "gist": "$5 ESP32s act as LTE devices with eSIM and WiFi motion sensing",
+    "kind": "hardware",
+    "tags": [
+     "homestead",
+     "agents"
+    ],
+    "media": {
+     "text": "🖼1",
+     "images": 1,
+     "video": false
+    },
+    "for_us": "watch",
+    "angle": {
+     "claim": "$5 chips do eSIM LTE and WiFi sensing",
+     "ours": "cheap presence sensors",
+     "text": "[claim] $5 chips do eSIM LTE and WiFi sensing [ours] cheap presence sensors"
+    }
+   },
+   {
+    "n": 2,
+    "handle": "@getinfinitary",
+    "url": "https://x.com/getinfinitary/status/2134787851237863585",
+    "gist": "Infinitary 0.8.20 ships 784 changes; first mate calls reach stable releases",
+    "kind": "release",
+    "tags": [],
+    "media": {
+     "text": "🖼4",
+     "images": 4,
+     "video": false
+    },
+    "for_us": "park",
+    "angle": {
+     "claim": "",
+     "ours": "",
+     "text": "—"
+    }
+   },
+   {
+    "n": 19,
+    "handle": "@techdufus",
+    "url": "https://x.com/techdufus/status/2134493312224489630",
+    "gist": "stencil-hq/tern, the repository behind the Tern 1.0 thread",
+    "kind": "tool",
+    "tags": [],
+    "media": {
+     "text": "—",
+     "images": 0,
+     "video": false
+    },
+    "for_us": "park",
+    "angle": {
+     "claim": "",
+     "ours": "",
+     "text": "— the toolkit's repository"
+    }
+   },
+   {
+    "n": 20,
+    "handle": "@vincent_koc",
+    "url": "https://x.com/vincent_koc/status/2134473335358836777",
+    "gist": "NoModem repository link; substance in the video",
+    "kind": "tool",
+    "tags": [],
+    "media": {
+     "text": "▶",
+     "images": 0,
+     "video": true
+    },
+    "for_us": "park",
+    "angle": {
+     "claim": "",
+     "ours": "",
+     "text": "—"
+    }
+   },
+   {
+    "n": 22,
+    "handle": "@afterapex",
+    "url": "https://x.com/afterapex/status/2134497725022609476",
+    "gist": "Model tapering and the nectere repository; substance in the video",
+    "kind": "tool",
+    "tags": [],
+    "media": {
+     "text": "▶",
+     "images": 0,
+     "video": true
+    },
+    "for_us": "park",
+    "angle": {
+     "claim": "",
+     "ours": "",
+     "text": "—"
+    }
+   },
+   {
+    "n": 5,
+    "handle": "@BillDA",
+    "url": "https://x.com/BillDA/status/2134356598650749352",
+    "gist": "Starlink Mini for $24 by stacking holiday promos; you own the hardware",
+    "kind": "how-to",
+    "tags": [],
+    "media": {
+     "text": "—",
+     "images": 0,
+     "video": false
+    },
+    "for_us": "park",
+    "angle": {
+     "claim": "",
+     "ours": "",
+     "text": "—"
+    }
+   },
+   {
+    "n": 8,
+    "handle": "@xdadevelopers",
+    "url": "https://x.com/xdadevelopers/status/2134423596709630066",
+    "gist": "Five ESP32 projects that make an old house smarter without opening walls",
+    "kind": "how-to",
+    "tags": [],
+    "media": {
+     "text": "🖼1",
+     "images": 1,
+     "video": false
+    },
+    "for_us": "park",
+    "angle": {
+     "claim": "",
+     "ours": "",
+     "text": "—"
+    }
+   },
+   {
+    "n": 18,
+    "handle": "@pontusab",
+    "url": "https://x.com/pontusab/status/2134279369204158833",
+    "gist": "Prompt: how to make your website 100/100 pagespeed; substance in the images",
+    "kind": "how-to",
+    "tags": [],
+    "media": {
+     "text": "🖼1",
+     "images": 1,
+     "video": false
+    },
+    "for_us": "park",
+    "angle": {
+     "claim": "",
+     "ours": "",
+     "text": "—"
+    }
+   },
+   {
+    "n": 6,
+    "handle": "@duhlessAI",
+    "url": "https://x.com/duhlessAI/status/2134571988836393017",
+    "gist": "Grok Build adds cloud Macs inside $30 X Premium; Elon one-person-company clip",
+    "kind": "news",
+    "tags": [],
+    "media": {
+     "text": "🖼1 ▶",
+     "images": 1,
+     "video": true
+    },
+    "for_us": "park",
+    "angle": {
+     "claim": "",
+     "ours": "",
+     "text": "—"
+    }
+   },
+   {
+    "n": 10,
+    "handle": "@poteto",
+    "url": "https://x.com/poteto/status/2134680206749352047",
+    "gist": "When you correct your agent, tell it to shift left",
+    "kind": "opinion",
+    "tags": [],
+    "media": {
+     "text": "—",
+     "images": 0,
+     "video": false
+    },
+    "for_us": "park",
+    "angle": {
+     "claim": "",
+     "ours": "",
+     "text": "—"
+    }
+   },
+   {
+    "n": 12,
+    "handle": "@bobme",
+    "url": "https://x.com/bobme/status/2134458630007316767",
+    "gist": "Apple Watch sensor alum builds an at-home inflammation test; 78% stat",
+    "kind": "opinion",
+    "tags": [],
+    "media": {
+     "text": "—",
+     "images": 0,
+     "video": false
+    },
+    "for_us": "park",
+    "angle": {
+     "claim": "",
+     "ours": "",
+     "text": "— at-home biomarkers"
+    }
+   },
+   {
+    "n": 14,
+    "handle": "@Saboo_Shubham_",
+    "url": "https://x.com/Saboo_Shubham_/status/2134703584382243290",
+    "gist": "Antigravity remote agents for free tiers, quoted; lots more tomorrow",
+    "kind": "news",
+    "tags": [],
+    "media": {
+     "text": "—",
+     "images": 0,
+     "video": false
+    },
+    "for_us": "park",
+    "angle": {
+     "claim": "",
+     "ours": "",
+     "text": "—"
+    }
+   },
+   {
+    "n": 23,
+    "handle": "@JoshuaSWarren",
+    "url": "https://x.com/JoshuaSWarren/status/2134455039699628194",
+    "gist": "Teaser: a major leap forward in local AI performance, promised tomorrow",
+    "kind": "news",
+    "tags": [],
+    "media": {
+     "text": "—",
+     "images": 0,
+     "video": false
+    },
+    "for_us": "park",
+    "angle": {
+     "claim": "",
+     "ours": "",
+     "text": "— re-check tomorrow's archive"
+    }
+   }
+  ],
+  "tag_index": {
+   "agents": 5,
+   "homestead": 3,
+   "opencode": 3,
+   "rune": 2,
+   "models": 2,
+   "blood": 1,
+   "web": 1
+  }
+ },
+ "signals": [
+  {
+   "kind": "convergence",
+   "text": "Convergence [claim] three unrelated builders shipped native UI kits for agent clients in one day: BetterUI's 75+ Rune components, Tern 1.0's no-Chromium toolkit, and card-based agent inboxes. [ours] our plugin UIs should assume components, not walls of text. card 9",
+   "claim": "three unrelated builders shipped native UI kits for agent clients in one day: BetterUI's 75+ Rune components, Tern 1.0's no-Chromium toolkit, and card-based agent inboxes.",
+   "ours": "our plugin UIs should assume components, not walls of text. card 9",
+   "links": [
+    {
+     "text": "card 9",
+     "href": "https://x.com/Anak1n_I/status/2134749227913826448"
+    }
+   ]
+  },
+  {
+   "kind": "use",
+   "text": "Use [claim] Vercel's AI SDK wave published @ai-sdk/harness-opencode 2.0.9, a maintained OpenCode harness. [ours] an official bridge from our agent to AI SDK 7 exists; track what it exposes. the release",
+   "claim": "Vercel's AI SDK wave published @ai-sdk/harness-opencode 2.0.9, a maintained OpenCode harness.",
+   "ours": "an official bridge from our agent to AI SDK 7 exists; track what it exposes. the release",
+   "links": [
+    {
+     "text": "the release",
+     "href": "https://github.com/vercel/ai/releases/tag/%40ai-sdk%2Fharness-opencode%402.0.9"
+    }
+   ]
+  },
+  {
+   "kind": "motion",
+   "text": "Motion [claim] crypt published a pinned Blood 0.0.4 toolchain and thermite 0.0.5 embeds infrastructure code in Blood. [ours] production use of the Blood ecosystem upstream; keep lab pins moving with it. the toolchain release",
+   "claim": "crypt published a pinned Blood 0.0.4 toolchain and thermite 0.0.5 embeds infrastructure code in Blood.",
+   "ours": "production use of the Blood ecosystem upstream; keep lab pins moving with it. the toolchain release",
+   "links": [
+    {
+     "text": "the toolchain release",
+     "href": "https://github.com/anomalyco/crypt/releases/tag/toolchain-3e3a92ed-6ad85ad3a"
+    }
+   ]
+  },
+  {
+   "kind": "price",
+   "text": "Price [claim] Antigravity opened remote agents to free tiers the same day Grok advertised cloud Macs inside a $30 plan. [ours] remote agent compute is pricing toward zero; burst capacity for lab agents once APIs open. card 11",
+   "claim": "Antigravity opened remote agents to free tiers the same day Grok advertised cloud Macs inside a $30 plan.",
+   "ours": "remote agent compute is pricing toward zero; burst capacity for lab agents once APIs open. card 11",
+   "links": [
+    {
+     "text": "card 11",
+     "href": "https://x.com/_mohansolo/status/2134686491343569189"
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "text": "Number [claim] one Rune pin bump into OpenCode claims 16.6% faster first frame and 27.7 MiB less heap. [ours] a number we can re-measure when the lab next builds opencode from source. the pin bump",
+   "claim": "one Rune pin bump into OpenCode claims 16.6% faster first frame and 27.7 MiB less heap.",
+   "ours": "a number we can re-measure when the lab next builds opencode from source. the pin bump",
+   "links": [
+    {
+     "text": "the pin bump",
+     "href": "https://github.com/anomalyco/opencode/pull/74158"
+    }
+   ]
+  }
+ ],
+ "try_next": [
+  {
+   "title": "Aim the /date-craft checker at this paper's date math",
+   "hypothesis": "Hypothesis the checker finds at least one real ambiguity or UTC off-by-one in the paper's scripts or editions; PR #9 already fixed one window bug here, so the ground is not clean.",
+   "pass_fail": "Passes when a confirmed finding from the checker is fixed and committed in a worktree. Fails when the checker runs clean across scripts/ and the latest edition with no real finding.",
+   "effort": {
+    "size": "S",
+    "text": "S · about two hours"
+   },
+   "from_cards": [
+    17
+   ],
+   "links": [
+    {
+     "text": "card 17",
+     "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-17"
+    }
+   ]
+  },
+  {
+   "title": "Render three BetterUI cards in a scratch OpenCode plugin",
+   "hypothesis": "Hypothesis the MIT Rune component kit drops into a lab plugin without patching Rune internals, since it targets OpenCode's own UI runtime.",
+   "pass_fail": "Passes when three components render in a scratch plugin and a click-to-reply card returns a choice. Fails when components need Rune forks or break against the current dev build.",
+   "effort": {
+    "size": "M",
+    "text": "M · about half a day"
+   },
+   "from_cards": [
+    9
+   ],
+   "links": [
+    {
+     "text": "card 9",
+     "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-09"
+    }
+   ]
+  }
+ ]
+}
