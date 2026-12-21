@@ -873,7 +873,18 @@ class RepositoryTest(unittest.TestCase):
         self.assertNotIn("check_edition.py --check`", prompt, "the prompt never asks for the full check before a commit")
         self.assertEqual(prompt.count("build_feed.py --check"), 1, "named once, to say it is not run before a commit")
         self.assertIn("`build_feed.py --check` is not run before a commit", prompt)
-        self.assertIn("five checks on the finished edition", prompt)
+        self.assertIn("six checks on the finished edition", prompt)
+        section9 = prompt.split("## 9. ", 1)[1].split("## 10. ", 1)[0]
+        self.assertEqual(section9.count("\n- **"), 6, "section 9 holds the six checks it announces")
+
+    def test_the_prompt_asks_a_pull_requests_merge_a_first_s_history_and_a_read_back(self):
+        # Three corrections of the 2026-12-21 edition: a pull request called merged that was only closed, a library
+        # presented as new that had been there for a week, and a tool's version copied wrong from the page it linked.
+        prompt = (REPOSITORY / "editor-prompt.md").read_text(encoding="utf-8")
+        for must in ("--jq .merged_at` before calling a pull request merged", "closed, not merged",
+                     "is written only after looking at what came before", "the link's own text with it",
+                     "every Watch row says its shortest \"re-check when\""):
+            self.assertIn(must, prompt, must)
 
     def test_the_repository_passes_before_a_push_too(self):
         out, err = io.StringIO(), io.StringIO()
