@@ -5,7 +5,7 @@
  "published_at": "2026-12-21T00:00:00Z",
  "layout": "brief",
  "headline": "Anomaly Begins Building on Blood",
- "dek": "Crypt published the pinned Blood 0.0.4 toolchain it builds with in CI and shipped four releases in twelve hours, while thermite 0.0.5 arrived as a library that embeds plan-and-apply infrastructure code in a Blood workspace.",
+ "dek": "Crypt published the pinned Blood 0.0.4 toolchain it builds with in CI and shipped four releases in twelve hours, while thermite 0.0.5 updated the library that embeds its plan-and-apply infrastructure code in a Blood workspace.",
  "kicker": "Upstream for the lab",
  "window": {
   "text": "Dec 20, 12:00:03 UTC → Dec 21, 12:00:03 UTC",
@@ -15,7 +15,7 @@
  "lead": [
   {
    "type": "paragraph",
-   "text": "Two Anomaly repositories put the Blood ecosystem into production use this window. Crypt's release pins \"Blood 0.0.4\" — bin/blood, a standard store, packages, and a SHA-256 manifest — as the exact toolchain that built Crypt 0.2.0 in CI, and crypt followed it with v0.2.3 at 03:04 UTC after v0.2.0 through v0.2.2 the day before. A project that publishes its build toolchain is a project that expects others to rebuild it.",
+   "text": "One Anomaly repository newly pinned the Blood ecosystem this window, and another kept building on it. Crypt's release pins \"Blood 0.0.4\" — bin/blood, a standard store, packages, and a SHA-256 manifest — as the exact toolchain that built Crypt 0.2.0 in CI, and crypt followed it with v0.2.3 at 03:04 UTC after v0.2.0 through v0.2.2 the day before. A project that publishes its build toolchain is a project that expects others to rebuild it.",
    "links": [
     {
      "text": "Crypt's release",
@@ -29,7 +29,7 @@
   },
   {
    "type": "paragraph",
-   "text": "Thermite, \"infrastructure as code for agents,\" shipped v0.0.5 with a blood/ library: a plan, a stage, an apply, and a journal — the vocabulary of a deploy tool, wired into a Blood workspace through provide blocks. Describe infrastructure in JavaScript; thermite shows what will change before it touches anything.",
+   "text": "Thermite, \"infrastructure as code for agents,\" has carried a blood/ library since its first commit on 13 December — a plan, a stage, an apply, and a journal, the vocabulary of a deploy tool, wired into a Blood workspace through provide blocks — and v0.0.5 changed 22 files under it. Describe infrastructure in JavaScript; thermite shows what will change before it touches anything.",
    "links": [
     {
      "text": "Thermite",
@@ -743,14 +743,14 @@
      "ordered": false,
      "items": [
       {
-       "text": "Crypt: Four Releases and a Pinned Toolchainv0.2.0 through v0.2.3 in twelve hours — drawer overlap, resize, Keychain unlock, sync and security fixes — plus the Blood 0.2.0 build toolchain published with hashes.crypt · 5 releases, 7 PRs opened, 4 merged, 14 issues",
+       "text": "Crypt: Four Releases and a Pinned Toolchainv0.2.0 through v0.2.3 in twelve hours — drawer overlap, resize, Keychain unlock, sync and security fixes — plus the Blood 0.0.4 build toolchain published with hashes.crypt · 5 releases, 7 PRs opened, 4 merged, 14 issues",
        "links": [
         {
          "text": "v0.2.3",
          "href": "https://github.com/anomalyco/crypt/releases/tag/v0.2.3"
         },
         {
-         "text": "Blood 0.2.0 build toolchain",
+         "text": "Blood 0.0.4 build toolchain",
          "href": "https://github.com/anomalyco/crypt/releases/tag/toolchain-3e3a92ed-6ad85ad3a"
         }
        ]
@@ -777,7 +777,7 @@
        ]
       },
       {
-       "text": "OpenCode Mobile Ships Four Builds; Thermite Tags Its FirstiOS v0.575.1 and v0.573.2, Android v0.9.13 and v0.9.12. Thermite v0.0.5 is its first release in the window. OpenCode itself published none today after yesterday's 2.6.6.opencode-mobile, thermite · 5 releases between them",
+       "text": "OpenCode Mobile Ships Four Builds, Thermite OneiOS v0.575.1 and v0.573.2, Android v0.9.13 and v0.9.12. Thermite v0.0.5, its fourth release and its first in the window, changed 22 files under its Blood library. OpenCode itself published none today after yesterday's 2.6.6.opencode-mobile, thermite · 5 releases between them",
        "links": [
         {
          "text": "v0.575.1",
@@ -1471,7 +1471,7 @@
        ]
       },
       {
-       "text": "Board and Chat: The Agent Office Keeps GrowingBoard merged efficiency and coordination skills for its factory (#1153, merged — its only merge) and wants Sentry as a source (#1150, open). Chat merged a Slack dropdown fix (#1368) and took card-layout issues (#1369, #1370) plus a Slack bare-mentions bug (#1371, open).board, chat · 2 merged, 5 issues",
+       "text": "Board and Chat: The Agent Office Keeps GrowingBoard proposed efficiency and coordination skills for its factory (#1153, closed without merging) and wants Sentry as a source (#1150, open). Chat merged a Slack dropdown fix (#1368) and took card-layout issues (#1369, #1370) plus a Slack bare-mentions bug (#1371, open).board, chat · 1 merged, 5 issues",
        "links": [
         {
          "text": "#1153",
@@ -1940,15 +1940,15 @@
        ]
       },
       {
-       "text": "Cheap silicon, cheap sensing. A $799 Snapdragon laptop, a $24 backup dish, $5 ESP32s doing eSIM and WiFi sensing: the price of lab-adjacent hardware keeps falling. (4, 8, 21)",
+       "text": "Cheap silicon, cheap sensing. A $799 Snapdragon laptop, a $24 backup dish, $5 ESP32s doing eSIM and WiFi sensing: the price of lab-adjacent hardware keeps falling. (4, 5, 21)",
        "links": [
         {
          "text": "4",
          "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-04"
         },
         {
-         "text": "8",
-         "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-08"
+         "text": "5",
+         "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-05"
         },
         {
          "text": "21",
@@ -2891,10 +2891,10 @@
    },
    {
     "title": "Cheap silicon, cheap sensing.",
-    "text": "Cheap silicon, cheap sensing. A $799 Snapdragon laptop, a $24 backup dish, $5 ESP32s doing eSIM and WiFi sensing: the price of lab-adjacent hardware keeps falling. (4, 8, 21)",
+    "text": "Cheap silicon, cheap sensing. A $799 Snapdragon laptop, a $24 backup dish, $5 ESP32s doing eSIM and WiFi sensing: the price of lab-adjacent hardware keeps falling. (4, 5, 21)",
     "cards": [
      4,
-     8,
+     5,
      21
     ],
     "links": [
@@ -2903,8 +2903,8 @@
       "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-04"
      },
      {
-      "text": "8",
-      "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-08"
+      "text": "5",
+      "href": "https://wink-.github.io/daily-paper/2026-12-21.html#bm-05"
      },
      {
       "text": "21",

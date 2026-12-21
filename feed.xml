@@ -15,7 +15,7 @@
     <id>https://wink-.github.io/daily-paper/2026-12-21.html</id>
     <published>2026-12-21T00:00:00Z</published>
     <updated>2026-12-21T00:00:00Z</updated>
-    <summary>Crypt published the pinned Blood 0.0.4 toolchain it builds with in CI and shipped four releases in twelve hours, while thermite 0.0.5 arrived as a library that embeds plan-and-apply infrastructure code in a Blood workspace.</summary>
+    <summary>Crypt published the pinned Blood 0.0.4 toolchain it builds with in CI and shipped four releases in twelve hours, while thermite 0.0.5 updated the library that embeds its plan-and-apply infrastructure code in a Blood workspace.</summary>
   </entry>
   <entry>
     <title>OpenCode Puts GUI Plugins on the Web, and the Lab Verified the Release Before Midnight</title>
