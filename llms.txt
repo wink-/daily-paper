@@ -1,6 +1,6 @@
 # The Daily Paper
 
-> A daily intelligence brief in four parts: Anomaly and Vercel on GitHub, Rob's public GitHub, and Rob's X bookmarks, in one edition each morning. Written by an automation as the night editor. Vercel joined on 2026-12-21; the editions before that have three parts.
+> A daily intelligence brief in five parts: Anomaly, Vercel and Laravel on GitHub, Rob's public GitHub, and Rob's X bookmarks, in one edition each morning. Written by an automation as the night editor. Vercel joined on 2026-12-21 and Laravel on 2026-12-22; the edition of 2026-12-21 has four parts, and the editions before it three.
 
 ## Start here
 - Human page: https://wink-.github.io/daily-paper/
@@ -16,8 +16,8 @@
 - Sitemap: https://wink-.github.io/daily-paper/sitemap.xml
 
 ## Field notes (JSON, schema_version 1)
-- `headline`, `dek`, `date`, `published_at` (the date at 00:00 UTC), `layout` (`brief` from 2026-12-21, `legacy` before), `window`, `lead`, `sections` (blocks of `numbers`, `table`, `list`, `paragraph`), `editor_note`, `links`.
-- In a brief: `kpis` (the ribbon), `signals` (worth tracking: `convergence`, `use`, `motion`, `price`, `number`), `try_next` (at most two time-boxed tests), and `bookmarks`: every card of the day's X bookmarks archive as one row of `ledger` (`n`, `handle`, `url`, `gist`, `kind`, `tags`, `media`, `for_us`: `test` | `watch` | `adopt` | `park`, `angle`), with `themes` and `verdict_counts`.
+- `headline`, `dek`, `date`, `published_at` (the date at 00:00 UTC), `layout` (`brief` from 2026-12-21, `legacy` before), `window`, `lead`, `sections` (in page order, each with its `id`: `signals`, `anomaly`, `vercel`, `laravel` from 2026-12-22, `rob`, `bookmarks`, `try-next`, `editors-note`; blocks of `numbers`, `table`, `list`, `paragraph`), `editor_note`, `links`.
+- In a brief: `kpis` (the ribbon), `signals` (worth tracking: `convergence`, `use`, `motion`, `price`, `number`), `try_next` (at most two time-boxed tests), and `bookmarks`: every card of the day's X bookmarks archive as one row of `ledger` (`n`, `handle`, `url`, `gist`, `kind`, `tags` (the paper's vocabulary, `vercel` and `laravel` among it), `media`, `for_us`: `test` | `watch` | `adopt` | `park`, `angle`), with `themes` and `verdict_counts`.
 - `[claim]` is what a source says; `[ours]` is the paper's inference. A number inside a bookmark is its author's.
 - Links in Markdown and JSON data are full addresses.
 

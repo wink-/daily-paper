@@ -43,6 +43,7 @@ MARKDOWN_TYPE = "text/markdown"
 JSON_TYPE = "application/json"
 SITE_FILES = ("index.json", "latest.json", "latest.md", "llms.txt", "llms-full.txt", "robots.txt", "sitemap.xml")
 BRIEF_SINCE = checker.BRIEF_SINCE.isoformat()
+LARAVEL_SINCE = checker.LARAVEL_SINCE.isoformat()
 WINDOW = checker.re.compile(r"([A-Z][a-z]{2} \d{1,2}, \d{2}:\d{2}:\d{2} UTC)\s*(?:→|->)\s*([A-Z][a-z]{2} \d{1,2}, \d{2}:\d{2}:\d{2} UTC)")
 ARCHIVE_DATE = checker.re.compile(r"\b(\d{4}-\d{2}-\d{2})\b")
 
@@ -441,7 +442,7 @@ def guide(days: list[dt.date]) -> str:
     latest = f"- Latest edition, {days[0].isoformat()}: {url('latest.json')} (JSON) · {url('latest.md')} (Markdown)\n" if days else ""
     return f"""# {feed.FEED_TITLE}
 
-> A daily intelligence brief in four parts: Anomaly and Vercel on GitHub, Rob's public GitHub, and Rob's X bookmarks, in one edition each morning. Written by an automation as the night editor. Vercel joined on {BRIEF_SINCE}; the editions before that have three parts.
+> A daily intelligence brief in five parts: Anomaly, Vercel and Laravel on GitHub, Rob's public GitHub, and Rob's X bookmarks, in one edition each morning. Written by an automation as the night editor. Vercel joined on {BRIEF_SINCE} and Laravel on {LARAVEL_SINCE}; the edition of {BRIEF_SINCE} has four parts, and the editions before it three.
 
 ## Start here
 - Human page: {url('')}
@@ -456,8 +457,8 @@ def guide(days: list[dt.date]) -> str:
 - Sitemap: {url('sitemap.xml')}
 
 ## Field notes (JSON, schema_version {SCHEMA_VERSION})
-- `headline`, `dek`, `date`, `published_at` (the date at 00:00 UTC), `layout` (`brief` from {BRIEF_SINCE}, `legacy` before), `window`, `lead`, `sections` (blocks of `numbers`, `table`, `list`, `paragraph`), `editor_note`, `links`.
-- In a brief: `kpis` (the ribbon), `signals` (worth tracking: `convergence`, `use`, `motion`, `price`, `number`), `try_next` (at most two time-boxed tests), and `bookmarks`: every card of the day's X bookmarks archive as one row of `ledger` (`n`, `handle`, `url`, `gist`, `kind`, `tags`, `media`, `for_us`: `test` | `watch` | `adopt` | `park`, `angle`), with `themes` and `verdict_counts`.
+- `headline`, `dek`, `date`, `published_at` (the date at 00:00 UTC), `layout` (`brief` from {BRIEF_SINCE}, `legacy` before), `window`, `lead`, `sections` (in page order, each with its `id`: `signals`, `anomaly`, `vercel`, `laravel` from {LARAVEL_SINCE}, `rob`, `bookmarks`, `try-next`, `editors-note`; blocks of `numbers`, `table`, `list`, `paragraph`), `editor_note`, `links`.
+- In a brief: `kpis` (the ribbon), `signals` (worth tracking: `convergence`, `use`, `motion`, `price`, `number`), `try_next` (at most two time-boxed tests), and `bookmarks`: every card of the day's X bookmarks archive as one row of `ledger` (`n`, `handle`, `url`, `gist`, `kind`, `tags` (the paper's vocabulary, `vercel` and `laravel` among it), `media`, `for_us`: `test` | `watch` | `adopt` | `park`, `angle`), with `themes` and `verdict_counts`.
 - `[claim]` is what a source says; `[ours]` is the paper's inference. A number inside a bookmark is its author's.
 - Links in Markdown and JSON data are full addresses.
 

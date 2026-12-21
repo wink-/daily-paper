@@ -27,6 +27,7 @@ import check_edition as checker  # noqa: E402
 from test_check_edition import DEK, HEADLINE, LINK, REPOSITORY, changed, entry, index, line_in  # noqa: E402
 
 DAY = dt.date(2026, 12, 21)
+LARAVEL_DAY = dt.date(2026, 12, 22)  # the first brief with Laravel Watch
 CSS = (REPOSITORY / "templates" / "edition-brief.css").read_text(encoding="utf-8")
 DASH = "\N{EM DASH}"
 QUIET = '<p class="quiet">Nothing to report in this group today.</p>'
@@ -102,9 +103,23 @@ def groups(prefix: str, names: tuple[str, ...], first_with: str = "") -> str:
     return "".join(f'    <h3>{prefix} — {name}</h3>\n{first_with if index == 0 else QUIET}\n' for index, name in enumerate(names))
 
 
+def laravel_section() -> str:
+    """Laravel Watch as every brief from 2026-12-22 holds it: its numbers box, its table and its five groups."""
+    return (f'  <section id="laravel">\n    <h2>Laravel Watch <small>175 public repositories · 2 pushed in the window</small></h2>\n'
+            + box("The Laravel window in numbers (verified via the GitHub API)",
+                  ("<strong>175</strong> public repos scanned · <strong>2</strong> pushed in the window · <strong>1</strong> new",
+                   "<strong>17</strong> commits on default branches"))
+            + table("laravel", ("framework", "framework-ai"), (12, 5))
+            + groups("Laravel Watch", checker.LARAVEL, '<ul class="cards">' + CARD + "</ul>\n") + "  </section>\n")
+
+
 def brief(day: dt.date = DAY, headline: str = HEADLINE, dek: str = DEK) -> str:
-    """An edition in the brief's shape, every part the prompt asks for, in order."""
+    """An edition in the brief's shape, every part the prompt asks for, in order: with Laravel Watch from the
+    day it joined the brief, and without it before, as each edition is held to the shape of its date."""
     rob_names = ("one", "two", "three", "four", "five", "six", "seven")
+    laravel = day >= checker.LARAVEL_SINCE
+    opened, closed = (f"{date:%b} {date.day}" for date in (day - dt.timedelta(days=1), day))
+    archive = (day - dt.timedelta(days=1)).isoformat()
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -121,11 +136,11 @@ def brief(day: dt.date = DAY, headline: str = HEADLINE, dek: str = DEK) -> str:
 <article class="paper" data-layout="brief">
   <header class="masthead">
     <h1>The Daily Paper</h1>
-    <p class="tagline">Anomaly · Vercel · Rob's GitHub · Rob's X bookmarks</p>
+    <p class="tagline">Anomaly · Vercel · {'Laravel · ' if laravel else ''}Rob's GitHub · Rob's X bookmarks</p>
     <p class="paper-links"><a href="index.html">Archive</a> · <a href="feed.xml">Feed</a></p>
-    <p class="dateline"><b>{checker.full_date(day)}</b> · Anomaly and Vercel window: Dec 20, 12:00:10 UTC → Dec 21, 12:00:10 UTC · Rob's GitHub: the same window, 7 of 112 public repositories active · bookmarks: the 2026-12-20 archive, <span class="bookmark-count">3</span> cards</p>
+    <p class="dateline"><b>{checker.full_date(day)}</b> · {'Anomaly, Vercel and Laravel' if laravel else 'Anomaly and Vercel'} window: {opened}, 12:00:10 UTC → {closed}, 12:00:10 UTC · Rob's GitHub: the same window, 7 of 112 public repositories active · bookmarks: the {archive} archive, <span class="bookmark-count">3</span> cards</p>
     <nav class="toc" aria-label="Sections">
-      <a href="#signals">Signals</a><a href="#anomaly">Anomaly</a><a href="#vercel">Vercel</a><a href="#rob">Rob's GitHub</a><a href="#bookmarks">Bookmarks</a><a href="#try-next">Try next</a><a href="#editors-note">Bottom line</a>
+      <a href="#signals">Signals</a><a href="#anomaly">Anomaly</a><a href="#vercel">Vercel</a>{'<a href="#laravel">Laravel</a>' if laravel else ''}<a href="#rob">Rob's GitHub</a><a href="#bookmarks">Bookmarks</a><a href="#try-next">Try next</a><a href="#editors-note">Bottom line</a>
     </nav>
     <ul class="kpis">
       <li><b class="kpi-value">229</b><span class="kpi-label">Anomaly commits</span></li>
@@ -135,7 +150,7 @@ def brief(day: dt.date = DAY, headline: str = HEADLINE, dek: str = DEK) -> str:
     </ul>
   </header>
   <article class="lead">
-    <p class="kicker">One story, from any of the four parts</p>
+    <p class="kicker">One story, from any of the {'five' if laravel else 'four'} parts</p>
     <h2>{headline}</h2>
     <p class="dek">{dek}</p>
     <div class="body"><p>The lead, in two short paragraphs. <a href="https://github.com/anomalyco/opencode">A source</a></p></div>
@@ -151,7 +166,7 @@ def brief(day: dt.date = DAY, headline: str = HEADLINE, dek: str = DEK) -> str:
   <section id="vercel">
     <h2>Vercel Watch <small>248 public repositories · 1 pushed in the window</small></h2>
 {box("The Vercel window in numbers (verified via the GitHub API)", ("<strong>248</strong> public repos scanned · <strong>1</strong> pushed in the window · <strong>0</strong> new", "<strong>35</strong> commits on default branches"))}{table("vercel", ("eve",), (35,))}{groups("Vercel Watch", checker.VERCEL, '<ul class="cards">' + CARD + "</ul>\n")}  </section>
-  <section id="rob">
+{laravel_section() if laravel else ""}  <section id="rob">
     <h2>Rob's GitHub <small>7 active public repositories</small></h2>
     <h3>Rob's GitHub — The window in numbers</h3>
 {box("Rob's public GitHub in the window (verified via the GitHub API)", ("<strong>112</strong> public repositories in the listing", "<strong>7</strong> public repositories active in the window", "<strong>89</strong> commits on default branches"))}{table("wink-", rob_names, (35, 14, 11, 10, 9, 8, 2))}    <h3>Rob's GitHub — What Rob is building</h3>
@@ -201,11 +216,13 @@ class Sandbox(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.root, ignore_errors=True)
         self.leads: dict[dt.date, tuple[str, str]] = {}
         self.pages: dict[dt.date, str] = {}
+        self.day = DAY  # the edition under test, when one is
         self.stubs = True
 
     def edition(self, day: dt.date = DAY, page: str | None = None) -> None:
         """Write the edition, its files for agents and its index, as a published edition; the feed with them, once
         the index is there."""
+        self.day = day
         self.leads[day] = (HEADLINE, DEK)
         self.pages[day] = page or brief(day)
         (self.root / f"{day.isoformat()}.html").write_text(self.pages[day], encoding="utf-8")
@@ -237,6 +254,9 @@ class Sandbox(unittest.TestCase):
         (self.root / f"{day.isoformat()}.html").write_text(page, encoding="utf-8")
         return line_in(page, new)
 
+    def line_of(self, day: dt.date, needle: str) -> int:
+        return line_in(self.pages[day], needle)
+
     def problems(self, skip_feed: bool = False) -> list[str]:
         report = checker.check(self.root, skip_feed=skip_feed)
         return [f"{file}: {item}" for file, found in report.findings.items() for item in found]
@@ -246,14 +266,14 @@ class Sandbox(unittest.TestCase):
         in one place often raises the problems that follow from it; this one must be among them."""
         for problem in self.problems(skip_feed):
             if needle in problem and (line is None or f"line {line}: " in problem):
-                self.assertTrue(problem.startswith(f"{DAY.isoformat()}.html: "), problem)
+                self.assertTrue(problem.startswith(f"{self.day.isoformat()}.html: "), problem)
                 return problem
         self.fail(f"no problem holds {needle!r}" + (f" at line {line}" if line is not None else "") + f"; the checker says: {self.problems(skip_feed)}")
 
     def assertOne(self, needle: str, line: int | None = None, skip_feed: bool = False) -> None:
         """Exactly one problem, holding `needle`; at `line`, when given."""
         [problem] = self.problems(skip_feed)
-        self.assertTrue(problem.startswith(f"{DAY.isoformat()}.html: "), problem)
+        self.assertTrue(problem.startswith(f"{self.day.isoformat()}.html: "), problem)
         if line is not None:
             self.assertIn(f"line {line}: ", problem, problem)
         self.assertIn(needle, problem)
@@ -307,6 +327,133 @@ class StyleTest(Sandbox):
     def test_a_second_style_element_is_named(self):
         self.edition(DAY, page=brief().replace("</style>", "</style>\n<style>p{}</style>"))
         self.assertOne("holds exactly one <style>")
+
+
+class LaravelWatchTest(Sandbox):
+    """Laravel Watch, which every brief from the day it joined holds, after Vercel Watch and with the same parts."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.publish(LARAVEL_DAY)
+
+    def test_a_brief_with_laravel_watch_passes(self):
+        self.assertEqual(self.problems(), [])
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = checker.main(["--check", "--root", str(self.root)])
+        self.assertEqual((code, err.getvalue()), (0, ""))
+        self.assertIn(f"OK: 1 edition ({LARAVEL_DAY.isoformat()})", out.getvalue())
+
+    def test_the_section_must_be_there(self):
+        # The shape of the day before, on the day Laravel Watch joined: the section is gone, so its box is, and the
+        # link to it leads nowhere; each is named.
+        self.edition(LARAVEL_DAY, page=without(brief(LARAVEL_DAY), "laravel"))
+        link = self.line_of(LARAVEL_DAY, '<a href="#laravel">')
+        first = self.line_of(LARAVEL_DAY, '<div class="numbers">')  # the first box the brief still holds
+        self.assertEqual(self.problems(), [
+            f'{LARAVEL_DAY.isoformat()}.html: no section is headed "Laravel Watch"',
+            f'{LARAVEL_DAY.isoformat()}.html: line {first}: a brief holds four <div class="numbers">, one for Anomaly, one for Vercel, '
+            "one for Laravel and one for Rob's GitHub; it holds 3",
+            f'{LARAVEL_DAY.isoformat()}.html: line {link}: <a href="#laravel"> does not resolve: no element has the id "laravel"',
+        ])
+
+    def test_its_numbers_box_must_be_there(self):
+        # The problem is named at the first box the brief still holds.
+        page, line = without_box(brief(LARAVEL_DAY), "The Laravel window")
+        self.edition(LARAVEL_DAY, page=page)
+        self.assertOne('a brief holds four <div class="numbers">, one for Anomaly, one for Vercel, one for Laravel and one for Rob\'s '
+                       'GitHub; it holds 3', self.line_of(LARAVEL_DAY, '<div class="numbers">'))
+
+    def test_its_activity_table_must_be_there(self):
+        page = without_table(brief(LARAVEL_DAY), "https://github.com/laravel/framework")
+        self.edition(LARAVEL_DAY, page=page)
+        self.assertOne('"Laravel Watch" holds exactly one <table class="grid activity">', self.line_of(LARAVEL_DAY, '<section id="laravel">'))
+
+    def test_each_of_its_five_groups_must_be_there(self):
+        self.assertEqual(len(checker.LARAVEL), 5)
+        for name in checker.LARAVEL:
+            with self.subTest(group=name):
+                self.edition(LARAVEL_DAY, page=brief(LARAVEL_DAY).replace(f"    <h3>Laravel Watch — {name}</h3>\n", ""))
+                self.assertOne(f'has no group "Laravel Watch — {name}"', self.line_of(LARAVEL_DAY, '<section id="laravel">'))
+
+    def test_the_contents_must_link_the_section(self):
+        self.edition(LARAVEL_DAY, page=brief(LARAVEL_DAY).replace('<a href="#laravel">Laravel</a>', ""))
+        self.assertOne("the table of contents does not link #laravel, Laravel Watch")
+
+    def test_the_dateline_names_laravel(self):
+        self.edition(LARAVEL_DAY, page=brief(LARAVEL_DAY).replace("Anomaly, Vercel and Laravel window", "Anomaly and Vercel window"))
+        self.assertOne("the dateline does not name Laravel")
+
+    def test_the_section_sits_after_vercel_watch_and_before_rob_s_github(self):
+        page = brief(LARAVEL_DAY).replace(laravel_section(), "").replace('  <section id="bookmarks">', laravel_section() + '  <section id="bookmarks">')
+        self.edition(LARAVEL_DAY, page=page)
+        problem = self.problems()
+        self.assertEqual(len(problem), 1, problem)
+        self.assertIn("the sections are out of order; the brief runs: Signals for us; Anomaly Watch; Vercel Watch; Rob's GitHub; Laravel Watch;", problem[0])
+
+    def test_the_box_counts_what_the_table_lists(self):
+        page = brief(LARAVEL_DAY).replace("<strong>2</strong> pushed in the window · <strong>1</strong> new", "<strong>3</strong> pushed in the window · <strong>1</strong> new")
+        self.edition(LARAVEL_DAY, page=page)
+        self.assertOne("the numbers box counts 3 repositories and the table lists 2 rows")
+
+    def test_a_row_names_a_repository_of_laravel(self):
+        self.edition(LARAVEL_DAY, page=brief(LARAVEL_DAY).replace('https://github.com/laravel/framework">', 'https://github.com/vercel/framework">'))
+        self.assertOne("names a repository of laravel")
+
+    def test_the_box_is_titled_for_laravel(self):
+        self.edition(LARAVEL_DAY, page=brief(LARAVEL_DAY).replace("<h3>The Laravel window in numbers", "<h3>The Vercel window in numbers"))
+        self.assertProblem('a numbers box titled for Vercel sits in "Laravel Watch"')
+        self.assertProblem("two numbers boxes carry the same title")
+
+    def test_a_box_in_a_section_that_holds_none_is_named_not_crashed(self):
+        # The checker once looked up the box's section in a table of the three that hold a box, and a box anywhere
+        # else raised KeyError instead of being reported.
+        stray = box("The Laravel window in numbers (verified via the GitHub API)", ("<strong>175</strong> public repos scanned",))
+        page = without_box(brief(LARAVEL_DAY), "The Laravel window")[0]
+        page = page.replace('  <section id="signals">', "  <section id=\"signals\">\n" + stray)
+        self.edition(LARAVEL_DAY, page=page)
+        self.assertOne('a numbers box titled for Laravel sits in "Signals for us"')
+
+
+class BeforeLaravelWatchTest(Sandbox):
+    """The brief of the day before Laravel Watch joined: still held to the shape it was written in."""
+
+    def test_it_passes_without_laravel_watch_and_with_exactly_three_boxes(self):
+        self.publish(DAY)
+        self.assertEqual(self.problems(), [])
+        self.assertEqual(brief(DAY).count('<div class="numbers">'), 3)
+        page, _ = without_box(brief(DAY), "The Vercel window")
+        self.edition(DAY, page=page)
+        self.assertProblem('a brief holds three <div class="numbers">, one for Anomaly, one for Vercel and one for Rob\'s GitHub; it holds 2')
+        extra = box("Anomaly once more (verified via the GitHub API)", ("<strong>1</strong> figure more",))
+        self.edition(DAY, page=brief(DAY).replace('    <table class="grid activity">', extra + '    <table class="grid activity">', 1))
+        self.assertOne("a brief holds three <div class=\"numbers\">, one for Anomaly, one for Vercel and one for Rob's GitHub; it holds 4")
+
+    def test_a_laravel_section_in_that_brief_is_no_section_of_it(self):
+        self.edition(DAY, page=brief(DAY).replace('  <section id="rob">', laravel_section() + '  <section id="rob">'))
+        self.assertProblem('"Laravel Watch" is not a section of the brief')
+        self.assertProblem("it holds 4")
+
+
+class ShapeByDateTest(unittest.TestCase):
+    def test_the_shape_of_a_brief_is_the_one_of_its_date(self):
+        self.assertLess(checker.BRIEF_SINCE, checker.LARAVEL_SINCE)
+        self.assertEqual(list(checker.BRIEF_IDS), list(checker.BRIEF_SECTIONS))
+        self.assertEqual(checker.brief_ids(DAY), checker.BRIEF_IDS)
+        self.assertEqual(checker.brief_ids(LARAVEL_DAY - dt.timedelta(days=1)), checker.BRIEF_IDS)
+        self.assertEqual(checker.brief_ids(LARAVEL_DAY), checker.LARAVEL_BRIEF_IDS)
+        # Laravel Watch follows Vercel Watch; every other section keeps its place and its id.
+        before, after = list(checker.BRIEF_IDS.items()), list(checker.LARAVEL_BRIEF_IDS.items())
+        self.assertEqual([item for item in after if item[0] != "Laravel Watch"], before)
+        self.assertEqual(after.index(("Laravel Watch", "laravel")), [title for title, _ in before].index("Vercel Watch") + 1)
+
+    def test_the_third_organization_is_laravel(self):
+        self.assertEqual(checker.organizations(DAY), checker.ORGANIZATIONS[:2])
+        self.assertEqual(checker.organizations(LARAVEL_DAY), checker.ORGANIZATIONS)
+        self.assertEqual(checker.ORGANIZATIONS[2][:3], ("Laravel Watch", "laravel", "Laravel"))
+        self.assertEqual(checker.ORGANIZATIONS[2][3], tuple(f"Laravel Watch — {name}" for name in checker.LARAVEL))
+        for org in checker.ORGANIZATIONS:
+            self.assertEqual(len(org[3]), 5, org[0])
 
 
 class HeadLinksTest(Sandbox):
@@ -367,7 +514,7 @@ class NumbersTest(Sandbox):
         start = page.index('    <div class="numbers">\n      <h3>The Vercel window')
         end = page.index("    </div>\n", start) + len("    </div>\n")
         self.edition(DAY, page=page[:start] + page[end:])
-        self.assertProblem("it holds 2")
+        self.assertProblem('a brief holds three <div class="numbers">, one for Anomaly, one for Vercel and one for Rob\'s GitHub; it holds 2')
 
     def test_every_figure_of_a_box_is_counted(self):
         self.edition(DAY, page=brief().replace("<strong>229</strong> commits on default branches", "229 commits on default branches"))
@@ -579,6 +726,23 @@ class RepositoryTest(unittest.TestCase):
                      '<p class="verdicts">', '<ol class="themes">', '<ol class="try-next">', '<article class="lead">', 'class="bookmark-count"'):
             self.assertIn(part, template, part)
 
+    def test_the_template_holds_laravel_watch_as_it_holds_the_other_two(self):
+        template = (REPOSITORY / "templates" / "edition-brief.html").read_text(encoding="utf-8")
+        for part in ('<section id="laravel">', "<h2>Laravel Watch <small>", "<h3>The Laravel window in numbers (verified via the GitHub API)</h3>",
+                     "https://github.com/laravel/{{repo}}", '<a href="#laravel">Laravel</a>', "Anomaly, Vercel and Laravel window:",
+                     "Laravel · Rob's GitHub", "from any of the five parts",
+                     *(f"Laravel Watch — {name}".replace("&", "&amp;") for name in checker.LARAVEL)):
+            self.assertIn(part, template, part)
+        self.assertLess(template.index('<section id="vercel">'), template.index('<section id="laravel">'))
+        self.assertLess(template.index('<section id="laravel">'), template.index('<section id="rob">'))
+        self.assertIn('<a href="#vercel">Vercel</a><a href="#laravel">Laravel</a><a href="#rob">', template)
+        # One box and one activity table for each of the three organizations, and one for Rob's GitHub.
+        self.assertEqual(template.count('<div class="numbers">'), 4)
+        self.assertEqual(template.count('<table class="grid activity">'), 4)
+        laravel = template[template.index('<section id="laravel">'):template.index('<section id="rob">')]
+        self.assertEqual(laravel.count("<h3>"), 6, "a numbers box and five groups")
+        self.assertIn('<p class="quiet">', laravel, "a group with nothing to say keeps its heading and says so")
+
     def test_the_repository_s_two_earlier_editions_still_pass(self):
         self.assertEqual(len(checker.check(REPOSITORY)), 0)
 
@@ -597,6 +761,21 @@ def without(page: str, ident: str) -> str:
     """The page without the section of that id."""
     start = page.index(f'  <section id="{ident}">')
     end = page.index("  </section>\n", start) + len("  </section>\n")
+    return page[:start] + page[end:]
+
+
+def without_box(page: str, titled: str) -> tuple[str, int]:
+    """The page without the numbers box whose title begins `titled`, and the line that box began on."""
+    start = page.index(f'    <div class="numbers">\n      <h3>{titled}')
+    end = page.index("    </div>\n", start) + len("    </div>\n")
+    return page[:start] + page[end:], page[:start].count("\n") + 1
+
+
+def without_table(page: str, first_row_links: str) -> str:
+    """The page without the activity table whose first row links `first_row_links`."""
+    row = page.index(first_row_links)
+    start = page.rindex('    <table class="grid activity">\n', 0, row)
+    end = page.index("      </tbody>\n    </table>\n", row) + len("      </tbody>\n    </table>\n")
     return page[:start] + page[end:]
 
 
