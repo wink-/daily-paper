@@ -69,11 +69,49 @@ def absolute(href: str, day: dt.date) -> str:
     return url(page) + (f"#{fragment}" if fragment else "")
 
 
-def links_of(node: checker.Node, day: dt.date) -> list[dict[str, str]]:
-    """Every link under `node`, in order, as the text shown and where it goes. The address is a full one: the
-    page writes a link to one of its own cards as "#bm-02", which leads nowhere outside the page."""
-    return [{"text": checker.norm(anchor.text()), "href": absolute(checker.norm(anchor.attrs.get("href", "")), day)}
-            for anchor in node.find_all("a") if anchor.attrs.get("href")]
+def placed(node: checker.Node) -> tuple[str, list[tuple[int | None, checker.Node]]]:
+    """The text a reader sees under `node`, and where each anchor under it starts in that text. One walk gives both,
+    so the place is exact: the text is `node.text()`, in which a run of whitespace is one space, and a place counted
+    after that folding is where the link's shown text really sits. An anchor with no text starts nowhere."""
+    out: list[str] = []
+    opened: list[list] = []  # [start, anchor] for each anchor being walked into
+    anchors: list[list] = []
+    pending = False  # whitespace met since the last character: one space, once the next character comes
+
+    def visit(current: checker.Node) -> None:
+        nonlocal pending
+        for child in current.children:
+            if isinstance(child, checker.Node) and child.tag == "a" and child.attrs.get("href"):
+                opened.append([None, child])
+                anchors.append(opened[-1])
+                visit(child)
+                opened.pop()
+            elif isinstance(child, checker.Text):
+                for char in child.data:
+                    if char.isspace():
+                        pending = bool(out)
+                        continue
+                    if pending:
+                        out.append(" ")
+                        pending = False
+                    for record in opened:
+                        if record[0] is None:
+                            record[0] = len(out)
+                    out.append(char)
+            elif isinstance(child, checker.Node):
+                visit(child)
+
+    visit(node)
+    return "".join(out), [(start, anchor) for start, anchor in anchors]
+
+
+def links_of(node: checker.Node, day: dt.date) -> list[dict]:
+    """Every link under `node`, in order, as the text shown, where it goes, and `at`, the place of its text in the
+    node's text. The address is a full one: the page writes a link to one of its own cards as "#bm-02", which leads
+    nowhere outside the page. `at` is for the Markdown, which writes each link where the page has it; the JSON
+    does not carry it."""
+    return [{"text": checker.norm(anchor.text()), "href": absolute(checker.norm(anchor.attrs.get("href", "")), day), "at": start}
+            for start, anchor in placed(node)[1]]
 
 
 def rich(node: checker.Node, day: dt.date) -> dict:
@@ -181,8 +219,9 @@ def blocks_of(node: checker.Node, day: dt.date, skip: frozenset[checker.Node] = 
             out.extend(blocks_of(child, day, frozenset({title}) if title is not None else frozenset()))
         elif tag == "div" and child.has_class("why"):  # "Why it matters" and its text, as one line
             label = child.first("strong")
-            text = f"{label.text()}: {child.text(without=(label,))}" if label is not None else child.text()
-            out.append({"type": "paragraph", "text": text, "links": links_of(child, day)})
+            line = checker.Node("div", {}, child.line)  # the label with its colon, then the rest, read as one
+            line.children = ([checker.Text(f"{label.text()}: ", child.line)] if label is not None else []) + [c for c in child.children if c is not label]
+            out.append({"type": "paragraph", **rich(line, day)})
         elif tag in ("p", "blockquote", "div", "aside", "dl", "pre"):
             if child.find_all("p") or child.find_all("ul") or child.find_all("table") or child.find_all("article"):
                 out.extend(blocks_of(child, day))
@@ -324,18 +363,18 @@ def md(text: str) -> str:
     return text.replace("|", "\\|")
 
 
-def md_links(text: str, links: list[dict[str, str]]) -> str:
-    """Prose as Markdown: each link's shown text becomes a link to its full address, in order. The links come from
-    the reading of the edition, where every address was made a full one."""
-    out, rest = [], text
+def md_links(text: str, links: list[dict]) -> str:
+    """Prose as Markdown: each link's shown text becomes a link to its full address, where the page has it. The
+    place is the link's own `at`, counted when the edition was read: a shown text that occurs earlier in the
+    prose, as a cited "4" does inside "$24", is not taken for the link."""
+    out, rest = [], 0
     for link in links:
-        shown = link["text"]
-        at = rest.find(shown) if shown else -1
-        if at == -1:
+        shown, at = link["text"], link.get("at")
+        if at is None or at < rest or text[at:at + len(shown)] != shown:
             continue
-        out.append(md(rest[:at]) + f"[{md(shown)}]({link['href']})")
-        rest = rest[at + len(shown):]
-    return "".join(out) + md(rest)
+        out.append(md(text[rest:at]) + f"[{md(shown)}]({link['href']})")
+        rest = at + len(shown)
+    return "".join(out) + md(text[rest:])
 
 
 def md_block(block: dict, out: list[str]) -> None:
@@ -446,11 +485,20 @@ def collect(root: Path) -> tuple[list[dict], list[str]]:
     return [read(root / f"{day.isoformat()}.html") for day in sorted(days, reverse=True)], warnings
 
 
+def public(value):
+    """A reading of an edition without what only the Markdown needs: the `at` of a link, its place in the prose."""
+    if isinstance(value, dict):
+        return {key: public(item) for key, item in value.items() if key != "at"}
+    if isinstance(value, list):
+        return [public(item) for item in value]
+    return value
+
+
 def render(editions: list[dict]) -> dict[str, str]:
     """Every file the editions give, by path: the same editions give the same text."""
     out: dict[str, str] = {}
     for edition in editions:
-        out[f"{DATA_DIR}/{edition['date']}.json"] = json.dumps(edition, indent=1, ensure_ascii=False) + "\n"
+        out[f"{DATA_DIR}/{edition['date']}.json"] = json.dumps(public(edition), indent=1, ensure_ascii=False) + "\n"
         out[f"{edition['date']}.md"] = markdown(edition)
     if editions:
         out["latest.json"] = out[f"{DATA_DIR}/{editions[0]['date']}.json"]
