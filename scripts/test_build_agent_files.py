@@ -29,6 +29,7 @@ import test_brief_edition as briefs  # noqa: E402
 REPOSITORY = Path(__file__).resolve().parent.parent
 DAY = briefs.DAY
 EARLIER = dt.date(2026, 12, 20)
+LARAVEL_DAY = briefs.LARAVEL_DAY  # the first brief with Laravel Watch
 SITE = build_feed.SITE_URL.rstrip("/")  # the feed's base ends in a slash; a file is joined to it with one
 
 
@@ -53,7 +54,7 @@ class Built(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.root, ignore_errors=True)
 
     def publish(self, *days: dt.date) -> None:
-        pages = {DAY: briefs.brief(DAY), EARLIER: briefs.brief(EARLIER)}
+        pages = {day: briefs.brief(day) for day in (DAY, EARLIER, LARAVEL_DAY)}
         leads = {}
         for day in days:
             (self.root / f"{day.isoformat()}.html").write_text(pages[day], encoding="utf-8")
@@ -156,6 +157,72 @@ class EditionFilesTest(Built):
         self.assertEqual({name: (self.root / name).read_text(encoding="utf-8") for name in again}, again)
 
 
+class LaravelWatchFilesTest(Built):
+    """A brief with Laravel Watch: the section comes through in the JSON and the Markdown as the other two do,
+    with nothing in the builder naming it."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.publish(LARAVEL_DAY)
+
+    def test_the_json_holds_the_section_between_vercel_and_rob(self):
+        data = self.read(f"data/{LARAVEL_DAY.isoformat()}.json")
+        self.assertEqual((data["schema_version"], data["layout"], data["date"]), (1, "brief", LARAVEL_DAY.isoformat()))
+        self.assertEqual([section["id"] for section in data["sections"]],
+                         ["signals", "anomaly", "vercel", "laravel", "rob", "bookmarks", "try-next", "editors-note"])
+        laravel = next(section for section in data["sections"] if section["id"] == "laravel")
+        self.assertEqual(laravel["title"], "Laravel Watch")
+        numbers = next(block for block in laravel["blocks"] if block["type"] == "numbers")
+        self.assertEqual(numbers["title"], "The Laravel window in numbers (verified via the GitHub API)")
+        self.assertEqual(numbers["lines"][0]["figures"], [{"value": "175", "label": "public repos scanned"},
+                                                          {"value": "2", "label": "pushed in the window"}, {"value": "1", "label": "new"}])
+        table = next(block for block in laravel["blocks"] if block.get("kind") == "activity")
+        self.assertEqual([row[0] for row in table["rows"]], [{"text": "framework", "href": "https://github.com/laravel/framework"},
+                                                            {"text": "framework-ai", "href": "https://github.com/laravel/framework-ai"}])
+        self.assertEqual([block["text"] for block in laravel["blocks"] if block["type"] == "heading"],
+                         [f"Laravel Watch — {name}" for name in checker.LARAVEL])
+        self.assertEqual([href for href in hrefs_in(data) if not href.startswith("https://")], [])
+
+    def test_the_markdown_holds_the_section_between_vercel_and_rob(self):
+        markdown = self.read(f"{LARAVEL_DAY.isoformat()}.md")
+        for wanted in ("## Laravel Watch", "**The Laravel window in numbers (verified via the GitHub API)**",
+                       "- 175 public repos scanned · 2 pushed in the window · 1 new", "[framework](https://github.com/laravel/framework)",
+                       "### Laravel Watch — For our Laravel app"):
+            self.assertIn(wanted, markdown, wanted)
+        self.assertLess(markdown.index("## Vercel Watch"), markdown.index("## Laravel Watch"))
+        self.assertLess(markdown.index("## Laravel Watch"), markdown.index("## Rob's GitHub"))
+        self.assertIn("## Laravel Watch", self.read("llms-full.txt"))
+
+    def test_the_window_and_the_archive_date_are_read_from_the_dateline(self):
+        # "Anomaly, Vercel and Laravel window: Dec 21, 12:00:10 UTC → Dec 22, 12:00:10 UTC": read as the others are.
+        data = self.read(f"data/{LARAVEL_DAY.isoformat()}.json")
+        self.assertEqual((data["window"]["start"], data["window"]["end"]), ("2026-12-21T12:00:10Z", "2026-12-22T12:00:10Z"))
+        self.assertEqual(data["bookmarks"]["archive_date"], "2026-12-21")
+
+    def test_the_guide_says_five_parts_and_when_each_organization_joined(self):
+        guide = self.read("llms.txt")
+        for wanted in ("five parts", "Anomaly, Vercel and Laravel on GitHub",
+                       f"Vercel joined on {agent.BRIEF_SINCE} and Laravel on {agent.LARAVEL_SINCE}",
+                       f"the edition of {agent.BRIEF_SINCE} has four parts, and the editions before it three",
+                       f"`laravel` from {agent.LARAVEL_SINCE}", "`vercel` and `laravel` among it"):
+            self.assertIn(wanted, guide, wanted)
+        self.assertLessEqual(guide.count("\n"), 40)
+        self.assertEqual(agent.check(self.root), [])
+
+    def test_a_card_may_be_tagged_laravel(self):
+        # `laravel` is one of the paper's tags: the checker takes it, and the files for agents carry it.
+        page = briefs.brief(LARAVEL_DAY).replace('<span class="tag">vercel</span>', '<span class="tag">laravel</span>')
+        page = page.replace('<span class="tag" data-count="1">vercel</span>', '<span class="tag" data-count="1">laravel</span>')
+        (self.root / f"{LARAVEL_DAY.isoformat()}.html").write_text(page, encoding="utf-8")
+        self.assertEqual(len(checker.check(self.root)), 0, checker.check(self.root).render(self.root))
+        agent.write(self.root)
+        data = self.read(f"data/{LARAVEL_DAY.isoformat()}.json")
+        tested = next(row for row in data["bookmarks"]["ledger"] if row["for_us"] == "test")
+        self.assertEqual(tested["tags"], ["laravel"])
+        self.assertEqual(data["bookmarks"]["tag_index"], {"laravel": 1})
+        self.assertIn("pricing laravel", self.read(f"{LARAVEL_DAY.isoformat()}.md"))
+
+
 class WindowTest(Built):
     def test_a_window_is_read_in_the_edition_s_year(self):
         window = agent.window_of("Dec 20, 12:00:10 UTC → Dec 21, 12:00:10 UTC", DAY)
@@ -165,7 +232,7 @@ class WindowTest(Built):
         # The dateline gives no year, and each end was read in the edition's year: for January 1, 2027 a window
         # from December 31 came out as opening eleven months after it closed.
         new_year = dt.date(2027, 1, 1)
-        page = briefs.brief(new_year).replace("Dec 20, 12:00:10 UTC → Dec 21, 12:00:10 UTC", "Dec 31, 12:00:10 UTC → Jan 1, 12:00:10 UTC")
+        page = briefs.brief(new_year)  # its window opens the day before, in the year before
         (self.root / f"{new_year.isoformat()}.html").write_text(page, encoding="utf-8")
         window = agent.read(self.root / f"{new_year.isoformat()}.html")["window"]
         self.assertEqual(window, {"text": "Dec 31, 12:00:10 UTC → Jan 1, 12:00:10 UTC", "start": "2026-12-31T12:00:10Z", "end": "2027-01-01T12:00:10Z"})
@@ -325,6 +392,15 @@ class RepositoryTest(unittest.TestCase):
 
     def test_the_repository_s_files_for_agents_are_what_its_editions_give(self):
         self.assertEqual(agent.check(REPOSITORY), [])
+
+    def test_the_repository_s_guide_names_laravel_watch_and_when_it_joined(self):
+        # The guide is built from the editions alone, so the template and the checker changing does not change it:
+        # the guide's wording is the builder's, and the committed file is what the builder writes.
+        guide = (REPOSITORY / "llms.txt").read_text(encoding="utf-8")
+        for wanted in ("five parts", f"Vercel joined on {agent.BRIEF_SINCE} and Laravel on {agent.LARAVEL_SINCE}", "`laravel` from"):
+            self.assertIn(wanted, guide, wanted)
+        self.assertNotIn("Laravel", "\n".join((REPOSITORY / name).read_text(encoding="utf-8") for name in
+                                             ("2026-12-21.md", "index.json", "feed.xml")), "the editions before Laravel Watch joined do not change")
 
     def test_the_links_the_brief_s_template_makes_to_its_cards_become_addresses_of_the_page(self):
         # The template links a theme to the cards it draws on, and a test to the card it comes from, by a fragment

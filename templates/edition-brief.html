@@ -541,11 +541,11 @@ footer {
 <article class="paper" data-layout="brief">
   <header class="masthead">
     <h1>The Daily Paper</h1>
-    <p class="tagline">{{Anomaly · Vercel · Rob's GitHub · Rob's X bookmarks}}</p>
+    <p class="tagline">{{Anomaly · Vercel · Laravel · Rob's GitHub · Rob's X bookmarks}}</p>
     <p class="paper-links"><a href="index.html">Archive</a> · <a href="feed.xml">Feed</a></p>
-    <p class="dateline"><b>{{Weekday, Month D, YYYY}}</b> · Anomaly and Vercel window: {{Mon D, HH:MM:SS UTC → Mon D, HH:MM:SS UTC}} · Rob's GitHub: {{the same window, N of M public repositories active}} · bookmarks: the {{YYYY-MM-DD}} archive, <span class="bookmark-count">{{N}}</span> cards</p>
+    <p class="dateline"><b>{{Weekday, Month D, YYYY}}</b> · Anomaly, Vercel and Laravel window: {{Mon D, HH:MM:SS UTC → Mon D, HH:MM:SS UTC}} · Rob's GitHub: {{the same window, N of M public repositories active}} · bookmarks: the {{YYYY-MM-DD}} archive, <span class="bookmark-count">{{N}}</span> cards</p>
     <nav class="toc" aria-label="Sections">
-      <a href="#signals">Signals</a><a href="#anomaly">Anomaly</a><a href="#vercel">Vercel</a><a href="#rob">Rob's GitHub</a><a href="#bookmarks">Bookmarks</a><a href="#try-next">Try next</a><a href="#editors-note">Bottom line</a>
+      <a href="#signals">Signals</a><a href="#anomaly">Anomaly</a><a href="#vercel">Vercel</a><a href="#laravel">Laravel</a><a href="#rob">Rob's GitHub</a><a href="#bookmarks">Bookmarks</a><a href="#try-next">Try next</a><a href="#editors-note">Bottom line</a>
     </nav>
     <ul class="kpis">
       <!-- Four to eight figures, each one copied from a numbers box below or from the bookmark count. -->
@@ -554,7 +554,7 @@ footer {
   </header>
 
   <article class="lead">
-    <p class="kicker">{{One story, from any of the four parts}}</p>
+    <p class="kicker">{{One story, from any of the five parts}}</p>
     <h2>{{The headline, one plain line of text}}</h2>
     <p class="dek">{{The deck: one or two sentences that sum the lead up.}}</p>
     <div class="body"><p>{{The lead, in two or three short paragraphs, with its links.}}</p></div>
@@ -614,6 +614,36 @@ footer {
     <h3>Vercel Watch — Tools &amp; Libraries</h3>
     <h3>Vercel Watch — Leading edge for us</h3>
     <h3>Vercel Watch — What to Watch</h3>
+  </section>
+  <!-- Laravel Watch, from 2026-12-22: the third organization, read the same way as Anomaly and Vercel. Its items say
+       what moved in the project's own words, then what it could mean for our Laravel app and our stack, as our
+       inference. The app is never named in the edition: write "our Laravel app" or "our work app", and never name,
+       read or link a private repository. -->
+  <section id="laravel">
+    <h2>Laravel Watch <small>{{175 public repositories · 9 pushed in the window}}</small></h2>
+    <div class="numbers">
+      <h3>The Laravel window in numbers (verified via the GitHub API)</h3>
+      <ul>
+        <li><strong>{{175}}</strong> public repos scanned · <strong>{{9}}</strong> pushed in the window · <strong>{{0}}</strong> new</li>
+      </ul>
+    </div>
+    <table class="grid activity">
+      <thead><tr><th>Repository</th><th class="num">Commits</th><th class="num">PRs opened</th><th class="num">PRs merged</th><th class="num">Issues opened</th><th class="num">Releases</th></tr></thead>
+      <tbody>
+        <!-- One row for each repository pushed in the window, busiest first, every one under https://github.com/laravel/. When its README changed, link that commit in its cell. -->
+        <tr><td><a href="https://github.com/laravel/{{repo}}">{{repo}}</a></td><td class="num">{{12}}</td><td class="num">{{8}}</td><td class="num">{{9}}</td><td class="num">{{2}}</td><td class="num">{{0}}</td></tr>
+      </tbody>
+    </table>
+    <h3>Laravel Watch — Framework &amp; Core Packages</h3>
+    <ul class="cards">
+      <li class="card"><h4>{{Item}}</h4><p>{{What changed, in the project's own words.}}</p><p class="src">{{repo · <a href="{{link}}">PR</a>}}</p><p class="why"><strong>Why it matters</strong> {{to us.}}</p></li>
+    </ul>
+    <h3>Laravel Watch — Releases &amp; PRs</h3>
+    <h3>Laravel Watch — Tools &amp; Libraries</h3>
+    <h3>Laravel Watch — For our Laravel app</h3>
+    <!-- What the day's changes could mean for our Laravel app and our stack: our inference, checked against Laravel's own docs, and the app unnamed. -->
+    <h3>Laravel Watch — What to Watch</h3>
+    <p class="quiet">{{Nothing to report in this group today.}}</p>
   </section>
 
   <section id="rob">

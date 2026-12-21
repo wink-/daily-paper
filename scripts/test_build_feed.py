@@ -508,7 +508,7 @@ class RepositoryTest(unittest.TestCase):
                      "Rob's GitHub — The window in numbers", "Rob's GitHub — Open threads &amp; next"):
             self.assertIn(must, prompt, must)
         sections = [line.split(".")[0][3:] for line in prompt.splitlines() if line.startswith("## ")]
-        self.assertEqual(sections, [str(n) for n in range(1, 13)], "twelve sections, numbered in order")
+        self.assertEqual(sections, [str(n) for n in range(1, 14)], "thirteen sections, numbered in order")
 
     def test_the_workflow_keeps_its_contract(self):
         workflow = read_block_yaml(REPOSITORY / ".github" / "workflows" / "feed.yml")

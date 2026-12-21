@@ -32,8 +32,10 @@ from the numbers boxes; the lead; then the sections Signals for us; Anomaly Watc
 Watch, each with its numbers box, its table of active repositories and its five groups; Rob's
 GitHub with its numbers box, its table and its four groups; From the Bookmarks, with three to five
 themes and one digest entry for every card of the archive, the source's claim apart from our read;
-Lab angles: try next; and the Editor's Note. The two editions before that date keep the earlier
-layout, and are still held to it.
+Lab angles: try next; and the Editor's Note. From 2026-12-22 on a brief also holds Laravel Watch,
+after Vercel Watch and with the same numbers box, table of active repositories and five groups; the
+brief of 2026-12-21 is held to the shape it was written in. The two editions before the brief keep the
+earlier layout, and are still held to it.
 
 Whether the feed on disk is what the builder would write is the builder's own `--check`; this script
 does not repeat it. It does reuse the builder for what both read the same way: which files are
@@ -84,12 +86,19 @@ BRIEF_SINCE = dt.date(2026, 12, 21)
 BRIEF_LAYOUT = "brief"
 BRIEF_CSS = Path("templates") / "edition-brief.css"  # inlined whole into every brief
 VERCEL = ("Next.js, Turborepo & AI SDK", "Releases & PRs", "Tools & Libraries", "Leading edge for us", "What to Watch")
+# Laravel Watch, the third organization, joined the brief on LARAVEL_SINCE: a brief dated that day or after
+# holds its section after Vercel Watch, and the brief before it is still held to the shape it was written in.
+LARAVEL = ("Framework & Core Packages", "Releases & PRs", "Tools & Libraries", "For our Laravel app", "What to Watch")
+LARAVEL_SINCE = dt.date(2026, 12, 22)
 BRIEF_SECTIONS = ("Signals for us", "Anomaly Watch", "Vercel Watch", "Rob's GitHub", "From the Bookmarks", "Lab angles: try next")
 BRIEF_IDS = {"Signals for us": "signals", "Anomaly Watch": "anomaly", "Vercel Watch": "vercel", "Rob's GitHub": "rob",
              "From the Bookmarks": "bookmarks", "Lab angles: try next": "try-next"}
+LARAVEL_BRIEF_IDS = {"Signals for us": "signals", "Anomaly Watch": "anomaly", "Vercel Watch": "vercel", "Laravel Watch": "laravel",
+                     "Rob's GitHub": "rob", "From the Bookmarks": "bookmarks", "Lab angles: try next": "try-next"}
 ORGANIZATIONS = (  # the section title, the GitHub organization it covers, what its numbers box names, its groups
     ("Anomaly Watch", "anomalyco", "Anomaly", tuple(f"Anomaly Watch — {name}" for name in ANOMALY)),
     ("Vercel Watch", "vercel", "Vercel", tuple(f"Vercel Watch — {name}" for name in VERCEL)),
+    ("Laravel Watch", "laravel", "Laravel", tuple(f"Laravel Watch — {name}" for name in LARAVEL)),
 )
 ROB_GROUPS = tuple(f"Rob's GitHub — {name}" for name in ROB)
 BOOKMARK_GROUPS = ("Themes", "Every card", "Threads to Watch")
@@ -98,8 +107,8 @@ VERDICT_WORDS = {"test": "Test", "watch": "Watch", "adopt": "Adopt", "park": "Pa
 KINDS = ("tool", "release", "benchmark", "how-to", "showcase", "opinion", "news", "list", "pricing", "hardware", "off-topic")
 KIND_RANK = {"tool": 0, "release": 0, "benchmark": 0, "how-to": 1, "showcase": 1, "opinion": 2, "news": 2, "list": 2,
              "pricing": 3, "hardware": 3, "off-topic": 3}  # a thing one can run outranks a thing one reads about
-TAGS = ("agents", "computer-use", "worktrees", "opencode", "rune", "baku", "blood", "rattle", "vercel", "models", "web",
-        "mobile", "3d", "trading", "homestead", "career")
+TAGS = ("agents", "computer-use", "worktrees", "opencode", "rune", "baku", "blood", "rattle", "vercel", "laravel", "models",
+        "web", "mobile", "3d", "trading", "homestead", "career")
 SIGNAL_KINDS = ("convergence", "use", "motion", "price", "number")  # what makes a signal worth tracking
 EFFORTS = ("S", "M", "L")
 SIGNALS = (3, 5)  # how many a brief holds, at least and at most
@@ -116,6 +125,7 @@ TABLE_CELL = re.compile(r"(\d+|-|–|—)")
 PICTURE = "\N{FRAME WITH PICTURE}"
 PLAY = "\N{BLACK RIGHT-POINTING TRIANGLE}"
 DASH = "\N{EM DASH}"
+NUMBER_WORDS = ("zero", "one", "two", "three", "four", "five")  # a count as a sentence says it
 MEDIA = re.compile(r"(?:%s\d*|%s)(?:\s+(?:%s\d*|%s))*|%s" % (PICTURE, PLAY, PICTURE, PLAY, DASH))  # a card's media, as text
 STAMP = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?(?:Z|[+-]\d{2}:\d{2})")
 
@@ -165,6 +175,26 @@ def long_date(day: dt.date) -> str:
 
 def full_date(day: dt.date) -> str:
     return f"{day:%A}, {long_date(day)}"
+
+
+def brief_ids(day: dt.date) -> dict[str, str]:
+    """The sections a brief dated `day` holds, in order, each with the id of its element."""
+    return LARAVEL_BRIEF_IDS if day >= LARAVEL_SINCE else BRIEF_IDS
+
+
+def organizations(day: dt.date) -> tuple[tuple[str, str, str, tuple[str, ...]], ...]:
+    """The GitHub organizations a brief dated `day` watches, in the order of their sections."""
+    return ORGANIZATIONS if day >= LARAVEL_SINCE else ORGANIZATIONS[:2]
+
+
+def one_each(names: tuple[str, ...]) -> str:
+    """"one for Anomaly, one for Vercel and one for Rob's GitHub": what a brief holds for each of `names`."""
+    return ", ".join(f"one for {name}" for name in names[:-1]) + f" and one for {names[-1]}"
+
+
+def either_of(names: tuple[str, ...]) -> str:
+    """"Anomaly, Vercel or Rob": the names as a choice."""
+    return ", ".join(names[:-1]) + " or " + names[-1]
 
 
 # ----------------------------------------------------------------------------------------------
@@ -594,7 +624,9 @@ def check_angle(report: Report, file: str, item: Node, what: str) -> str | None:
 
 def check_brief(report: Report, file: str, doc: Node, paper: Node, root: Path, day: dt.date, leads: list[Node]) -> None:
     """A brief against its shape: its style sheet, its header, its sections and their groups, its numbers,
-    its ledger of every bookmark, its signals and its tests."""
+    its ledger of every bookmark, its signals and its tests. The shape is the one of the brief's date: from
+    LARAVEL_SINCE it holds Laravel Watch, after Vercel Watch."""
+    ids, orgs = brief_ids(day), organizations(day)
     # The style sheet, inlined whole.
     sheets = [node for node in doc.walk() if node.tag == "style"]
     css_file = root / BRIEF_CSS
@@ -639,7 +671,7 @@ def check_brief(report: Report, file: str, doc: Node, paper: Node, root: Path, d
         report.add(file, "header", "the table of contents sits in the masthead", tocs[0].line)
     else:
         links = {norm(a.attrs.get("href", "")) for a in tocs[0].find_all("a")}
-        for title, ident in BRIEF_IDS.items():
+        for title, ident in ids.items():
             if f"#{ident}" not in links:
                 report.add(file, "header", f"the table of contents does not link #{ident}, {title}", tocs[0].line)
     kpi_values: dict[str, int] = {}
@@ -671,7 +703,7 @@ def check_brief(report: Report, file: str, doc: Node, paper: Node, root: Path, d
     lead_headlines = leads[0].find_all("h2") if leads else []
     titled = [(node, heading_text(node)) for node in paper.find_all("h2") if not any(node is h for h in lead_headlines)]
     found = [text for _, text in titled]
-    expected = list(BRIEF_SECTIONS) + [EDITOR_NOTE]
+    expected = list(ids) + [EDITOR_NOTE]
     for wanted_title in expected:
         if wanted_title not in found:
             report.add(file, "sections", f'no section is headed "{wanted_title}"')
@@ -691,7 +723,7 @@ def check_brief(report: Report, file: str, doc: Node, paper: Node, root: Path, d
         holder = holder_of(paper, node)
         if holder is None:
             continue
-        ident = BRIEF_IDS.get(title_text)
+        ident = ids.get(title_text)
         if ident is not None:
             right = holder.tag == "section" and holder.attrs.get("id") == ident
             where = f'<section id="{ident}">'
@@ -708,13 +740,17 @@ def check_brief(report: Report, file: str, doc: Node, paper: Node, root: Path, d
     if leads and leads[0].find_all("h3"):
         report.add(file, "sections", "the lead holds no <h3>: its groups are titled inside the sections", leads[0].find_all("h3")[0].line)
 
-    # The three numbers boxes: one for Anomaly, one for Vercel, one for Rob's GitHub, each before its section's groups.
+    # The numbers boxes: one for each organization the brief watches and one for Rob's GitHub, each before its section's groups.
     order = {id(node): index for index, node in enumerate(paper.walk())}
     boxes = paper.find_all("div", "numbers")
     figures: set[str] = set()
     titles: list[str] = []
-    if len(boxes) != 3:
-        report.add(file, "numbers", 'a brief holds three <div class="numbers">, one for Anomaly, one for Vercel and one for Rob\'s GitHub; '
+    named_by = {org[0]: org[2] for org in orgs} | {"Rob's GitHub": "Rob"}  # each section with a box, and what its box is titled for
+    halves = either_of(tuple(named_by.values()))  # "Anomaly, Vercel or Rob", with Laravel before Rob from LARAVEL_SINCE
+    sections_boxed = either_of(tuple(f'"{title}"' for title in named_by))  # the same sections, quoted
+    if len(boxes) != len(named_by):
+        held_for = (*(org[2] for org in orgs), "Rob's GitHub")  # what each box counts, Rob's half named as its section
+        report.add(file, "numbers", f'a brief holds {NUMBER_WORDS[len(named_by)]} <div class="numbers">, {one_each(held_for)}; '
                    f"it holds {len(boxes)}", boxes[0].line if boxes else None)
     group_h3s = [node for node in paper.find_all("h3") if not any(within(box, node) for box in boxes)]
     for box in boxes:
@@ -732,12 +768,12 @@ def check_brief(report: Report, file: str, doc: Node, paper: Node, root: Path, d
             if not counted:
                 report.add(file, "numbers", "a line of a numbers box counts with <strong> around each figure, as <strong>18</strong> pushed", line.line)
             figures.update(norm(strong.text()) for strong in counted)
-        named = next((word for word in ("Anomaly", "Vercel", "Rob") if title_node is not None and word in fold(title_node.text())), None)
+        named = next((word for word in named_by.values() if title_node is not None and word in fold(title_node.text())), None)
         if title_node is not None and named is None:
-            report.add(file, "numbers", "the numbers box's title names its half: Anomaly, Vercel or Rob", title_node.line)
+            report.add(file, "numbers", f"the numbers box's title names its half: {halves}", title_node.line)
         if len(home) != 1:
-            report.add(file, "numbers", 'a numbers box sits in one section: "Anomaly Watch", "Vercel Watch" or "Rob\'s GitHub"', box.line)
-        elif named is not None and {"Anomaly Watch": "Anomaly", "Vercel Watch": "Vercel", "Rob's GitHub": "Rob"}[home[0]] != named:
+            report.add(file, "numbers", f"a numbers box sits in one section: {sections_boxed}", box.line)
+        elif named is not None and named_by.get(home[0]) != named:
             report.add(file, "numbers", f"a numbers box titled for {named} sits in \"{home[0]}\"", box.line)
         elif home[0] == "Rob's GitHub":
             first = next((node for node in group_h3s if within(holders[home[0]], node) and fold(node.text()) == ROB_GROUPS[0]), None)
@@ -754,7 +790,7 @@ def check_brief(report: Report, file: str, doc: Node, paper: Node, root: Path, d
         report.add(file, "numbers", "two numbers boxes carry the same title; each half counts its own", boxes[0].line if boxes else None)
 
     # The activity table of each half: a row for every repository the numbers box counts.
-    for title_text, owner in (("Anomaly Watch", "anomalyco"), ("Vercel Watch", "vercel"), ("Rob's GitHub", "wink-")):
+    for title_text, owner in (*((org[0], org[1]) for org in orgs), ("Rob's GitHub", "wink-")):
         holder = holders.get(title_text)
         if holder is None:
             continue
@@ -800,8 +836,7 @@ def check_brief(report: Report, file: str, doc: Node, paper: Node, root: Path, d
                        "or is the bookmark count", line)
 
     # The groups: each section's, in order, each once, none of them empty; no other <h3> anywhere.
-    groups = {ORGANIZATIONS[0][0]: ORGANIZATIONS[0][3], ORGANIZATIONS[1][0]: ORGANIZATIONS[1][3],
-              "Rob's GitHub": ROB_GROUPS, "From the Bookmarks": BOOKMARK_GROUPS}
+    groups = {org[0]: org[3] for org in orgs} | {"Rob's GitHub": ROB_GROUPS, "From the Bookmarks": BOOKMARK_GROUPS}
     per_section: dict[str, list[tuple[Node, str]]] = {title: [] for title in holders}
     for node in group_h3s:
         home = [title for title, holder in holders.items() if within(holder, node)]
@@ -1088,6 +1123,8 @@ def check_edition(path: Path, day: dt.date, root: Path, report: Report, pending:
             if layout == BRIEF_LAYOUT:
                 if "Vercel" not in text:
                     report.add(file, "masthead", "the dateline does not name Vercel", line)
+                if day >= LARAVEL_SINCE and "Laravel" not in text:
+                    report.add(file, "masthead", "the dateline does not name Laravel", line)
                 count = dateline.first(cls="bookmark-count")
                 if count is None or not WHOLE_NUMBER.fullmatch(norm(count.text())):
                     report.add(file, "masthead", 'the dateline gives no bookmark count: an element of class "bookmark-count" holding a whole number', line)
