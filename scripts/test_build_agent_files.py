@@ -183,6 +183,37 @@ class WindowTest(Built):
                 self.assertEqual((window["start"], window["end"]), (start, end))
 
 
+class LinkPlaceTest(Built):
+    def test_a_link_is_written_where_the_page_has_it(self):
+        # The shown text of a link can occur earlier in the prose: a theme cites its cards by number, after a
+        # sentence that may hold the same digits. Looked for as text, the first "1" is the one inside "$1".
+        page = briefs.brief(DAY).replace("What the cards together say. (", "Costs $1 and $2: what the cards say. (")
+        (self.root / f"{DAY.isoformat()}.html").write_text(page, encoding="utf-8")
+        line = next(l for l in agent.markdown(agent.read(self.root / f"{DAY.isoformat()}.html")).splitlines() if "Costs $1 and $2" in l)
+        site = f"{SITE}/{DAY.isoformat()}.html"
+        self.assertIn(f"Costs $1 and $2: what the cards say. ([1]({site}#bm-01), [2]({site}#bm-02))", line)
+        self.assertNotIn("$[", line)
+
+    def test_every_link_s_place_is_where_its_text_is(self):
+        # `at` is counted in the walk that folds whitespace into single spaces, the way the text is folded, so it is
+        # a place in the very text the reading carries.
+        editions, _ = agent.collect(REPOSITORY)
+        checked = 0
+        for edition in editions:
+            for block in [block for section in edition["sections"] for block in section["blocks"]] + edition["lead"]:
+                holders = [block] + [item for item in block.get("items", [])] + [nested for item in block.get("items", []) for nested in item.get("items", [])]
+                for holder in holders:
+                    for link in holder.get("links", []):
+                        checked += 1
+                        self.assertEqual(holder["text"][link["at"]:link["at"] + len(link["text"])], link["text"], (edition["date"], link))
+        self.assertGreater(checked, 200)
+
+    def test_the_json_does_not_carry_a_link_s_place(self):
+        for name, text in agent.render(agent.collect(REPOSITORY)[0]).items():
+            if name.endswith(".json"):
+                self.assertNotIn('"at"', text, name)
+
+
 class CurrentTest(Built):
     def test_before_a_push_the_new_edition_s_files_are_named_missing(self):
         self.publish(EARLIER)
@@ -280,6 +311,18 @@ class EarlierLayoutTest(Built):
 
 
 class RepositoryTest(unittest.TestCase):
+    def test_the_first_brief_s_fourth_theme_links_its_citations_and_nothing_else(self):
+        # The fourth theme of 2026-12-21 says "$24 backup dish, $5 ESP32s" and then cites cards (4, 5, 21). Built by
+        # looking for each shown text, the Markdown linked the "4" inside "$24" and the "5" inside "$5", and left the
+        # citations bare. Each link is now written where the page has it.
+        edition = next(e for e in agent.collect(REPOSITORY)[0] if e["date"] == "2026-12-21")
+        markdown = agent.markdown(edition)
+        line = next(l for l in markdown.splitlines() if "Cheap silicon, cheap sensing" in l)
+        page = f"{SITE}/2026-12-21.html"
+        self.assertIn("$24 backup dish, $5 ESP32s doing eSIM and WiFi sensing: the price of lab-adjacent hardware keeps falling. (", line)
+        self.assertTrue(line.endswith(f"([4]({page}#bm-04), [5]({page}#bm-05), [21]({page}#bm-21))"), line)
+        self.assertIsNone(re.search(r"[$\d]\[\d+\]\(", markdown), "a link whose shown text sits inside a number")
+
     def test_the_repository_s_files_for_agents_are_what_its_editions_give(self):
         self.assertEqual(agent.check(REPOSITORY), [])
 
