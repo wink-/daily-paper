@@ -2,7 +2,7 @@
 
 **OpenCode 2.6.7 Ships While Its Rust Twin Reaches Preview 7**
 
-*The agent the lab runs all day published its first release since yesterday — persistent mode, Markdown session export, inline HTML previews — and merged two changes to the exact tool surface our plugins script against.*
+*The agent the lab runs all day published its first release since yesterday — persistent mode, Markdown session export, inline HTML previews — and raised the Code Mode shell-output cap to 1 MiB, a contract our plugins script against.*
 
 _Upstream for the lab_
 
@@ -12,7 +12,7 @@ Window: Dec 21, 12:00:03 UTC → Dec 22, 12:00:03 UTC
 
 [OpenCode 2.6.7](https://github.com/anomalyco/opencode/releases/tag/v2.6.7) published at 10:06 UTC. Its own notes: the Persistent mode reaches more Responses-API models so the agent works to a verified result ([#74258](https://github.com/anomalyco/opencode/pull/74258)), sessions export to Markdown or JSON ([#74448](https://github.com/anomalyco/opencode/pull/74448)), and local HTML previews inline in Files ([#72714](https://github.com/anomalyco/opencode/pull/72714)).
 
-Beneath the release, the machinery moved: the Code Mode output-cap raise to 4 MiB [merged](https://github.com/anomalyco/opencode/pull/74292) and the standalone webfetch tool removal [merged](https://github.com/anomalyco/opencode/pull/74271) — both open yesterday, both landed in this window. The Orchestrator trio ([#74075](https://github.com/anomalyco/opencode/pull/74075), [#74076](https://github.com/anomalyco/opencode/pull/74076), [#74077](https://github.com/anomalyco/opencode/pull/74077)) and the MITNC-1.0 license proposal ([#74174](https://github.com/anomalyco/opencode/pull/74174)) are still open.
+Beneath the release, the machinery moved: the Code Mode output-cap raise to 1 MiB [merged](https://github.com/anomalyco/opencode/pull/74292) at 20:35 UTC, open in yesterday's edition and landed in this window. The standalone webfetch tool removal [merged](https://github.com/anomalyco/opencode/pull/74271) at 03:54 UTC on 21 December, before this window began: the previous window's news, as yesterday's edition reported. The Orchestrator trio ([#74075](https://github.com/anomalyco/opencode/pull/74075), [#74076](https://github.com/anomalyco/opencode/pull/74076), [#74077](https://github.com/anomalyco/opencode/pull/74077)) and the MITNC-1.0 license proposal ([#74174](https://github.com/anomalyco/opencode/pull/74174)) are still open.
 
 The same repository published [opencode-native 0.1.0-preview.7](https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.7), a Rust terminal client on the same server, with a quiet transcript and a 3×3 activity indicator. Everything the lab scripts against — output caps, tool lists, plugin slots — changed shape twice in one day; the re-run cost is minutes and the alternative is drift.
 
@@ -64,7 +64,7 @@ The same repository published [opencode-native 0.1.0-preview.7](https://github.c
 
 - 2.6.7, in Its Own WordsPersistent mode on more models "keeping the agent working through a task to a verified result" ([#74258](https://github.com/anomalyco/opencode/pull/74258)), Markdown/JSON session export ([#74448](https://github.com/anomalyco/opencode/pull/74448)), inline HTML previews in Files ([#72714](https://github.com/anomalyco/opencode/pull/72714)), and screen-reader work across the desktop app.opencode · [v2.6.7](https://github.com/anomalyco/opencode/releases/tag/v2.6.7)Why it matters the lab runs 2.6.x daily; export and previews change what our tooling can read back from a session.
 - The Rust Client's Seventh Previewopencode-native 0.1.0-preview.7 adds a quiet, prose-first transcript with a single live activity line, and states plainly which platforms were actually run. A second front-end on one server is an architecture claim: the interface is swappable.opencode · [preview.7](https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.7)Why it matters if the Rust client stabilizes, our TUI-facing assumptions get a second consumer to stay honest against.
-- Code Mode Settles; the Big Proposals Don'tMerged: the 4 MiB Code Mode shell-output cap ([#74292](https://github.com/anomalyco/opencode/pull/74292)) and the webfetch removal ([#74271](https://github.com/anomalyco/opencode/pull/74271)). Still open after two days: the Orchestrator trio ([#74075](https://github.com/anomalyco/opencode/pull/74075)–[#74077](https://github.com/anomalyco/opencode/pull/74077)) and the MITNC-1.0 license proposal ([#74174](https://github.com/anomalyco/opencode/pull/74174)).opencode · 2 merged, 5 openWhy it matters our automation reads output caps and fetches pages by URL; both contracts moved this window.
+- Code Mode Settles; the Big Proposals Don'tMerged in this window: the 1 MiB Code Mode shell-output cap ([#74292](https://github.com/anomalyco/opencode/pull/74292)). The webfetch removal ([#74271](https://github.com/anomalyco/opencode/pull/74271)) had merged at 03:54 UTC on 21 December, before the window began. Still open after two days: the Orchestrator trio ([#74075](https://github.com/anomalyco/opencode/pull/74075)–[#74077](https://github.com/anomalyco/opencode/pull/74077)) and the MITNC-1.0 license proposal ([#74174](https://github.com/anomalyco/opencode/pull/74174)).opencode · 1 merged, 4 openWhy it matters our automation reads output caps and fetches pages by URL; the cap moved this window, the fetch tool the window before.
 - Rune Spends the Day on Allocation378 merged PRs are dominated by performance: SWAR scans for zstd and SVG ([#11606](https://github.com/anomalyco/rune/pull/11606), [#11592](https://github.com/anomalyco/rune/pull/11592)), AVIF and YUV chroma work ([#11608](https://github.com/anomalyco/rune/pull/11608), [#11601](https://github.com/anomalyco/rune/pull/11601)), pooled scratch buffers across text and kit-core.rune · 378 merged of 398 openedWhy it matters Rune renders every plugin surface we build on; its frame budget is our frame budget.
 - Isocast Wants Agents to Run the ShowA self-described "free, open-source OBS alternative for Mac" — every source recorded as its own file, CLI and MCP control, Rust on Apple silicon — opened "Isocast 0.0.12: agents can run a show, with history and undo" ([#363](https://github.com/anomalyco/isocast/pull/363), open) plus setup checkpoints ([#362](https://github.com/anomalyco/isocast/pull/362), open), and packaging asks for Homebrew, Scoop, WinGet, AppImage ([#364](https://github.com/anomalyco/isocast/issues/364)–[#366](https://github.com/anomalyco/isocast/issues/366)).isocast · 1 commit, 6 PRs opened, 4 issuesWhy it matters an MCP-controlled studio is a computer-use target the lab could drive from opencode.
 
@@ -90,7 +90,7 @@ The same repository published [opencode-native 0.1.0-preview.7](https://github.c
 ### Anomaly Watch — What to Watch
 
 - The Orchestrator trio and the license proposal have been open for two days; whichever merges first changes how the lab wires multi-step work — or how it may redistribute opencode at all.
-- radiant and homebrew-tap pushed with no default-branch commits between them — branch and packaging work; re-check tomorrow.
+- radiant pushed with no default-branch commits, and homebrew-tap's two were packaging — the thorn 0.3.9 formula and opencode-v2 at 2.6.7; re-check tomorrow.
 - Strobe and OpenTUI did not push in the window; opentui-index did (1 commit). The Rune pin numbers in opencode keep falling elsewhere — watch whether the perf campaign reaches the TUI's first frame again.
 - Re-check tomorrow: whether isocast's agents-run-a-show PR ([#363](https://github.com/anomalyco/isocast/pull/363)) merges, and whether models.dev's 5.6 rows fill in.
 
@@ -324,7 +324,7 @@ Tags: agents opencode homestead web models 3d mobile trading
 | #09 | [@ggboy16888](https://x.com/ggboy16888/status/2134884067753726197) | Free gpt-6.2-astra via Antigravity, Neon and Dots sub-agents; Chinese thread | how-to agents | 🖼1 | Park | — quota arbitrage, not ours |
 | #03 | [@Grow_withAI](https://x.com/Grow_withAI/status/2134979179443822917) | Eight prompts for Claude to build a monetizable YouTube channel in 90 days | list agents | — | Park | — |
 | #07 | [@dillon_mulroy](https://x.com/dillon_mulroy/status/2135061477430067522) | Congratulating the earendil team on Pi Roam's launch | news agents | — | Park | — |
-| #08 | [@brenthuff11](https://x.com/brenthuff11/status/2134940248199303506) | Ten stock picks from Palantir to Robinhood, pitched as a follow-me thread | list trading | — | Park | — |
+| #08 | [@brenthuff11](https://x.com/brenthuff11/status/2134940248199303506) | Ten stock picks from Palantir to Robinhood, pitched as a follow-me thread | list trading | ▶ | Park | — |
 | #10 | [@natebirdman](https://x.com/natebirdman/status/2134806596698165370) | Yes, it's faster — substance in the images | opinion | 🖼1 | Park | — |
 
 ### Threads to Watch

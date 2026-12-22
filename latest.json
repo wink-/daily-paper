@@ -5,7 +5,7 @@
  "published_at": "2026-12-22T00:00:00Z",
  "layout": "brief",
  "headline": "OpenCode 2.6.7 Ships While Its Rust Twin Reaches Preview 7",
- "dek": "The agent the lab runs all day published its first release since yesterday — persistent mode, Markdown session export, inline HTML previews — and merged two changes to the exact tool surface our plugins script against.",
+ "dek": "The agent the lab runs all day published its first release since yesterday — persistent mode, Markdown session export, inline HTML previews — and raised the Code Mode shell-output cap to 1 MiB, a contract our plugins script against.",
  "kicker": "Upstream for the lab",
  "window": {
   "text": "Dec 21, 12:00:03 UTC → Dec 22, 12:00:03 UTC",
@@ -37,7 +37,7 @@
   },
   {
    "type": "paragraph",
-   "text": "Beneath the release, the machinery moved: the Code Mode output-cap raise to 4 MiB merged and the standalone webfetch tool removal merged — both open yesterday, both landed in this window. The Orchestrator trio (#74075, #74076, #74077) and the MITNC-1.0 license proposal (#74174) are still open.",
+   "text": "Beneath the release, the machinery moved: the Code Mode output-cap raise to 1 MiB merged at 20:35 UTC, open in yesterday's edition and landed in this window. The standalone webfetch tool removal merged at 03:54 UTC on 21 December, before this window began: the previous window's news, as yesterday's edition reported. The Orchestrator trio (#74075, #74076, #74077) and the MITNC-1.0 license proposal (#74174) are still open.",
    "links": [
     {
      "text": "merged",
@@ -875,7 +875,7 @@
        ]
       },
       {
-       "text": "Code Mode Settles; the Big Proposals Don'tMerged: the 4 MiB Code Mode shell-output cap (#74292) and the webfetch removal (#74271). Still open after two days: the Orchestrator trio (#74075–#74077) and the MITNC-1.0 license proposal (#74174).opencode · 2 merged, 5 openWhy it matters our automation reads output caps and fetches pages by URL; both contracts moved this window.",
+       "text": "Code Mode Settles; the Big Proposals Don'tMerged in this window: the 1 MiB Code Mode shell-output cap (#74292). The webfetch removal (#74271) had merged at 03:54 UTC on 21 December, before the window began. Still open after two days: the Orchestrator trio (#74075–#74077) and the MITNC-1.0 license proposal (#74174).opencode · 1 merged, 4 openWhy it matters our automation reads output caps and fetches pages by URL; the cap moved this window, the fetch tool the window before.",
        "links": [
         {
          "text": "#74292",
@@ -1152,7 +1152,7 @@
        "links": []
       },
       {
-       "text": "radiant and homebrew-tap pushed with no default-branch commits between them — branch and packaging work; re-check tomorrow.",
+       "text": "radiant pushed with no default-branch commits, and homebrew-tap's two were packaging — the thorn 0.3.9 formula and opencode-v2 at 2.6.7; re-check tomorrow.",
        "links": []
       },
       {
@@ -4924,7 +4924,7 @@
         "href": ""
        },
        {
-        "text": "—",
+        "text": "▶",
         "href": ""
        },
        {
@@ -5458,9 +5458,9 @@
      "trading"
     ],
     "media": {
-     "text": "—",
+     "text": "▶",
      "images": 0,
-     "video": false
+     "video": true
     },
     "for_us": "park",
     "angle": {

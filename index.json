@@ -6,7 +6,7 @@
   {
    "date": "2026-12-22",
    "headline": "OpenCode 2.6.7 Ships While Its Rust Twin Reaches Preview 7",
-   "dek": "The agent the lab runs all day published its first release since yesterday — persistent mode, Markdown session export, inline HTML previews — and merged two changes to the exact tool surface our plugins script against.",
+   "dek": "The agent the lab runs all day published its first release since yesterday — persistent mode, Markdown session export, inline HTML previews — and raised the Code Mode shell-output cap to 1 MiB, a contract our plugins script against.",
    "layout": "brief",
    "html": "https://wink-.github.io/daily-paper/2026-12-22.html",
    "json": "https://wink-.github.io/daily-paper/data/2026-12-22.json",
