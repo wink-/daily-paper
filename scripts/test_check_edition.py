@@ -920,6 +920,16 @@ class RepositoryTest(unittest.TestCase):
                      "every Watch row says its shortest \"re-check when\""):
             self.assertIn(must, prompt, must)
 
+    def test_the_prompt_reads_yesterday_again_and_times_a_merge_against_the_window(self):
+        # Three corrections of the 2026-12-22 edition: a number carried over from the day before, after its source
+        # had changed; a merge written up as this window's although it belonged to the one before; and a repository's
+        # pull-request listing that answers 404 read as a failed call instead of as zero.
+        prompt = (REPOSITORY / "editor-prompt.md").read_text(encoding="utf-8")
+        for must in ("Nothing is carried over from an earlier edition", "read again from its source today",
+                     "Yesterday, this window and landed are timing claims", "compared with the window's two ends",
+                     "belongs to the window before", "answers 404 says pull requests are disabled there"):
+            self.assertIn(must, prompt, must)
+
     def test_the_repository_passes_before_a_push_too(self):
         out, err = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
