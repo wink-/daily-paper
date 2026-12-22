@@ -930,6 +930,15 @@ class RepositoryTest(unittest.TestCase):
                      "belongs to the window before", "answers 404 says pull requests are disabled there"):
             self.assertIn(must, prompt, must)
 
+    def test_the_prompt_names_the_source_a_test_comes_from(self):
+        prompt = (REPOSITORY / "editor-prompt.md").read_text(encoding="utf-8")
+        for must in (
+            "a test names the source it comes from",
+            "not only the card number",
+            "each names in its title or hypothesis the source it came from",
+        ):
+            self.assertIn(must, prompt, must)
+
     def test_the_repository_passes_before_a_push_too(self):
         out, err = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
