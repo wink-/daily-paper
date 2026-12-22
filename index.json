@@ -1,8 +1,17 @@
 {
  "schema_version": 1,
  "paper": "The Daily Paper",
- "updated_at": "2026-12-21T00:00:00Z",
+ "updated_at": "2026-12-22T00:00:00Z",
  "editions": [
+  {
+   "date": "2026-12-22",
+   "headline": "OpenCode 2.6.7 Ships While Its Rust Twin Reaches Preview 7",
+   "dek": "The agent the lab runs all day published its first release since yesterday — persistent mode, Markdown session export, inline HTML previews — and merged two changes to the exact tool surface our plugins script against.",
+   "layout": "brief",
+   "html": "https://wink-.github.io/daily-paper/2026-12-22.html",
+   "json": "https://wink-.github.io/daily-paper/data/2026-12-22.json",
+   "markdown": "https://wink-.github.io/daily-paper/2026-12-22.md"
+  },
   {
    "date": "2026-12-21",
    "headline": "Anomaly Begins Building on Blood",

@@ -1,140 +1,261 @@
-# The Daily Paper — December 21, 2026
+# The Daily Paper — December 22, 2026
 
-**Anomaly Begins Building on Blood**
+**OpenCode 2.6.7 Ships While Its Rust Twin Reaches Preview 7**
 
-*Crypt published the pinned Blood 0.0.4 toolchain it builds with in CI and shipped four releases in twelve hours, while thermite 0.0.5 updated the library that embeds its plan-and-apply infrastructure code in a Blood workspace.*
+*The agent the lab runs all day published its first release since yesterday — persistent mode, Markdown session export, inline HTML previews — and merged two changes to the exact tool surface our plugins script against.*
 
 _Upstream for the lab_
 
-Edition: https://wink-.github.io/daily-paper/2026-12-21.html · Data: https://wink-.github.io/daily-paper/data/2026-12-21.json
+Edition: https://wink-.github.io/daily-paper/2026-12-22.html · Data: https://wink-.github.io/daily-paper/data/2026-12-22.json
 
-Window: Dec 20, 12:00:03 UTC → Dec 21, 12:00:03 UTC
+Window: Dec 21, 12:00:03 UTC → Dec 22, 12:00:03 UTC
 
-One Anomaly repository newly pinned the Blood ecosystem this window, and another kept building on it. [Crypt's release](https://github.com/anomalyco/crypt/releases/tag/toolchain-3e3a92ed-6ad85ad3a) pins "Blood 0.0.4" — bin/blood, a standard store, packages, and a SHA-256 manifest — as the exact toolchain that built Crypt 0.2.0 in CI, and crypt followed it with [v0.2.3](https://github.com/anomalyco/crypt/releases/tag/v0.2.3) at 03:04 UTC after v0.2.0 through v0.2.2 the day before. A project that publishes its build toolchain is a project that expects others to rebuild it.
+[OpenCode 2.6.7](https://github.com/anomalyco/opencode/releases/tag/v2.6.7) published at 10:06 UTC. Its own notes: the Persistent mode reaches more Responses-API models so the agent works to a verified result ([#74258](https://github.com/anomalyco/opencode/pull/74258)), sessions export to Markdown or JSON ([#74448](https://github.com/anomalyco/opencode/pull/74448)), and local HTML previews inline in Files ([#72714](https://github.com/anomalyco/opencode/pull/72714)).
 
-[Thermite](https://github.com/anomalyco/thermite), "infrastructure as code for agents," has carried a blood/ library since its first commit on 13 December — a plan, a stage, an apply, and a journal, the vocabulary of a deploy tool, wired into a Blood workspace through provide blocks — and [v0.0.5](https://github.com/anomalyco/thermite/releases/tag/v0.0.5) changed 22 files under it. Describe infrastructure in JavaScript; thermite shows what will change before it touches anything.
+Beneath the release, the machinery moved: the Code Mode output-cap raise to 4 MiB [merged](https://github.com/anomalyco/opencode/pull/74292) and the standalone webfetch tool removal [merged](https://github.com/anomalyco/opencode/pull/74271) — both open yesterday, both landed in this window. The Orchestrator trio ([#74075](https://github.com/anomalyco/opencode/pull/74075), [#74076](https://github.com/anomalyco/opencode/pull/74076), [#74077](https://github.com/anomalyco/opencode/pull/74077)) and the MITNC-1.0 license proposal ([#74174](https://github.com/anomalyco/opencode/pull/74174)) are still open.
 
-For the lab this is the day's headline fact: the Blood ecosystem now has an upstream consumer that pins it, tests against it, and builds products on it. Our own Blood-adjacent work gains a reference implementation to read, and thermite's stage-plan-apply loop is a shape worth comparing against the lab's deploy manifests before anyone writes a line.
+The same repository published [opencode-native 0.1.0-preview.7](https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.7), a Rust terminal client on the same server, with a quiet transcript and a 3×3 activity indicator. Everything the lab scripts against — output caps, tool lists, plugin slots — changed shape twice in one day; the re-run cost is minutes and the alternative is drift.
 
 ## Signals for us
 
-- Convergence [claim] three unrelated builders shipped native UI kits for agent clients in one day: BetterUI's 75+ Rune components, Tern 1.0's no-Chromium toolkit, and card-based agent inboxes. [ours] our plugin UIs should assume components, not walls of text. [card 9](https://x.com/Anak1n_I/status/2134749227913826448)
-- Use [claim] Vercel's AI SDK wave published @ai-sdk/harness-opencode 2.0.9, a maintained OpenCode harness. [ours] an official bridge from our agent to AI SDK 7 exists; track what it exposes. [the release](https://github.com/vercel/ai/releases/tag/%40ai-sdk%2Fharness-opencode%402.0.9)
-- Motion [claim] crypt published a pinned Blood 0.0.4 toolchain and thermite 0.0.5 embeds infrastructure code in Blood. [ours] production use of the Blood ecosystem upstream; keep lab pins moving with it. [the toolchain release](https://github.com/anomalyco/crypt/releases/tag/toolchain-3e3a92ed-6ad85ad3a)
-- Price [claim] Antigravity opened remote agents to free tiers the same day Grok advertised cloud Macs inside a $30 plan. [ours] remote agent compute is pricing toward zero; burst capacity for lab agents once APIs open. [card 11](https://x.com/_mohansolo/status/2134686491343569189)
-- Number [claim] one Rune pin bump into OpenCode claims 16.6% faster first frame and 27.7 MiB less heap. [ours] a number we can re-measure when the lab next builds opencode from source. [the pin bump](https://github.com/anomalyco/opencode/pull/74158)
+- Convergence [claim] the Claude 5.6 generation landed in a day: the AI SDK merged the 5.6 models and models.dev filled with missing-model reports. [ours] re-pin lab inference, re-run plugin tests against it. [the AI SDK PR](https://github.com/vercel/ai/pull/26590)
+- Motion [claim] Baku deleted blender-sys and libbaku, moving the daemon, commands and farm render child onto its native engine. [ours] the 3D dependency we watch is becoming standalone; read its new API shape before we plan around it. [the deletion PR](https://github.com/anomalyco/baku/pull/454)
+- Number [claim] Google says agents spend 40–60% of their token budget finding code, and its open-sourced SpannerCG cut input tokens up to 50% in internal benchmarks. [ours] a number we can re-measure on our own sessions this week. [card 13](https://x.com/mark_k/status/2134987138684899572)
+- Use [claim] Vercel's AI SDK wave released @ai-sdk/harness-opencode 2.0.10 and 2.0.11 in one evening, alongside Claude Code, Codex and Cursor harnesses. [ours] a maintained bridge from our agent keeps shipping; read what it exposes before writing glue. [2.0.11](https://github.com/vercel/ai/releases/tag/%40ai-sdk%2Fharness-opencode%402.0.11)
+- Price [claim] one 3D generation job cost $3.2 on Gemini Helium against $38 on astra, at the author's own numbers. [ours] the model-price spread decides which models a 3D pipeline pins; re-measure before pricing Baku-adjacent work. [card 12](https://x.com/JamesMalsawm/status/2134838768242663857)
 
 ## Anomaly Watch
 
 **The Anomaly window in numbers (verified via the GitHub API)**
 
-- 110 public repos scanned · 18 pushed in the window · 0 new
-- 834 commits on default branches
-- 979 pull requests opened · 832 merged
-- 410 issues opened · 14 releases published
+- 110 public repos scanned · 24 pushed in the window · 0 new
+- 1129 commits on default branches
+- 1247 pull requests opened · 1105 merged
+- 480 issues opened · 15 releases published
 
 | Repository | Commits | PRs opened | PRs merged | Issues opened | Releases |
 |---|---|---|---|---|---|
-| [rune](https://github.com/anomalyco/rune) | 392 | 415 | 392 | 84 | 0 |
-| [opencode](https://github.com/anomalyco/opencode) | 258 | 356 | 258 | 199 | 0 |
-| [models.dev](https://github.com/anomalyco/models.dev) | 59 | 76 | 59 | 44 | 0 |
-| [opencode-mobile](https://github.com/anomalyco/opencode-mobile) | 28 | 15 | 28 | 11 | 4 |
-| [baku](https://github.com/anomalyco/baku) | 26 | 28 | 26 | 1 | 0 |
-| [darkline](https://github.com/anomalyco/darkline) | 21 | 30 | 24 | 22 | 4 |
-| [wrath](https://github.com/anomalyco/wrath) | 16 | 17 | 16 | 0 | 0 |
-| [hex](https://github.com/anomalyco/hex) | 14 | 15 | 14 | 15 | 0 |
-| [crypt](https://github.com/anomalyco/crypt) | 4 | 7 | 4 | 14 | 5 |
-| [psychoscript](https://github.com/anomalyco/psychoscript) | 4 | 9 | 4 | 0 | 0 |
-| [browse](https://github.com/anomalyco/browse) | 3 | 4 | 3 | 4 | 0 |
+| [opencode](https://github.com/anomalyco/opencode) | 440 | 501 | 440 | 210 | 2 |
+| [rune](https://github.com/anomalyco/rune) | 378 | 398 | 378 | 98 | 0 |
+| [models.dev](https://github.com/anomalyco/models.dev) | 116 | 141 | 116 | 17 | 0 |
+| [darkline](https://github.com/anomalyco/darkline) | 56 | 70 | 58 | 14 | 4 |
+| [hex](https://github.com/anomalyco/hex) | 26 | 29 | 26 | 26 | 0 |
+| [browse (README)](https://github.com/anomalyco/browse) | 20 | 23 | 20 | 26 | 0 |
+| [baku](https://github.com/anomalyco/baku) | 17 | 16 | 17 | 3 | 0 |
+| [psychoscript](https://github.com/anomalyco/psychoscript) | 14 | 14 | 14 | 1 | 0 |
+| [nightmail (README)](https://github.com/anomalyco/nightmail) | 10 | 10 | 10 | 4 | 0 |
+| [tear](https://github.com/anomalyco/tear) | 8 | 20 | 8 | 52 | 0 |
+| [thorn (README)](https://github.com/anomalyco/thorn) | 8 | 0 | 0 | 0 | 1 |
+| [thorn-packages (README)](https://github.com/anomalyco/thorn-packages) | 6 | 0 | 0 | 0 | 0 |
+| [opencode-mobile](https://github.com/anomalyco/opencode-mobile) | 5 | 6 | 5 | 6 | 3 |
+| [wrath](https://github.com/anomalyco/wrath) | 5 | 3 | 5 | 0 | 0 |
+| [crypt](https://github.com/anomalyco/crypt) | 5 | 4 | 5 | 11 | 4 |
+| [casket (README)](https://github.com/anomalyco/casket) | 4 | 0 | 0 | 1 | 0 |
+| [spaceman](https://github.com/anomalyco/spaceman) | 3 | 3 | 3 | 6 | 0 |
 | [anomaly-rune-ui](https://github.com/anomalyco/anomaly-rune-ui) | 2 | 0 | 0 | 0 | 0 |
-| [tear](https://github.com/anomalyco/tear) | 2 | 3 | 2 | 1 | 0 |
+| [homebrew-tap](https://github.com/anomalyco/homebrew-tap) | 2 | 0 | 0 | 0 | 0 |
 | [thermite](https://github.com/anomalyco/thermite) | 2 | 0 | 0 | 0 | 1 |
-| [nightmail](https://github.com/anomalyco/nightmail) | 1 | 1 | 1 | 5 | 0 |
+| [isocast](https://github.com/anomalyco/isocast) | 1 | 6 | 0 | 4 | 0 |
 | [opentui-index](https://github.com/anomalyco/opentui-index) | 1 | 0 | 0 | 0 | 0 |
-| [spaceman](https://github.com/anomalyco/spaceman) | 1 | 1 | 1 | 10 | 0 |
-| [deadbolt](https://github.com/anomalyco/deadbolt) | 0 | 2 | 0 | 0 | 0 |
+| [deadbolt](https://github.com/anomalyco/deadbolt) | 0 | 3 | 0 | 1 | 0 |
+| [radiant](https://github.com/anomalyco/radiant) | — | — | — | — | — |
 
 ### Anomaly Watch — OpenCode & Rune
 
-- An Orchestrator Agent Moves Into OpenCode ItselfThree open PRs add a built-in Orchestrator: the agent in core, /orchestrator onboarding in the TUI, and settings and onboarding in the desktop app — orchestration becoming a shipped surface, not a plugin.opencode · [#74075](https://github.com/anomalyco/opencode/pull/74075), [#74076](https://github.com/anomalyco/opencode/pull/74076), [#74077](https://github.com/anomalyco/opencode/pull/74077)Why it matters the lab runs multi-step work through opencode today; a built-in orchestrator changes what our own glue needs to do.
-- Remote GUI Plugins Get a Gate, One Day After 2.6.6Following yesterday's GUI-plugin release: an opt-in flag for remote GUI plugins with the trust popup removed ([#74017](https://github.com/anomalyco/opencode/pull/74017)), file delivery moved to experimental routes ([#74201](https://github.com/anomalyco/opencode/pull/74201)), and a fix for plugin ui.fileTree loading and session scoping ([#74000](https://github.com/anomalyco/opencode/pull/74000), merged).opencode · PRs #74017, #74201 open; #74000 mergedWhy it matters proofkit is exactly the kind of plugin this gate is for; the opt-in default decides whether our UI reaches other users.
-- Rune Prints Numbers Into OpenCode All NightRune merged 392 PRs in the window; opencode bumped its Rune pin repeatedly with measurements attached: 16.6% faster first frame and 27.7 MiB less heap ([#74158](https://github.com/anomalyco/opencode/pull/74158)), 13.7% and 27.6 MiB ([#74123](https://github.com/anomalyco/opencode/pull/74123)), first frame down to 68.6 ms ([#74186](https://github.com/anomalyco/opencode/pull/74186)). Rune itself pipelined X11 startup ([#11101](https://github.com/anomalyco/rune/pull/11101)) and reused the fontconfig catalog ([#11102](https://github.com/anomalyco/rune/pull/11102)).opencode, rune · mergedWhy it matters every claim above is a lab re-measurement opportunity, and Rune is the toolkit under any UI work we do.
-- Code Mode Changes Shape Under UsA proposal raises the Code Mode shell output cap to 4 MiB ([#74292](https://github.com/anomalyco/opencode/pull/74292), open), while the standalone webfetch tool was removed outright ([#74271](https://github.com/anomalyco/opencode/pull/74271), merged) — the tool surface the lab scripts against is being actively redrawn.opencode · #74292 open, #74271 mergedWhy it matters our automation reads webfetch and Code Mode output caps; both moved in one day.
+- 2.6.7, in Its Own WordsPersistent mode on more models "keeping the agent working through a task to a verified result" ([#74258](https://github.com/anomalyco/opencode/pull/74258)), Markdown/JSON session export ([#74448](https://github.com/anomalyco/opencode/pull/74448)), inline HTML previews in Files ([#72714](https://github.com/anomalyco/opencode/pull/72714)), and screen-reader work across the desktop app.opencode · [v2.6.7](https://github.com/anomalyco/opencode/releases/tag/v2.6.7)Why it matters the lab runs 2.6.x daily; export and previews change what our tooling can read back from a session.
+- The Rust Client's Seventh Previewopencode-native 0.1.0-preview.7 adds a quiet, prose-first transcript with a single live activity line, and states plainly which platforms were actually run. A second front-end on one server is an architecture claim: the interface is swappable.opencode · [preview.7](https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.7)Why it matters if the Rust client stabilizes, our TUI-facing assumptions get a second consumer to stay honest against.
+- Code Mode Settles; the Big Proposals Don'tMerged: the 4 MiB Code Mode shell-output cap ([#74292](https://github.com/anomalyco/opencode/pull/74292)) and the webfetch removal ([#74271](https://github.com/anomalyco/opencode/pull/74271)). Still open after two days: the Orchestrator trio ([#74075](https://github.com/anomalyco/opencode/pull/74075)–[#74077](https://github.com/anomalyco/opencode/pull/74077)) and the MITNC-1.0 license proposal ([#74174](https://github.com/anomalyco/opencode/pull/74174)).opencode · 2 merged, 5 openWhy it matters our automation reads output caps and fetches pages by URL; both contracts moved this window.
+- Rune Spends the Day on Allocation378 merged PRs are dominated by performance: SWAR scans for zstd and SVG ([#11606](https://github.com/anomalyco/rune/pull/11606), [#11592](https://github.com/anomalyco/rune/pull/11592)), AVIF and YUV chroma work ([#11608](https://github.com/anomalyco/rune/pull/11608), [#11601](https://github.com/anomalyco/rune/pull/11601)), pooled scratch buffers across text and kit-core.rune · 378 merged of 398 openedWhy it matters Rune renders every plugin surface we build on; its frame budget is our frame budget.
+- Isocast Wants Agents to Run the ShowA self-described "free, open-source OBS alternative for Mac" — every source recorded as its own file, CLI and MCP control, Rust on Apple silicon — opened "Isocast 0.0.12: agents can run a show, with history and undo" ([#363](https://github.com/anomalyco/isocast/pull/363), open) plus setup checkpoints ([#362](https://github.com/anomalyco/isocast/pull/362), open), and packaging asks for Homebrew, Scoop, WinGet, AppImage ([#364](https://github.com/anomalyco/isocast/issues/364)–[#366](https://github.com/anomalyco/isocast/issues/366)).isocast · 1 commit, 6 PRs opened, 4 issuesWhy it matters an MCP-controlled studio is a computer-use target the lab could drive from opencode.
 
 ### Anomaly Watch — Releases & PRs
 
-- Crypt: Four Releases and a Pinned Toolchainv0.2.0 through [v0.2.3](https://github.com/anomalyco/crypt/releases/tag/v0.2.3) in twelve hours — drawer overlap, resize, Keychain unlock, sync and security fixes — plus the [Blood 0.0.4 build toolchain](https://github.com/anomalyco/crypt/releases/tag/toolchain-3e3a92ed-6ad85ad3a) published with hashes.crypt · 5 releases, 7 PRs opened, 4 merged, 14 issues
-- Darkline Learns to Sign PDFs[1.4.0](https://github.com/anomalyco/darkline/releases/tag/v1.4.0) adds PAdES B-B/B-T/B-LT/B-LTA signing with PKCS#12, PEM, DER, macOS Keychain, Windows Personal and PKCS#11 certificates, verifying in a local browser worker with zero uploads; [1.3.1](https://github.com/anomalyco/darkline/releases/tag/v1.3.1) and [1.3.0](https://github.com/anomalyco/darkline/releases/tag/v1.3.0) landed the same evening, with an [iOS beta](https://github.com/anomalyco/darkline/releases/tag/ios-beta-b65bf3445481).darkline · 4 releases, 30 PRs opened, 24 merged
-- OpenCode Mobile Ships Four Builds, Thermite OneiOS [v0.575.1](https://github.com/anomalyco/opencode-mobile/releases/tag/ios%2Fv0.575.1) and [v0.573.2](https://github.com/anomalyco/opencode-mobile/releases/tag/ios%2Fv0.573.2), Android [v0.9.13](https://github.com/anomalyco/opencode-mobile/releases/tag/android%2Fv0.9.13) and [v0.9.12](https://github.com/anomalyco/opencode-mobile/releases/tag/android%2Fv0.9.12). [Thermite v0.0.5](https://github.com/anomalyco/thermite/releases/tag/v0.0.5), its fourth release and its first in the window, changed 22 files under its Blood library. OpenCode itself published none today after yesterday's 2.6.6.opencode-mobile, thermite · 5 releases between them
+- Darkline's PDF Engine Gets Fast and Small[1.5.1](https://github.com/anomalyco/darkline/releases/tag/v1.5.1) ships streaming Flate image reduction, parallel Deflate and 64-bit xref fixes for 2 GB files; [1.5.0](https://github.com/anomalyco/darkline/releases/tag/v1.5.0) adds cross-tab copy-paste, drawing tools and auto-reload. Two iOS betas landed with them.darkline · 4 releases, 70 PRs opened, 58 merged
+- Crypt Keeps Its Daily Cadence[v0.2.4](https://github.com/anomalyco/crypt/releases/tag/v0.2.4) through [v0.2.7](https://github.com/anomalyco/crypt/releases/tag/v0.2.7) between 12:36 and 18:30 UTC — the second consecutive day of four releases, after yesterday's v0.2.0–v0.2.3.crypt · 4 releases, 11 issues
+- Thermite Seals Secrets Out of Its Drivers[v0.0.6](https://github.com/anomalyco/thermite/releases/tag/v0.0.6): plugin drivers now run with PsychoScript VM labels for secrets — unsupported operations on a secret handle fail closed with TypeError — and base64/hex transforms run host-side so secret bytes never enter the driver VM.thermite · 1 releaseWhy it matters fail-closed secret handling in a plugin VM is the exact property proofkit wants.
+- Mobile Builds and a Thorn Tagopencode-mobile published iOS [v0.575.6](https://github.com/anomalyco/opencode-mobile/releases/tag/ios%2Fv0.575.6), iOS [v0.575.2](https://github.com/anomalyco/opencode-mobile/releases/tag/ios%2Fv0.575.2) and Android [v0.9.14](https://github.com/anomalyco/opencode-mobile/releases/tag/android%2Fv0.9.14); thorn tagged [v0.3.9](https://github.com/anomalyco/thorn/releases/tag/v0.3.9) with a README refresh ([5b01358](https://github.com/anomalyco/thorn/commit/5b01358f84c730fc45e4890412fd8c5b7bfe58a5)).opencode-mobile, thorn · 4 releases
 
 ### Anomaly Watch — Tools & Libraries
 
-- Baku Rebuilds Blender From the Inside26 merged PRs: the native SDNA scene engine and Rust library linker ([#434](https://github.com/anomalyco/baku/pull/434)), native asset, texture and image commands ([#438](https://github.com/anomalyco/baku/pull/438)), a standalone baku-lib SDK ([#426](https://github.com/anomalyco/baku/pull/426)), a Cycles worker built without Blender ([#432](https://github.com/anomalyco/baku/pull/432)), and a farm guard verified in Tear ([#430](https://github.com/anomalyco/baku/pull/430)).baku · 28 PRs opened, 26 mergedWhy it matters the lab's CAD and 3D plans run through Baku; the SDK split and the Blender-free worker change how we would call it.
-- models.dev Gets a Data-Quality Crowd59 commits, 76 PRs and 44 issues: readers audit prices and catalogs — five providers missing the required opencodeai field ([#17446](https://github.com/anomalyco/models.dev/issues/17446), open), cache-read prices exceeding input prices ([#17449](https://github.com/anomalyco/models.dev/issues/17449), open).models.dev · 44 issues openedWhy it matters opencode reads this catalog; its data quality is our model list's quality.
-- The Long Tail Moved Toopsychoscript (the confined JS runtime) 4 commits; browse (the browser MCP) 3; hex (voice dictation) 14 commits and 15 fresh issues; wrath 16; tear 2; opentui-index 1; spaceman 1 commit and 10 issues; deadbolt two PRs opened ([#502](https://github.com/anomalyco/deadbolt/pull/502), [#503](https://github.com/anomalyco/deadbolt/pull/503)) with no default-branch commits.8 repositories · counts in the table above
+- Baku Cuts Blender Out Entirely"Port tear, ba-bench and test suites to NativeEngine and delete blender-sys / libbaku" ([#454](https://github.com/anomalyco/baku/pull/454), merged), the daemon, commands and farm child on the native engine ([#448](https://github.com/anomalyco/baku/pull/448)), and the bundled Cycles worker in the CLI and SDK ([#444](https://github.com/anomalyco/baku/pull/444)).baku · 17 commits, 17 mergedWhy it matters the lab's 3D path no longer needs Blender installed; the SDK split changes how we would call it.
+- models.dev Becomes the 5.6 Switchboard116 commits of catalog sync, with Claude Opus 5.6 and Sonnet 5.6 added for several providers ([#17600](https://github.com/anomalyco/models.dev/pull/17600)) — while issue reports ask for the same models on Bedrock ([#17562](https://github.com/anomalyco/models.dev/issues/17562), open) and flag outdated providers ([#17626](https://github.com/anomalyco/models.dev/issues/17626), open).models.dev · 141 PRs opened, 116 merged, 17 issuesWhy it matters opencode reads this catalog; what is missing here is missing in our model list.
+- Browse and Hex Polish the Capture Pathbrowse: fresh snapshots on stale-ref errors behind a Labs toggle ([#679](https://github.com/anomalyco/browse/pull/679)), press-and-hold ([#666](https://github.com/anomalyco/browse/pull/666)), one-at-a-time MCP calls per tab ([#678](https://github.com/anomalyco/browse/pull/678)). hex: 26 commits on screenshots, HUD and recordings, plus Indonesian dictation and an Italian interface.browse, hex · README refresh ([a256cc5](https://github.com/anomalyco/browse/commit/a256cc5386c6767eb91d13764ee1e2b7503a3d51))
+- Nightmail and Tear Grind the Edgesnightmail: hosted sends now answer senders written as Name <address> ([#1472](https://github.com/anomalyco/nightmail/pull/1472)), transactions survive pooled connections ([#1462](https://github.com/anomalyco/nightmail/pull/1462)). tear opened 52 issues in its compatibility sweep — the tracking issue ([#329](https://github.com/anomalyco/tear/issues/329), open) orders the queue.nightmail, tear · 18 commits between them
 
 ### Anomaly Watch — Upstream for Our Lab
 
-- What Thermite's Blood Library SaysThe embedding reference shows a host granting thermite filesystem, clock, network and process services through provide blocks, then driving stack.stage(name), plan(), apply(plan) and abort() as library calls. Our inference: the lab's deploy manifest ideas have an executable upstream shape now; worth reading before we build our own.thermite · [v0.0.5](https://github.com/anomalyco/thermite/releases/tag/v0.0.5)
-- Plugin Machinery the Lab Depends On MovedPlugin-host startup got faster ([#74431](https://github.com/anomalyco/opencode/pull/74431), merged), but a reported leak remains open: plugin reloads leak Node resolve hooks and a failing watch can break a good load ([#74420](https://github.com/anomalyco/opencode/issues/74420), open). opencode also proposed enriching LiteLLM models from models.dev ([#74424](https://github.com/anomalyco/opencode/pull/74424), open) and bumping opentui to 0.9.19 ([#74297](https://github.com/anomalyco/opencode/pull/74297), open).opencode · 2 merged, 2 openWhy it matters proofkit loads and reloads through this exact path.
+- The Plugin Surface the Lab Loads ThroughOpen PRs: a one-time toast when an enabled plugin fails to start ([#74863](https://github.com/anomalyco/opencode/pull/74863)), and refusing packages that reuse guarded plugin IDs ([#75105](https://github.com/anomalyco/opencode/pull/75105)). A third — passing the new value to GUI plugin Store value-changed listeners ([#74977](https://github.com/anomalyco/opencode/pull/74977)) — closed without merging mid-window.opencode · 2 open, 1 closed unmergedWhy it matters proofkit loads, fails and registers through exactly these paths.
+- A Voice Front Door, Proposed"Call a session by voice with local speech models" is open as [#75130](https://github.com/anomalyco/opencode/pull/75130), with the matching feature request at [#75129](https://github.com/anomalyco/opencode/issues/75129) (open) — local speech models, no cloud round trip.opencode · PR + issue openWhy it matters the lab already runs local transcription; this is the same idea pointed at the agent.
 
 ### Anomaly Watch — What to Watch
 
-- The [license proposal](https://github.com/anomalyco/opencode/pull/74174) (open) would move opencode to MITNC-1.0, "MIT + No Claude". If it lands, redistribution terms for everything that embeds opencode change.
-- Nightmail's Rust client merged its first window PR, a sign-in failure path ([#1458](https://github.com/anomalyco/nightmail/pull/1458)); deadbolt drew two PRs with no commits yet; hex's 15 new issues say dictation found users in a day.
-- Re-check tomorrow: whether the Orchestrator trio and the GUI-plugin gate merge, and whether Rune's pin numbers keep falling — the 68.6 ms first frame is now a published target.
+- The Orchestrator trio and the license proposal have been open for two days; whichever merges first changes how the lab wires multi-step work — or how it may redistribute opencode at all.
+- radiant and homebrew-tap pushed with no default-branch commits between them — branch and packaging work; re-check tomorrow.
+- Strobe and OpenTUI did not push in the window; opentui-index did (1 commit). The Rune pin numbers in opencode keep falling elsewhere — watch whether the perf campaign reaches the TUI's first frame again.
+- Re-check tomorrow: whether isocast's agents-run-a-show PR ([#363](https://github.com/anomalyco/isocast/pull/363)) merges, and whether models.dev's 5.6 rows fill in.
 
 ## Vercel Watch
 
 **The Vercel window in numbers (verified via the GitHub API)**
 
-- 248 public repos scanned · 11 pushed in the window · 0 new
-- 39 commits on default branches
-- 98 pull requests opened · 39 merged
-- 14 issues opened · 102 releases published, 100 of them the AI SDK monorepo wave
+- 248 public repos scanned · 22 pushed in the window · 0 new
+- 149 commits on default branches
+- 213 pull requests opened · 161 merged
+- 39 issues opened · 146 releases published, 137 of them the AI SDK monorepo wave
 
 | Repository | Commits | PRs opened | PRs merged | Issues opened | Releases |
 |---|---|---|---|---|---|
-| [ai](https://github.com/vercel/ai) | 32 | 46 | 33 | 3 | 100 |
-| [next.js](https://github.com/vercel/next.js) | 3 | 14 | 2 | 1 | 1 |
-| [workflow](https://github.com/vercel/workflow) | 2 | 3 | 2 | 0 | 1 |
-| [eve](https://github.com/vercel/eve) | 1 | 22 | 1 | 5 | 0 |
-| [chat](https://github.com/vercel/chat) | 1 | 1 | 1 | 4 | 0 |
-| [board](https://github.com/vercel/board) | 0 | 3 | 0 | 1 | 0 |
-| [vercel-plugin](https://github.com/vercel/vercel-plugin) | 0 | 7 | 0 | 0 | 0 |
-| [sdk](https://github.com/vercel/sdk) | 0 | 1 | 0 | 0 | 0 |
-| [sandbox](https://github.com/vercel/sandbox) | 0 | 1 | 0 | 0 | 0 |
-| [vercel-py](https://github.com/vercel/vercel-py) | 0 | 0 | 0 | 0 | 0 |
-| [vercel-rs](https://github.com/vercel/vercel-rs) | 0 | 0 | 0 | 0 | 0 |
+| [eve](https://github.com/vercel/eve) | 58 | 55 | 58 | 9 | 5 |
+| [ai](https://github.com/vercel/ai) | 34 | 66 | 45 | 16 | 137 |
+| [next.js](https://github.com/vercel/next.js) | 23 | 37 | 22 | 4 | 0 |
+| [turborepo](https://github.com/vercel/turborepo) | 13 | 8 | 13 | 1 | 1 |
+| [streamdown](https://github.com/vercel/streamdown) | 7 | 6 | 7 | 2 | 0 |
+| [chat](https://github.com/vercel/chat) | 3 | 3 | 3 | 2 | 0 |
+| [flags](https://github.com/vercel/flags) | 2 | 12 | 4 | 0 | 0 |
+| [workflow](https://github.com/vercel/workflow) | 2 | 10 | 2 | 2 | 0 |
+| [storage](https://github.com/vercel/storage) | 2 | 1 | 2 | 0 | 1 |
+| [sandbox](https://github.com/vercel/sandbox) | 1 | 2 | 1 | 0 | 0 |
+| [vercel-rs](https://github.com/vercel/vercel-rs) | 1 | 1 | 1 | 0 | 0 |
+| [sdk (README)](https://github.com/vercel/sdk) | 1 | 1 | 1 | 0 | 1 |
+| [vercel-plugin](https://github.com/vercel/vercel-plugin) | 1 | 0 | 1 | 0 | 0 |
+| [terraform-provider-vercel](https://github.com/vercel/terraform-provider-vercel) | 1 | 1 | 1 | 0 | 1 |
+| [board](https://github.com/vercel/board) | 0 | 1 | 0 | 2 | 0 |
+| [nomad](https://github.com/vercel/nomad) | 0 | 3 | 0 | 0 | 0 |
+| [vercel-py](https://github.com/vercel/vercel-py) | 0 | 4 | 0 | 0 | 0 |
+| [vercel](https://github.com/vercel/vercel) | 0 | 1 | 0 | 1 | 0 |
+| [examples](https://github.com/vercel/examples) | 0 | 1 | 0 | 0 | 0 |
+| [vercel-go](https://github.com/vercel/vercel-go) | — | — | — | — | — |
+| [academy-starters](https://github.com/vercel/academy-starters) | — | — | — | — | — |
+| [swr-site](https://github.com/vercel/swr-site) | — | — | — | — | — |
 
 ### Vercel Watch — Next.js, Turborepo & AI SDK
 
-- The AI SDK Published 100 Packages in One WaveBetween 23:36 and 23:42 UTC the monorepo released [ai@7.1.16](https://github.com/vercel/ai/releases/tag/ai%407.1.16) on the 7 line and [ai@5.0.302](https://github.com/vercel/ai/releases/tag/ai%405.0.302) on the 5 line, plus ~98 package releases — gateway, sandbox, workflow, code-mode, and a full harness-* family ([harness-opencode@2.0.9](https://github.com/vercel/ai/releases/tag/%40ai-sdk%2Fharness-opencode%402.0.9)). Version Packages PRs [#26465](https://github.com/vercel/ai/pull/26465) and [#26489](https://github.com/vercel/ai/pull/26489) merged; [#26543](https://github.com/vercel/ai/pull/26543) is already open for the next wave.ai · 100 releases, 33 PRs merged
-- Next.js Ships Compact Manifests; Turborepo Stays QuietCanary [v16.6.0-canary.28](https://github.com/vercel/next.js/releases/tag/v16.6.0-canary.28) carries compact production manifests ([#103667](https://github.com/vercel/next.js/pull/103667), merged) and a fix for per-request memory over-retention in ReplayableNodeStream ([#103642](https://github.com/vercel/next.js/pull/103642), merged). Open: Turbopack CSS Modules as mergeable ES modules ([#103662](https://github.com/vercel/next.js/pull/103662)) and replacing chunks that failed early ([#103669](https://github.com/vercel/next.js/pull/103669)). Turborepo did not push in the window.next.js · 14 PRs opened, 2 merged, 1 release
-- Workflow Hardens Replay Across SDK Versions[workflow@5.13.2](https://github.com/vercel/workflow/releases/tag/workflow%405.13.2) shipped after a fix that serializes hook wakes from older SDKs before replay ([#6234](https://github.com/vercel/workflow/pull/6234), merged) — durability across version skew, exactly the property a long-running agent needs.workflow · 1 release, 2 merged
+- The AI SDK Adds the 5.6 Models — Three Times Over"feat(anthropic): add the 5.6 models" merged on three lines ([#26590](https://github.com/vercel/ai/pull/26590), [#26591](https://github.com/vercel/ai/pull/26591), [#26592](https://github.com/vercel/ai/pull/26592)), with strict tool schemas adapted for Claude 5.6 ([#26609](https://github.com/vercel/ai/pull/26609)) and GPT-Live-1.2 plus speechEagerness ([#26587](https://github.com/vercel/ai/pull/26587)). Async client tools stream real outputs mid-loop ([#26481](https://github.com/vercel/ai/pull/26481)).ai · 137 releases, 45 merged, [ai@7.1.17](https://github.com/vercel/ai/releases/tag/ai%407.1.17)
+- Next.js Pushes 23 Commits, Publishes NothingA buffered sendResponse fast path ([#103640](https://github.com/vercel/next.js/pull/103640), merged), cross-language LTO enabled ([#98001](https://github.com/vercel/next.js/pull/98001)) then disabled on macOS to fix canary builds ([#103693](https://github.com/vercel/next.js/pull/103693)), and Turbopack chunk-group fixes ([#103691](https://github.com/vercel/next.js/pull/103691)). No release in the window — canary.28 published Dec 20, 23:41 UTC, before it began.next.js · 22 merged, 4 issues
+- Turborepo Bans Direct Env Access[v2.11.18-canary.1](https://github.com/vercel/turborepo/releases/tag/v2.11.18-canary.1) carries a clippy rule banning direct process-environment access ([#15558](https://github.com/vercel/turborepo/pull/15558)), PTY resize on pane changes ([#15564](https://github.com/vercel/turborepo/pull/15564)), and pnpm catalog parsing fixes.turborepo · 1 release, 13 merged
 
 ### Vercel Watch — Releases & PRs
 
-- The wave's totals: 100 releases in [vercel/ai](https://github.com/vercel/ai) alone — every package on both maintained lines — against 39 merged PRs across all of Vercel's pushed repos.
-- Generated SDK churn: [VERCEL 1.28.80](https://github.com/vercel/sdk/pull/477) (open) on the REST SDK; the sandbox image refresh (Ubuntu snapshot, Claude Code, fx, Vercel CLI) is PR [#586](https://github.com/vercel/sandbox/pull/586) (open).
-- AI SDK fixes that landed: MCP tool calls are no longer re-sent when they may already have run ([#26533](https://github.com/vercel/ai/pull/26533)), harness declares out-of-band World writes ([#26511](https://github.com/vercel/ai/pull/26511)) and reconnects interrupted World streams ([#26512](https://github.com/vercel/ai/pull/26512)).
+- eve published five releases to 1.24.0: workflow() returnable from defineDynamic() ([#8129](https://github.com/vercel/eve/pull/8129), merged), default per-turn step limit raised 50 → 200 ([#8191](https://github.com/vercel/eve/pull/8191), merged), and MCP tool allowlists, server instructions and authored titles ([#8174](https://github.com/vercel/eve/pull/8174), [#8175](https://github.com/vercel/eve/pull/8175), [#8176](https://github.com/vercel/eve/pull/8176)).
+- Housekeeping releases: [sdk v1.28.80](https://github.com/vercel/sdk/releases/tag/v1.28.80) with [#478](https://github.com/vercel/sdk/pull/478) (1.28.81) already open, [@vercel/blob@3.0.1](https://github.com/vercel/storage/releases/tag/%40vercel%2Fblob%403.0.1), [terraform-provider v5.33.4](https://github.com/vercel/terraform-provider-vercel/releases/tag/v5.33.4).
+- workflow merged a spec_version drift fix ([#6223](https://github.com/vercel/workflow/pull/6223)) and a hooks-tab fix ([#6183](https://github.com/vercel/workflow/pull/6183)) but published no release; sandbox merged its image-refresh PR ([#586](https://github.com/vercel/sandbox/pull/586)).
 
 ### Vercel Watch — Tools & Libraries
 
-- Eve: 22 PRs in a Day Toward an Agent PlatformOpen PRs add dynamic webSearch with an Exa provider and a URL policy ([#8122](https://github.com/vercel/eve/pull/8122)), requester-only responders on ask ([#8130](https://github.com/vercel/eve/pull/8130)), workflow-returning defineDynamic() ([#8129](https://github.com/vercel/eve/pull/8129)), an actor differential-testing fuzzer and /eve/v1 HTTP parity ([#8110](https://github.com/vercel/eve/pull/8110)). Open issues benchmark a 15.7x snapshot-identity miss ([#8125](https://github.com/vercel/eve/issues/8125)) and ask for on-demand schedules ([#8127](https://github.com/vercel/eve/issues/8127)).eve · 22 PRs opened, 5 issues
-- Board and Chat: The Agent Office Keeps GrowingBoard proposed efficiency and coordination skills for its factory ([#1153](https://github.com/vercel/board/pull/1153), closed without merging) and wants Sentry as a source ([#1150](https://github.com/vercel/board/issues/1150), open). Chat merged a Slack dropdown fix ([#1368](https://github.com/vercel/chat/pull/1368)) and took card-layout issues ([#1369](https://github.com/vercel/chat/issues/1369), [#1370](https://github.com/vercel/chat/issues/1370)) plus a Slack bare-mentions bug ([#1371](https://github.com/vercel/chat/issues/1371), open).board, chat · 1 merged, 5 issues
-- vercel-plugin Resyncs Its SkillsSeven open PRs pull workflow, ai-sdk, firewall, schedules, CI, backend and security skills back onto current docs ([#559](https://github.com/vercel/vercel-plugin/pull/559), [#565](https://github.com/vercel/vercel-plugin/pull/565)) — a knowledge plugin kept fresh by automation.vercel-plugin · 7 PRs opened
+- Flags Learns Build-Time ImportsA Vite and Vitest plugin for .flags imports merged ([#782](https://github.com/vercel/flags/pull/782)) along with import-size reporting ([#786](https://github.com/vercel/flags/pull/786)); eight more PRs opened in the window — the SDK is becoming a build-step citizen.flags · 12 PRs opened, 4 merged
+- Streamdown Hardens Streaming MarkdownMermaid diagrams get rehype-harden URL restrictions ([#840](https://github.com/vercel/streamdown/pull/840)), code blocks stay incomplete until the real closing fence ([#851](https://github.com/vercel/streamdown/pull/851)), and highlighters reload after failure ([#852](https://github.com/vercel/streamdown/pull/852)).streamdown · 7 merged
+- Chat Gains Tool Filters; Board Hits a Version Skewchat merged tool include/exclude filters ([#1378](https://github.com/vercel/chat/pull/1378)) and mentionsBot with toMarkdown() ([#1377](https://github.com/vercel/chat/pull/1377)). board took no commits; an open issue reports CLI 68.5.0 updating grants via PATCH while board 0.87.1 serves only POST ([#1154](https://github.com/vercel/board/issues/1154), open).chat, board · 3 merged, 2 issues
 
 ### Vercel Watch — Leading edge for us
 
-- A Supported OpenCode Bridge Now Exists in the AI SDKThe @ai-sdk/harness-opencode package released at 2.0.9 alongside harnesses for Claude Code, Codex, Cursor and Grok Build — our inference, from the release list alone: Vercel treats opencode as a first-class agent backend. If it does what its name says, the lab's agents could call AI SDK tools without custom glue; that is worth checking against its README before any test.ai · [harness-opencode@2.0.9](https://github.com/vercel/ai/releases/tag/%40ai-sdk%2Fharness-opencode%402.0.9)
-- The Building Blocks Mirror the Lab's ShelfGateway 4.0.177, sandbox-vercel 1.0.221 and code-mode 2.0.16 released in the same wave. Their names map onto choices the lab already made — inference gateway, scratch execution, tool calls written as code. The useful comparison is not adoption but parity: what their sandbox gives that our worktree-plus-scratch does not.ai · [code-mode@2.0.16](https://github.com/vercel/ai/releases/tag/%40ai-sdk%2Fcode-mode%402.0.16), [sandbox-vercel@1.0.221](https://github.com/vercel/ai/releases/tag/%40ai-sdk%2Fsandbox-vercel%401.0.221)
+- The OpenCode Harness Kept Shipping Through the Wave@ai-sdk/harness-opencode released [2.0.10](https://github.com/vercel/ai/releases/tag/%40ai-sdk%2Fharness-opencode%402.0.10) and [2.0.11](https://github.com/vercel/ai/releases/tag/%40ai-sdk%2Fharness-opencode%402.0.11) hours apart, while the harness family gained providerOptions passthrough ([#26578](https://github.com/vercel/ai/pull/26578)) and Claude Code turn-ending via providerOptions.claudeCode.endTurn ([#26614](https://github.com/vercel/ai/pull/26614)). Our inference, from the release list: opencode is a maintained first-class backend there; worth reading the harness README before any lab glue is written.ai · 2 harness-opencode releases
+- Code Mode's Failure Modes Are Our CanaryTwo open issues report code-mode tool signatures rendering unknown through $ref and union hops ([#26556](https://github.com/vercel/ai/issues/26556), [#26557](https://github.com/vercel/ai/issues/26557)). The lab scripts tools-as-code the same way; their edge cases are where ours will bite. Gateway quirks surfaced too: Token Pass cache misses ([#26561](https://github.com/vercel/ai/issues/26561)) and 413s on small webp ([#26562](https://github.com/vercel/ai/issues/26562)), both open.ai · 16 issues opened
 
 ### Vercel Watch — What to Watch
 
-- vercel-py and vercel-rs pushed in the window with no default-branch commits — branch work; re-check when the Rust SDK starts merging.
-- Packaging changes with upgrade consequences: ai moved from dependencies to peerDependencies in otel ([#26538](https://github.com/vercel/ai/pull/26538), merged) and the browser bundle limit rose to 700 KB ([#26541](https://github.com/vercel/ai/pull/26541), merged).
-- Open friction to follow: the tools-registry Parallel type conflicts with AI SDK 7 installs ([#26544](https://github.com/vercel/ai/issues/26544), open), and offline chunk failure can strand navigation on a Suspense fallback ([#103668](https://github.com/vercel/next.js/issues/103668), open).
+- Version skew is the day's Vercel lesson: an open issue reports @ai-sdk/harness-claude-code 2.0.11 pinning a Claude Code that does not recognize the 5.6 models ([#26624](https://github.com/vercel/ai/issues/26624), open); eve's container scans trip on a bundled parse5 CVE ([#8199](https://github.com/vercel/eve/issues/8199), open). Pin lists need a re-check after every wave.
+- vercel-rs merged "feat(sandbox): snapshots" ([#46](https://github.com/vercel/vercel-rs/pull/46)) and opened [#72](https://github.com/vercel/vercel-rs/pull/72); vercel-py opened four PRs with none merged — both SDKs are mid-motion; re-check when snapshots land in the SDKs.
+- Re-check tomorrow: whether the next.js canary train publishes into a window at last, and whether code-mode's unknown signatures get a fix.
+
+## Laravel Watch
+
+**The Laravel window in numbers (verified via the GitHub API)**
+
+- 175 public repos scanned · 58 pushed in the window · 0 new
+- 151 commits on default branches
+- 89 pull requests opened · 103 merged
+- 36 issues opened · 11 releases published
+
+| Repository | Commits | PRs opened | PRs merged | Issues opened | Releases |
+|---|---|---|---|---|---|
+| [framework](https://github.com/laravel/framework) | 21 | 27 | 22 | 0 | 0 |
+| [cloud-starter-kits](https://github.com/laravel/cloud-starter-kits) | 13 | 0 | 0 | 0 | 0 |
+| [cloud-cli](https://github.com/laravel/cloud-cli) | 13 | 7 | 10 | 0 | 1 |
+| [head](https://github.com/laravel/head) | 9 | 2 | 8 | 0 | 1 |
+| [terraform-provider-laravel](https://github.com/laravel/terraform-provider-laravel) | 8 | 3 | 8 | 0 | 1 |
+| [passkeys](https://github.com/laravel/passkeys) | 6 | 8 | 4 | 0 | 1 |
+| [moat](https://github.com/laravel/moat) | 6 | 0 | 3 | 0 | 1 |
+| [baton](https://github.com/laravel/baton) | 6 | 3 | 4 | 0 | 1 |
+| [maestro](https://github.com/laravel/maestro) | 5 | 2 | 2 | 0 | 0 |
+| [multiplex (README)](https://github.com/laravel/multiplex) | 5 | 4 | 4 | 0 | 1 |
+| [doctor (README)](https://github.com/laravel/doctor) | 5 | 0 | 4 | 0 | 1 |
+| [octane](https://github.com/laravel/octane) | 3 | 3 | 3 | 0 | 0 |
+| [docs](https://github.com/laravel/docs) | 3 | 5 | 3 | 0 | 0 |
+| [vite-plugin-wayfinder](https://github.com/laravel/vite-plugin-wayfinder) | 3 | 2 | 1 | 0 | 1 |
+| [ai](https://github.com/laravel/ai) | 2 | 1 | 1 | 0 | 1 |
+| [boost](https://github.com/laravel/boost) | 2 | 2 | 2 | 0 | 0 |
+| [go](https://github.com/laravel/go) | 2 | 2 | 2 | 0 | 0 |
+| [go-framework](https://github.com/laravel/go-framework) | 2 | 1 | 2 | 16 | 0 |
+| [reverb](https://github.com/laravel/reverb) | 2 | 0 | 2 | 0 | 0 |
+| [later](https://github.com/laravel/later) | 2 | 0 | 2 | 0 | 0 |
+| [browser-kit-testing](https://github.com/laravel/browser-kit-testing) | 1 | 1 | 1 | 0 | 0 |
+| [precognition](https://github.com/laravel/precognition) | 1 | 1 | 1 | 0 | 0 |
+| [vue-starter-kit](https://github.com/laravel/vue-starter-kit) | 1 | 0 | 0 | 0 | 0 |
+| [react-starter-kit](https://github.com/laravel/react-starter-kit) | 1 | 0 | 0 | 0 | 0 |
+| [livewire-starter-kit](https://github.com/laravel/livewire-starter-kit) | 1 | 0 | 0 | 0 | 0 |
+| [svelte-starter-kit](https://github.com/laravel/svelte-starter-kit) | 1 | 0 | 0 | 0 | 0 |
+| [folio](https://github.com/laravel/folio) | 1 | 1 | 1 | 0 | 0 |
+| [cloud-starter-laravel-rust](https://github.com/laravel/cloud-starter-laravel-rust) | 1 | 0 | 0 | 0 | 0 |
+| [cloud-starter-laravel-go](https://github.com/laravel/cloud-starter-laravel-go) | 1 | 0 | 0 | 0 | 0 |
+| [cloud-starter-laravel-svelte](https://github.com/laravel/cloud-starter-laravel-svelte) | 1 | 0 | 0 | 0 | 0 |
+| [cloud-starter-laravel-react](https://github.com/laravel/cloud-starter-laravel-react) | 1 | 0 | 0 | 0 | 0 |
+| [cloud-starter-laravel-livewire](https://github.com/laravel/cloud-starter-laravel-livewire) | 1 | 0 | 0 | 0 | 0 |
+| [cloud-starter-laravel-vue](https://github.com/laravel/cloud-starter-laravel-vue) | 1 | 0 | 0 | 0 | 0 |
+| [cloud-starter-laravel](https://github.com/laravel/cloud-starter-laravel) | 1 | 0 | 0 | 0 | 0 |
+| [cloud-starter-nuxt](https://github.com/laravel/cloud-starter-nuxt) | 1 | 0 | 0 | 0 | 0 |
+| [cloud-starter-nextjs](https://github.com/laravel/cloud-starter-nextjs) | 1 | 0 | 0 | 0 | 0 |
+| [cloud-starter-rails](https://github.com/laravel/cloud-starter-rails) | 1 | 0 | 0 | 0 | 0 |
+| [cloud-starter-astro](https://github.com/laravel/cloud-starter-astro) | 1 | 0 | 0 | 0 | 0 |
+| [cloud-starter-express](https://github.com/laravel/cloud-starter-express) | 1 | 0 | 0 | 0 | 0 |
+| [cloud-starter-fastapi](https://github.com/laravel/cloud-starter-fastapi) | 1 | 0 | 0 | 0 | 0 |
+| [blank-livewire-starter-kit](https://github.com/laravel/blank-livewire-starter-kit) | 1 | 0 | 0 | 0 | 0 |
+| [blank-vue-starter-kit](https://github.com/laravel/blank-vue-starter-kit) | 1 | 0 | 0 | 0 | 0 |
+| [blank-svelte-starter-kit](https://github.com/laravel/blank-svelte-starter-kit) | 1 | 0 | 0 | 0 | 0 |
+| [blank-react-starter-kit](https://github.com/laravel/blank-react-starter-kit) | 1 | 0 | 0 | 0 | 0 |
+| [rust-framework](https://github.com/laravel/rust-framework) | 1 | 2 | 1 | 15 | 0 |
+| [pail](https://github.com/laravel/pail) | 1 | 1 | 1 | 0 | 0 |
+| [sanctum](https://github.com/laravel/sanctum) | 1 | 1 | 1 | 0 | 0 |
+| [converse](https://github.com/laravel/converse) | 1 | 1 | 1 | 0 | 0 |
+| [vapor-cli](https://github.com/laravel/vapor-cli) | 1 | 1 | 1 | 0 | 0 |
+| [rust](https://github.com/laravel/rust) | 1 | 1 | 1 | 4 | 0 |
+| [chisel](https://github.com/laravel/chisel) | 1 | 0 | 1 | 0 | 0 |
+| [cashier-stripe](https://github.com/laravel/cashier-stripe) | 1 | 0 | 1 | 0 | 0 |
+| [passport](https://github.com/laravel/passport) | 1 | 0 | 1 | 0 | 0 |
+| [bootcamp.laravel.com](https://github.com/laravel/bootcamp.laravel.com) | 0 | 1 | 0 | 0 | 0 |
+| [nova-devtool](https://github.com/laravel/nova-devtool) | 0 | 4 | 4 | 0 | 0 |
+| [telescope](https://github.com/laravel/telescope) | 0 | 1 | 0 | 0 | 0 |
+| [mcp](https://github.com/laravel/mcp) | 0 | 1 | 0 | 1 | 0 |
+| [pao](https://github.com/laravel/pao) | 0 | 0 | 0 | 0 | 1 |
+
+### Laravel Watch — Framework & Core Packages
+
+- framework 13.x Hoards Its Wins; 14.x Clears the Attic13.x caches trait boot methods across model reboots ([#63032](https://github.com/laravel/framework/pull/63032)), per-abstract resolving callbacks ([#63071](https://github.com/laravel/framework/pull/63071)) and NumberFormatter instances ([#63040](https://github.com/laravel/framework/pull/63040)), and builds terminable middleware only when terminating ([#63075](https://github.com/laravel/framework/pull/63075)). 14.x removes Bootstrap 3 and Semantic UI pagination views ([#63031](https://github.com/laravel/framework/pull/63031)) and fails tests that leak transactions ([#63063](https://github.com/laravel/framework/pull/63063)).framework · 22 merged, 27 openedWhy it matters these are boot-path and container wins our work app inherits on the next 13.x bump, our inference from the PR titles.
+- Escaping Fixes Line Up, UnmergedOpen PRs would escape action text in notification mail subcopy ([#63091](https://github.com/laravel/framework/pull/63091) 13.x, [#63090](https://github.com/laravel/framework/pull/63090) 12.x) and @class, @style, @method attribute values ([#63093](https://github.com/laravel/framework/pull/63093), [#63092](https://github.com/laravel/framework/pull/63092)), plus a cursorPaginate() duplicate-rows fix with orWhere ([#63096](https://github.com/laravel/framework/pull/63096)).framework · 5 open, in-windowWhy it matters when they merge, both maintained lines change rendered output; our app uses mail and Blade attributes daily, our inference.
+- laravel/ai Ships v1.7.0[v1.7.0](https://github.com/laravel/ai/releases/tag/v1.7.0) adds a Bedrock conversation cache point ([#1276](https://github.com/laravel/ai/pull/1276)), agent guidance ([#1296](https://github.com/laravel/ai/pull/1296)) and plain provider file IDs in store fake assertions ([#1295](https://github.com/laravel/ai/pull/1295)).ai · 1 release, 1 merged in windowWhy it matters the AI package our stack calls gained cache and guidance controls; worth reading before our next agent endpoint, our inference.
+- mcp's OAuth Metadata Stumbles on %2FAn open issue reports the OAuth authorization-server metadata route 500s on an encoded trailing slash ([#450](https://github.com/laravel/mcp/issues/450)), with the fix open as [#451](https://github.com/laravel/mcp/pull/451).mcp · 1 issue, 1 PR, both openWhy it matters our MCP endpoints sit behind OAuth metadata discovery; a one-character URL breaks discovery, our inference.
+
+### Laravel Watch — Releases & PRs
+
+- Eleven releases: [head v0.4.0](https://github.com/laravel/head/releases/tag/v0.4.0) (Twitter player cards [#31](https://github.com/laravel/head/pull/31), JSON-LD @graph [#30](https://github.com/laravel/head/pull/30)), [cloud-cli v0.8.18](https://github.com/laravel/cloud-cli/releases/tag/v0.8.18) (model-gateway sync [#113](https://github.com/laravel/cloud-cli/pull/113)), [baton v0.1.6](https://github.com/laravel/baton/releases/tag/v0.1.6), [passkeys v0.4.2](https://github.com/laravel/passkeys/releases/tag/v0.4.2), [multiplex v0.4.6](https://github.com/laravel/multiplex/releases/tag/v0.4.6), [doctor v0.1.1](https://github.com/laravel/doctor/releases/tag/v0.1.1), [terraform-provider v1.15.0](https://github.com/laravel/terraform-provider-laravel/releases/tag/v1.15.0), [pao v1.1.7](https://github.com/laravel/pao/releases/tag/v1.1.7), [moat v1.0.10](https://github.com/laravel/moat/releases/tag/v1.0.10), [vite-plugin-wayfinder v0.1.12](https://github.com/laravel/vite-plugin-wayfinder/releases/tag/v0.1.12).
+- cloud-cli merged ten, including taking a pasted redirect URL when the browser is on another machine ([#119](https://github.com/laravel/cloud-cli/pull/119)) and a mutation audit ([#123](https://github.com/laravel/cloud-cli/pull/123)). nova-devtool switched lodash for es-toolkit ([#125](https://github.com/laravel/nova-devtool/pull/125)) and enabled Laravel Prompts by default ([#124](https://github.com/laravel/nova-devtool/pull/124)).
+- octane merged RoadRunner union/intersection return-type handling ([#1204](https://github.com/laravel/octane/pull/1204)) and the log manager's root app ([#1205](https://github.com/laravel/octane/pull/1205)); boost merged destructive-database guidance ([#1130](https://github.com/laravel/boost/pull/1130)) and trimmed guidelines to rules that change agent behavior ([#1124](https://github.com/laravel/boost/pull/1124)).
+
+### Laravel Watch — Tools & Libraries
+
+- The Rust and Go Ports Run Bug Sweepsrust-framework opened 15 issues and go-framework 16 in a day. The AI-shaped ones stand out: a tool call fixed by repair_tool_call runs without its approval check ([#1360](https://github.com/laravel/rust-framework/issues/1360), open); go's AI SDK merges streamed tool calls that carry no index ([#782](https://github.com/laravel/go-framework/issues/782), open) and reports a cut-off stream as finished ([#781](https://github.com/laravel/go-framework/issues/781), open); two overlapping routes stop the boot ([#787](https://github.com/laravel/go-framework/issues/787), open).rust-framework, go-framework · 31 issues between them
+- Steady Core Packagesreverb fixed stale-connection channel pruning ([#432](https://github.com/laravel/reverb/pull/432)) and Redis presence on PHP 8.6 ([#433](https://github.com/laravel/reverb/pull/433)); cashier-stripe now fetches every page of invoice payments ([#1902](https://github.com/laravel/cashier-stripe/pull/1902)); passport resolves the resource server only when a bearer token is validated ([#1976](https://github.com/laravel/passport/pull/1976)); sanctum's push was CI-only.reverb, cashier-stripe, passport · 5 merges
+- Docs Follow the CodePasskeys in starter kits documented ([#11535](https://github.com/laravel/docs/pull/11535), merged) and lockForNoKeyUpdate ([#11548](https://github.com/laravel/docs/pull/11548), merged); open PRs would warn that @lang and @choice do not escape output ([#11551](https://github.com/laravel/docs/pull/11551), [#11552](https://github.com/laravel/docs/pull/11552)).docs · 3 merged, 2 open
+
+### Laravel Watch — For our Laravel app
+
+- The Merge Set Our Next Bump InheritsCashier invoice pagination ([#1902](https://github.com/laravel/cashier-stripe/pull/1902)), reverb's pruning and PHP 8.6 fixes ([#432](https://github.com/laravel/reverb/pull/432), [#433](https://github.com/laravel/reverb/pull/433)), passport's lazy resource-server resolution ([#1976](https://github.com/laravel/passport/pull/1976)) and octane's RoadRunner type handling ([#1204](https://github.com/laravel/octane/pull/1204)) are all merged on the lines a work app runs. Our inference, checked against the PR titles: each is a drop-in on the next package bump; none changes an API we call.4 packages · 5 merged PRs
+- Baton Is Becoming Laravel Cloud's Handsbaton v0.1.6 waits up to two seconds for piped input ([#28](https://github.com/laravel/baton/pull/28)) and cloud-cli now bumps @laravel/baton directly ([#125](https://github.com/laravel/cloud-cli/pull/125)) — the CLI's agent-facing tool is versioned and pinned like a dependency, our inference from the merge list.baton, cloud-cli · 2 releases
+
+### Laravel Watch — What to Watch
+
+- horizon, pulse, nightwatch and telescope's default branch stayed quiet in the window (telescope took one dependency PR, open); re-check tomorrow before assuming drift.
+- The Rust/Go ports' sweeps are the loudest signal of where the rewrites hurt; re-check weekly on the AI tool-call fixes ([#1360](https://github.com/laravel/rust-framework/issues/1360), [#782](https://github.com/laravel/go-framework/issues/782)).
+- Re-check before our next MCP deploy: whether the OAuth metadata fix ([#451](https://github.com/laravel/mcp/pull/451)) merges.
 
 ## Rob's GitHub
 
@@ -142,90 +263,82 @@ For the lab this is the day's headline fact: the Blood ecosystem now has an upst
 
 **Rob's public GitHub in the window (verified via the GitHub API)**
 
-- 112 public repositories in the listing; 20 forks, left out of every count
-- 3 public repositories active in the window
-- 20 commits on default branches
-- 4 pull requests opened · 4 merged
+- 113 public repositories in the listing; 20 forks, left out of every count, none pushed in the window
+- 4 public repositories active in the window, 1 of them new
+- 48 commits on default branches
+- 11 pull requests opened · 10 merged · 1 closed without merging
 - 0 issues opened · 0 releases in his own repositories
 
 | Repository | Commits | PRs opened | PRs merged | Issues opened | Releases |
 |---|---|---|---|---|---|
-| [daily-paper](https://github.com/wink-/daily-paper) | 11 | 4 | 4 | 0 | 0 |
-| [cad-workshop](https://github.com/wink-/cad-workshop) | 8 | 0 | 0 | 0 | 0 |
+| [cad-workshop (README)](https://github.com/wink-/cad-workshop) | 23 | 5 | 4 | 0 | 0 |
+| [engine-pattern (README)](https://github.com/wink-/engine-pattern) | 13 | 2 | 2 | 0 | 0 |
+| [daily-paper (README)](https://github.com/wink-/daily-paper) | 11 | 4 | 4 | 0 | 0 |
 | [Twitter-bookmarks](https://github.com/wink-/Twitter-bookmarks) | 1 | 0 | 0 | 0 | 0 |
 
 ### Rob's GitHub — What Rob is building
 
-- cad-workshop: A Hardware-Aware Onboarding DayEight commits by the CAD Workshop automation: hardware-aware setup onboarding with a 30-second cancel countdown ([plus the native Windows Baku pin bumped to 0.7.5-hiprt.3](https://github.com/wink-/cad-workshop/commit/5ee49dbec32f874203abb833efe410d11f30196e)), shop fixtures and cut nesting, Imperial assembly docs, and two rounds of dogfood polish.cad-workshop · 8 commits, all "CAD Workshop"
-- daily-paper: The Brief Went LiveEleven commits shipped the brief layout this paper now uses: PRs [#8](https://github.com/wink-/daily-paper/pull/8) (the brief with files for agents and a bookmark ledger) and [#9](https://github.com/wink-/daily-paper/pull/9) (review follow-ups) merged by Rob, with Oracle Lab authoring five commits, Oracle Newsroom one, and github-actions[bot] rebuilding the feed.daily-paper · 11 commits, 4 PRs opened and merged
-- Twitter-bookmarks: Last Night's ArchiveThe nightly archive commit landed under Rob's own name: "Bookmarks for 2026-12-20 (23 posts)" — the 23 cards this edition digests below.Twitter-bookmarks · [dfe4c37](https://github.com/wink-/Twitter-bookmarks/commit/dfe4c375246261b247a731c1ab734f649f65b36f)
+- engine-pattern: A New Public LaboratoryCreated at 00:20 UTC — "bounded browser replay/accessibility experiment (no new UI engine)". Two PRs merged in its first hours: an ubuntu-22.04 runner for sandboxed preflight ([#1](https://github.com/wink-/engine-pattern/pull/1)) and M1–M3: a hybrid WebGL2 fixture, Arm A H2/H3/H7 verification and an H5 benchmark ([#2](https://github.com/wink-/engine-pattern/pull/2)). Oracle Lab wrote 11 of its 13 commits; the README landed twice ([ea24e6f](https://github.com/wink-/engine-pattern/commit/ea24e6f3ebcdbf3913ce013152f8f46705707f6f)).engine-pattern · new, 13 commits, 2 merged
+- cad-workshop's Imperial Week ContinuesTwenty-three commits: an English-unit board library with inch/foot filters, woodshop DFM warnings, Imperial defaults, and a 3D part viewer emitting standalone model.html. Rob Winkky wrote 12, CAD Workshop 9, Antigravity 2. The README churned five times ([ca813bb](https://github.com/wink-/cad-workshop/commit/ca813bbea56be27e91cb174a20482780299a2931)).cad-workshop · 23 commits, 4 of 5 PRs merged
+- daily-paper Gains Its Third OrganizationEleven commits shipped Laravel Watch ([#13](https://github.com/wink-/daily-paper/pull/13), merged 18:07 UTC) — this edition is the first brief with it — plus five corrections to yesterday's edition ([#10](https://github.com/wink-/daily-paper/pull/10)), the six-check editor prompt ([#11](https://github.com/wink-/daily-paper/pull/11)) and Markdown link placement ([#12](https://github.com/wink-/daily-paper/pull/12)).daily-paper · 11 commits, 4 merged
+- Twitter-bookmarks: Last Night's ArchiveThe nightly commit landed under Rob's own name: "Bookmarks for 2026-12-21 (14 posts)" — [f2a87cd](https://github.com/wink-/Twitter-bookmarks/commit/f2a87cd1caebe8a61e4176bffbe9955f92dead29) — the 14 cards this edition digests below.Twitter-bookmarks · 1 commit
 
 ### Rob's GitHub — Shipped & merged
 
-- All four pull requests of the window merged on daily-paper: [#6](https://github.com/wink-/daily-paper/pull/6) (12:45 UTC), [#7](https://github.com/wink-/daily-paper/pull/7) (12:45), [#8](https://github.com/wink-/daily-paper/pull/8) (17:48), [#9](https://github.com/wink-/daily-paper/pull/9) (20:22) — corrections, editor rules, the brief layout, and its review follow-ups.
-- Left out of the totals because it is a fork, but active: [wink-/baku](https://github.com/wink-/baku) pushed 14 commits, merged [#1](https://github.com/wink-/baku/pull/1) and [#2](https://github.com/wink-/baku/pull/2) (compact Windows Radeon packages, GPU-architecture checks), and published [v0.7.5-hiprt.3](https://github.com/wink-/baku/releases/tag/v0.7.5-hiprt.3) — the exact release cad-workshop pins.
-- Attribution across the 20 commits: CAD Workshop 8, Oracle Lab 5, Rob Winkky 4 (all merges), Oracle Newsroom 1, wink- 1, github-actions[bot] 1.
+- Ten of eleven pull requests merged. cad-workshop: [#5](https://github.com/wink-/cad-workshop/pull/5), [#6](https://github.com/wink-/cad-workshop/pull/6), [#7](https://github.com/wink-/cad-workshop/pull/7), [#8](https://github.com/wink-/cad-workshop/pull/8); engine-pattern: [#1](https://github.com/wink-/engine-pattern/pull/1), [#2](https://github.com/wink-/engine-pattern/pull/2); daily-paper: [#10](https://github.com/wink-/daily-paper/pull/10)–[#13](https://github.com/wink-/daily-paper/pull/13).
+- The one that did not: cad-workshop [#9](https://github.com/wink-/cad-workshop/pull/9) (Imperial stock/offcut labels) closed unmerged at 02:26 UTC — its corner-notch sliver test landed separately as a direct commit.
+- Attribution across the 48 commits: Rob Winkky 18, Oracle Lab 15, CAD Workshop 9, Antigravity 2, Oracle Newsroom 2, wink- 1, github-actions[bot] 1.
 
 ### Rob's GitHub — Open threads & next
 
-- No issues were opened in Rob's public repositories in the window, and no pull requests remain open: every PR of the day was merged.
-- Elsewhere: search finds no pull requests or issues opened by wink- in public repositories that are not his in the window.
-- Next is on the lab side, below: the date-craft checker and a BetterUI smoke test — both cheap, both measurable against things this paper already measures.
+- No issues were opened in Rob's public repositories in the window, and no pull requests remain open: every in-window PR is merged or closed.
+- Elsewhere: the search finds no pull requests and no issues opened by wink- in public repositories that are not his in the window.
+- Next sits below: one test from the bookmarks — an indexed code map against a measured opencode session.
 
 ## From the Bookmarks
 
 ### Themes
 
-1. Agent interfaces go native. Three separate builders shipped UI kits for agent clients in one day — Rune components, a no-Chromium terminal toolkit, card-based inboxes — while Anomaly's own repos show the same bet from the inside. ([9](https://wink-.github.io/daily-paper/2026-12-21.html#bm-09), [13](https://wink-.github.io/daily-paper/2026-12-21.html#bm-13), [19](https://wink-.github.io/daily-paper/2026-12-21.html#bm-19))
-2. Verification moves into the agent's loop. Machine-checked machine code and a skill that checks date handling: the checks are becoming the product, not an afterthought. ([1](https://wink-.github.io/daily-paper/2026-12-21.html#bm-01), [17](https://wink-.github.io/daily-paper/2026-12-21.html#bm-17))
-3. Remote agent fleets race to free. Google opened Antigravity swarms to free tiers and quoted each other about it; Vercel's eve and board push the same direction from the tooling side. ([7](https://wink-.github.io/daily-paper/2026-12-21.html#bm-07), [11](https://wink-.github.io/daily-paper/2026-12-21.html#bm-11), [14](https://wink-.github.io/daily-paper/2026-12-21.html#bm-14))
-4. Cheap silicon, cheap sensing. A $799 Snapdragon laptop, a $24 backup dish, $5 ESP32s doing eSIM and WiFi sensing: the price of lab-adjacent hardware keeps falling. ([4](https://wink-.github.io/daily-paper/2026-12-21.html#bm-04), [5](https://wink-.github.io/daily-paper/2026-12-21.html#bm-05), [21](https://wink-.github.io/daily-paper/2026-12-21.html#bm-21))
+1. The opencode ecosystem found its balance sheet. OmO turned YC-backed Sisyphus Labs and demoed a 2,715-agent swarm; Pi Roam launched open source with generative UI and sharing — money and product landing on the agent CLI the lab runs. ([1](https://wink-.github.io/daily-paper/2026-12-22.html#bm-01), [6](https://wink-.github.io/daily-paper/2026-12-22.html#bm-06), [7](https://wink-.github.io/daily-paper/2026-12-22.html#bm-07))
+2. The interface layer is the competition. A protocol pitch for agent–UI talk, a generative-UI desktop app, and other tools copying opencode's tab names all point the same way: agent UX is now product surface. ([4](https://wink-.github.io/daily-paper/2026-12-22.html#bm-04), [6](https://wink-.github.io/daily-paper/2026-12-22.html#bm-06), [14](https://wink-.github.io/daily-paper/2026-12-22.html#bm-14))
+3. Agent costs are under the knife. A 12x price gap on one 3D job and a claim that half of agent tokens go to finding code: the unit economics of agents are being measured, and published. ([12](https://wink-.github.io/daily-paper/2026-12-22.html#bm-12), [13](https://wink-.github.io/daily-paper/2026-12-22.html#bm-13))
+4. The checks are becoming the product. Formal proof for machine code an agent wrote, and a codebase index that answers "what breaks if I change this" — verification and lookup are where new tools point. ([5](https://wink-.github.io/daily-paper/2026-12-22.html#bm-05), [13](https://wink-.github.io/daily-paper/2026-12-22.html#bm-13))
 
 ### Every card
 
-Verdicts: 3 Test · 8 Watch · 0 Adopt · 12 Park
+Verdicts: 1 Test · 6 Watch · 0 Adopt · 7 Park
 
-Tags: agents homestead opencode rune models blood web
+Tags: agents opencode homestead web models 3d mobile trading
 
 | # | Who | What | Kind | Media | For us | Angle |
 |---|---|---|---|---|---|---|
-| #01 | [@ctatedev](https://x.com/ctatedev/status/2134688774613291191) | zerolang verifies the arm64 machine code agents write, with fuzz and byte-offset errors | tool agents blood | 🖼1 ▶ | Test | [claim] agents' arm64 gets byte-checked before running [ours] same gate could test Blood codegen |
-| #09 | [@Anak1n_I](https://x.com/Anak1n_I/status/2134749227913826448) | BetterUI for OpenCode Rune: native cards, charts and forms, 75+ components, MIT | tool opencode rune | 🖼1 ▶ | Test | [claim] Rune apps get 75+ ready native components [ours] lift into proofkit views |
-| #17 | [@batukrskl](https://x.com/batukrskl/status/2134403446275023287) | /date-craft makes date inputs unambiguous and ships a checker for UTC off-by-one bugs | tool agents web | 🖼1 ▶ | Test | [claim] checker finds ambiguous date handling [ours] aim it at our window math |
-| #16 | [@ryanrhughes](https://x.com/ryanrhughes/status/2134402036615516611) | Omarchy plus one app replaced a Proxmox homelab, managed from a phone | showcase homestead | — | Watch | [claim] homelab collapsed into Omarchy plus MODC [ours] consolidation pattern for the house |
-| #03 | [@vinicius2prg](https://x.com/vinicius2prg/status/2134714326132969596) | Google's Model Specializer agent tunes foundation models, better in 76% of runs | news models | — | Watch | [claim] agent tuning improves models in 76% of runs [ours] watch catalog churn accelerate |
-| #07 | [@JackWoth98](https://x.com/JackWoth98/status/2134014841815724040) | Google's week: Gemini Agent, Lyria 4, Live Duplex, Antigravity, Helium, more | news agents models | — | Watch | [claim] remote agent swarms feel routine at Google [ours] convergence with eve and board |
-| #11 | [@_mohansolo](https://x.com/_mohansolo/status/2134686491343569189) | Antigravity remote agents open to free and trial users; swarm on Helium | news agents | — | Watch | [claim] remote agent fleets now cost nothing [ours] re-check when an API opens |
-| #13 | [@acrogenesis](https://x.com/acrogenesis/status/2134688106246799685) | From herdr to rex to t3code to tern with omp: leagues ahead | opinion rune opencode | — | Watch | [claim] tern renders diffs and diagrams without Chromium [ours] a Rune rival to track |
-| #15 | [@LukeParkerDev](https://x.com/LukeParkerDev/status/2134550077175923061) | What if the opencode server ran in 10 MB of RAM | opinion opencode | — | Watch | [claim] opencode server could fit 10 MB [ours] a number we could re-measure |
-| #04 | [@dhh](https://x.com/dhh/status/2134654514649292921) | $799 Asus Snapdragon X2 Elite laptop; claims M5-beating multi-core, good with Omarchy | hardware homestead | 🖼1 | Watch | [claim] $799 ARM beats M5 multi-core [ours] cheap lab node, unverified |
-| #21 | [@vincent_koc](https://x.com/vincent_koc/status/2134473088930844846) | $5 ESP32s act as LTE devices with eSIM and WiFi motion sensing | hardware homestead agents | 🖼1 | Watch | [claim] $5 chips do eSIM LTE and WiFi sensing [ours] cheap presence sensors |
-| #02 | [@getinfinitary](https://x.com/getinfinitary/status/2134787851237863585) | Infinitary 0.8.20 ships 784 changes; first mate calls reach stable releases | release | 🖼4 | Park | — |
-| #19 | [@techdufus](https://x.com/techdufus/status/2134493312224489630) | stencil-hq/tern, the repository behind the Tern 1.0 thread | tool | — | Park | — the toolkit's repository |
-| #20 | [@vincent_koc](https://x.com/vincent_koc/status/2134473335358836777) | NoModem repository link; substance in the video | tool | ▶ | Park | — |
-| #22 | [@afterapex](https://x.com/afterapex/status/2134497725022609476) | Model tapering and the nectere repository; substance in the video | tool | ▶ | Park | — |
-| #05 | [@BillDA](https://x.com/BillDA/status/2134356598650749352) | Starlink Mini for $24 by stacking holiday promos; you own the hardware | how-to | — | Park | — |
-| #08 | [@xdadevelopers](https://x.com/xdadevelopers/status/2134423596709630066) | Five ESP32 projects that make an old house smarter without opening walls | how-to | 🖼1 | Park | — |
-| #18 | [@pontusab](https://x.com/pontusab/status/2134279369204158833) | Prompt: how to make your website 100/100 pagespeed; substance in the images | how-to | 🖼1 | Park | — |
-| #06 | [@duhlessAI](https://x.com/duhlessAI/status/2134571988836393017) | Grok Build adds cloud Macs inside $30 X Premium; Elon one-person-company clip | news | 🖼1 ▶ | Park | — |
-| #10 | [@poteto](https://x.com/poteto/status/2134680206749352047) | When you correct your agent, tell it to shift left | opinion | — | Park | — |
-| #12 | [@bobme](https://x.com/bobme/status/2134458630007316767) | Apple Watch sensor alum builds an at-home inflammation test; 78% stat | opinion | — | Park | — at-home biomarkers |
-| #14 | [@Saboo_Shubham_](https://x.com/Saboo_Shubham_/status/2134703584382243290) | Antigravity remote agents for free tiers, quoted; lots more tomorrow | news | — | Park | — |
-| #23 | [@JoshuaSWarren](https://x.com/JoshuaSWarren/status/2134455039699628194) | Teaser: a major leap forward in local AI performance, promised tomorrow | news | — | Park | — re-check tomorrow's archive |
+| #13 | [@mark_k](https://x.com/mark_k/status/2134987138684899572) | Google open-sources SpannerCG: codebase maps that cut agent input tokens up to 50% | news agents | 🖼1 | Test | [claim] finding code eats 40–60% of tokens [ours] map ours and count |
+| #05 | [@ctatedev](https://x.com/ctatedev/status/2135111060508254699) | zero prove: formal verification that agent-written machine code meets a written spec | tool agents | 🖼1 ▶ | Watch | [claim] proofs gate agent machine code [ours] test when a repo lands |
+| #06 | [@pidotdev](https://x.com/pidotdev/status/2135086931742728508) | Pi Roam: desktop Pi with generative UI, local server, sharing, plugins; open source | release agents web | — | Watch | [claim] generative-UI desktop ships open source [ours] proofkit comparison; re-check at docs |
+| #04 | [@devopstoolbox](https://x.com/devopstoolbox/status/2135022965175488894) | pi-autoname plus Cloudflare tokens give Rex opencode-style tab names; extension gist included | how-to agents opencode | 🖼1 | Watch | [claim] model calls renamed Rex's tabs [ours] re-check if Rex adopts it |
+| #01 | [@q_yeon_gyu_kim](https://x.com/q_yeon_gyu_kim/status/2135071577708626420) | OmO is now YC-backed Sisyphus Labs; 2,715-agent swarm demoed — substance in the video | news agents opencode | 🖼1 ▶ | Watch | [claim] opencode ecosystem got funded [ours] watch Sisyphus's first ship next archive |
+| #12 | [@JamesMalsawm](https://x.com/JamesMalsawm/status/2134838768242663857) | Gemini Helium ran a 3D job for $3.2 against $38 on astra | opinion models 3d | 🖼1 ▶ | Watch | [claim] 12x price gap per 3D job [ours] re-measure before pinning Baku |
+| #14 | [@ataiiam](https://x.com/ataiiam/status/2134801608844419502) | AG-UI protocol pitch: Anthropic, Google, AWS integrations; 12M weekly downloads claimed | opinion agents web mobile | 🖼1 | Watch | [claim] one protocol for agent–UI talk [ours] proofkit transport; re-check at need |
+| #02 | [@beamnxw](https://x.com/beamnxw/status/2135057924972286377) | RuView open-source: point your agent at WiFi and it becomes a human radar | tool homestead | — | Park | — |
+| #11 | [@betomoedano](https://x.com/betomoedano/status/2134851900025512419) | Use an iPhone, Duo or iPad as a Mac's mic, display, trackpad and biometrics | tool homestead | 🖼1 ▶ | Park | — |
+| #09 | [@ggboy16888](https://x.com/ggboy16888/status/2134884067753726197) | Free gpt-6.2-astra via Antigravity, Neon and Dots sub-agents; Chinese thread | how-to agents | 🖼1 | Park | — quota arbitrage, not ours |
+| #03 | [@Grow_withAI](https://x.com/Grow_withAI/status/2134979179443822917) | Eight prompts for Claude to build a monetizable YouTube channel in 90 days | list agents | — | Park | — |
+| #07 | [@dillon_mulroy](https://x.com/dillon_mulroy/status/2135061477430067522) | Congratulating the earendil team on Pi Roam's launch | news agents | — | Park | — |
+| #08 | [@brenthuff11](https://x.com/brenthuff11/status/2134940248199303506) | Ten stock picks from Palantir to Robinhood, pitched as a follow-me thread | list trading | — | Park | — |
+| #10 | [@natebirdman](https://x.com/natebirdman/status/2134806596698165370) | Yes, it's faster — substance in the images | opinion | 🖼1 | Park | — |
 
 ### Threads to Watch
 
-- The native-kit race: BetterUI's repo is promised in the reply of [card 9](https://wink-.github.io/daily-paper/2026-12-21.html#bm-09); Tern 1.0's post-1.0 pace decides whether it is a Rune alternative or a footnote ([13](https://wink-.github.io/daily-paper/2026-12-21.html#bm-13), [19](https://wink-.github.io/daily-paper/2026-12-21.html#bm-19)).
-- Antigravity's "lots more to come tomorrow" ([11](https://wink-.github.io/daily-paper/2026-12-21.html#bm-11), [14](https://wink-.github.io/daily-paper/2026-12-21.html#bm-14)): re-check in the next archive for an API or pricing change worth measuring.
-- Two teases to resolve, not chase: the local-AI performance claim promised for tomorrow ([23](https://wink-.github.io/daily-paper/2026-12-21.html#bm-23)) and Luke Parker's 10 MB opencode server thought ([15](https://wink-.github.io/daily-paper/2026-12-21.html#bm-15)) — if either becomes a repo, it lands in a future ledger.
+- Two funded-looking bets in one day on the opencode ecosystem: Sisyphus Labs' swarm story ([card 1](https://wink-.github.io/daily-paper/2026-12-22.html#bm-01)) against Pi Roam's open-source desktop ([6](https://wink-.github.io/daily-paper/2026-12-22.html#bm-06), [7](https://wink-.github.io/daily-paper/2026-12-22.html#bm-07)) — which one ships something the lab can use first decides which gets a Test row.
+- zero prove is the second verification tool from the same author in two days ([5](https://wink-.github.io/daily-paper/2026-12-22.html#bm-05)); if a repository lands it becomes a Test, like yesterday's zerolang nearly did.
+- AG-UI's adoption numbers are the author's own ([14](https://wink-.github.io/daily-paper/2026-12-22.html#bm-14)); the checkable signal is whether Anthropic or Google ship AG-UI clients themselves, not the star count.
 
 ## Lab angles: try next
 
-1. Aim the /date-craft checker at this paper's date math Hypothesis the checker finds at least one real ambiguity or UTC off-by-one in the paper's scripts or editions; PR #9 already fixed one window bug here, so the ground is not clean. Passes when a confirmed finding from the checker is fixed and committed in a worktree. Fails when the checker runs clean across scripts/ and the latest edition with no real finding. From [card 17](https://wink-.github.io/daily-paper/2026-12-21.html#bm-17) S · about two hours Test
-2. Render three BetterUI cards in a scratch OpenCode plugin Hypothesis the MIT Rune component kit drops into a lab plugin without patching Rune internals, since it targets OpenCode's own UI runtime. Passes when three components render in a scratch plugin and a click-to-reply card returns a choice. Fails when components need Rune forks or break against the current dev build. From [card 9](https://wink-.github.io/daily-paper/2026-12-21.html#bm-09) M · about half a day Test
+1. Hand opencode a code map and count the tokens Hypothesis a static code map — file outline plus a function/call index for daily-paper — pasted into an opencode session cuts the input tokens and tool calls a navigation-heavy task needs, per Google's 40–60% claim. Passes when the mapped run of a fixed task uses at least 20% fewer input tokens or tool calls than the unmapped run, both measured with the same counter. Fails when savings land under 20%, or the map itself costs more tokens than it saves. From [card 13](https://wink-.github.io/daily-paper/2026-12-22.html#bm-13) M · about half a day Test
 
 ## Editor's Note
 
-The quiet fact under today's noise: Anomaly now builds products on Blood, Vercel ships an OpenCode harness inside the AI SDK, and three strangers built UI kits for agent clients in one day. The lab sits at the intersection of all three; the cheapest moves today are the two tests above, not any adoption.
+The day ran on two clocks. OpenCode, Vercel's AI SDK and Laravel's framework all shipped their usual mountains — and underneath, the same three moves: a new model generation (Claude 5.6) spreading through every catalog, interfaces becoming products (Pi Roam, AG-UI, OmO's funding), and the tool surfaces that glue agents together (Code Mode caps, webfetch, plugin slots) being redrawn under our feet. The cheap response is the test above; the expensive one — adopting anything — waits for evidence.
 
-Method: gathered with read-only gh api GET calls in the window Dec 20 12:00:03 → Dec 21 12:00:03 UTC; per-repository counts from paginated scans of commits, PRs, issues and releases on default branches; Rob's half from the public-repository listing only, forks excluded from totals; bookmarks parsed from the 2026-12-20 archive with scripts/parse_cards.py (23 cards). Every GitHub link was resolved against the API, every cited issue's state re-checked, and the page held to scripts/check_edition.py before commit. No bookmark media was opened; card 18, 20 and 22 gists rest on the text alone.
+Method: read-only gh api GET calls only, window Dec 21, 12:00:03 → Dec 22, 12:00:03 UTC; per-repository counts from paginated scans of commits, PRs, issues and releases on default branches of every pushed repository (Anomaly 24, Vercel 22, Laravel 58 of 175 listed pages read in full), cached and re-added before writing; no figure is a partial count. Rob's half from the public-repository listing only (113 repositories, 20 forks excluded); every repository named verified .private = false. Every issue's state re-asked with --jq .state, every merge with merged_at; every GitHub link resolved against the API before commit. Bookmarks: the 2026-12-21 archive, parsed with scripts/parse_cards.py (14 cards); no media opened, so cards whose substance is in images or video say so.
