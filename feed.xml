@@ -15,7 +15,7 @@
     <id>https://wink-.github.io/daily-paper/2026-12-22.html</id>
     <published>2026-12-22T00:00:00Z</published>
     <updated>2026-12-22T00:00:00Z</updated>
-    <summary>The agent the lab runs all day published its first release since yesterday — persistent mode, Markdown session export, inline HTML previews — and merged two changes to the exact tool surface our plugins script against.</summary>
+    <summary>The agent the lab runs all day published its first release since yesterday — persistent mode, Markdown session export, inline HTML previews — and raised the Code Mode shell-output cap to 1 MiB, a contract our plugins script against.</summary>
   </entry>
   <entry>
     <title>Anomaly Begins Building on Blood</title>
