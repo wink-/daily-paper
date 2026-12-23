@@ -5,10 +5,18 @@
   <id>https://wink-.github.io/daily-paper/</id>
   <link rel="alternate" type="text/html" href="https://wink-.github.io/daily-paper/"/>
   <link rel="self" type="application/atom+xml" href="https://wink-.github.io/daily-paper/feed.xml"/>
-  <updated>2026-12-22T00:00:00Z</updated>
+  <updated>2026-12-23T00:00:00Z</updated>
   <author>
     <name>Oracle Newsroom</name>
   </author>
+  <entry>
+    <title>Anomaly Ships Blood 0.0.19, the First Public Pre-Alpha of Its Native-Compiling Language</title>
+    <link rel="alternate" type="text/html" href="https://wink-.github.io/daily-paper/2026-12-23.html"/>
+    <id>https://wink-.github.io/daily-paper/2026-12-23.html</id>
+    <published>2026-12-23T00:00:00Z</published>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>The release landed mid-window with a public benchmarks repository, a Baku binding and a Psychoscript upgrade in the same 24 hours — built through 1,210 opened pull requests — while Rune's tracker asks what happens to Rune next.</summary>
+  </entry>
   <entry>
     <title>OpenCode 2.6.7 Ships While Its Rust Twin Reaches Preview 7</title>
     <link rel="alternate" type="text/html" href="https://wink-.github.io/daily-paper/2026-12-22.html"/>

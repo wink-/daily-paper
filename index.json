@@ -1,8 +1,17 @@
 {
  "schema_version": 1,
  "paper": "The Daily Paper",
- "updated_at": "2026-12-22T00:00:00Z",
+ "updated_at": "2026-12-23T00:00:00Z",
  "editions": [
+  {
+   "date": "2026-12-23",
+   "headline": "Anomaly Ships Blood 0.0.19, the First Public Pre-Alpha of Its Native-Compiling Language",
+   "dek": "The release landed mid-window with a public benchmarks repository, a Baku binding and a Psychoscript upgrade in the same 24 hours — built through 1,210 opened pull requests — while Rune's tracker asks what happens to Rune next.",
+   "layout": "brief",
+   "html": "https://wink-.github.io/daily-paper/2026-12-23.html",
+   "json": "https://wink-.github.io/daily-paper/data/2026-12-23.json",
+   "markdown": "https://wink-.github.io/daily-paper/2026-12-23.md"
+  },
   {
    "date": "2026-12-22",
    "headline": "OpenCode 2.6.7 Ships While Its Rust Twin Reaches Preview 7",

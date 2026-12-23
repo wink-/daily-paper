@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://wink-.github.io/daily-paper/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://wink-.github.io/daily-paper/index.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://wink-.github.io/daily-paper/feed.xml</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://wink-.github.io/daily-paper/index.json</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://wink-.github.io/daily-paper/llms.txt</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://wink-.github.io/daily-paper/llms-full.txt</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://wink-.github.io/daily-paper/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://wink-.github.io/daily-paper/index.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://wink-.github.io/daily-paper/feed.xml</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://wink-.github.io/daily-paper/index.json</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://wink-.github.io/daily-paper/llms.txt</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://wink-.github.io/daily-paper/llms-full.txt</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://wink-.github.io/daily-paper/2026-12-23.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://wink-.github.io/daily-paper/2026-12-23.md</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://wink-.github.io/daily-paper/data/2026-12-23.json</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://wink-.github.io/daily-paper/2026-12-22.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://wink-.github.io/daily-paper/2026-12-22.md</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://wink-.github.io/daily-paper/data/2026-12-22.json</loc><lastmod>2026-12-22</lastmod></url>
@@ -18,6 +21,6 @@
   <url><loc>https://wink-.github.io/daily-paper/2026-12-19.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://wink-.github.io/daily-paper/2026-12-19.md</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://wink-.github.io/daily-paper/data/2026-12-19.json</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://wink-.github.io/daily-paper/latest.json</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://wink-.github.io/daily-paper/latest.md</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://wink-.github.io/daily-paper/latest.json</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://wink-.github.io/daily-paper/latest.md</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>

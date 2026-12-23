@@ -1,0 +1,4796 @@
+{
+ "schema_version": 1,
+ "paper": "The Daily Paper",
+ "date": "2026-12-23",
+ "published_at": "2026-12-23T00:00:00Z",
+ "layout": "brief",
+ "headline": "Anomaly Ships Blood 0.0.19, the First Public Pre-Alpha of Its Native-Compiling Language",
+ "dek": "The release landed mid-window with a public benchmarks repository, a Baku binding and a Psychoscript upgrade in the same 24 hours — built through 1,210 opened pull requests — while Rune's tracker asks what happens to Rune next.",
+ "kicker": "Blood goes public",
+ "window": {
+  "text": "Dec 22, 12:00:05 UTC → Dec 23, 12:00:05 UTC",
+  "start": "2026-12-22T12:00:05Z",
+  "end": "2026-12-23T12:00:05Z"
+ },
+ "lead": [
+  {
+   "type": "paragraph",
+   "text": "Anomaly published Blood 0.0.19 at 20:38 UTC and calls it \"its first public pre-alpha release\": a native-compiling, self-hosting systems language with explicit effects (needs {}, fails {}), no GC and no lifetime annotations — sold with its own warning label. The cryptography and TLS packages are unaudited, the archives come from private CI and are not reproducible, and the notes name a known ordering bug in f(p, g(mut p)).",
+   "links": [
+    {
+     "text": "Blood 0.0.19",
+     "href": "https://github.com/anomalyco/blood/releases/tag/v0.0.19"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "The window's numbers say how it was built: 1,210 pull requests opened and 906 merged, 910 commits on dev — the bulk of the organization's 1,965 opened pull requests — from a handful of authors shipping with agents. The ecosystem moved in lock-step: a new blood-benchmarks repository (\"reproducible, zero-unsafe Blood benchmarks against Rust, C, C++, Go, Zig, and Rattle\"), Baku #486 adding a \"raw zero-cap Farm C ABI and Blood 0.0.19 binding\", and Psychoscript #447 upgrading to Blood 0.0.19 alongside its own v0.21.0.",
+   "links": [
+    {
+     "text": "blood-benchmarks",
+     "href": "https://github.com/anomalyco/blood-benchmarks"
+    },
+    {
+     "text": "Baku #486",
+     "href": "https://github.com/anomalyco/baku/pull/486"
+    },
+    {
+     "text": "Psychoscript #447",
+     "href": "https://github.com/anomalyco/psychoscript/pull/447"
+    },
+    {
+     "text": "v0.21.0",
+     "href": "https://github.com/anomalyco/psychoscript/releases/tag/v0.21.0"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "For the lab, Blood is now testable in a worktree, with checksums and a warning label, and proofkit's bench layer has a public yardstick to borrow. One flag from Rune's tracker: a now-closed issue asks \"Now that Blood programming language is out, what will happen to Rune?\" — the question rune-factory's weekly upstream check exists to answer.",
+   "links": [
+    {
+     "text": "now-closed issue",
+     "href": "https://github.com/anomalyco/rune/issues/11876"
+    }
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "signals",
+   "title": "Signals for us",
+   "blocks": [
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      {
+       "text": "Convergence [claim] OpenCode Go took Kimi K3.2 Flash at a $15 limit, and models.dev still lists moonshotai/kimi-k3.2-flash as missing. [ours] the catalog entry, not the tweet, is what our CLI reads; watch for it. models.dev #17684",
+       "links": [
+        {
+         "text": "models.dev #17684",
+         "href": "https://github.com/anomalyco/models.dev/issues/17684"
+        }
+       ]
+      },
+      {
+       "text": "Motion [claim] The AI SDK published @ai-sdk/harness-opencode@2.0.12 among a dozen harness packages, with custom agents and managed settings for Claude Code. [ours] agent harnesses are becoming packages; our OpenCode plugins could target the same seam. @ai-sdk/harness-opencode@2.0.12",
+       "links": [
+        {
+         "text": "@ai-sdk/harness-opencode@2.0.12",
+         "href": "https://github.com/vercel/ai/releases/tag/%40ai-sdk%2Fharness-opencode%402.0.12"
+        }
+       ]
+      },
+      {
+       "text": "Number [claim] Anomaly opened blood-benchmarks: zero-unsafe Blood measured against Rust, C, C++, Go, Zig and Rattle. [ours] a public baseline we can re-measure against before trusting Blood in the lab. anomalyco/blood-benchmarks",
+       "links": [
+        {
+         "text": "anomalyco/blood-benchmarks",
+         "href": "https://github.com/anomalyco/blood-benchmarks"
+        }
+       ]
+      },
+      {
+       "text": "Use [claim] Laravel's docs now cover CacheMessages and prompt-cache TTL ordering for its AI SDK. [ours] our work app's AI calls may be paying for cache misses the doc explains. laravel/docs #11543",
+       "links": [
+        {
+         "text": "laravel/docs #11543",
+         "href": "https://github.com/laravel/docs/pull/11543"
+        }
+       ]
+      },
+      {
+       "text": "Motion [claim] vercel-plugin re-synced its skills from vercel/workflow and vercel/ai commits, seven merges. [ours] docs-to-skills is a pipeline, not a habit; our OKF docs could feed plugins the same way. vercel-plugin #565",
+       "links": [
+        {
+         "text": "vercel-plugin #565",
+         "href": "https://github.com/vercel/vercel-plugin/pull/565"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "anomaly",
+   "title": "Anomaly Watch",
+   "blocks": [
+    {
+     "type": "numbers",
+     "title": "The Anomaly window in numbers (via the GitHub API)",
+     "kind": "numbers",
+     "lines": [
+      {
+       "text": "112 public repositories scanned · 23 pushed in the window · 1 new: blood-benchmarks",
+       "figures": [
+        {
+         "value": "112",
+         "label": "public repositories scanned"
+        },
+        {
+         "value": "23",
+         "label": "pushed in the window"
+        },
+        {
+         "value": "1",
+         "label": "new: blood-benchmarks"
+        }
+       ]
+      },
+      {
+       "text": "1571 commits on default branches · 21 releases published",
+       "figures": [
+        {
+         "value": "1571",
+         "label": "commits on default branches"
+        },
+        {
+         "value": "21",
+         "label": "releases published"
+        }
+       ]
+      },
+      {
+       "text": "1965 pull requests opened · 1524 pull requests merged — blood alone opened 1210 and merged 906",
+       "figures": [
+        {
+         "value": "1965",
+         "label": "pull requests opened"
+        },
+        {
+         "value": "1524",
+         "label": "pull requests merged — blood alone opened 1210 and merged 906"
+        }
+       ]
+      },
+      {
+       "text": "1215 issues opened, 873 of them blood's",
+       "figures": [
+        {
+         "value": "1215",
+         "label": "issues opened, 873 of them blood's"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "kind": "activity",
+     "columns": [
+      "Repository",
+      "Commits",
+      "PRs opened",
+      "PRs merged",
+      "Issues opened",
+      "Releases"
+     ],
+     "rows": [
+      [
+       {
+        "text": "blood · README",
+        "href": "https://github.com/anomalyco/blood"
+       },
+       {
+        "text": "910",
+        "href": ""
+       },
+       {
+        "text": "1210",
+        "href": ""
+       },
+       {
+        "text": "906",
+        "href": ""
+       },
+       {
+        "text": "873",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "opencode",
+        "href": "https://github.com/anomalyco/opencode"
+       },
+       {
+        "text": "203",
+        "href": ""
+       },
+       {
+        "text": "282",
+        "href": ""
+       },
+       {
+        "text": "203",
+        "href": ""
+       },
+       {
+        "text": "168",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "rune",
+        "href": "https://github.com/anomalyco/rune"
+       },
+       {
+        "text": "191",
+        "href": ""
+       },
+       {
+        "text": "195",
+        "href": ""
+       },
+       {
+        "text": "191",
+        "href": ""
+       },
+       {
+        "text": "77",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "models.dev",
+        "href": "https://github.com/anomalyco/models.dev"
+       },
+       {
+        "text": "96",
+        "href": ""
+       },
+       {
+        "text": "115",
+        "href": ""
+       },
+       {
+        "text": "96",
+        "href": ""
+       },
+       {
+        "text": "9",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "baku · README",
+        "href": "https://github.com/anomalyco/baku"
+       },
+       {
+        "text": "35",
+        "href": ""
+       },
+       {
+        "text": "35",
+        "href": ""
+       },
+       {
+        "text": "35",
+        "href": ""
+       },
+       {
+        "text": "7",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "hex",
+        "href": "https://github.com/anomalyco/hex"
+       },
+       {
+        "text": "25",
+        "href": ""
+       },
+       {
+        "text": "28",
+        "href": ""
+       },
+       {
+        "text": "25",
+        "href": ""
+       },
+       {
+        "text": "37",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "isocast · README",
+        "href": "https://github.com/anomalyco/isocast"
+       },
+       {
+        "text": "23",
+        "href": ""
+       },
+       {
+        "text": "22",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "5",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "darkline",
+        "href": "https://github.com/anomalyco/darkline"
+       },
+       {
+        "text": "20",
+        "href": ""
+       },
+       {
+        "text": "30",
+        "href": ""
+       },
+       {
+        "text": "26",
+        "href": ""
+       },
+       {
+        "text": "13",
+        "href": ""
+       },
+       {
+        "text": "8",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "thorn · README",
+        "href": "https://github.com/anomalyco/thorn"
+       },
+       {
+        "text": "14",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "browse · README",
+        "href": "https://github.com/anomalyco/browse"
+       },
+       {
+        "text": "13",
+        "href": ""
+       },
+       {
+        "text": "12",
+        "href": ""
+       },
+       {
+        "text": "13",
+        "href": ""
+       },
+       {
+        "text": "10",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "opencode-mobile",
+        "href": "https://github.com/anomalyco/opencode-mobile"
+       },
+       {
+        "text": "10",
+        "href": ""
+       },
+       {
+        "text": "13",
+        "href": ""
+       },
+       {
+        "text": "10",
+        "href": ""
+       },
+       {
+        "text": "8",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "thorn-packages · README",
+        "href": "https://github.com/anomalyco/thorn-packages"
+       },
+       {
+        "text": "6",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "tear",
+        "href": "https://github.com/anomalyco/tear"
+       },
+       {
+        "text": "6",
+        "href": ""
+       },
+       {
+        "text": "7",
+        "href": ""
+       },
+       {
+        "text": "6",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "nightmail",
+        "href": "https://github.com/anomalyco/nightmail"
+       },
+       {
+        "text": "4",
+        "href": ""
+       },
+       {
+        "text": "4",
+        "href": ""
+       },
+       {
+        "text": "4",
+        "href": ""
+       },
+       {
+        "text": "4",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "anomaly-rune-ui",
+        "href": "https://github.com/anomalyco/anomaly-rune-ui"
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "psychoscript · README",
+        "href": "https://github.com/anomalyco/psychoscript"
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "4",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "spaceman",
+        "href": "https://github.com/anomalyco/spaceman"
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "3",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "crypt",
+        "href": "https://github.com/anomalyco/crypt"
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "deadbolt",
+        "href": "https://github.com/anomalyco/deadbolt"
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "homebrew-tap",
+        "href": "https://github.com/anomalyco/homebrew-tap"
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "blood-benchmarks · README",
+        "href": "https://github.com/anomalyco/blood-benchmarks"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "opentui-index",
+        "href": "https://github.com/anomalyco/opentui-index"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "wrath",
+        "href": "https://github.com/anomalyco/wrath"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ]
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Anomaly Watch — OpenCode & Rune"
+    },
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      {
+       "text": "opencode-native reaches preview 8A new terminal client for OpenCode, written in Rust: it \"looks and works like the opencode TUI and uses the same server, which is included in the download\". New since preview 7: running Code Mode scripts appear inline under their owning session in Subagents, with a full execute code viewer on Enter; the bundled server is opencode 2.6.7.opencode · release cli-rs-v0.1.0-preview.8Why it matters the surface Rob runs all day is being rebuilt in Rust, and Code Mode visibility — our scripting contract — is being designed into it.",
+       "links": [
+        {
+         "text": "release cli-rs-v0.1.0-preview.8",
+         "href": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.8"
+        }
+       ]
+      },
+      {
+       "text": "The Rust client closes the gap fastMerged in the window: an in-TUI updater with unified upgrade delegation (#75568), a /restart slash command (#75549), an opencode-server companion with OPENCODE_TUI=ts (#75547), NODE_EXTRA_CA_CERTS loaded into the API TLS trust store (#75550), and linux-musl plus windows-arm64 release targets (#75548).opencode · 203 commits, 203 PRs mergedWhy it matters each of these is a feature the Node TUI already had; the Rust twin is weeks behind, not years.",
+       "links": [
+        {
+         "text": "#75568",
+         "href": "https://github.com/anomalyco/opencode/pull/75568"
+        },
+        {
+         "text": "#75549",
+         "href": "https://github.com/anomalyco/opencode/pull/75549"
+        },
+        {
+         "text": "#75547",
+         "href": "https://github.com/anomalyco/opencode/pull/75547"
+        },
+        {
+         "text": "#75550",
+         "href": "https://github.com/anomalyco/opencode/pull/75550"
+        },
+        {
+         "text": "#75548",
+         "href": "https://github.com/anomalyco/opencode/pull/75548"
+        }
+       ]
+      },
+      {
+       "text": "Rune perf sprint, and the community asks the hard question191 commits, 195 PRs opened, 191 merged — mostly performance: \"make place_inner incremental on rebuilds and remove quadratic fast_clean_own cap\" (#11845), \"register-resident VP8L multi-group tile decoding\" (#11838), SWAR TSV scanning (#11839). And the tracker's most-consequential item: \"Now that Blood programming language is out, what will happen to Rune?\" — #11876, closed as a duplicate of #11868, which stays open for a maintainer's reply (\"Will Rune in Rust continue to be maintained alongside Blood Rune?\").rune · issue #11868Why it matters rune-factory bet on Rune; the weekly upstream reminder it just shipped will carry the answer.",
+       "links": [
+        {
+         "text": "#11845",
+         "href": "https://github.com/anomalyco/rune/pull/11845"
+        },
+        {
+         "text": "#11838",
+         "href": "https://github.com/anomalyco/rune/pull/11838"
+        },
+        {
+         "text": "#11839",
+         "href": "https://github.com/anomalyco/rune/pull/11839"
+        },
+        {
+         "text": "#11876",
+         "href": "https://github.com/anomalyco/rune/issues/11876"
+        },
+        {
+         "text": "#11868",
+         "href": "https://github.com/anomalyco/rune/issues/11868"
+        },
+        {
+         "text": "issue #11868",
+         "href": "https://github.com/anomalyco/rune/issues/11868"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Anomaly Watch — Releases & PRs"
+    },
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      {
+       "text": "Blood v0.0.19 — first public pre-alpha\"Native-compiling systems language and self-hosting compiler.\" Highlights in its own words: fast incremental checks, explicit effects and \"testing without mocks\", no GC, bundled share/skill/ guide. Warnings: unaudited crypto, non-reproducible private-CI builds, terminate TLS in front.blood · release v0.0.19Why it matters the language ships with a SKILL.md — built to be driven by agents, like everything else in this organization.",
+       "links": [
+        {
+         "text": "release v0.0.19",
+         "href": "https://github.com/anomalyco/blood/releases/tag/v0.0.19"
+        }
+       ]
+      },
+      {
+       "text": "Darkline ships eight releases in a dayDesktop v1.5.2 through v1.5.7 plus two iOS betas, promoted through gated green builds. Notable merge: the updater \"run[s] verified Windows setup directly without PowerShell\" (#696).darkline · 30 PRs opened, 26 mergedWhy it matters a PDF reader with train-schedule releases; the gated-promotion flow is the same shape our lab's promote gate uses.",
+       "links": [
+        {
+         "text": "v1.5.7",
+         "href": "https://github.com/anomalyco/darkline/releases/tag/v1.5.7"
+        },
+        {
+         "text": "#696",
+         "href": "https://github.com/anomalyco/darkline/pull/696"
+        }
+       ]
+      },
+      {
+       "text": "Isocast: five alphas, agents can run a showv0.0.12 through v0.0.16 in the window; its README now says \"agents can run a show, with history and undo\", and 0.0.14 adds \"a smooth window, Search and searchable Settings\".isocast · 23 commits, 5 releasesWhy it matters an OBS alternative with CLI and MCP control — the recording half of a headless media stack.",
+       "links": [
+        {
+         "text": "v0.0.16",
+         "href": "https://github.com/anomalyco/isocast/releases/tag/v0.0.16"
+        }
+       ]
+      },
+      {
+       "text": "Also releasedcrypt v0.3.0 and v0.3.1 (local-first mail), thorn v0.3.10, psychoscript v0.21.0, and opencode-mobile iOS v0.575.11 plus Android v0.9.15.anomalyco · 21 releases across the org",
+       "links": [
+        {
+         "text": "v0.3.1",
+         "href": "https://github.com/anomalyco/crypt/releases/tag/v0.3.1"
+        },
+        {
+         "text": "v0.3.10",
+         "href": "https://github.com/anomalyco/thorn/releases/tag/v0.3.10"
+        },
+        {
+         "text": "v0.21.0",
+         "href": "https://github.com/anomalyco/psychoscript/releases/tag/v0.21.0"
+        },
+        {
+         "text": "iOS v0.575.11",
+         "href": "https://github.com/anomalyco/opencode-mobile/releases/tag/ios/v0.575.11"
+        },
+        {
+         "text": "Android v0.9.15",
+         "href": "https://github.com/anomalyco/opencode-mobile/releases/tag/android/v0.9.15"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Anomaly Watch — Tools & Libraries"
+    },
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      {
+       "text": "models.dev: the catalog churns, twice over one model115 PRs opened, 96 merged — mostly provider catalog syncs. DeepSeek V4 Pro was deprecated (#17749, merged 07:02 UTC) and restored (#17750, 07:13 UTC) eleven minutes apart. Open issues flag MiniMax listing retired models (#17752) and ask for moonshotai/kimi-k3.2-flash (#17684).models.dev · 9 issues openedWhy it matters our model pins are only as fresh as this database; the kimi-k3.2-flash entry is the gate for the test below.",
+       "links": [
+        {
+         "text": "#17749",
+         "href": "https://github.com/anomalyco/models.dev/pull/17749"
+        },
+        {
+         "text": "#17750",
+         "href": "https://github.com/anomalyco/models.dev/pull/17750"
+        },
+        {
+         "text": "#17752",
+         "href": "https://github.com/anomalyco/models.dev/issues/17752"
+        },
+        {
+         "text": "#17684",
+         "href": "https://github.com/anomalyco/models.dev/issues/17684"
+        }
+       ]
+      },
+      {
+       "text": "browse: iframes and lent tabsAn iframe option for input tools behind a Labs toggle (#699), and tabs — lent tabs included — can now have narrower allowed-sites lists (#694). An open Windows issue: calls from elevated or ssh sessions are read as dead processes (#705).browse · 13 commits, 13 PRs mergedWhy it matters agent browser control is converging on the same scoping ideas as computer-use; the permission model is the part worth reading.",
+       "links": [
+        {
+         "text": "#699",
+         "href": "https://github.com/anomalyco/browse/pull/699"
+        },
+        {
+         "text": "#694",
+         "href": "https://github.com/anomalyco/browse/pull/694"
+        },
+        {
+         "text": "#705",
+         "href": "https://github.com/anomalyco/browse/issues/705"
+        }
+       ]
+      },
+      {
+       "text": "hex: dictation polish and a Neural Engine wishiOS Labs switch \"fix words as you type\" (#4351); meeting microphone mute and unmute from the CLI and /control (#4360). Open issue: run Parakeet v3 on the Neural Engine through Core ML (#4384).hex · 28 PRs opened, 25 merged, 37 issues",
+       "links": [
+        {
+         "text": "#4351",
+         "href": "https://github.com/anomalyco/hex/pull/4351"
+        },
+        {
+         "text": "#4360",
+         "href": "https://github.com/anomalyco/hex/pull/4360"
+        },
+        {
+         "text": "#4384",
+         "href": "https://github.com/anomalyco/hex/issues/4384"
+        }
+       ]
+      },
+      {
+       "text": "tear: recordings grow a memorySystem recordings now record messages, timers and faults (#352) and show them in the player (#353); a cross-realm DST controller fix landed too (#354).tear · 6 commits, 6 PRs mergedWhy it matters proofkit's /proof runs the tear model tests — this is our proof pipeline getting a replayable record.",
+       "links": [
+        {
+         "text": "#352",
+         "href": "https://github.com/anomalyco/tear/pull/352"
+        },
+        {
+         "text": "#353",
+         "href": "https://github.com/anomalyco/tear/pull/353"
+        },
+        {
+         "text": "#354",
+         "href": "https://github.com/anomalyco/tear/pull/354"
+        }
+       ]
+      },
+      {
+       "text": "nightmail: prices re-read, advisories patched\"Price pages: every vendor price read again, and fixes from a page-by-page audit\" (#1476); dashboard bumps domutils 4.1.2 \"for two new advisories\" (#1474).nightmail · 4 PRs merged",
+       "links": [
+        {
+         "text": "#1476",
+         "href": "https://github.com/anomalyco/nightmail/pull/1476"
+        },
+        {
+         "text": "#1474",
+         "href": "https://github.com/anomalyco/nightmail/pull/1474"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Anomaly Watch — Upstream for Our Lab"
+    },
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      {
+       "text": "blood-benchmarks: a public yardstickNew repository: \"reproducible, zero-unsafe Blood benchmarks against Rust, C, C++, Go, Zig, and Rattle\"; its README commit is the \"Initial public benchmarks snapshot (Blood v0.0.19)\". Two open PRs bump the pinned toolchain to 0.0.19 (#1, #2).blood-benchmarks · created 20:25 UTCWhy it matters Rattle is in our own tag list; these are numbers we can re-run against before trusting Blood anywhere near the lab.",
+       "links": [
+        {
+         "text": "#1",
+         "href": "https://github.com/anomalyco/blood-benchmarks/pull/1"
+        },
+        {
+         "text": "#2",
+         "href": "https://github.com/anomalyco/blood-benchmarks/pull/2"
+        }
+       ]
+      },
+      {
+       "text": "baku: Blender without Python, one C ABI at a time\"Agent-first headless Blender\" merged 35 PRs: bake to the active colour attribute (#491), \"restore full Cycles shader graph parity for liquids and precipitation\" (#487), and the Farm C ABI with a Blood 0.0.19 binding (#486).baku · 35 commits, 35 PRs mergedWhy it matters headless 3D with CLI and MCP control is the missing piece for any render-heavy plugin the lab sketches.",
+       "links": [
+        {
+         "text": "#491",
+         "href": "https://github.com/anomalyco/baku/pull/491"
+        },
+        {
+         "text": "#487",
+         "href": "https://github.com/anomalyco/baku/pull/487"
+        },
+        {
+         "text": "#486",
+         "href": "https://github.com/anomalyco/baku/pull/486"
+        }
+       ]
+      },
+      {
+       "text": "psychoscript: abort semantics for confined JSstdlib gains AbortController, AbortSignal and DOMException (#448), and the runtime upgrades to Blood 0.0.19 (#447).psychoscript · v0.21.0Why it matters a confined JS runtime with abort semantics is exactly what a plugin sandbox wants; our Code Mode work should watch its shape.",
+       "links": [
+        {
+         "text": "#448",
+         "href": "https://github.com/anomalyco/psychoscript/pull/448"
+        },
+        {
+         "text": "#447",
+         "href": "https://github.com/anomalyco/psychoscript/pull/447"
+        },
+        {
+         "text": "v0.21.0",
+         "href": "https://github.com/anomalyco/psychoscript/releases/tag/v0.21.0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Anomaly Watch — What to Watch"
+    },
+    {
+     "type": "paragraph",
+     "text": "thorn is quietly becoming a package manager worth watching: \"support platform restrictions in registry package metadata\" (README commit), THORN_CORES replaces THORN_JOBS, staged installs. Quiet but pushed, counts in the table: spaceman (2 commits), deadbolt (2), crypt (2, plus 2 releases), homebrew-tap (2), anomaly-rune-ui (2), opentui-index (1), wrath (1 merged PR). Watch darkline's iOS beta line — two builds in one day suggests a TestFlight-style pipeline coming online.",
+     "links": [
+      {
+       "text": "README commit",
+       "href": "https://github.com/anomalyco/thorn/commit/492364e50fab8461c1b83e08ac2bb3f4887436f4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vercel",
+   "title": "Vercel Watch",
+   "blocks": [
+    {
+     "type": "numbers",
+     "title": "The Vercel window in numbers (via the GitHub API)",
+     "kind": "numbers",
+     "lines": [
+      {
+       "text": "248 public repositories scanned · 21 pushed in the window · 0 new",
+       "figures": [
+        {
+         "value": "248",
+         "label": "public repositories scanned"
+        },
+        {
+         "value": "21",
+         "label": "pushed in the window"
+        },
+        {
+         "value": "0",
+         "label": "new"
+        }
+       ]
+      },
+      {
+       "text": "102 commits on default branches · 43 issues opened",
+       "figures": [
+        {
+         "value": "102",
+         "label": "commits on default branches"
+        },
+        {
+         "value": "43",
+         "label": "issues opened"
+        }
+       ]
+      },
+      {
+       "text": "164 pull requests opened · 114 pull requests merged",
+       "figures": [
+        {
+         "value": "164",
+         "label": "pull requests opened"
+        },
+        {
+         "value": "114",
+         "label": "pull requests merged"
+        }
+       ]
+      },
+      {
+       "text": "89 releases published — 35 of them one changeset wave in vercel/ai",
+       "figures": [
+        {
+         "value": "89",
+         "label": "releases published — 35 of them one changeset wave in vercel/ai"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "kind": "activity",
+     "columns": [
+      "Repository",
+      "Commits",
+      "PRs opened",
+      "PRs merged",
+      "Issues opened",
+      "Releases"
+     ],
+     "rows": [
+      [
+       {
+        "text": "next.js",
+        "href": "https://github.com/vercel/next.js"
+       },
+       {
+        "text": "31",
+        "href": ""
+       },
+       {
+        "text": "49",
+        "href": ""
+       },
+       {
+        "text": "28",
+        "href": ""
+       },
+       {
+        "text": "8",
+        "href": ""
+       },
+       {
+        "text": "3",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "ai",
+        "href": "https://github.com/vercel/ai"
+       },
+       {
+        "text": "25",
+        "href": ""
+       },
+       {
+        "text": "57",
+        "href": ""
+       },
+       {
+        "text": "29",
+        "href": ""
+       },
+       {
+        "text": "22",
+        "href": ""
+       },
+       {
+        "text": "35",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "eve",
+        "href": "https://github.com/vercel/eve"
+       },
+       {
+        "text": "18",
+        "href": ""
+       },
+       {
+        "text": "17",
+        "href": ""
+       },
+       {
+        "text": "18",
+        "href": ""
+       },
+       {
+        "text": "5",
+        "href": ""
+       },
+       {
+        "text": "4",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "streamdown",
+        "href": "https://github.com/vercel/streamdown"
+       },
+       {
+        "text": "8",
+        "href": ""
+       },
+       {
+        "text": "12",
+        "href": ""
+       },
+       {
+        "text": "8",
+        "href": ""
+       },
+       {
+        "text": "3",
+        "href": ""
+       },
+       {
+        "text": "5",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "vercel-plugin",
+        "href": "https://github.com/vercel/vercel-plugin"
+       },
+       {
+        "text": "7",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "7",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "turborepo",
+        "href": "https://github.com/vercel/turborepo"
+       },
+       {
+        "text": "4",
+        "href": ""
+       },
+       {
+        "text": "4",
+        "href": ""
+       },
+       {
+        "text": "4",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "vercel-py",
+        "href": "https://github.com/vercel/vercel-py"
+       },
+       {
+        "text": "3",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "3",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "32",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "flags",
+        "href": "https://github.com/vercel/flags"
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "7",
+        "href": ""
+       },
+       {
+        "text": "12",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "8",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "chat",
+        "href": "https://github.com/vercel/chat"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "3",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "sdk · README",
+        "href": "https://github.com/vercel/sdk"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "vercel-rs",
+        "href": "https://github.com/vercel/vercel-rs"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "ncc",
+        "href": "https://github.com/vercel/ncc"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "workflow",
+        "href": "https://github.com/vercel/workflow"
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "3",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "terraform-provider-vercel",
+        "href": "https://github.com/vercel/terraform-provider-vercel"
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "sandbox",
+        "href": "https://github.com/vercel/sandbox"
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "next-evals-oss",
+        "href": "https://github.com/vercel/next-evals-oss"
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "board",
+        "href": "https://github.com/vercel/board"
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "examples",
+        "href": "https://github.com/vercel/examples"
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "vercel",
+        "href": "https://github.com/vercel/vercel"
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "swr-site",
+        "href": "https://github.com/vercel/swr-site"
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "nomad",
+        "href": "https://github.com/vercel/nomad"
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       }
+      ]
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Vercel Watch — Next.js, Turborepo & AI SDK"
+    },
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      {
+       "text": "Next.js canaries court TypeScript 7Three canaries (v16.6.0-canary.30–32); merged: \"stop inserting deprecated esModuleInterop on TypeScript 7+\" (#103761) and \"Don't claim fork-server worker kills when sending the signal failed\" (#103777).next.js · 49 PRs opened, 28 mergedWhy it matters TS 7 is arriving in the patch notes of tools we pin before it arrives in ours; the flags repo is already patching for it.",
+       "links": [
+        {
+         "text": "v16.6.0-canary.30–32",
+         "href": "https://github.com/vercel/next.js/releases/tag/v16.6.0-canary.32"
+        },
+        {
+         "text": "#103761",
+         "href": "https://github.com/vercel/next.js/pull/103761"
+        },
+        {
+         "text": "#103777",
+         "href": "https://github.com/vercel/next.js/pull/103777"
+        }
+       ]
+      },
+      {
+       "text": "The AI SDK ships a harness for every agent — including oursOne changeset wave at 15:43 UTC published 35 releases: ai@7.1.18, @ai-sdk/gateway@4.0.179, @ai-sdk/code-mode@2.0.18, and a harness family — @ai-sdk/harness-opencode@2.0.12 alongside harness-claude-code, harness-codex, harness-cursor, harness-cline, harness-github-copilot, harness-grok-build, harness-deepagents, harness-acp, harness-fx and harness-pi. Merged: createClaudeCode({ agents }) (#26662) and createClaudeCode({ managedSettings }) (#26667), image results in OpenAI webSearch (#26668), and code-mode schema-depth fixes (#26675, #26676).ai · 57 PRs opened, 29 mergedWhy it matters agent interop is becoming a package interface, and OpenCode has a first-class slot in it.",
+       "links": [
+        {
+         "text": "ai@7.1.18",
+         "href": "https://github.com/vercel/ai/releases/tag/ai%407.1.18"
+        },
+        {
+         "text": "@ai-sdk/harness-opencode@2.0.12",
+         "href": "https://github.com/vercel/ai/releases/tag/%40ai-sdk%2Fharness-opencode%402.0.12"
+        },
+        {
+         "text": "#26662",
+         "href": "https://github.com/vercel/ai/pull/26662"
+        },
+        {
+         "text": "#26667",
+         "href": "https://github.com/vercel/ai/pull/26667"
+        },
+        {
+         "text": "#26668",
+         "href": "https://github.com/vercel/ai/pull/26668"
+        },
+        {
+         "text": "#26675",
+         "href": "https://github.com/vercel/ai/pull/26675"
+        },
+        {
+         "text": "#26676",
+         "href": "https://github.com/vercel/ai/pull/26676"
+        }
+       ]
+      },
+      {
+       "text": "Turborepo: Yarn catalogs and patches\"Resolve catalog: in Yarn packageExtensions when pruning\" (#15580) and keeping Berry patch descriptors for package-extension dependencies (#15581). Its description still names the ambition: \"The build system for coding agents.\"turborepo · 4 commits, 4 PRs merged",
+       "links": [
+        {
+         "text": "#15580",
+         "href": "https://github.com/vercel/turborepo/pull/15580"
+        },
+        {
+         "text": "#15581",
+         "href": "https://github.com/vercel/turborepo/pull/15581"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Vercel Watch — Releases & PRs"
+    },
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      {
+       "text": "flags: 8 releases, TS 7.1 mappers\"Support TypeScript 7.1 content mappers for .flags files\" (#795), \"Batch resolver provider reads with concurrent flags\" (#793), \"Isolate flag errors in bulk evaluation\" (#789); releases flags@5.0.0-standard.10–11 across the SDK packages.flags · 7 PRs opened, 12 merged, 8 releases",
+       "links": [
+        {
+         "text": "#795",
+         "href": "https://github.com/vercel/flags/pull/795"
+        },
+        {
+         "text": "#793",
+         "href": "https://github.com/vercel/flags/pull/793"
+        },
+        {
+         "text": "#789",
+         "href": "https://github.com/vercel/flags/pull/789"
+        }
+       ]
+      },
+      {
+       "text": "eve: the approval loop gets legibleeve@1.25.0, @eve/agent-browser@0.5.0, @eve/self-improvement@0.9.0. Merged: \"remove default max-steps cap … allow experimental.harness on defineDynamic subagents\" (#8220), \"resume code-mode program when its only approval is denied\" (#8212), \"say a person declined the call when an approval is denied\" (#8218), \"record cross-principal question responders in steeredBy\" (#8210).eve · 18 commits, 18 PRs mergedWhy it matters eve is polishing exactly where proof-by-approval lives: a denial must be legible to the agent, and one denied approval must not hang the program.",
+       "links": [
+        {
+         "text": "eve@1.25.0",
+         "href": "https://github.com/vercel/eve/releases/tag/eve%401.25.0"
+        },
+        {
+         "text": "@eve/agent-browser@0.5.0",
+         "href": "https://github.com/vercel/eve/releases/tag/%40eve%2Fagent-browser%400.5.0"
+        },
+        {
+         "text": "@eve/self-improvement@0.9.0",
+         "href": "https://github.com/vercel/eve/releases/tag/%40eve%2Fself-improvement%400.9.0"
+        },
+        {
+         "text": "#8220",
+         "href": "https://github.com/vercel/eve/pull/8220"
+        },
+        {
+         "text": "#8212",
+         "href": "https://github.com/vercel/eve/pull/8212"
+        },
+        {
+         "text": "#8218",
+         "href": "https://github.com/vercel/eve/pull/8218"
+        },
+        {
+         "text": "#8210",
+         "href": "https://github.com/vercel/eve/pull/8210"
+        }
+       ]
+      },
+      {
+       "text": "streamdown and sdk releasesstreamdown@2.8.4 with @streamdown/mermaid@2.0.0 and remend@1.5.3; the generated sdk v1.28.81 (\"Generate VERCEL 1.28.81\") with its README noting the TypeScript SDK changes.streamdown · sdk · 5 + 1 releases",
+       "links": [
+        {
+         "text": "streamdown@2.8.4",
+         "href": "https://github.com/vercel/streamdown/releases/tag/streamdown%402.8.4"
+        },
+        {
+         "text": "@streamdown/mermaid@2.0.0",
+         "href": "https://github.com/vercel/streamdown/releases/tag/%40streamdown%2Fmermaid%402.0.0"
+        },
+        {
+         "text": "sdk v1.28.81",
+         "href": "https://github.com/vercel/sdk/releases/tag/v1.28.81"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Vercel Watch — Tools & Libraries"
+    },
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      {
+       "text": "vercel-plugin: docs that resync themselvesAll seven merges are skill syncs from upstream commits: \"[skills] Resync workflow from vercel/workflow@37fd50d\" (#565), \"[skills] Resync ai-sdk from vercel/ai@a6c12c7\" (#559), plus firewall, schedules, ci, create-a-backend and client-side-security.vercel-plugin · 7 PRs merged, 0 openedWhy it matters a knowledge plugin that rebuilds itself from upstream commits is the shape our lab plugins could copy — OKF bundles are already commit-shaped.",
+       "links": [
+        {
+         "text": "#565",
+         "href": "https://github.com/vercel/vercel-plugin/pull/565"
+        },
+        {
+         "text": "#559",
+         "href": "https://github.com/vercel/vercel-plugin/pull/559"
+        }
+       ]
+      },
+      {
+       "text": "vercel-rs, chat, board, nomadvercel-rs: \"survive a lost keepalive probe on silent responses\" (#72). chat: \"preview AI tools and check thread subscriptions\" (#1379). board — \"A message board for agents. Channels, threads, and tasks for your team and its coding agents\" — took one dependency PR. nomad published Nomad 2.0.5+vercel16 and merged a perf PR (#31).vercel-rs · chat · board · nomad",
+       "links": [
+        {
+         "text": "#72",
+         "href": "https://github.com/vercel/vercel-rs/pull/72"
+        },
+        {
+         "text": "#1379",
+         "href": "https://github.com/vercel/chat/pull/1379"
+        },
+        {
+         "text": "Nomad 2.0.5+vercel16",
+         "href": "https://github.com/vercel/nomad/releases/tag/v2.0.5%2Bvercel16"
+        },
+        {
+         "text": "#31",
+         "href": "https://github.com/vercel/nomad/pull/31"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Vercel Watch — Leading edge for us"
+    },
+    {
+     "type": "paragraph",
+     "text": "The harness family is the headline for our stack: agents addressed as packages with options, and OpenCode holding a named slot (@ai-sdk/harness-opencode) in someone else's registry. Eve's direction matters too — it removed its default max-steps cap and leans on legible approvals instead, the same trade proofkit makes with proofs. The Python side caught up: vercel-py published 32 packages including vercel-workflow-v0.13.6 and vercel-sandbox-v1.5.1, plus first-version vercel-context-v0.1.0 and vercel-platform-v0.1.1. The SDK's own repos were quiet — workflow had 3 PRs opened and none merged; sandbox had 2 open (#589 pins dependency versions, #590 refreshes the Ubuntu snapshot and coding tools).",
+     "links": [
+      {
+       "text": "vercel-workflow-v0.13.6",
+       "href": "https://github.com/vercel/vercel-py/releases/tag/vercel-workflow-v0.13.6"
+      },
+      {
+       "text": "vercel-sandbox-v1.5.1",
+       "href": "https://github.com/vercel/vercel-py/releases/tag/vercel-sandbox-v1.5.1"
+      },
+      {
+       "text": "#589",
+       "href": "https://github.com/vercel/sandbox/pull/589"
+      },
+      {
+       "text": "#590",
+       "href": "https://github.com/vercel/sandbox/pull/590"
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Vercel Watch — What to Watch"
+    },
+    {
+     "type": "paragraph",
+     "text": "next-evals-oss — \"Evals for Next.js up to 15.5.6 to test AI model competency at Next.js\" — opened two PRs: framework-competency evals are becoming a genre, and one the lab could mirror for our Laravel app's templates. Watch the TypeScript 7 wave assemble across next.js (#103761) and flags (#795); our pinned toolchains will meet it soon.",
+     "links": [
+      {
+       "text": "#103761",
+       "href": "https://github.com/vercel/next.js/pull/103761"
+      },
+      {
+       "text": "#795",
+       "href": "https://github.com/vercel/flags/pull/795"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "laravel",
+   "title": "Laravel Watch",
+   "blocks": [
+    {
+     "type": "numbers",
+     "title": "The Laravel window in numbers (via the GitHub API)",
+     "kind": "numbers",
+     "lines": [
+      {
+       "text": "176 public repositories scanned · 60 pushed in the window · 1 new: managed-queues-rails",
+       "figures": [
+        {
+         "value": "176",
+         "label": "public repositories scanned"
+        },
+        {
+         "value": "60",
+         "label": "pushed in the window"
+        },
+        {
+         "value": "1",
+         "label": "new: managed-queues-rails"
+        }
+       ]
+      },
+      {
+       "text": "192 commits on default branches · 47 issues opened",
+       "figures": [
+        {
+         "value": "192",
+         "label": "commits on default branches"
+        },
+        {
+         "value": "47",
+         "label": "issues opened"
+        }
+       ]
+      },
+      {
+       "text": "152 pull requests opened · 137 pull requests merged",
+       "figures": [
+        {
+         "value": "152",
+         "label": "pull requests opened"
+        },
+        {
+         "value": "137",
+         "label": "pull requests merged"
+        }
+       ]
+      },
+      {
+       "text": "12 releases published",
+       "figures": [
+        {
+         "value": "12",
+         "label": "releases published"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "kind": "activity",
+     "columns": [
+      "Repository",
+      "Commits",
+      "PRs opened",
+      "PRs merged",
+      "Issues opened",
+      "Releases"
+     ],
+     "rows": [
+      [
+       {
+        "text": "rust-framework",
+        "href": "https://github.com/laravel/rust-framework"
+       },
+       {
+        "text": "42",
+        "href": ""
+       },
+       {
+        "text": "45",
+        "href": ""
+       },
+       {
+        "text": "38",
+        "href": ""
+       },
+       {
+        "text": "24",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "go-framework",
+        "href": "https://github.com/laravel/go-framework"
+       },
+       {
+        "text": "24",
+        "href": ""
+       },
+       {
+        "text": "29",
+        "href": ""
+       },
+       {
+        "text": "22",
+        "href": ""
+       },
+       {
+        "text": "19",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "cloud-starter-kits",
+        "href": "https://github.com/laravel/cloud-starter-kits"
+       },
+       {
+        "text": "14",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "framework",
+        "href": "https://github.com/laravel/framework"
+       },
+       {
+        "text": "13",
+        "href": ""
+       },
+       {
+        "text": "15",
+        "href": ""
+       },
+       {
+        "text": "19",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "vite-plugin-wayfinder",
+        "href": "https://github.com/laravel/vite-plugin-wayfinder"
+       },
+       {
+        "text": "12",
+        "href": ""
+       },
+       {
+        "text": "5",
+        "href": ""
+       },
+       {
+        "text": "6",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "3",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "vite-plugin",
+        "href": "https://github.com/laravel/vite-plugin"
+       },
+       {
+        "text": "9",
+        "href": ""
+       },
+       {
+        "text": "4",
+        "href": ""
+       },
+       {
+        "text": "7",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "echo",
+        "href": "https://github.com/laravel/echo"
+       },
+       {
+        "text": "8",
+        "href": ""
+       },
+       {
+        "text": "7",
+        "href": ""
+       },
+       {
+        "text": "6",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "cloud-cli",
+        "href": "https://github.com/laravel/cloud-cli"
+       },
+       {
+        "text": "7",
+        "href": ""
+       },
+       {
+        "text": "4",
+        "href": ""
+       },
+       {
+        "text": "4",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "managed-queues-rails · README",
+        "href": "https://github.com/laravel/managed-queues-rails"
+       },
+       {
+        "text": "5",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "baton",
+        "href": "https://github.com/laravel/baton"
+       },
+       {
+        "text": "4",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "docs",
+        "href": "https://github.com/laravel/docs"
+       },
+       {
+        "text": "4",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "5",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "sentinel · README",
+        "href": "https://github.com/laravel/sentinel"
+       },
+       {
+        "text": "4",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "stream",
+        "href": "https://github.com/laravel/stream"
+       },
+       {
+        "text": "4",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "ai",
+        "href": "https://github.com/laravel/ai"
+       },
+       {
+        "text": "3",
+        "href": ""
+       },
+       {
+        "text": "5",
+        "href": ""
+       },
+       {
+        "text": "3",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "pulse",
+        "href": "https://github.com/laravel/pulse"
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "3",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "passport",
+        "href": "https://github.com/laravel/passport"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "pennant",
+        "href": "https://github.com/laravel/pennant"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "3",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "vs-code-extension",
+        "href": "https://github.com/laravel/vs-code-extension"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "laravel",
+        "href": "https://github.com/laravel/laravel"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "mcp",
+        "href": "https://github.com/laravel/mcp"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "cashier-stripe",
+        "href": "https://github.com/laravel/cashier-stripe"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "maestro",
+        "href": "https://github.com/laravel/maestro"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "workos",
+        "href": "https://github.com/laravel/workos"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "reverb",
+        "href": "https://github.com/laravel/reverb"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "roster",
+        "href": "https://github.com/laravel/roster"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "forge-cli",
+        "href": "https://github.com/laravel/forge-cli"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "valet",
+        "href": "https://github.com/laravel/valet"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "scout",
+        "href": "https://github.com/laravel/scout"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": ".github",
+        "href": "https://github.com/laravel/.github"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "prompts",
+        "href": "https://github.com/laravel/prompts"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "chisel",
+        "href": "https://github.com/laravel/chisel"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "telescope",
+        "href": "https://github.com/laravel/telescope"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "rust",
+        "href": "https://github.com/laravel/rust"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "go",
+        "href": "https://github.com/laravel/go"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "svelte-starter-kit",
+        "href": "https://github.com/laravel/svelte-starter-kit"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "vue-starter-kit",
+        "href": "https://github.com/laravel/vue-starter-kit"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "livewire-starter-kit",
+        "href": "https://github.com/laravel/livewire-starter-kit"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "react-starter-kit",
+        "href": "https://github.com/laravel/react-starter-kit"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "cloud-starter-laravel-rust",
+        "href": "https://github.com/laravel/cloud-starter-laravel-rust"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "cloud-starter-laravel-go",
+        "href": "https://github.com/laravel/cloud-starter-laravel-go"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "cloud-starter-laravel-svelte",
+        "href": "https://github.com/laravel/cloud-starter-laravel-svelte"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "cloud-starter-laravel-vue",
+        "href": "https://github.com/laravel/cloud-starter-laravel-vue"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "cloud-starter-laravel-react",
+        "href": "https://github.com/laravel/cloud-starter-laravel-react"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "cloud-starter-laravel-livewire",
+        "href": "https://github.com/laravel/cloud-starter-laravel-livewire"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "cloud-starter-rails",
+        "href": "https://github.com/laravel/cloud-starter-rails"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "cloud-starter-nextjs",
+        "href": "https://github.com/laravel/cloud-starter-nextjs"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "cloud-starter-nuxt",
+        "href": "https://github.com/laravel/cloud-starter-nuxt"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "cloud-starter-laravel",
+        "href": "https://github.com/laravel/cloud-starter-laravel"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "cloud-starter-astro",
+        "href": "https://github.com/laravel/cloud-starter-astro"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "cloud-starter-express",
+        "href": "https://github.com/laravel/cloud-starter-express"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "cloud-starter-fastapi",
+        "href": "https://github.com/laravel/cloud-starter-fastapi"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "cloud-starter-django",
+        "href": "https://github.com/laravel/cloud-starter-django"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "nova-devtool",
+        "href": "https://github.com/laravel/nova-devtool"
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "later",
+        "href": "https://github.com/laravel/later"
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "nightwatch",
+        "href": "https://github.com/laravel/nightwatch"
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "laravel-framework-benchmarking-2026",
+        "href": "https://github.com/laravel/laravel-framework-benchmarking-2026"
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "wayfinder",
+        "href": "https://github.com/laravel/wayfinder"
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "ranger",
+        "href": "https://github.com/laravel/ranger"
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "surveyor",
+        "href": "https://github.com/laravel/surveyor"
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "laravel-rust-flux-react",
+        "href": "https://github.com/laravel/laravel-rust-flux-react"
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ]
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Laravel Watch — Framework & Core Packages"
+    },
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      {
+       "text": "framework: an escape wave in two branchesv13.49.0 and v12.78.0 published within four minutes of each other. The pair to read: \"[13.x] Escape @class, @style and @method attribute values\" (#63093, backported as #63092) and \"Escape action text in notification mail subcopy\" (#63091, backport #63090). The docs now warn that @lang and @choice do not escape output (#11551, #11552). The release also carries a file-validation bypass fix with non-empty input collisions (#63011, merged Dec 18).framework · v13.49.0 · v12.78.0Why it matters our work app renders Blade components with @class and @style on user-controlled values every day; this is an audit list, not news.",
+       "links": [
+        {
+         "text": "#63093",
+         "href": "https://github.com/laravel/framework/pull/63093"
+        },
+        {
+         "text": "#63092",
+         "href": "https://github.com/laravel/framework/pull/63092"
+        },
+        {
+         "text": "#63091",
+         "href": "https://github.com/laravel/framework/pull/63091"
+        },
+        {
+         "text": "#63090",
+         "href": "https://github.com/laravel/framework/pull/63090"
+        },
+        {
+         "text": "#11551",
+         "href": "https://github.com/laravel/docs/pull/11551"
+        },
+        {
+         "text": "#11552",
+         "href": "https://github.com/laravel/docs/pull/11552"
+        },
+        {
+         "text": "#63011",
+         "href": "https://github.com/laravel/framework/pull/63011"
+        },
+        {
+         "text": "v13.49.0",
+         "href": "https://github.com/laravel/framework/releases/tag/v13.49.0"
+        },
+        {
+         "text": "v12.78.0",
+         "href": "https://github.com/laravel/framework/releases/tag/v12.78.0"
+        }
+       ]
+      },
+      {
+       "text": "framework: a measurable perf wave in v13.49.0The release carries a wave of allocation and lookup cuts, each merged Dec 18 and shipped here: \"Cache constructor reflection in Container\" (#62997), \"Reduce per-iteration overhead in Blade loops\" (#63018), \"Reduce overhead when resolving route dependencies\" (#63022), plus a dozen more across routing, validation and collections.framework · 13 commits, 19 PRs merged in the windowWhy it matters these land without API changes — a free speedup to re-bench our app against at the next upgrade.",
+       "links": [
+        {
+         "text": "#62997",
+         "href": "https://github.com/laravel/framework/pull/62997"
+        },
+        {
+         "text": "#63018",
+         "href": "https://github.com/laravel/framework/pull/63018"
+        },
+        {
+         "text": "#63022",
+         "href": "https://github.com/laravel/framework/pull/63022"
+        }
+       ]
+      },
+      {
+       "text": "ai and mcp: small, pointedThe AI SDK repo now tests against PHP 8.6 (#1314) and fixed Laravel 12 console commands with Rector (#1317). mcp: \"Fix 500 on authorization server metadata with an encoded trailing slash\" (#451).ai · mcp · 3 + 1 commits",
+       "links": [
+        {
+         "text": "#1314",
+         "href": "https://github.com/laravel/ai/pull/1314"
+        },
+        {
+         "text": "#1317",
+         "href": "https://github.com/laravel/ai/pull/1317"
+        },
+        {
+         "text": "#451",
+         "href": "https://github.com/laravel/mcp/pull/451"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Laravel Watch — Releases & PRs"
+    },
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      {
+       "text": "cloud-cli v0.8.19 and baton v0.1.7cloud-cli: Baton bump (#131), \"Fix live views repeating when text has a line break\" (#130), \"Sync spec: Resend delivery method gains smtp\" (#129). baton — the shared terminal-UI layer — fixes the same redraw bug: \"Count line breaks inside a line when redrawing\" (#31).cloud-cli · baton · v0.8.19 · v0.1.7",
+       "links": [
+        {
+         "text": "#131",
+         "href": "https://github.com/laravel/cloud-cli/pull/131"
+        },
+        {
+         "text": "#130",
+         "href": "https://github.com/laravel/cloud-cli/pull/130"
+        },
+        {
+         "text": "#129",
+         "href": "https://github.com/laravel/cloud-cli/pull/129"
+        },
+        {
+         "text": "#31",
+         "href": "https://github.com/laravel/baton/pull/31"
+        },
+        {
+         "text": "v0.8.19",
+         "href": "https://github.com/laravel/cloud-cli/releases/tag/v0.8.19"
+        },
+        {
+         "text": "v0.1.7",
+         "href": "https://github.com/laravel/baton/releases/tag/v0.1.7"
+        }
+       ]
+      },
+      {
+       "text": "Frontend plumbing: wayfinder, vite, echo, streamvite-plugin-wayfinder shipped three releases, v0.1.13–15: \"Stop the rebuild loop in vite build --watch\" (#48) and \"Show Artisan errors and lift the output limit\" (#47). vite-plugin v3.2.2; echo v2.6.4 after a Dependabot wave; stream v0.3.20 (\"Fix flaky stream tests and audit failures in CI\", #76).vite-plugin-wayfinder · vite-plugin · echo · stream",
+       "links": [
+        {
+         "text": "v0.1.13–15",
+         "href": "https://github.com/laravel/vite-plugin-wayfinder/releases/tag/v0.1.15"
+        },
+        {
+         "text": "#48",
+         "href": "https://github.com/laravel/vite-plugin-wayfinder/pull/48"
+        },
+        {
+         "text": "#47",
+         "href": "https://github.com/laravel/vite-plugin-wayfinder/pull/47"
+        },
+        {
+         "text": "v3.2.2",
+         "href": "https://github.com/laravel/vite-plugin/releases/tag/v3.2.2"
+        },
+        {
+         "text": "v2.6.4",
+         "href": "https://github.com/laravel/echo/releases/tag/v2.6.4"
+        },
+        {
+         "text": "v0.3.20",
+         "href": "https://github.com/laravel/stream/releases/tag/v0.3.20"
+        },
+        {
+         "text": "#76",
+         "href": "https://github.com/laravel/stream/pull/76"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Laravel Watch — Tools & Libraries"
+    },
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      {
+       "text": "The framework is being rebuilt twice, in the openrust-framework (42 commits, 38 PRs merged): \"Create and read native inet columns on PostgreSQL\" (#1421), \"Read and create column types Laravel doesn't know\" (#1420), \"Let an app choose which forwarded headers it trusts\" (#1424). go-framework (24 commits): \"Report the client's thread and run IDs in AG-UI streams\" (#812), \"Redact API keys that AI providers quote in their errors\" (#811). Both cut releases: rust v0.5.0, go v0.5.0.rust-framework · go-framework · rust · goWhy it matters this is no longer an experiment on a branch: two parallel framework implementations are taking PRs at PHP's own pace.",
+       "links": [
+        {
+         "text": "#1421",
+         "href": "https://github.com/laravel/rust-framework/pull/1421"
+        },
+        {
+         "text": "#1420",
+         "href": "https://github.com/laravel/rust-framework/pull/1420"
+        },
+        {
+         "text": "#1424",
+         "href": "https://github.com/laravel/rust-framework/pull/1424"
+        },
+        {
+         "text": "#812",
+         "href": "https://github.com/laravel/go-framework/pull/812"
+        },
+        {
+         "text": "#811",
+         "href": "https://github.com/laravel/go-framework/pull/811"
+        },
+        {
+         "text": "rust v0.5.0",
+         "href": "https://github.com/laravel/rust/releases/tag/v0.5.0"
+        },
+        {
+         "text": "go v0.5.0",
+         "href": "https://github.com/laravel/go/releases/tag/v0.5.0"
+        }
+       ]
+      },
+      {
+       "text": "Agent Stack and the starter fleetlater — \"a demo of Laravel's Agent Stack\" — pushed with one open PR; roster (\"Detect packages & approaches in use within a Laravel project\") merged a PR; maestro, the \"Laravel Starter Kit Orchestrator\", merged one. The fourteen cloud-starter-* repos each took one commit in the same 08:17–08:19 UTC push, with cloud-starter-kits taking 14; the new managed-queues-rails is preparing \"managed_queues 0.0.1 for RubyGems\".later · roster · maestro · cloud-starter-*",
+       "links": [
+        {
+         "text": "later",
+         "href": "https://github.com/laravel/later"
+        },
+        {
+         "text": "managed-queues-rails",
+         "href": "https://github.com/laravel/managed-queues-rails"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Laravel Watch — For our Laravel app"
+    },
+    {
+     "type": "paragraph",
+     "text": "Three things move our app, in order. First, the escape fixes: before the next framework bump, grep our Blade components for @class, @style and @method on user-controlled values, and check notification mail subcopy — then take v13.49.0 for the file-validation fix (#63011) too. Second, the perf wave v13.49.0 carries (#62997, #63018, #63022) lands without API changes; one endpoint bench before and after the upgrade would measure it. Third, the AI SDK cache docs (#11543: CacheMessages and prompt-cache TTL order) are a checklist for our app's AI calls, which may be paying for cache misses in the wrong order. The mcp fix (#451) only matters if we ever expose MCP over paths with encoded trailing slashes — noted, parked.",
+     "links": [
+      {
+       "text": "v13.49.0",
+       "href": "https://github.com/laravel/framework/releases/tag/v13.49.0"
+      },
+      {
+       "text": "#63011",
+       "href": "https://github.com/laravel/framework/pull/63011"
+      },
+      {
+       "text": "#62997",
+       "href": "https://github.com/laravel/framework/pull/62997"
+      },
+      {
+       "text": "#63018",
+       "href": "https://github.com/laravel/framework/pull/63018"
+      },
+      {
+       "text": "#63022",
+       "href": "https://github.com/laravel/framework/pull/63022"
+      },
+      {
+       "text": "#11543",
+       "href": "https://github.com/laravel/docs/pull/11543"
+      },
+      {
+       "text": "#451",
+       "href": "https://github.com/laravel/mcp/pull/451"
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Laravel Watch — What to Watch"
+    },
+    {
+     "type": "paragraph",
+     "text": "Watch the two framework ports before betting anything long-lived on PHP-only being forever: rust-framework and go-framework are taking real PRs and cutting real releases. And watch the starter fleet move as one — fourteen coordinated commits in a minute is the signature of Laravel Cloud's surface changing underneath the starter kits.",
+     "links": []
+    }
+   ]
+  },
+  {
+   "id": "rob",
+   "title": "Rob's GitHub",
+   "blocks": [
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Rob's GitHub — The window in numbers"
+    },
+    {
+     "type": "numbers",
+     "title": "Rob's public GitHub in the window (via the GitHub API)",
+     "kind": "numbers",
+     "lines": [
+      {
+       "text": "114 public repositories in the listing · 20 forks, left out of every count; no fork pushed in the window",
+       "figures": [
+        {
+         "value": "114",
+         "label": "public repositories in the listing"
+        },
+        {
+         "value": "20",
+         "label": "forks, left out of every count; no fork pushed in the window"
+        }
+       ]
+      },
+      {
+       "text": "7 public repositories active in the window · 1 new: shop-catalog",
+       "figures": [
+        {
+         "value": "7",
+         "label": "public repositories active in the window"
+        },
+        {
+         "value": "1",
+         "label": "new: shop-catalog"
+        }
+       ]
+      },
+      {
+       "text": "66 commits on default branches — 27 named Rob Winkky or wink-, 39 named for the lab's agents and project identities (Oracle Lab, Oracle Newsroom, github-actions[bot], CAD Workshop)",
+       "figures": [
+        {
+         "value": "66",
+         "label": "commits on default branches"
+        },
+        {
+         "value": "27",
+         "label": "named Rob Winkky or wink-, 39 named for the lab's agents and project identities (Oracle Lab, Oracle Newsroom, github-actions[bot], CAD Workshop)"
+        }
+       ]
+      },
+      {
+       "text": "11 pull requests opened · 11 pull requests merged · 0 issues opened · 0 releases published",
+       "figures": [
+        {
+         "value": "11",
+         "label": "pull requests opened"
+        },
+        {
+         "value": "11",
+         "label": "pull requests merged"
+        },
+        {
+         "value": "0",
+         "label": "issues opened"
+        },
+        {
+         "value": "0",
+         "label": "releases published"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "kind": "activity",
+     "columns": [
+      "Repository",
+      "Commits",
+      "PRs opened",
+      "PRs merged",
+      "Issues opened",
+      "Releases"
+     ],
+     "rows": [
+      [
+       {
+        "text": "cad-workshop · README",
+        "href": "https://github.com/wink-/cad-workshop"
+       },
+       {
+        "text": "33",
+        "href": ""
+       },
+       {
+        "text": "3",
+        "href": ""
+       },
+       {
+        "text": "3",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "rune-factory · README",
+        "href": "https://github.com/wink-/rune-factory"
+       },
+       {
+        "text": "11",
+        "href": ""
+       },
+       {
+        "text": "4",
+        "href": ""
+       },
+       {
+        "text": "4",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "opencode-proofkit · README",
+        "href": "https://github.com/wink-/opencode-proofkit"
+       },
+       {
+        "text": "9",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "daily-paper",
+        "href": "https://github.com/wink-/daily-paper"
+       },
+       {
+        "text": "8",
+        "href": ""
+       },
+       {
+        "text": "3",
+        "href": ""
+       },
+       {
+        "text": "3",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "shop-catalog · README",
+        "href": "https://github.com/wink-/shop-catalog"
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "engine-pattern",
+        "href": "https://github.com/wink-/engine-pattern"
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "Twitter-bookmarks",
+        "href": "https://github.com/wink-/Twitter-bookmarks"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ]
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Rob's GitHub — What Rob is building"
+    },
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      {
+       "text": "shop-catalog: new and public\"Standalone offline shop catalog and whole-pack price comparison\" — created 16:13 UTC, two commits by Rob Winkky: \"Initial Shop Catalog implementation\" and \"Match material requirements and audit catalog specifications before comparing offers\".shop-catalog · repoWhy it matters offline-first and specification-driven — the homestead's price brain, built in the open.",
+       "links": [
+        {
+         "text": "repo",
+         "href": "https://github.com/wink-/shop-catalog"
+        }
+       ]
+      },
+      {
+       "text": "cad-workshop: multi-retailer listings and a hardened onboarding33 commits (16 Rob Winkky, 17 CAD Workshop). Three PRs merged: multiple retailer listings with dated availability per catalog item (#10), \"consent guard, resumable installs, disk preflight, wiring detection\" (#12), and a stale packet view test plus install-route docs (#11).cad-workshop · 33 commits, 3 PRs merged",
+       "links": [
+        {
+         "text": "#10",
+         "href": "https://github.com/wink-/cad-workshop/pull/10"
+        },
+        {
+         "text": "#12",
+         "href": "https://github.com/wink-/cad-workshop/pull/12"
+        },
+        {
+         "text": "#11",
+         "href": "https://github.com/wink-/cad-workshop/pull/11"
+        }
+       ]
+      },
+      {
+       "text": "rune-factory: the upstream reminder shipsPR #7 — \"a weekly reminder of how far upstream Rune has moved\" — merged, along with retiring the app-webgl and suite-webgl builds (#8), a TOML pin-check fix (#6), and the lean-feature measurement doc (#9). Seven of its eleven commits are Oracle Lab's.rune-factory · 11 commits, 4 PRs mergedWhy it matters with 191 Rune commits and a \"what happens to Rune\" issue upstream today, this reminder earns its keep this week.",
+       "links": [
+        {
+         "text": "#7",
+         "href": "https://github.com/wink-/rune-factory/pull/7"
+        },
+        {
+         "text": "#8",
+         "href": "https://github.com/wink-/rune-factory/pull/8"
+        },
+        {
+         "text": "#6",
+         "href": "https://github.com/wink-/rune-factory/pull/6"
+        },
+        {
+         "text": "#9",
+         "href": "https://github.com/wink-/rune-factory/pull/9"
+        }
+       ]
+      },
+      {
+       "text": "opencode-proofkit: review findings, each with a testPR #37 \"fix: the open review findings, each with a test\" merged; six README commits document the proof contract as it changes. Eight of nine commits are Oracle Lab's.opencode-proofkit · 9 commits, 1 PR merged",
+       "links": [
+        {
+         "text": "#37",
+         "href": "https://github.com/wink-/opencode-proofkit/pull/37"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Rob's GitHub — Shipped & merged"
+    },
+    {
+     "type": "paragraph",
+     "text": "Eleven pull requests opened, eleven merged, all inside the window: cad-workshop 3, rune-factory 4, opencode-proofkit 1, daily-paper 3. The daily-paper trio (#14 \"four corrections to the 2026-12-22 edition\", #15 on reading yesterday again and timing merges against the window, #16 on Try Next naming its source) wrote today's rules yesterday. Twitter-bookmarks took its one commit — the archive this edition's ledger reads. Commits named Rob Winkky or wink-: 27; commits named for the lab's agents and project identities: 39.",
+     "links": [
+      {
+       "text": "#14",
+       "href": "https://github.com/wink-/daily-paper/pull/14"
+      },
+      {
+       "text": "#15",
+       "href": "https://github.com/wink-/daily-paper/pull/15"
+      },
+      {
+       "text": "#16",
+       "href": "https://github.com/wink-/daily-paper/pull/16"
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Rob's GitHub — Open threads & next"
+    },
+    {
+     "type": "paragraph",
+     "text": "No issue was opened in any of Rob's public repositories in the window, and every pull request opened in it merged. The open questions live upstream: what happens to Rune (anomalyco/rune #11868, open since 06:52 UTC, awaiting a maintainer), and whether kimi-k3.2-flash reaches models.dev — both tracked in the sections above.",
+     "links": [
+      {
+       "text": "anomalyco/rune #11868",
+       "href": "https://github.com/anomalyco/rune/issues/11868"
+      },
+      {
+       "text": "models.dev",
+       "href": "https://github.com/anomalyco/models.dev/issues/17684"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bookmarks",
+   "title": "From the Bookmarks",
+   "blocks": [
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Themes"
+    },
+    {
+     "type": "list",
+     "ordered": true,
+     "items": [
+      {
+       "text": "Anomaly surfaces in the feed. The same morning its repos ship Blood 0.0.19, Rob's bookmarks carry a model note from blood contributor dax and a tour of the lab itself. (3, 4)",
+       "links": [
+        {
+         "text": "3",
+         "href": "https://wink-.github.io/daily-paper/2026-12-23.html#bm-03"
+        },
+        {
+         "text": "4",
+         "href": "https://wink-.github.io/daily-paper/2026-12-23.html#bm-04"
+        }
+       ]
+      },
+      {
+       "text": "Everything is pitched, nothing is shown. A trading plan gated behind \"comment OPTIONS\"; a lab tour that saves its \"surprise\" for the end of an unwatched video. (1, 4)",
+       "links": [
+        {
+         "text": "1",
+         "href": "https://wink-.github.io/daily-paper/2026-12-23.html#bm-01"
+        },
+        {
+         "text": "4",
+         "href": "https://wink-.github.io/daily-paper/2026-12-23.html#bm-04"
+        }
+       ]
+      },
+      {
+       "text": "The ads hold the floor. A self-closing jug and a leverage course: the archive's non-agent cards are still selling. (1, 2)",
+       "links": [
+        {
+         "text": "1",
+         "href": "https://wink-.github.io/daily-paper/2026-12-23.html#bm-01"
+        },
+        {
+         "text": "2",
+         "href": "https://wink-.github.io/daily-paper/2026-12-23.html#bm-02"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Every card"
+    },
+    {
+     "type": "paragraph",
+     "text": "Verdicts: 1 Test · 0 Watch · 0 Adopt · 3 Park",
+     "links": []
+    },
+    {
+     "type": "paragraph",
+     "text": "Tags: opencode models trading",
+     "links": []
+    },
+    {
+     "type": "table",
+     "kind": "ledger",
+     "columns": [
+      "#",
+      "Who",
+      "What",
+      "Kind",
+      "Media",
+      "For us",
+      "Angle"
+     ],
+     "rows": [
+      [
+       {
+        "text": "#03",
+        "href": ""
+       },
+       {
+        "text": "@thdxr",
+        "href": "https://x.com/thdxr/status/2135401608481587523"
+       },
+       {
+        "text": "Kimi K3.2 Flash is now available in OpenCode Go; dax: limit is $15.",
+        "href": ""
+       },
+       {
+        "text": "release opencode models",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "Test",
+        "href": ""
+       },
+       {
+        "text": "[claim] Kimi K3.2 Flash in OpenCode Go, $15 cap. [ours] re-measure in models.dev today.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#04",
+        "href": ""
+       },
+       {
+        "text": "@ryanvogel",
+        "href": "https://x.com/ryanvogel/status/2135377512997822832"
+       },
+       {
+        "text": "A look inside Anomaly's AI lab; a surprise teases; substance in the video.",
+        "href": ""
+       },
+       {
+        "text": "showcase",
+        "href": ""
+       },
+       {
+        "text": "🖼1 ▶",
+        "href": ""
+       },
+       {
+        "text": "Park",
+        "href": ""
+       },
+       {
+        "text": "— unwatched video; the substance stays in it.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#01",
+        "href": ""
+       },
+       {
+        "text": "@MarketMovesMatt",
+        "href": "https://x.com/MarketMovesMatt/status/2135397455193625018"
+       },
+       {
+        "text": "A 19-step options plan from $10K to $100K; guide behind a comment.",
+        "href": ""
+       },
+       {
+        "text": "off-topic trading",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "Park",
+        "href": ""
+       },
+       {
+        "text": "— leverage-thread bait; no honest line to our stack.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#02",
+        "href": ""
+       },
+       {
+        "text": "@tuffjug",
+        "href": "https://x.com/tuffjug/status/2125708116255989816"
+       },
+       {
+        "text": "A self-closing fuel jug: no spill, no mess.",
+        "href": ""
+       },
+       {
+        "text": "hardware",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "Park",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       }
+      ]
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "Threads to Watch"
+    },
+    {
+     "type": "paragraph",
+     "text": "Card 3's $15 limit is the author's number until OpenCode publishes it; the test below re-measures the part we can — the models.dev catalog — and its open missing-model issue is the trigger to re-check. Card 4's video stays unwatched here; if its \"surprise\" matters, it will surface in Anomaly's repositories first, the way Blood did.",
+     "links": [
+      {
+       "text": "open missing-model issue",
+       "href": "https://github.com/anomalyco/models.dev/issues/17684"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "try-next",
+   "title": "Lab angles: try next",
+   "blocks": [
+    {
+     "type": "list",
+     "ordered": true,
+     "items": [
+      {
+       "text": "Check Kimi K3.2 Flash in OpenCode's own catalog (models.dev) Hypothesis The bookmark quotes OpenCode Go shipping Kimi K3.2 Flash at a $15 limit, while anomalyco/models.dev issue #17684 still asks for moonshotai/kimi-k3.2-flash. Our OpenCode CLI reads models.dev, not tweets — so we expect the catalog entry to land within days of the quote. Passes when models.dev lists kimi-k3.2-flash under moonshotai and one OpenCode session pinned to it completes a fixed proof prompt. Fails when the entry is still missing at the re-check, or the pinned session errors before the prompt answers. From card 3 S · about 45 minutes Test",
+       "links": [
+        {
+         "text": "card 3",
+         "href": "https://wink-.github.io/daily-paper/2026-12-23.html#bm-03"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "editors-note",
+   "title": "Editor's Note",
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "The day's one real story is pace with labels. Anomaly shipped an unaudited language pre-alpha and, in the same breath, a public benchmark to measure it with; Vercel turned agent harnesses into packages and gave OpenCode a named slot in the shelf; Laravel escaped its attribute syntax in two branches while rebuilding the framework twice over. Everything we run from these three got more measurable overnight — tomorrow's job is to measure it.",
+     "links": []
+    },
+    {
+     "type": "paragraph",
+     "text": "Method: gathered with read-only gh api GET requests inside the window Dec 22, 12:00:05 UTC → Dec 23, 12:00:05 UTC, from the organizations' pushed listings (Anomaly 112, Vercel 248, Laravel 176 public repositories) and Rob's public listing (114, 20 forks). Every figure is a per-repository API count summed once more before writing; states were re-asked per item, and every link was resolved against the GitHub API before this page was built. The bookmarks half comes from scripts/parse_cards.py on the 2026-12-22 archive (4 cards); no media was loaded. The page was checked with scripts/check_edition.py --check --skip-feed.",
+     "links": []
+    }
+   ]
+  }
+ ],
+ "editor_note": "The day's one real story is pace with labels. Anomaly shipped an unaudited language pre-alpha and, in the same breath, a public benchmark to measure it with; Vercel turned agent harnesses into packages and gave OpenCode a named slot in the shelf; Laravel escaped its attribute syntax in two branches while rebuilding the framework twice over. Everything we run from these three got more measurable overnight — tomorrow's job is to measure it. Method: gathered with read-only gh api GET requests inside the window Dec 22, 12:00:05 UTC → Dec 23, 12:00:05 UTC, from the organizations' pushed listings (Anomaly 112, Vercel 248, Laravel 176 public repositories) and Rob's public listing (114, 20 forks). Every figure is a per-repository API count summed once more before writing; states were re-asked per item, and every link was resolved against the GitHub API before this page was built. The bookmarks half comes from scripts/parse_cards.py on the 2026-12-22 archive (4 cards); no media was loaded. The page was checked with scripts/check_edition.py --check --skip-feed.",
+ "links": {
+  "html": "https://wink-.github.io/daily-paper/2026-12-23.html",
+  "json": "https://wink-.github.io/daily-paper/data/2026-12-23.json",
+  "markdown": "https://wink-.github.io/daily-paper/2026-12-23.md",
+  "feed": "https://wink-.github.io/daily-paper/feed.xml",
+  "index": "https://wink-.github.io/daily-paper/index.html"
+ },
+ "kpis": [
+  {
+   "value": "1571",
+   "label": "Anomaly commits"
+  },
+  {
+   "value": "1965",
+   "label": "Anomaly PRs opened"
+  },
+  {
+   "value": "102",
+   "label": "Vercel commits"
+  },
+  {
+   "value": "164",
+   "label": "Vercel PRs opened"
+  },
+  {
+   "value": "192",
+   "label": "Laravel commits"
+  },
+  {
+   "value": "137",
+   "label": "Laravel PRs merged"
+  },
+  {
+   "value": "7",
+   "label": "Rob's repos active"
+  },
+  {
+   "value": "4",
+   "label": "Bookmark cards"
+  }
+ ],
+ "bookmarks": {
+  "archive_date": "2026-12-22",
+  "cards": 4,
+  "verdict_counts": {
+   "test": 1,
+   "watch": 0,
+   "adopt": 0,
+   "park": 3
+  },
+  "themes": [
+   {
+    "title": "Anomaly surfaces in the feed.",
+    "text": "Anomaly surfaces in the feed. The same morning its repos ship Blood 0.0.19, Rob's bookmarks carry a model note from blood contributor dax and a tour of the lab itself. (3, 4)",
+    "cards": [
+     3,
+     4
+    ],
+    "links": [
+     {
+      "text": "3",
+      "href": "https://wink-.github.io/daily-paper/2026-12-23.html#bm-03"
+     },
+     {
+      "text": "4",
+      "href": "https://wink-.github.io/daily-paper/2026-12-23.html#bm-04"
+     }
+    ]
+   },
+   {
+    "title": "Everything is pitched, nothing is shown.",
+    "text": "Everything is pitched, nothing is shown. A trading plan gated behind \"comment OPTIONS\"; a lab tour that saves its \"surprise\" for the end of an unwatched video. (1, 4)",
+    "cards": [
+     1,
+     4
+    ],
+    "links": [
+     {
+      "text": "1",
+      "href": "https://wink-.github.io/daily-paper/2026-12-23.html#bm-01"
+     },
+     {
+      "text": "4",
+      "href": "https://wink-.github.io/daily-paper/2026-12-23.html#bm-04"
+     }
+    ]
+   },
+   {
+    "title": "The ads hold the floor.",
+    "text": "The ads hold the floor. A self-closing jug and a leverage course: the archive's non-agent cards are still selling. (1, 2)",
+    "cards": [
+     1,
+     2
+    ],
+    "links": [
+     {
+      "text": "1",
+      "href": "https://wink-.github.io/daily-paper/2026-12-23.html#bm-01"
+     },
+     {
+      "text": "2",
+      "href": "https://wink-.github.io/daily-paper/2026-12-23.html#bm-02"
+     }
+    ]
+   }
+  ],
+  "ledger": [
+   {
+    "n": 3,
+    "handle": "@thdxr",
+    "url": "https://x.com/thdxr/status/2135401608481587523",
+    "gist": "Kimi K3.2 Flash is now available in OpenCode Go; dax: limit is $15.",
+    "kind": "release",
+    "tags": [
+     "opencode",
+     "models"
+    ],
+    "media": {
+     "text": "—",
+     "images": 0,
+     "video": false
+    },
+    "for_us": "test",
+    "angle": {
+     "claim": "Kimi K3.2 Flash in OpenCode Go, $15 cap.",
+     "ours": "re-measure in models.dev today.",
+     "text": "[claim] Kimi K3.2 Flash in OpenCode Go, $15 cap. [ours] re-measure in models.dev today."
+    }
+   },
+   {
+    "n": 4,
+    "handle": "@ryanvogel",
+    "url": "https://x.com/ryanvogel/status/2135377512997822832",
+    "gist": "A look inside Anomaly's AI lab; a surprise teases; substance in the video.",
+    "kind": "showcase",
+    "tags": [],
+    "media": {
+     "text": "🖼1 ▶",
+     "images": 1,
+     "video": true
+    },
+    "for_us": "park",
+    "angle": {
+     "claim": "",
+     "ours": "",
+     "text": "— unwatched video; the substance stays in it."
+    }
+   },
+   {
+    "n": 1,
+    "handle": "@MarketMovesMatt",
+    "url": "https://x.com/MarketMovesMatt/status/2135397455193625018",
+    "gist": "A 19-step options plan from $10K to $100K; guide behind a comment.",
+    "kind": "off-topic",
+    "tags": [
+     "trading"
+    ],
+    "media": {
+     "text": "—",
+     "images": 0,
+     "video": false
+    },
+    "for_us": "park",
+    "angle": {
+     "claim": "",
+     "ours": "",
+     "text": "— leverage-thread bait; no honest line to our stack."
+    }
+   },
+   {
+    "n": 2,
+    "handle": "@tuffjug",
+    "url": "https://x.com/tuffjug/status/2125708116255989816",
+    "gist": "A self-closing fuel jug: no spill, no mess.",
+    "kind": "hardware",
+    "tags": [],
+    "media": {
+     "text": "—",
+     "images": 0,
+     "video": false
+    },
+    "for_us": "park",
+    "angle": {
+     "claim": "",
+     "ours": "",
+     "text": "—"
+    }
+   }
+  ],
+  "tag_index": {
+   "opencode": 1,
+   "models": 1,
+   "trading": 1
+  }
+ },
+ "signals": [
+  {
+   "kind": "convergence",
+   "text": "Convergence [claim] OpenCode Go took Kimi K3.2 Flash at a $15 limit, and models.dev still lists moonshotai/kimi-k3.2-flash as missing. [ours] the catalog entry, not the tweet, is what our CLI reads; watch for it. models.dev #17684",
+   "claim": "OpenCode Go took Kimi K3.2 Flash at a $15 limit, and models.dev still lists moonshotai/kimi-k3.2-flash as missing.",
+   "ours": "the catalog entry, not the tweet, is what our CLI reads; watch for it. models.dev #17684",
+   "links": [
+    {
+     "text": "models.dev #17684",
+     "href": "https://github.com/anomalyco/models.dev/issues/17684"
+    }
+   ]
+  },
+  {
+   "kind": "motion",
+   "text": "Motion [claim] The AI SDK published @ai-sdk/harness-opencode@2.0.12 among a dozen harness packages, with custom agents and managed settings for Claude Code. [ours] agent harnesses are becoming packages; our OpenCode plugins could target the same seam. @ai-sdk/harness-opencode@2.0.12",
+   "claim": "The AI SDK published @ai-sdk/harness-opencode@2.0.12 among a dozen harness packages, with custom agents and managed settings for Claude Code.",
+   "ours": "agent harnesses are becoming packages; our OpenCode plugins could target the same seam. @ai-sdk/harness-opencode@2.0.12",
+   "links": [
+    {
+     "text": "@ai-sdk/harness-opencode@2.0.12",
+     "href": "https://github.com/vercel/ai/releases/tag/%40ai-sdk%2Fharness-opencode%402.0.12"
+    }
+   ]
+  },
+  {
+   "kind": "number",
+   "text": "Number [claim] Anomaly opened blood-benchmarks: zero-unsafe Blood measured against Rust, C, C++, Go, Zig and Rattle. [ours] a public baseline we can re-measure against before trusting Blood in the lab. anomalyco/blood-benchmarks",
+   "claim": "Anomaly opened blood-benchmarks: zero-unsafe Blood measured against Rust, C, C++, Go, Zig and Rattle.",
+   "ours": "a public baseline we can re-measure against before trusting Blood in the lab. anomalyco/blood-benchmarks",
+   "links": [
+    {
+     "text": "anomalyco/blood-benchmarks",
+     "href": "https://github.com/anomalyco/blood-benchmarks"
+    }
+   ]
+  },
+  {
+   "kind": "use",
+   "text": "Use [claim] Laravel's docs now cover CacheMessages and prompt-cache TTL ordering for its AI SDK. [ours] our work app's AI calls may be paying for cache misses the doc explains. laravel/docs #11543",
+   "claim": "Laravel's docs now cover CacheMessages and prompt-cache TTL ordering for its AI SDK.",
+   "ours": "our work app's AI calls may be paying for cache misses the doc explains. laravel/docs #11543",
+   "links": [
+    {
+     "text": "laravel/docs #11543",
+     "href": "https://github.com/laravel/docs/pull/11543"
+    }
+   ]
+  },
+  {
+   "kind": "motion",
+   "text": "Motion [claim] vercel-plugin re-synced its skills from vercel/workflow and vercel/ai commits, seven merges. [ours] docs-to-skills is a pipeline, not a habit; our OKF docs could feed plugins the same way. vercel-plugin #565",
+   "claim": "vercel-plugin re-synced its skills from vercel/workflow and vercel/ai commits, seven merges.",
+   "ours": "docs-to-skills is a pipeline, not a habit; our OKF docs could feed plugins the same way. vercel-plugin #565",
+   "links": [
+    {
+     "text": "vercel-plugin #565",
+     "href": "https://github.com/vercel/vercel-plugin/pull/565"
+    }
+   ]
+  }
+ ],
+ "try_next": [
+  {
+   "title": "Check Kimi K3.2 Flash in OpenCode's own catalog (models.dev)",
+   "hypothesis": "Hypothesis The bookmark quotes OpenCode Go shipping Kimi K3.2 Flash at a $15 limit, while anomalyco/models.dev issue #17684 still asks for moonshotai/kimi-k3.2-flash. Our OpenCode CLI reads models.dev, not tweets — so we expect the catalog entry to land within days of the quote.",
+   "pass_fail": "Passes when models.dev lists kimi-k3.2-flash under moonshotai and one OpenCode session pinned to it completes a fixed proof prompt. Fails when the entry is still missing at the re-check, or the pinned session errors before the prompt answers.",
+   "effort": {
+    "size": "S",
+    "text": "S · about 45 minutes"
+   },
+   "from_cards": [
+    3
+   ],
+   "links": [
+    {
+     "text": "card 3",
+     "href": "https://wink-.github.io/daily-paper/2026-12-23.html#bm-03"
+    }
+   ]
+  }
+ ]
+}
