@@ -939,6 +939,24 @@ class RepositoryTest(unittest.TestCase):
         ):
             self.assertIn(must, prompt, must)
 
+    def test_the_prompt_reads_a_state_from_the_api_orders_two_items_in_time_and_quotes_the_linked_page(self):
+        # Five corrections of the 2026-12-23 edition: an issue called open that a listing had shown, closed hours
+        # before; two items put in the same morning that were hours apart; a commit's titles read as the README's
+        # words; a span rounded down; and an earlier commit's version quoted after a later one had replaced it.
+        prompt = (REPOSITORY / "editor-prompt.md").read_text(encoding="utf-8")
+        for must in (
+            "one taken from a listing or a search result as much as one read in full",
+            "`state` is read with `closed_at` and `state_reason`",
+            "an issue closed before the edition is written is closed",
+            "puts two items in order or a span between them",
+            "a span is rounded up, never down",
+            "Quotation marks hold words read back from the page the link opens",
+            "linked as a commit or told as its message",
+            "The newest state is the current one",
+            "the later holds",
+        ):
+            self.assertIn(must, prompt, must)
+
     def test_the_repository_passes_before_a_push_too(self):
         out, err = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
