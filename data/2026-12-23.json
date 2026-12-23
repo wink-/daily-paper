@@ -895,11 +895,19 @@
        ]
       },
       {
-       "text": "Isocast: five alphas, agents can run a showv0.0.12 through v0.0.16 in the window; its README now says \"agents can run a show, with history and undo\", and 0.0.14 adds \"a smooth window, Search and searchable Settings\".isocast · 23 commits, 5 releasesWhy it matters an OBS alternative with CLI and MCP control — the recording half of a headless media stack.",
+       "text": "Isocast: five alphas, agents can run a showv0.0.12 through v0.0.16 in the window; the commits that changed its README are titled \"Isocast 0.0.12: agents can run a show, with history and undo\" (60d13ab9) and \"Isocast 0.0.14: a smooth window, Search and searchable Settings\" (45ae1443).isocast · 23 commits, 5 releasesWhy it matters an OBS alternative with CLI and MCP control — the recording half of a headless media stack.",
        "links": [
         {
          "text": "v0.0.16",
          "href": "https://github.com/anomalyco/isocast/releases/tag/v0.0.16"
+        },
+        {
+         "text": "60d13ab9",
+         "href": "https://github.com/anomalyco/isocast/commit/60d13ab971f6d2580c1b4883563867b1f676170e"
+        },
+        {
+         "text": "45ae1443",
+         "href": "https://github.com/anomalyco/isocast/commit/45ae1443b0796bd8464e69d1ec40438c2048cb48"
         }
        ]
       },
@@ -961,7 +969,7 @@
        ]
       },
       {
-       "text": "browse: iframes and lent tabsAn iframe option for input tools behind a Labs toggle (#699), and tabs — lent tabs included — can now have narrower allowed-sites lists (#694). An open Windows issue: calls from elevated or ssh sessions are read as dead processes (#705).browse · 13 commits, 13 PRs mergedWhy it matters agent browser control is converging on the same scoping ideas as computer-use; the permission model is the part worth reading.",
+       "text": "browse: iframes and lent tabsAn iframe option for input tools behind a Labs toggle (#699), and tabs — lent tabs included — can now have narrower allowed-sites lists (#694). A Windows issue opened and closed as completed within 14 minutes: calls from elevated or ssh sessions were read as dead processes (#705).browse · 13 commits, 13 PRs mergedWhy it matters agent browser control is converging on the same scoping ideas as computer-use; the permission model is the part worth reading.",
        "links": [
         {
          "text": "#699",
@@ -3616,7 +3624,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "framework: an escape wave in two branchesv13.49.0 and v12.78.0 published within four minutes of each other. The pair to read: \"[13.x] Escape @class, @style and @method attribute values\" (#63093, backported as #63092) and \"Escape action text in notification mail subcopy\" (#63091, backport #63090). The docs now warn that @lang and @choice do not escape output (#11551, #11552). The release also carries a file-validation bypass fix with non-empty input collisions (#63011, merged Dec 18).framework · v13.49.0 · v12.78.0Why it matters our work app renders Blade components with @class and @style on user-controlled values every day; this is an audit list, not news.",
+       "text": "framework: an escape wave in two branchesv13.49.0 and v12.78.0 published within five minutes of each other. The pair to read: \"[13.x] Escape @class, @style and @method attribute values\" (#63093, backported as #63092) and \"Escape action text in notification mail subcopy\" (#63091, backport #63090). The docs now warn that @lang and @choice do not escape output (#11551, #11552). The release also carries a file-validation bypass fix with non-empty input collisions (#63011, merged Dec 18).framework · v13.49.0 · v12.78.0Why it matters our work app renders Blade components with @class and @style on user-controlled values every day; this is an audit list, not news.",
        "links": [
         {
          "text": "#63093",
@@ -3808,7 +3816,7 @@
        ]
       },
       {
-       "text": "Agent Stack and the starter fleetlater — \"a demo of Laravel's Agent Stack\" — pushed with one open PR; roster (\"Detect packages & approaches in use within a Laravel project\") merged a PR; maestro, the \"Laravel Starter Kit Orchestrator\", merged one. The fourteen cloud-starter-* repos each took one commit in the same 08:17–08:19 UTC push, with cloud-starter-kits taking 14; the new managed-queues-rails is preparing \"managed_queues 0.0.1 for RubyGems\".later · roster · maestro · cloud-starter-*",
+       "text": "Agent Stack and the starter fleetlater — \"a demo of Laravel's Agent Stack\" — pushed with one open PR; roster (\"Detect packages & approaches in use within a Laravel project\") merged a PR; maestro, the \"Laravel Starter Kit Orchestrator\", merged one. The fourteen cloud-starter-* repos each took one commit in the same 08:17–08:19 UTC push, with cloud-starter-kits taking 14; the new managed-queues-rails prepared managed_queues 0.0.1, then 0.0.2, for RubyGems.later · roster · maestro · cloud-starter-*",
        "links": [
         {
          "text": "later",
@@ -4270,7 +4278,7 @@
      "ordered": true,
      "items": [
       {
-       "text": "Anomaly surfaces in the feed. The same morning its repos ship Blood 0.0.19, Rob's bookmarks carry a model note from blood contributor dax and a tour of the lab itself. (3, 4)",
+       "text": "Anomaly surfaces in the feed. Hours before its repos ship Blood 0.0.19, Rob's bookmarks carry a model note from blood contributor dax and a tour of the lab itself. (3, 4)",
        "links": [
         {
          "text": "3",
@@ -4569,7 +4577,7 @@
   "themes": [
    {
     "title": "Anomaly surfaces in the feed.",
-    "text": "Anomaly surfaces in the feed. The same morning its repos ship Blood 0.0.19, Rob's bookmarks carry a model note from blood contributor dax and a tour of the lab itself. (3, 4)",
+    "text": "Anomaly surfaces in the feed. Hours before its repos ship Blood 0.0.19, Rob's bookmarks carry a model note from blood contributor dax and a tour of the lab itself. (3, 4)",
     "cards": [
      3,
      4
