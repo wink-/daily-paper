@@ -957,6 +957,29 @@ class RepositoryTest(unittest.TestCase):
         ):
             self.assertIn(must, prompt, must)
 
+    def test_the_prompt_lists_repositories_pushed_since_the_window_began_reconciles_a_box_re_asks_states_and_checks_a_test_s_premise(self):
+        # Four lessons of the 2026-12-24 edition: two repositories active inside the window had no row because
+        # their next push came after the window closed; the boxes were never set against the organization's totals;
+        # a pull request called open had merged three hours before the commit; and a test asked a corpus 69 times
+        # too small to decide the claim it named.
+        prompt = (REPOSITORY / "editor-prompt.md").read_text(encoding="utf-8")
+        for must in (
+            "keep those with `pushed_at` at or after the window's start",
+            "counted with both ends",
+            "commits?since=START&until=END",
+            "`pushed_at` at or after the window's start, and let what happened inside the window decide the row",
+            "set against the search API's totals for the window",
+            "set the largest repositories aside with `-repo:ORG/REPO`",
+            "named in the Editor's Note",
+            "Right before the commit, the state of every issue and pull request the edition calls open, closed or merged is asked for again",
+            "a run of hours goes stale",
+            "A test's premise is checked like any claim",
+            "written as a calibration and says so",
+        ):
+            self.assertIn(must, prompt, must)
+        self.assertEqual(prompt.count("`pushed_at` at or after the window's start"), 3, "each of the three organizations keeps repositories pushed since the window began")
+        self.assertNotIn("`pushed_at` inside the window", prompt, "a repository pushed again after the window closed was active inside it")
+
     def test_the_repository_passes_before_a_push_too(self):
         out, err = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
