@@ -269,7 +269,7 @@ And the day's one bookmark aims a large claim at our foundations: Luke Parker sa
 
 - opencode-tasks: a task desk for agentsCreated 20:19 UTC, announced as "an agent-submitted task list that requires explicit click acceptance in the session side panel" for OpenCode Desktop. Five PRs merged, releases v0.1.1 and v0.1.2, a Windows installer for the junction path, a composer pill and a pending-tasks notification.opencode-tasks · [#1](https://github.com/wink-/opencode-tasks/pull/1) · [v0.1.1](https://github.com/wink-/opencode-tasks/releases/tag/v0.1.1)Why it matters it is the human gate the lab's automations were missing: agents submit, Rob clicks.
 - daily-paper: corrections and a sharper promptYesterday's edition got five corrections (#17) and the editor's prompt was tightened to read issue states from the API, order items in time and quote the linked page (#18). Both merged by 13:27 UTC yesterday, inside the window. The feed and agent files were rebuilt by github-actions[bot].daily-paper · [#17](https://github.com/wink-/daily-paper/pull/17) · [#18](https://github.com/wink-/daily-paper/pull/18)Why it matters the paper checks itself harder today because of it.
-- Twitter-bookmarks: a one-card dayThe archiver wrote the 2026-12-23 archive at 03:52 UTC and committed it under Rob's own account: exactly one post, by @LukeParkerDev — the quietest archive on record (24, 23, 14, 4, one).Twitter-bookmarks · [commit](https://github.com/wink-/Twitter-bookmarks/commit/e097bae63bbdb7cdd4f3328397682808631c50b6)Why it matters the bookmarks half runs thin because the source ran thin, not because the paper skipped it.
+- Twitter-bookmarks: a one-card dayThe archiver wrote the 2026-12-23 archive at 03:52 UTC and committed it under Rob's own account: exactly one post, by @LukeParkerDev — the fourth one-card day since the daily pages began on November 30, after December 8, 12 and 14 (the last five days: 24, 23, 14, 4, one).Twitter-bookmarks · [commit](https://github.com/wink-/Twitter-bookmarks/commit/e097bae63bbdb7cdd4f3328397682808631c50b6)Why it matters the bookmarks half runs thin because the source ran thin, not because the paper skipped it.
 
 ### Rob's GitHub — Shipped & merged
 
@@ -287,7 +287,7 @@ And the day's one bookmark aims a large claim at our foundations: Luke Parker sa
 ### Themes
 
 1. Toolchain time is the metric now. The card's entire argument is time: 80 ms against 120 seconds, on a monorepo the size of Blood's. ([1](https://wink-.github.io/daily-paper/2026-12-24.html#bm-01))
-2. Claims arrive with proofs. "Fuzzed and found 0 differences" — the verification standard ships with the speed claim, not after it. ([1](https://wink-.github.io/daily-paper/2026-12-24.html#bm-01))
+2. Claims arrive with evidence. "Fuzzed and found 0 differences" — the verification standard ships with the speed claim, not after it. ([1](https://wink-.github.io/daily-paper/2026-12-24.html#bm-01))
 3. Bundles are the second scoreboard. 6 kb against 350 kb: the same rewrite measured twice, once for speed and once for size. ([1](https://wink-.github.io/daily-paper/2026-12-24.html#bm-01))
 
 ### Every card
@@ -310,6 +310,6 @@ Tags: blood
 
 ## Editor's Note
 
-The day's biggest number is aimed at us: 80 ms against a claimed 120 seconds, on the monorepo our tools are written in. Calibrate against the public corpus, ship the click-gate, and read what the harness builders ship next.
+The day's biggest number is aimed at us: 80 ms against a claimed 120 seconds, on a monorepo 69 times larger than Anomaly's public benchmark corpus. Calibrate against that corpus, ship the click-gate, and read what the harness builders ship next.
 
 Method: gathered from the GitHub API with read-only GET requests in the window Dec 23, 12:00:06 → Dec 24, 12:00:06 UTC. Every count was summed from per-repository listings, commits being those on each default branch with committer dates inside the window; the busiest repositories' counts (blood's 838 commits, 861 PRs opened, 825 merged and 915 issues, opencode's 137 and 147, models.dev's 107/97/9, eve's 38/26/15, next.js's 53/23, vercel/ai's 12 issues) were cross-checked against the search API and matched exactly. The tables hold repositories with a push in the window; the search API also counts pull requests and issues opened in repositories with no push since the window began, 1 and 3 in Anomaly (terminal-control; opentui, opentunnel, strobe), 13 and 5 in Vercel (geist-font, next-learn, nft, react-tweet, resumable-stream, satori, serve-handler, streamdown, vercel-mcp-overview) and 3 and 1 in Laravel (boost, laravel, cli), which are not rows. vercel/ai's 137 releases were counted past the first page of 100. Every issue named as open was asked for its state; nightmail #1490 closed at 08:34 UTC and is named as closed. Rob's half covers public repositories only, counted to the window's end (115, of which 20 forks). Bookmarks were read with scripts/parse_cards.py from the 2026-12-23 archive, the latest available: one card.
