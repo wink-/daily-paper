@@ -32,6 +32,7 @@ from the numbers boxes; the lead; then the sections Signals for us; Anomaly Watc
 Watch, each with its numbers box, its table of active repositories and its five groups; Rob's
 GitHub with its numbers box, its table and its four groups; From the Bookmarks, with three to five
 themes and one digest entry for every card of the archive, the source's claim apart from our read;
+  a theme cites two distinct cards of the ledger, or the one card when the archive holds one;
 Lab angles: try next; and the Editor's Note. From 2026-12-22 on a brief also holds Laravel Watch,
 after Vercel Watch and with the same numbers box, table of active repositories and five groups; the
 brief of 2026-12-21 is held to the shape it was written in. The two editions before the brief keep the
@@ -1006,13 +1007,18 @@ def check_brief(report: Report, file: str, doc: Node, paper: Node, root: Path, d
             named = items_of(themes[0])
             if not THEMES[0] <= len(named) <= THEMES[1]:
                 report.add(file, "themes", f'"From the Bookmarks" holds {len(named)} themes; it holds {THEMES[0]} to {THEMES[1]}', themes[0].line)
+            # A one-card archive can only cite that card; from two cards on, every theme cites two distinct cards.
+            needed = 1 if bookmark_count == "1" else 2
             for index, theme in enumerate(named, 1):
                 title = theme.first("b")
                 if title is None or not title.text():
                     report.add(file, "themes", f"theme {index} is named in a <b>", theme.line)
                 cites = cited_cards(theme)
-                if len(cites) < 2:
-                    report.add(file, "themes", f"theme {index} names the cards it draws on: two at least, as links to #bm-NN", theme.line)
+                if len(cites) < needed:
+                    if needed == 1:
+                        report.add(file, "themes", f"theme {index} names the card it draws on: one at least, as a link to #bm-NN", theme.line)
+                    else:
+                        report.add(file, "themes", f"theme {index} names the cards it draws on: two at least, as links to #bm-NN", theme.line)
                 for number in sorted(cites):
                     if number not in card_numbers:
                         report.add(file, "themes", f"theme {index} cites card {number:02d}, which is no row of the ledger", theme.line)
