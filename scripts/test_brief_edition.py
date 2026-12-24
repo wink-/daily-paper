@@ -69,6 +69,16 @@ def theme(name: str, cites: tuple[int, ...]) -> str:
 
 THEMES = theme("Agents get a computer", (1, 2)) + theme("Prices move", (2, 3)) + theme("Anomaly's tools, in use", (1, 3))
 
+# A day whose bookmarks archive holds just one card: the same brief with a one-row ledger.
+ONE_TESTED = card(1, "rauchg", "test", "pricing", '"$5 Vercel plan of the prophecy": Token Pass, $100 in tokens for $5/month',
+                  DASH, "[claim] zero data retention, any coding agent. [ours] could fund the night editor",
+                  ' <span class="tag">vercel</span>')
+ONE_COUNTS = ('    <p class="verdicts">Verdicts: <span class="verdict-count" data-verdict="test">1</span> Test · '
+              '<span class="verdict-count" data-verdict="watch">0</span> Watch · <span class="verdict-count" data-verdict="adopt">0</span> Adopt · '
+              '<span class="verdict-count" data-verdict="park">0</span> Park</p>\n')
+ONE_THEMES = (theme("A price worth watching", (1,)) + theme("A plan that funds a night editor", (1,))
+              + theme("One card, three angles", (1,)))
+
 
 def signal(kind: str, text: str, link: str) -> str:
     return f'      <li data-signal="{kind}"><span class="kind">{kind}</span> {text} <a href="{link}">link</a></li>\n'
@@ -206,6 +216,23 @@ def brief(day: dt.date = DAY, headline: str = HEADLINE, dek: str = DEK) -> str:
 </body>
 </html>
 """
+
+
+def one_card_brief(day: dt.date = DAY) -> str:
+    """The brief with a one-card bookmarks archive: one Test row, three themes citing card 1."""
+    page = brief(day)
+    page = page.replace('<span class="bookmark-count">3</span> cards', '<span class="bookmark-count">1</span> cards')
+    page = page.replace('bookmarks: the 2026-12-20 archive, <span class="bookmark-count">3</span>', 'bookmarks: the 2026-12-20 archive, <span class="bookmark-count">1</span>')
+    page = page.replace('<h2>From the Bookmarks <small>3 cards from the 2026-12-20 archive</small></h2>',
+                        '<h2>From the Bookmarks <small>1 card from the 2026-12-20 archive</small></h2>')
+    page = page.replace('<b class="kpi-value">3</b><span class="kpi-label">Bookmarks digested</span>',
+                        '<b class="kpi-value">1</b><span class="kpi-label">Bookmarks digested</span>')
+    page = page.replace(THEMES, ONE_THEMES)
+    page = page.replace(COUNTS, ONE_COUNTS)
+    page = page.replace(LEDGER, ONE_TESTED)
+    page = page.replace('href="#bm-02"', 'href="#bm-01"').replace('href="#bm-03"', 'href="#bm-01"')
+    page = page.replace("card 2</a>", "card 1</a>")
+    return page
 
 
 class Sandbox(unittest.TestCase):
@@ -675,6 +702,18 @@ class ThemesTest(Sandbox):
     def test_a_theme_cites_cards_of_the_ledger(self):
         self.edition(DAY, page=brief().replace('<a href="#bm-03">3</a>', '<a href="#bm-09">9</a>'))
         self.assertProblem("theme 3 cites card 09, which is no row of the ledger")
+
+    def test_a_one_card_archive_theme_cites_that_card(self):
+        self.edition(DAY, page=one_card_brief())
+        self.assertEqual(self.problems(), [])
+
+    def test_a_one_card_archive_theme_still_cites_a_card(self):
+        self.edition(DAY, page=one_card_brief().replace(theme("A price worth watching", (1,)), theme("A price worth watching", ())))
+        self.assertOne("theme 1 names the card it draws on: one at least")
+
+    def test_a_multi_card_archive_theme_still_cites_two_cards(self):
+        self.edition(DAY, page=brief().replace(theme("Prices move", (2, 3)), theme("Prices move", (2,))))
+        self.assertOne("theme 2 names the cards it draws on: two at least")
 
     def test_the_tag_index_counts_the_rows(self):
         self.edition(DAY, page=brief().replace('<span class="tag" data-count="1">vercel</span>', '<span class="tag" data-count="2">vercel</span>'))
