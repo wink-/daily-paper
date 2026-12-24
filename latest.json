@@ -3596,7 +3596,7 @@
        ]
       },
       {
-       "text": "Twitter-bookmarks: a one-card dayThe archiver wrote the 2026-12-23 archive at 03:52 UTC and committed it under Rob's own account: exactly one post, by @LukeParkerDev — the quietest archive on record (24, 23, 14, 4, one).Twitter-bookmarks · commitWhy it matters the bookmarks half runs thin because the source ran thin, not because the paper skipped it.",
+       "text": "Twitter-bookmarks: a one-card dayThe archiver wrote the 2026-12-23 archive at 03:52 UTC and committed it under Rob's own account: exactly one post, by @LukeParkerDev — the fourth one-card day since the daily pages began on November 30, after December 8, 12 and 14 (the last five days: 24, 23, 14, 4, one).Twitter-bookmarks · commitWhy it matters the bookmarks half runs thin because the source ran thin, not because the paper skipped it.",
        "links": [
         {
          "text": "commit",
@@ -3682,7 +3682,7 @@
        ]
       },
       {
-       "text": "Claims arrive with proofs. \"Fuzzed and found 0 differences\" — the verification standard ships with the speed claim, not after it. (1)",
+       "text": "Claims arrive with evidence. \"Fuzzed and found 0 differences\" — the verification standard ships with the speed claim, not after it. (1)",
        "links": [
         {
          "text": "1",
@@ -3805,7 +3805,7 @@
    "blocks": [
     {
      "type": "paragraph",
-     "text": "The day's biggest number is aimed at us: 80 ms against a claimed 120 seconds, on the monorepo our tools are written in. Calibrate against the public corpus, ship the click-gate, and read what the harness builders ship next.",
+     "text": "The day's biggest number is aimed at us: 80 ms against a claimed 120 seconds, on a monorepo 69 times larger than Anomaly's public benchmark corpus. Calibrate against that corpus, ship the click-gate, and read what the harness builders ship next.",
      "links": []
     },
     {
@@ -3816,7 +3816,7 @@
    ]
   }
  ],
- "editor_note": "The day's biggest number is aimed at us: 80 ms against a claimed 120 seconds, on the monorepo our tools are written in. Calibrate against the public corpus, ship the click-gate, and read what the harness builders ship next. Method: gathered from the GitHub API with read-only GET requests in the window Dec 23, 12:00:06 → Dec 24, 12:00:06 UTC. Every count was summed from per-repository listings, commits being those on each default branch with committer dates inside the window; the busiest repositories' counts (blood's 838 commits, 861 PRs opened, 825 merged and 915 issues, opencode's 137 and 147, models.dev's 107/97/9, eve's 38/26/15, next.js's 53/23, vercel/ai's 12 issues) were cross-checked against the search API and matched exactly. The tables hold repositories with a push in the window; the search API also counts pull requests and issues opened in repositories with no push since the window began, 1 and 3 in Anomaly (terminal-control; opentui, opentunnel, strobe), 13 and 5 in Vercel (geist-font, next-learn, nft, react-tweet, resumable-stream, satori, serve-handler, streamdown, vercel-mcp-overview) and 3 and 1 in Laravel (boost, laravel, cli), which are not rows. vercel/ai's 137 releases were counted past the first page of 100. Every issue named as open was asked for its state; nightmail #1490 closed at 08:34 UTC and is named as closed. Rob's half covers public repositories only, counted to the window's end (115, of which 20 forks). Bookmarks were read with scripts/parse_cards.py from the 2026-12-23 archive, the latest available: one card.",
+ "editor_note": "The day's biggest number is aimed at us: 80 ms against a claimed 120 seconds, on a monorepo 69 times larger than Anomaly's public benchmark corpus. Calibrate against that corpus, ship the click-gate, and read what the harness builders ship next. Method: gathered from the GitHub API with read-only GET requests in the window Dec 23, 12:00:06 → Dec 24, 12:00:06 UTC. Every count was summed from per-repository listings, commits being those on each default branch with committer dates inside the window; the busiest repositories' counts (blood's 838 commits, 861 PRs opened, 825 merged and 915 issues, opencode's 137 and 147, models.dev's 107/97/9, eve's 38/26/15, next.js's 53/23, vercel/ai's 12 issues) were cross-checked against the search API and matched exactly. The tables hold repositories with a push in the window; the search API also counts pull requests and issues opened in repositories with no push since the window began, 1 and 3 in Anomaly (terminal-control; opentui, opentunnel, strobe), 13 and 5 in Vercel (geist-font, next-learn, nft, react-tweet, resumable-stream, satori, serve-handler, streamdown, vercel-mcp-overview) and 3 and 1 in Laravel (boost, laravel, cli), which are not rows. vercel/ai's 137 releases were counted past the first page of 100. Every issue named as open was asked for its state; nightmail #1490 closed at 08:34 UTC and is named as closed. Rob's half covers public repositories only, counted to the window's end (115, of which 20 forks). Bookmarks were read with scripts/parse_cards.py from the 2026-12-23 archive, the latest available: one card.",
  "links": {
   "html": "https://wink-.github.io/daily-paper/2026-12-24.html",
   "json": "https://wink-.github.io/daily-paper/data/2026-12-24.json",
@@ -3878,8 +3878,8 @@
     ]
    },
    {
-    "title": "Claims arrive with proofs.",
-    "text": "Claims arrive with proofs. \"Fuzzed and found 0 differences\" — the verification standard ships with the speed claim, not after it. (1)",
+    "title": "Claims arrive with evidence.",
+    "text": "Claims arrive with evidence. \"Fuzzed and found 0 differences\" — the verification standard ships with the speed claim, not after it. (1)",
     "cards": [
      1
     ],
