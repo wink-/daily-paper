@@ -14,25 +14,26 @@ At 20:19 UTC yesterday Rob's [opencode-tasks](https://github.com/wink-/opencode-
 
 The same loop is forming upstream. Anomaly's OpenCode merged 53 pull requests — a Home folder for Desktop, lazy Code Mode warm-up, MCP event poll delivery — and previewed [opencode-native](https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.9), a Rust terminal client on the same server. Vercel's AI SDK published 137 releases, among them [@ai-sdk/harness-opencode@2.0.14](https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-opencode%402.0.14). Harnesses on both sides now agree on the shape: agents propose, software mediates, a person confirms.
 
-And the day's one bookmark aims a large claim at our foundations: Luke Parker says his compiler cold-compiles a 4,000,000-SLOC Blood monorepo in 80 ms against 120 seconds today, fuzzed identical. We cannot test his compiler; we can measure the baseline he claims to beat — Anomaly pinned [blood-benchmarks](https://github.com/anomalyco/blood-benchmarks) to Blood 0.0.19 hours ago. That is today's test.
+And the day's one bookmark aims a large claim at our foundations: Luke Parker says his compiler cold-compiles a 4,000,000-SLOC Blood monorepo in 80 ms against 120 seconds today, fuzzed identical. We cannot test his compiler, and Anomaly's [blood-benchmarks](https://github.com/anomalyco/blood-benchmarks) is no stand-in for that monorepo: pinned to Blood 0.0.19 at 06:41 UTC, 68 minutes after Blood itself published [0.0.22](https://github.com/anomalyco/blood/releases/tag/v0.0.22), its corpus is 69 times smaller. What it can give is a reference point to scale from. That is today's test.
 
 ## Signals for us
 
-- Motion [claim] Anomaly pinned blood-benchmarks to Blood 0.0.19 and bpack split into Blood libraries the day it launched. [ours] the Blood ecosystem is standardizing on 0.0.19; pin our references and re-check next week. [blood-benchmarks #1](https://github.com/anomalyco/blood-benchmarks/commit/28710ec32bf008d244b4343d039a72301276cd74)
+- Motion [claim] Anomaly pinned blood-benchmarks to 0.0.19, 68 minutes after Blood itself published 0.0.22. [ours] the language moves nightly and its benchmarks trail it; pin our references and re-check next week. [Blood 0.0.22](https://github.com/anomalyco/blood/releases/tag/v0.0.22) · [blood-benchmarks #1](https://github.com/anomalyco/blood-benchmarks/commit/28710ec32bf008d244b4343d039a72301276cd74)
 - Convergence [claim] Vercel publishes @ai-sdk/harness-opencode while OpenCode ships subagent_join by default and MCP event polling. [ours] harnesses are becoming the standard integration layer; our plugins should fit both doors. [harness-opencode 2.0.14](https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-opencode%402.0.14)
 - Use [claim] models.dev auto-syncs the Vercel AI Gateway catalog, and OpenCode refreshes models.dev catalogs in turn. [ours] one catalog feeds both stacks; check model data there before any pricing test. [models.dev #17859](https://github.com/anomalyco/models.dev/pull/17859)
-- Number [claim] A bookmark reports 80 ms cold compiles of the 4M-SLOC Blood monorepo against a 120 s baseline. [ours] blood-benchmarks can re-measure the baseline today; the claim waits for its compiler. [the post](https://x.com/LukeParkerDev/status/2135596130901823762)
+- Number [claim] A bookmark reports 80 ms cold compiles of the 4M-SLOC Blood monorepo against a 120 s baseline. [ours] blood-benchmarks, 69 times smaller, gives a reference point, not the baseline; the claim waits for its compiler. [the post](https://x.com/LukeParkerDev/status/2135596130901823762)
 
 ## Anomaly Watch
 
 **The Anomaly window in numbers (verified via the GitHub API)**
 
-- 112 public repos scanned · 24 pushed in the window · 0 new
-- 355 commits on default branches · 516 PRs opened · 290 merged
-- 335 issues opened · 14 releases published
+- 112 public repos scanned · 25 pushed in the window · 0 new
+- 1193 commits on default branches · 1377 PRs opened · 1115 merged
+- 1250 issues opened · 17 releases published
 
 | Repository | Commits | PRs opened | PRs merged | Issues opened | Releases |
 |---|---|---|---|---|---|
+| [blood README](https://github.com/anomalyco/blood) | 838 | 861 | 825 | 915 | 3 |
 | [opencode](https://github.com/anomalyco/opencode) | 53 | 137 | 53 | 147 | 1 |
 | [models.dev](https://github.com/anomalyco/models.dev) | 97 | 107 | 97 | 9 | — |
 | [crypt](https://github.com/anomalyco/crypt) | 28 | 36 | 28 | 9 | 1 |
@@ -66,6 +67,7 @@ And the day's one bookmark aims a large claim at our foundations: Luke Parker sa
 
 ### Anomaly Watch — Releases & PRs
 
+- Blood 0.0.20 to 0.0.22: three pre-alpha releases in one windowAnomaly's busiest repository in the window, with 861 pull requests opened and 825 merged, published v0.0.20 at 16:02 UTC yesterday, v0.0.21 at 22:05 and v0.0.22 at 05:33 today, each marked "early pre-alpha" with cryptography and TLS "unaudited". 0.0.20 fixes memory-safety bugs in the ownership checker; 0.0.21 adds Windows x86-64 archives built and verified by a three-stage bootstrap; 0.0.22 refuses private field reads across package boundaries and invalidates existing query caches.blood · [0.0.20](https://github.com/anomalyco/blood/releases/tag/v0.0.20) · [0.0.21](https://github.com/anomalyco/blood/releases/tag/v0.0.21) · [0.0.22](https://github.com/anomalyco/blood/releases/tag/v0.0.22)Why it matters Blood changes nightly and without compatibility promises: a pin is a decision to revisit, and the benchmarks Anomaly pinned at 06:41 UTC already trail the language by three releases.
 - Crypt 0.3.2: agents survive restarts"Crypt opens again when an agent's helper is running, and agents stay connected when Crypt restarts." A mail client that treats agents as first-class residents.crypt · [release](https://github.com/anomalyco/crypt/releases/tag/v0.3.2)Why it matters the lab's mail automations hit exactly this lock-and-restart shape.
 - Browse 0.5.2: signed Windows binaries"Windows binaries are now signed and timestamped, MCP instructions share one unified skill resource," plus iframe and snapshot fixes; the README now says so ([commit](https://github.com/anomalyco/browse/commit/0c1e7bc0440d1938e73a9fd43a32b3f502e88026)).browse · [release](https://github.com/anomalyco/browse/releases/tag/v0.5.2)Why it matters computer-use from Windows workers gets installable without warnings.
 - Darkline ships four point releases and two iOS betasv1.5.8 through v1.5.11 in one day, plus iOS betas; the site grew task pages and an auto-versioned llms-full.txt (#721, #722).darkline · [v1.5.11](https://github.com/anomalyco/darkline/releases/tag/v1.5.11)Why it matters llms-full.txt as a release artifact is a pattern our docs could copy.
@@ -73,7 +75,7 @@ And the day's one bookmark aims a large claim at our foundations: Luke Parker sa
 
 ### Anomaly Watch — Tools & Libraries
 
-- blood-benchmarks: the yardstick arrivesCreated December 22; today it pinned the Blood toolchain to 0.0.19 (#1) and added a 28-search bgrep vs ripgrep 16.0.0 suite (#5). Both landed in the README.blood-benchmarks · [#5](https://github.com/anomalyco/blood-benchmarks/commit/0e90979cd3e180ba52350dc0aea21c9154237f90)Why it matters the 120-second compiler claim now has a public thing to be measured against — today.
+- blood-benchmarks: the yardstick arrivesCreated December 22; today it pinned the Blood toolchain to 0.0.19 (#1) and added a 28-search bgrep vs ripgrep 16.0.0 suite (#5). Both landed in the README.blood-benchmarks · [#5](https://github.com/anomalyco/blood-benchmarks/commit/0e90979cd3e180ba52350dc0aea21c9154237f90)Why it matters the compiler claim now has a public corpus to calibrate against — 69 times smaller than the claimed monorepo, a reference point and not the baseline.
 - bpack splits into Blood libraries"Split into Blood libraries, update to Blood 0.0.19, and add CI" — the OCI builder re-organizes around the language it is written in.bpack · [commit](https://github.com/anomalyco/bpack/commit/a0e015de9ed3885f875ab02cae4004b647b81b49)Why it matters Blood's standard library is assembling in public; our builds can track it.
 - models.dev: 97 merged, two by handMostly automated catalog syncs; hand-landed were a vercel/auto router alias (#17862) and a fix syncing hand-authored router entries (#17864). Issue #17867 ([open](https://github.com/anomalyco/models.dev/issues/17867)): a provider limit overriding a base limit for gemini-4-carbon.models.dev · [#17862](https://github.com/anomalyco/models.dev/pull/17862)Why it matters it is the model catalog our tools read; the gemini-4-carbon limit bug could bite any of our scripts.
 - psychoscript: Blood's sharp edges, filedThree open issues land on the Blood language: loops over built-ins running past timeout_ms (#476), strings silently cut at 2^24 characters (#475), and Date.parse returning NaN (#471).psychoscript · [#475](https://github.com/anomalyco/psychoscript/issues/475)Why it matters if the lab writes Blood, these are the corners that bite first.
@@ -90,7 +92,7 @@ And the day's one bookmark aims a large claim at our foundations: Luke Parker sa
 ### Anomaly Watch — What to Watch
 
 - Baku's Blender 5.3.0 parity push: 28 merged, including a GPU snow solver that reaches through Blood's FFI ([#535](https://github.com/anomalyco/baku/pull/535)) and O(N²) material-bottleneck elimination ([#533](https://github.com/anomalyco/baku/pull/533)). Baku is ours to watch; it is also exercise for Blood.
-- The Luke Parker compiler claim (80 ms vs 120 s cold, fuzzed identical): unverifiable until published — re-check when a compiler or benchmark appears; the baseline is testable now (see Lab angles).
+- The Luke Parker compiler claim (80 ms vs 120 s cold, fuzzed identical): unverifiable until published — re-check when a compiler or benchmark appears; what is measurable now is a reference point on Anomaly's benchmark corpus, 69 times smaller than the claimed monorepo (see Lab angles).
 - opencode #75816 (open) would enable full_codemode by default with a model allowlist — the shape of our Code Mode usage may change under our feet.
 - Hex reverted the graduation of its new settings window from Labs ([#4422](https://github.com/anomalyco/hex/pull/4422)): Labs features can walk back; do not build on one.
 
@@ -98,13 +100,14 @@ And the day's one bookmark aims a large claim at our foundations: Luke Parker sa
 
 **The Vercel window in numbers (verified via the GitHub API)**
 
-- 248 public repos scanned · 17 pushed in the window · 0 new
-- 53 commits on default branches · 148 PRs opened · 57 merged
-- 24 issues opened · 142 releases published, 137 of them in the ai repo
+- 248 public repos scanned · 18 pushed in the window · 0 new
+- 79 commits on default branches · 186 PRs opened · 83 merged
+- 39 issues opened · 144 releases published, 137 of them in the ai repo
 
 | Repository | Commits | PRs opened | PRs merged | Issues opened | Releases |
 |---|---|---|---|---|---|
 | [ai](https://github.com/vercel/ai) | 20 | 34 | 25 | 12 | 137 |
+| [eve](https://github.com/vercel/eve) | 26 | 38 | 26 | 15 | 2 |
 | [next.js](https://github.com/vercel/next.js) | 25 | 53 | 23 | 4 | 2 |
 | [turborepo](https://github.com/vercel/turborepo) | 2 | 24 | 2 | 3 | 1 |
 | [flags](https://github.com/vercel/flags) | 2 | 8 | 2 | — | — |
@@ -149,7 +152,7 @@ And the day's one bookmark aims a large claim at our foundations: Luke Parker sa
 
 ### Vercel Watch — What to Watch
 
-- eve, "The Open Framework for Building Agents", pushed at 12:01 UTC — one minute after this window closed. First repository to read tomorrow.
+- eve, "The Open Framework for Building Agents": 38 pull requests opened and 26 merged inside the window, and [eve@1.26.0](https://github.com/vercel/eve/releases/tag/eve%401.26.0) and [eve@1.27.0](https://github.com/vercel/eve/releases/tag/eve%401.27.0) published overnight; pushed again at 12:01 UTC, one minute after this window closed. First repository to read tomorrow.
 - vercel-plugin's 11 open skill-sync PRs: a relational knowledge graph over the Vercel ecosystem; what its skills pin could matter to anything of ours that touches Vercel docs.
 - next.js #103798 makes agent-publishing guidance a repository artifact — watch whether other Vercel repos copy it.
 
@@ -221,7 +224,7 @@ And the day's one bookmark aims a large claim at our foundations: Luke Parker sa
 
 ### Laravel Watch — Releases & PRs
 
-- terraform-provider-laravel v1.16.0: "set an environment's primary domain" (#116, merged) with behaviour-change warnings in the notes; webhooks management proposed in [#118](https://github.com/laravel/terraform-provider-laravel/pull/118) (open).
+- terraform-provider-laravel v1.16.0: "set an environment's primary domain" (#116, merged) with behaviour-change warnings in the notes; webhooks management proposed in [#118](https://github.com/laravel/terraform-provider-laravel/pull/118) (merged at 12:22 UTC, after the window closed).
 - surveyor released eight times (v0.3.3 → v0.4.6) on 35 merged PRs; ranger released four (v0.6.0 → v0.6.3) on 12 merged; echo v2.6.5.
 - Dependency day for the small packages: axios 1.22.0 bumps opened on horizon (#1862) and telescope (#1796); setup-php merges across sail, mcp, pint, prompts, agent-detector, serializable-closure, passkeys-server.
 - Pennant added before hooks for closure-based features (#197, merged); docs PR [#11555](https://github.com/laravel/docs/pull/11555) (open) documents them for 13.x.
@@ -266,7 +269,7 @@ And the day's one bookmark aims a large claim at our foundations: Luke Parker sa
 
 - opencode-tasks: a task desk for agentsCreated 20:19 UTC, announced as "an agent-submitted task list that requires explicit click acceptance in the session side panel" for OpenCode Desktop. Five PRs merged, releases v0.1.1 and v0.1.2, a Windows installer for the junction path, a composer pill and a pending-tasks notification.opencode-tasks · [#1](https://github.com/wink-/opencode-tasks/pull/1) · [v0.1.1](https://github.com/wink-/opencode-tasks/releases/tag/v0.1.1)Why it matters it is the human gate the lab's automations were missing: agents submit, Rob clicks.
 - daily-paper: corrections and a sharper promptYesterday's edition got five corrections (#17) and the editor's prompt was tightened to read issue states from the API, order items in time and quote the linked page (#18). Both merged by 13:27 UTC yesterday, inside the window. The feed and agent files were rebuilt by github-actions[bot].daily-paper · [#17](https://github.com/wink-/daily-paper/pull/17) · [#18](https://github.com/wink-/daily-paper/pull/18)Why it matters the paper checks itself harder today because of it.
-- Twitter-bookmarks: a one-card dayThe archiver wrote the 2026-12-23 archive at 03:52 UTC: exactly one post, by Rob's own account — the quietest archive on record (24, 23, 14, 4, one).Twitter-bookmarks · [commit](https://github.com/wink-/Twitter-bookmarks/commit/e097bae63bbdb7cdd4f3328397682808631c50b6)Why it matters the bookmarks half runs thin because the source ran thin, not because the paper skipped it.
+- Twitter-bookmarks: a one-card dayThe archiver wrote the 2026-12-23 archive at 03:52 UTC and committed it under Rob's own account: exactly one post, by @LukeParkerDev — the quietest archive on record (24, 23, 14, 4, one).Twitter-bookmarks · [commit](https://github.com/wink-/Twitter-bookmarks/commit/e097bae63bbdb7cdd4f3328397682808631c50b6)Why it matters the bookmarks half runs thin because the source ran thin, not because the paper skipped it.
 
 ### Rob's GitHub — Shipped & merged
 
@@ -299,14 +302,14 @@ Tags: blood
 
 ### Threads to Watch
 
-- The compiler claim: re-check when Luke Parker publishes the compiler or a benchmark suite. Its baseline — the 120-second cold compile — is measurable today against Anomaly's blood-benchmarks (Lab angles, below).
+- The compiler claim: re-check when Luke Parker publishes the compiler or a benchmark suite. Its baseline — the 120-second cold compile of a 4,000,000-line monorepo — is beyond Anomaly's blood-benchmarks, 69 times smaller; they give a reference point to calibrate against (Lab angles, below).
 
 ## Lab angles: try next
 
-1. Time Blood's cold compile: the 120 s baseline, on Anomaly's blood-benchmarks Hypothesis LukeParkerDev's card (card 1) calls the current Blood compiler 120 seconds cold on a 4,000,000-SLOC monorepo; anomalyco/blood-benchmarks — created December 22 and pinned to Blood 0.0.19 — gives a reproducible corpus to measure that baseline on. Passes when a cold build of the blood-benchmarks corpus on the pinned 0.0.19 toolchain lands in the minutes range, within a factor of two of 120 s, and the measured time is recorded under eval/results. Fails when the corpus builds in seconds (the claimed baseline is already stale) or it cannot be built reproducibly, in which case the claim's baseline is unverifiable today. From [card 1](https://wink-.github.io/daily-paper/2026-12-24.html#bm-01) S · about one hour Test
+1. Calibrate Blood's cold compile on Anomaly's blood-benchmarks: a reference point for the 120 s claim Hypothesis LukeParkerDev's card (card 1) calls the current Blood compiler 120 seconds cold on a 4,000,000-SLOC monorepo. anomalyco/blood-benchmarks — created December 22, pinned to Blood 0.0.19 — holds 57,790 lines of Blood in 162 files, 69 times smaller: it cannot confirm or refute that baseline, but a cold build of it gives a reference point to scale from. Passes when the corpus builds cold on the pinned 0.0.19 toolchain on one named machine, three runs land within half of their median, and the median time for the whole corpus is recorded under eval/results as a reference point, multiplied by 69 and set beside 120 s without deciding the claim. Fails when the corpus cannot be built on the pinned toolchain or the three runs disagree by more than half, in which case there is no public reference point today and the claim waits for its compiler. From [card 1](https://wink-.github.io/daily-paper/2026-12-24.html#bm-01) S · about one hour Test
 
 ## Editor's Note
 
-The day's biggest number is aimed at us: 80 ms against a claimed 120 seconds, on the monorepo our tools are written in. Measure the baseline, ship the click-gate, and read what the harness builders ship next.
+The day's biggest number is aimed at us: 80 ms against a claimed 120 seconds, on the monorepo our tools are written in. Calibrate against the public corpus, ship the click-gate, and read what the harness builders ship next.
 
-Method: gathered from the GitHub API with read-only GET requests in the window Dec 23, 12:00:06 → Dec 24, 12:00:06 UTC. Every count was summed from per-repository listings; the busiest repositories' counts (opencode's 137 PRs opened and 147 issues, models.dev's 107/97/9, next.js's 53/23, vercel/ai's 12 issues) were cross-checked against the search API and matched exactly. vercel/ai's 137 releases were counted past the first page of 100. Every issue named as open was asked for its state; nightmail #1490 closed at 08:34 UTC and is named as closed. Rob's half covers public repositories only, counted to the window's end (115, of which 20 forks). Bookmarks were read with scripts/parse_cards.py from the 2026-12-23 archive, the latest available: one card.
+Method: gathered from the GitHub API with read-only GET requests in the window Dec 23, 12:00:06 → Dec 24, 12:00:06 UTC. Every count was summed from per-repository listings, commits being those on each default branch with committer dates inside the window; the busiest repositories' counts (blood's 838 commits, 861 PRs opened, 825 merged and 915 issues, opencode's 137 and 147, models.dev's 107/97/9, eve's 38/26/15, next.js's 53/23, vercel/ai's 12 issues) were cross-checked against the search API and matched exactly. The tables hold repositories with a push in the window; the search API also counts pull requests and issues opened in repositories with no push since the window began, 1 and 3 in Anomaly (terminal-control; opentui, opentunnel, strobe), 13 and 5 in Vercel (geist-font, next-learn, nft, react-tweet, resumable-stream, satori, serve-handler, streamdown, vercel-mcp-overview) and 3 and 1 in Laravel (boost, laravel, cli), which are not rows. vercel/ai's 137 releases were counted past the first page of 100. Every issue named as open was asked for its state; nightmail #1490 closed at 08:34 UTC and is named as closed. Rob's half covers public repositories only, counted to the window's end (115, of which 20 forks). Bookmarks were read with scripts/parse_cards.py from the 2026-12-23 archive, the latest available: one card.

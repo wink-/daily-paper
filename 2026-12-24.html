@@ -542,9 +542,9 @@ footer {
       <a href="#signals">Signals</a><a href="#anomaly">Anomaly</a><a href="#vercel">Vercel</a><a href="#laravel">Laravel</a><a href="#rob">Rob's GitHub</a><a href="#bookmarks">Bookmarks</a><a href="#try-next">Try next</a><a href="#editors-note">Bottom line</a>
     </nav>
     <ul class="kpis">
-      <li><b class="kpi-value">355</b><span class="kpi-label">Anomaly commits</span></li>
-      <li><b class="kpi-value">24</b><span class="kpi-label">Anomaly repos pushed</span></li>
-      <li><b class="kpi-value">142</b><span class="kpi-label">Vercel releases</span></li>
+      <li><b class="kpi-value">1193</b><span class="kpi-label">Anomaly commits</span></li>
+      <li><b class="kpi-value">25</b><span class="kpi-label">Anomaly repos pushed</span></li>
+      <li><b class="kpi-value">144</b><span class="kpi-label">Vercel releases</span></li>
       <li><b class="kpi-value">49</b><span class="kpi-label">Laravel repos pushed</span></li>
       <li><b class="kpi-value">3</b><span class="kpi-label">Rob repos active</span></li>
       <li><b class="kpi-value">1</b><span class="kpi-label">New Rob repo</span></li>
@@ -558,32 +558,33 @@ footer {
     <p class="dek">A new public repository went from init to two releases in five hours overnight, while Anomaly pinned its Blood benchmarks and a bookmark claimed a compiler 1,500 times faster on a 4,000,000-SLOC Blood monorepo.</p>
     <div class="body"><p>At 20:19 UTC yesterday Rob's <a href="https://github.com/wink-/opencode-tasks">opencode-tasks</a> was initialized; by 20:59 its first pull request was merged, and by 01:18 today it had shipped <a href="https://github.com/wink-/opencode-tasks/releases/tag/v0.1.1">v0.1.1</a> and <a href="https://github.com/wink-/opencode-tasks/releases/tag/v0.1.2">v0.1.2</a>. The panel gives OpenCode Desktop a task list that agents submit and Rob accepts or rejects with a click — a queued decision message, a composer pill, a notification for anything pending, and a Windows installer. Fifteen commits: five merges by Rob, four by the lab's oracle account, six by Oracle Lab automation, all five pull requests merged.</p>
 <p>The same loop is forming upstream. Anomaly's OpenCode merged 53 pull requests — a Home folder for Desktop, lazy Code Mode warm-up, MCP event poll delivery — and previewed <a href="https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.9">opencode-native</a>, a Rust terminal client on the same server. Vercel's AI SDK published 137 releases, among them <a href="https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-opencode%402.0.14">@ai-sdk/harness-opencode@2.0.14</a>. Harnesses on both sides now agree on the shape: agents propose, software mediates, a person confirms.</p>
-<p>And the day's one bookmark aims a large claim at our foundations: Luke Parker says his compiler cold-compiles a 4,000,000-SLOC Blood monorepo in 80 ms against 120 seconds today, fuzzed identical. We cannot test his compiler; we can measure the baseline he claims to beat — Anomaly pinned <a href="https://github.com/anomalyco/blood-benchmarks">blood-benchmarks</a> to Blood 0.0.19 hours ago. That is today's test.</p></div>
+<p>And the day's one bookmark aims a large claim at our foundations: Luke Parker says his compiler cold-compiles a 4,000,000-SLOC Blood monorepo in 80 ms against 120 seconds today, fuzzed identical. We cannot test his compiler, and Anomaly's <a href="https://github.com/anomalyco/blood-benchmarks">blood-benchmarks</a> is no stand-in for that monorepo: pinned to Blood 0.0.19 at 06:41 UTC, 68 minutes after Blood itself published <a href="https://github.com/anomalyco/blood/releases/tag/v0.0.22">0.0.22</a>, its corpus is 69 times smaller. What it can give is a reference point to scale from. That is today's test.</p></div>
   </article>
 
   <section id="signals">
     <h2>Signals for us</h2>
     <ul class="signals">
-      <li data-signal="motion"><span class="kind">Motion</span> [claim] Anomaly pinned blood-benchmarks to Blood 0.0.19 and bpack split into Blood libraries the day it launched. [ours] the Blood ecosystem is standardizing on 0.0.19; pin our references and re-check next week. <a href="https://github.com/anomalyco/blood-benchmarks/commit/28710ec32bf008d244b4343d039a72301276cd74">blood-benchmarks #1</a></li>
+      <li data-signal="motion"><span class="kind">Motion</span> [claim] Anomaly pinned blood-benchmarks to 0.0.19, 68 minutes after Blood itself published 0.0.22. [ours] the language moves nightly and its benchmarks trail it; pin our references and re-check next week. <a href="https://github.com/anomalyco/blood/releases/tag/v0.0.22">Blood 0.0.22</a> · <a href="https://github.com/anomalyco/blood-benchmarks/commit/28710ec32bf008d244b4343d039a72301276cd74">blood-benchmarks #1</a></li>
       <li data-signal="convergence"><span class="kind">Convergence</span> [claim] Vercel publishes @ai-sdk/harness-opencode while OpenCode ships subagent_join by default and MCP event polling. [ours] harnesses are becoming the standard integration layer; our plugins should fit both doors. <a href="https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-opencode%402.0.14">harness-opencode 2.0.14</a></li>
       <li data-signal="use"><span class="kind">Use</span> [claim] models.dev auto-syncs the Vercel AI Gateway catalog, and OpenCode refreshes models.dev catalogs in turn. [ours] one catalog feeds both stacks; check model data there before any pricing test. <a href="https://github.com/anomalyco/models.dev/pull/17859">models.dev #17859</a></li>
-      <li data-signal="number"><span class="kind">Number</span> [claim] A bookmark reports 80 ms cold compiles of the 4M-SLOC Blood monorepo against a 120 s baseline. [ours] blood-benchmarks can re-measure the baseline today; the claim waits for its compiler. <a href="https://x.com/LukeParkerDev/status/2135596130901823762">the post</a></li>
+      <li data-signal="number"><span class="kind">Number</span> [claim] A bookmark reports 80 ms cold compiles of the 4M-SLOC Blood monorepo against a 120 s baseline. [ours] blood-benchmarks, 69 times smaller, gives a reference point, not the baseline; the claim waits for its compiler. <a href="https://x.com/LukeParkerDev/status/2135596130901823762">the post</a></li>
     </ul>
   </section>
 
   <section id="anomaly">
-    <h2>Anomaly Watch <small>112 public repositories · 24 pushed in the window</small></h2>
+    <h2>Anomaly Watch <small>112 public repositories · 25 pushed in the window</small></h2>
     <div class="numbers">
       <h3>The Anomaly window in numbers (verified via the GitHub API)</h3>
       <ul>
-        <li><strong>112</strong> public repos scanned · <strong>24</strong> pushed in the window · <strong>0</strong> new</li>
-        <li><strong>355</strong> commits on default branches · <strong>516</strong> PRs opened · <strong>290</strong> merged</li>
-        <li><strong>335</strong> issues opened · <strong>14</strong> releases published</li>
+        <li><strong>112</strong> public repos scanned · <strong>25</strong> pushed in the window · <strong>0</strong> new</li>
+        <li><strong>1193</strong> commits on default branches · <strong>1377</strong> PRs opened · <strong>1115</strong> merged</li>
+        <li><strong>1250</strong> issues opened · <strong>17</strong> releases published</li>
       </ul>
     </div>
     <table class="grid activity">
       <thead><tr><th>Repository</th><th class="num">Commits</th><th class="num">PRs opened</th><th class="num">PRs merged</th><th class="num">Issues opened</th><th class="num">Releases</th></tr></thead>
       <tbody>
+        <tr><td><a href="https://github.com/anomalyco/blood">blood</a> <a href="https://github.com/anomalyco/blood/commit/cf03a0f2ed78744e39fb51c6e7f9d0c349ac2fa6">README</a></td><td class="num">838</td><td class="num">861</td><td class="num">825</td><td class="num">915</td><td class="num">3</td></tr>
         <tr><td><a href="https://github.com/anomalyco/opencode">opencode</a></td><td class="num">53</td><td class="num">137</td><td class="num">53</td><td class="num">147</td><td class="num">1</td></tr>
         <tr><td><a href="https://github.com/anomalyco/models.dev">models.dev</a></td><td class="num">97</td><td class="num">107</td><td class="num">97</td><td class="num">9</td><td class="num">—</td></tr>
         <tr><td><a href="https://github.com/anomalyco/crypt">crypt</a></td><td class="num">28</td><td class="num">36</td><td class="num">28</td><td class="num">9</td><td class="num">1</td></tr>
@@ -618,6 +619,7 @@ footer {
     </ul>
     <h3>Anomaly Watch — Releases &amp; PRs</h3>
     <ul class="cards">
+      <li class="card"><h4>Blood 0.0.20 to 0.0.22: three pre-alpha releases in one window</h4><p>Anomaly's busiest repository in the window, with 861 pull requests opened and 825 merged, published v0.0.20 at 16:02 UTC yesterday, v0.0.21 at 22:05 and v0.0.22 at 05:33 today, each marked "early pre-alpha" with cryptography and TLS "unaudited". 0.0.20 fixes memory-safety bugs in the ownership checker; 0.0.21 adds Windows x86-64 archives built and verified by a three-stage bootstrap; 0.0.22 refuses private field reads across package boundaries and invalidates existing query caches.</p><p class="src">blood · <a href="https://github.com/anomalyco/blood/releases/tag/v0.0.20">0.0.20</a> · <a href="https://github.com/anomalyco/blood/releases/tag/v0.0.21">0.0.21</a> · <a href="https://github.com/anomalyco/blood/releases/tag/v0.0.22">0.0.22</a></p><p class="why"><strong>Why it matters</strong> Blood changes nightly and without compatibility promises: a pin is a decision to revisit, and the benchmarks Anomaly pinned at 06:41 UTC already trail the language by three releases.</p></li>
       <li class="card"><h4>Crypt 0.3.2: agents survive restarts</h4><p>"Crypt opens again when an agent's helper is running, and agents stay connected when Crypt restarts." A mail client that treats agents as first-class residents.</p><p class="src">crypt · <a href="https://github.com/anomalyco/crypt/releases/tag/v0.3.2">release</a></p><p class="why"><strong>Why it matters</strong> the lab's mail automations hit exactly this lock-and-restart shape.</p></li>
       <li class="card"><h4>Browse 0.5.2: signed Windows binaries</h4><p>"Windows binaries are now signed and timestamped, MCP instructions share one unified skill resource," plus iframe and snapshot fixes; the README now says so (<a href="https://github.com/anomalyco/browse/commit/0c1e7bc0440d1938e73a9fd43a32b3f502e88026">commit</a>).</p><p class="src">browse · <a href="https://github.com/anomalyco/browse/releases/tag/v0.5.2">release</a></p><p class="why"><strong>Why it matters</strong> computer-use from Windows workers gets installable without warnings.</p></li>
       <li class="card"><h4>Darkline ships four point releases and two iOS betas</h4><p>v1.5.8 through v1.5.11 in one day, plus iOS betas; the site grew task pages and an auto-versioned llms-full.txt (#721, #722).</p><p class="src">darkline · <a href="https://github.com/anomalyco/darkline/releases/tag/v1.5.11">v1.5.11</a></p><p class="why"><strong>Why it matters</strong> llms-full.txt as a release artifact is a pattern our docs could copy.</p></li>
@@ -625,7 +627,7 @@ footer {
     </ul>
     <h3>Anomaly Watch — Tools &amp; Libraries</h3>
     <ul class="cards">
-      <li class="card"><h4>blood-benchmarks: the yardstick arrives</h4><p>Created December 22; today it pinned the Blood toolchain to 0.0.19 (#1) and added a 28-search bgrep vs ripgrep 16.0.0 suite (#5). Both landed in the README.</p><p class="src">blood-benchmarks · <a href="https://github.com/anomalyco/blood-benchmarks/commit/0e90979cd3e180ba52350dc0aea21c9154237f90">#5</a></p><p class="why"><strong>Why it matters</strong> the 120-second compiler claim now has a public thing to be measured against — today.</p></li>
+      <li class="card"><h4>blood-benchmarks: the yardstick arrives</h4><p>Created December 22; today it pinned the Blood toolchain to 0.0.19 (#1) and added a 28-search bgrep vs ripgrep 16.0.0 suite (#5). Both landed in the README.</p><p class="src">blood-benchmarks · <a href="https://github.com/anomalyco/blood-benchmarks/commit/0e90979cd3e180ba52350dc0aea21c9154237f90">#5</a></p><p class="why"><strong>Why it matters</strong> the compiler claim now has a public corpus to calibrate against — 69 times smaller than the claimed monorepo, a reference point and not the baseline.</p></li>
       <li class="card"><h4>bpack splits into Blood libraries</h4><p>"Split into Blood libraries, update to Blood 0.0.19, and add CI" — the OCI builder re-organizes around the language it is written in.</p><p class="src">bpack · <a href="https://github.com/anomalyco/bpack/commit/a0e015de9ed3885f875ab02cae4004b647b81b49">commit</a></p><p class="why"><strong>Why it matters</strong> Blood's standard library is assembling in public; our builds can track it.</p></li>
       <li class="card"><h4>models.dev: 97 merged, two by hand</h4><p>Mostly automated catalog syncs; hand-landed were a vercel/auto router alias (#17862) and a fix syncing hand-authored router entries (#17864). Issue #17867 (<a href="https://github.com/anomalyco/models.dev/issues/17867">open</a>): a provider limit overriding a base limit for gemini-4-carbon.</p><p class="src">models.dev · <a href="https://github.com/anomalyco/models.dev/pull/17862">#17862</a></p><p class="why"><strong>Why it matters</strong> it is the model catalog our tools read; the gemini-4-carbon limit bug could bite any of our scripts.</p></li>
       <li class="card"><h4>psychoscript: Blood's sharp edges, filed</h4><p>Three open issues land on the Blood language: loops over built-ins running past <code>timeout_ms</code> (#476), strings silently cut at 2^24 characters (#475), and Date.parse returning NaN (#471).</p><p class="src">psychoscript · <a href="https://github.com/anomalyco/psychoscript/issues/475">#475</a></p><p class="why"><strong>Why it matters</strong> if the lab writes Blood, these are the corners that bite first.</p></li>
@@ -642,26 +644,27 @@ footer {
     <h3>Anomaly Watch — What to Watch</h3>
     <ul>
       <li>Baku's Blender 5.3.0 parity push: 28 merged, including a GPU snow solver that reaches through Blood's FFI (<a href="https://github.com/anomalyco/baku/pull/535">#535</a>) and O(N²) material-bottleneck elimination (<a href="https://github.com/anomalyco/baku/pull/533">#533</a>). Baku is ours to watch; it is also exercise for Blood.</li>
-      <li>The Luke Parker compiler claim (80 ms vs 120 s cold, fuzzed identical): unverifiable until published — re-check when a compiler or benchmark appears; the baseline is testable now (see Lab angles).</li>
+      <li>The Luke Parker compiler claim (80 ms vs 120 s cold, fuzzed identical): unverifiable until published — re-check when a compiler or benchmark appears; what is measurable now is a reference point on Anomaly's benchmark corpus, 69 times smaller than the claimed monorepo (see Lab angles).</li>
       <li>opencode #75816 (open) would enable full_codemode by default with a model allowlist — the shape of our Code Mode usage may change under our feet.</li>
       <li>Hex reverted the graduation of its new settings window from Labs (<a href="https://github.com/anomalyco/hex/pull/4422">#4422</a>): Labs features can walk back; do not build on one.</li>
     </ul>
   </section>
 
   <section id="vercel">
-    <h2>Vercel Watch <small>248 public repositories · 17 pushed in the window</small></h2>
+    <h2>Vercel Watch <small>248 public repositories · 18 pushed in the window</small></h2>
     <div class="numbers">
       <h3>The Vercel window in numbers (verified via the GitHub API)</h3>
       <ul>
-        <li><strong>248</strong> public repos scanned · <strong>17</strong> pushed in the window · <strong>0</strong> new</li>
-        <li><strong>53</strong> commits on default branches · <strong>148</strong> PRs opened · <strong>57</strong> merged</li>
-        <li><strong>24</strong> issues opened · <strong>142</strong> releases published, <strong>137</strong> of them in the ai repo</li>
+        <li><strong>248</strong> public repos scanned · <strong>18</strong> pushed in the window · <strong>0</strong> new</li>
+        <li><strong>79</strong> commits on default branches · <strong>186</strong> PRs opened · <strong>83</strong> merged</li>
+        <li><strong>39</strong> issues opened · <strong>144</strong> releases published, <strong>137</strong> of them in the ai repo</li>
       </ul>
     </div>
     <table class="grid activity">
       <thead><tr><th>Repository</th><th class="num">Commits</th><th class="num">PRs opened</th><th class="num">PRs merged</th><th class="num">Issues opened</th><th class="num">Releases</th></tr></thead>
       <tbody>
         <tr><td><a href="https://github.com/vercel/ai">ai</a></td><td class="num">20</td><td class="num">34</td><td class="num">25</td><td class="num">12</td><td class="num">137</td></tr>
+        <tr><td><a href="https://github.com/vercel/eve">eve</a></td><td class="num">26</td><td class="num">38</td><td class="num">26</td><td class="num">15</td><td class="num">2</td></tr>
         <tr><td><a href="https://github.com/vercel/next.js">next.js</a></td><td class="num">25</td><td class="num">53</td><td class="num">23</td><td class="num">4</td><td class="num">2</td></tr>
         <tr><td><a href="https://github.com/vercel/turborepo">turborepo</a></td><td class="num">2</td><td class="num">24</td><td class="num">2</td><td class="num">3</td><td class="num">1</td></tr>
         <tr><td><a href="https://github.com/vercel/flags">flags</a></td><td class="num">2</td><td class="num">8</td><td class="num">2</td><td class="num">—</td><td class="num">—</td></tr>
@@ -707,7 +710,7 @@ footer {
     </ul>
     <h3>Vercel Watch — What to Watch</h3>
     <ul>
-      <li>eve, "The Open Framework for Building Agents", pushed at 12:01 UTC — one minute after this window closed. First repository to read tomorrow.</li>
+      <li>eve, "The Open Framework for Building Agents": 38 pull requests opened and 26 merged inside the window, and <a href="https://github.com/vercel/eve/releases/tag/eve%401.26.0">eve@1.26.0</a> and <a href="https://github.com/vercel/eve/releases/tag/eve%401.27.0">eve@1.27.0</a> published overnight; pushed again at 12:01 UTC, one minute after this window closed. First repository to read tomorrow.</li>
       <li>vercel-plugin's 11 open skill-sync PRs: a relational knowledge graph over the Vercel ecosystem; what its skills pin could matter to anything of ours that touches Vercel docs.</li>
       <li>next.js #103798 makes agent-publishing guidance a repository artifact — watch whether other Vercel repos copy it.</li>
     </ul>
@@ -785,7 +788,7 @@ footer {
     </ul>
     <h3>Laravel Watch — Releases &amp; PRs</h3>
     <ul>
-      <li>terraform-provider-laravel v1.16.0: "set an environment's primary domain" (#116, merged) with behaviour-change warnings in the notes; webhooks management proposed in <a href="https://github.com/laravel/terraform-provider-laravel/pull/118">#118</a> (open).</li>
+      <li>terraform-provider-laravel v1.16.0: "set an environment's primary domain" (#116, merged) with behaviour-change warnings in the notes; webhooks management proposed in <a href="https://github.com/laravel/terraform-provider-laravel/pull/118">#118</a> (merged at 12:22 UTC, after the window closed).</li>
       <li>surveyor released eight times (v0.3.3 → v0.4.6) on 35 merged PRs; ranger released four (v0.6.0 → v0.6.3) on 12 merged; echo v2.6.5.</li>
       <li>Dependency day for the small packages: axios 1.22.0 bumps opened on horizon (#1862) and telescope (#1796); setup-php merges across sail, mcp, pint, prompts, agent-detector, serializable-closure, passkeys-server.</li>
       <li>Pennant added before hooks for closure-based features (#197, merged); docs PR <a href="https://github.com/laravel/docs/pull/11555">#11555</a> (open) documents them for 13.x.</li>
@@ -835,7 +838,7 @@ footer {
     <ul class="cards">
       <li class="card"><h4>opencode-tasks: a task desk for agents</h4><p>Created 20:19 UTC, announced as "an agent-submitted task list that requires explicit click acceptance in the session side panel" for OpenCode Desktop. Five PRs merged, releases v0.1.1 and v0.1.2, a Windows installer for the junction path, a composer pill and a pending-tasks notification.</p><p class="src">opencode-tasks · <a href="https://github.com/wink-/opencode-tasks/pull/1">#1</a> · <a href="https://github.com/wink-/opencode-tasks/releases/tag/v0.1.1">v0.1.1</a></p><p class="why"><strong>Why it matters</strong> it is the human gate the lab's automations were missing: agents submit, Rob clicks.</p></li>
       <li class="card"><h4>daily-paper: corrections and a sharper prompt</h4><p>Yesterday's edition got five corrections (#17) and the editor's prompt was tightened to read issue states from the API, order items in time and quote the linked page (#18). Both merged by 13:27 UTC yesterday, inside the window. The feed and agent files were rebuilt by github-actions[bot].</p><p class="src">daily-paper · <a href="https://github.com/wink-/daily-paper/pull/17">#17</a> · <a href="https://github.com/wink-/daily-paper/pull/18">#18</a></p><p class="why"><strong>Why it matters</strong> the paper checks itself harder today because of it.</p></li>
-      <li class="card"><h4>Twitter-bookmarks: a one-card day</h4><p>The archiver wrote the 2026-12-23 archive at 03:52 UTC: exactly one post, by Rob's own account — the quietest archive on record (24, 23, 14, 4, one).</p><p class="src">Twitter-bookmarks · <a href="https://github.com/wink-/Twitter-bookmarks/commit/e097bae63bbdb7cdd4f3328397682808631c50b6">commit</a></p><p class="why"><strong>Why it matters</strong> the bookmarks half runs thin because the source ran thin, not because the paper skipped it.</p></li>
+      <li class="card"><h4>Twitter-bookmarks: a one-card day</h4><p>The archiver wrote the 2026-12-23 archive at 03:52 UTC and committed it under Rob's own account: exactly one post, by @LukeParkerDev — the quietest archive on record (24, 23, 14, 4, one).</p><p class="src">Twitter-bookmarks · <a href="https://github.com/wink-/Twitter-bookmarks/commit/e097bae63bbdb7cdd4f3328397682808631c50b6">commit</a></p><p class="why"><strong>Why it matters</strong> the bookmarks half runs thin because the source ran thin, not because the paper skipped it.</p></li>
     </ul>
     <h3>Rob's GitHub — Shipped &amp; merged</h3>
     <ul>
@@ -877,7 +880,7 @@ footer {
     </table>
     <h3>Threads to Watch</h3>
     <ul>
-      <li>The compiler claim: re-check when Luke Parker publishes the compiler or a benchmark suite. Its baseline — the 120-second cold compile — is measurable today against Anomaly's blood-benchmarks (Lab angles, below).</li>
+      <li>The compiler claim: re-check when Luke Parker publishes the compiler or a benchmark suite. Its baseline — the 120-second cold compile of a 4,000,000-line monorepo — is beyond Anomaly's blood-benchmarks, 69 times smaller; they give a reference point to calibrate against (Lab angles, below).</li>
     </ul>
   </section>
 
@@ -885,9 +888,9 @@ footer {
     <h2>Lab angles: try next</h2>
     <ol class="try-next">
       <li class="try" data-angle="test">
-        <h4>Time Blood's cold compile: the 120 s baseline, on Anomaly's blood-benchmarks</h4>
-        <p class="hypothesis"><strong>Hypothesis</strong> LukeParkerDev's card (card 1) calls the current Blood compiler 120 seconds cold on a 4,000,000-SLOC monorepo; anomalyco/blood-benchmarks — created December 22 and pinned to Blood 0.0.19 — gives a reproducible corpus to measure that baseline on.</p>
-        <p class="pass-fail"><strong>Passes when</strong> a cold build of the blood-benchmarks corpus on the pinned 0.0.19 toolchain lands in the minutes range, within a factor of two of 120 s, and the measured time is recorded under eval/results. <strong>Fails when</strong> the corpus builds in seconds (the claimed baseline is already stale) or it cannot be built reproducibly, in which case the claim's baseline is unverifiable today.</p>
+        <h4>Calibrate Blood's cold compile on Anomaly's blood-benchmarks: a reference point for the 120 s claim</h4>
+        <p class="hypothesis"><strong>Hypothesis</strong> LukeParkerDev's card (card 1) calls the current Blood compiler 120 seconds cold on a 4,000,000-SLOC monorepo. anomalyco/blood-benchmarks — created December 22, pinned to Blood 0.0.19 — holds 57,790 lines of Blood in 162 files, 69 times smaller: it cannot confirm or refute that baseline, but a cold build of it gives a reference point to scale from.</p>
+        <p class="pass-fail"><strong>Passes when</strong> the corpus builds cold on the pinned 0.0.19 toolchain on one named machine, three runs land within half of their median, and the median time for the whole corpus is recorded under eval/results as a reference point, multiplied by 69 and set beside 120 s without deciding the claim. <strong>Fails when</strong> the corpus cannot be built on the pinned toolchain or the three runs disagree by more than half, in which case there is no public reference point today and the claim waits for its compiler.</p>
         <p class="from">From <a href="#bm-01">card 1</a></p>
         <p class="effort-line"><span class="effort" data-size="S">S · about one hour</span> <b class="angle test">Test</b></p>
       </li>
@@ -896,8 +899,8 @@ footer {
 
   <aside class="editor-note" id="editors-note">
     <h2>Editor's Note</h2>
-    <p>The day's biggest number is aimed at us: 80 ms against a claimed 120 seconds, on the monorepo our tools are written in. Measure the baseline, ship the click-gate, and read what the harness builders ship next.</p>
-    <p class="method">Method: gathered from the GitHub API with read-only GET requests in the window Dec 23, 12:00:06 → Dec 24, 12:00:06 UTC. Every count was summed from per-repository listings; the busiest repositories' counts (opencode's 137 PRs opened and 147 issues, models.dev's 107/97/9, next.js's 53/23, vercel/ai's 12 issues) were cross-checked against the search API and matched exactly. vercel/ai's 137 releases were counted past the first page of 100. Every issue named as open was asked for its state; nightmail #1490 closed at 08:34 UTC and is named as closed. Rob's half covers public repositories only, counted to the window's end (115, of which 20 forks). Bookmarks were read with scripts/parse_cards.py from the 2026-12-23 archive, the latest available: one card.</p>
+    <p>The day's biggest number is aimed at us: 80 ms against a claimed 120 seconds, on the monorepo our tools are written in. Calibrate against the public corpus, ship the click-gate, and read what the harness builders ship next.</p>
+    <p class="method">Method: gathered from the GitHub API with read-only GET requests in the window Dec 23, 12:00:06 → Dec 24, 12:00:06 UTC. Every count was summed from per-repository listings, commits being those on each default branch with committer dates inside the window; the busiest repositories' counts (blood's 838 commits, 861 PRs opened, 825 merged and 915 issues, opencode's 137 and 147, models.dev's 107/97/9, eve's 38/26/15, next.js's 53/23, vercel/ai's 12 issues) were cross-checked against the search API and matched exactly. The tables hold repositories with a push in the window; the search API also counts pull requests and issues opened in repositories with no push since the window began, 1 and 3 in Anomaly (terminal-control; opentui, opentunnel, strobe), 13 and 5 in Vercel (geist-font, next-learn, nft, react-tweet, resumable-stream, satori, serve-handler, streamdown, vercel-mcp-overview) and 3 and 1 in Laravel (boost, laravel, cli), which are not rows. vercel/ai's 137 releases were counted past the first page of 100. Every issue named as open was asked for its state; nightmail #1490 closed at 08:34 UTC and is named as closed. Rob's half covers public repositories only, counted to the window's end (115, of which 20 forks). Bookmarks were read with scripts/parse_cards.py from the 2026-12-23 archive, the latest available: one card.</p>
   </aside>
   <footer>
     <p><a href="index.html">Every edition</a> · Published each morning by the Oracle Newsroom · <a href="https://github.com/wink-/daily-paper">wink-/daily-paper</a></p>
