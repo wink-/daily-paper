@@ -5,7 +5,7 @@
 ## Start here
 - Human page: https://wink-.github.io/daily-paper/
 - Atom feed: https://wink-.github.io/daily-paper/feed.xml
-- Latest edition, 2026-12-23: https://wink-.github.io/daily-paper/latest.json (JSON) · https://wink-.github.io/daily-paper/latest.md (Markdown)
+- Latest edition, 2026-12-24: https://wink-.github.io/daily-paper/latest.json (JSON) · https://wink-.github.io/daily-paper/latest.md (Markdown)
 - Every edition as data, newest first: https://wink-.github.io/daily-paper/index.json
 
 ## Per edition, one file per date (YYYY-MM-DD)

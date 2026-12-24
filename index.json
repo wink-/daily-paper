@@ -1,8 +1,17 @@
 {
  "schema_version": 1,
  "paper": "The Daily Paper",
- "updated_at": "2026-12-23T00:00:00Z",
+ "updated_at": "2026-12-24T00:00:00Z",
  "editions": [
+  {
+   "date": "2026-12-24",
+   "headline": "Rob ships a task desk where agents file the work and only a click approves it",
+   "dek": "A new public repository went from init to two releases in five hours overnight, while Anomaly pinned its Blood benchmarks and a bookmark claimed a compiler 1,500 times faster on a 4,000,000-SLOC Blood monorepo.",
+   "layout": "brief",
+   "html": "https://wink-.github.io/daily-paper/2026-12-24.html",
+   "json": "https://wink-.github.io/daily-paper/data/2026-12-24.json",
+   "markdown": "https://wink-.github.io/daily-paper/2026-12-24.md"
+  },
   {
    "date": "2026-12-23",
    "headline": "Anomaly Ships Blood 0.0.19, the First Public Pre-Alpha of Its Native-Compiling Language",
