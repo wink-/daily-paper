@@ -799,7 +799,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "opencode-native reaches preview 8A new terminal client for OpenCode, written in Rust: it \"looks and works like the opencode TUI and uses the same server, which is included in the download\". New since preview 7: running Code Mode scripts appear inline under their owning session in Subagents, with a full execute code viewer on Enter; the bundled server is opencode 2.6.7.opencode · release cli-rs-v0.1.0-preview.8Why it matters the surface Rob runs all day is being rebuilt in Rust, and Code Mode visibility — our scripting contract — is being designed into it.",
+       "text": "opencode-native reaches preview 8 — A new terminal client for OpenCode, written in Rust: it \"looks and works like the opencode TUI and uses the same server, which is included in the download\". New since preview 7: running Code Mode scripts appear inline under their owning session in Subagents, with a full execute code viewer on Enter; the bundled server is opencode 2.6.7. — opencode · release cli-rs-v0.1.0-preview.8 — Why it matters: the surface Rob runs all day is being rebuilt in Rust, and Code Mode visibility — our scripting contract — is being designed into it.",
        "links": [
         {
          "text": "release cli-rs-v0.1.0-preview.8",
@@ -808,7 +808,7 @@
        ]
       },
       {
-       "text": "The Rust client closes the gap fastMerged in the window: an in-TUI updater with unified upgrade delegation (#75568), a /restart slash command (#75549), an opencode-server companion with OPENCODE_TUI=ts (#75547), NODE_EXTRA_CA_CERTS loaded into the API TLS trust store (#75550), and linux-musl plus windows-arm64 release targets (#75548).opencode · 203 commits, 203 PRs mergedWhy it matters each of these is a feature the Node TUI already had; the Rust twin is weeks behind, not years.",
+       "text": "The Rust client closes the gap fast — Merged in the window: an in-TUI updater with unified upgrade delegation (#75568), a /restart slash command (#75549), an opencode-server companion with OPENCODE_TUI=ts (#75547), NODE_EXTRA_CA_CERTS loaded into the API TLS trust store (#75550), and linux-musl plus windows-arm64 release targets (#75548). — opencode · 203 commits, 203 PRs merged — Why it matters: each of these is a feature the Node TUI already had; the Rust twin is weeks behind, not years.",
        "links": [
         {
          "text": "#75568",
@@ -833,7 +833,7 @@
        ]
       },
       {
-       "text": "Rune perf sprint, and the community asks the hard question191 commits, 195 PRs opened, 191 merged — mostly performance: \"make place_inner incremental on rebuilds and remove quadratic fast_clean_own cap\" (#11845), \"register-resident VP8L multi-group tile decoding\" (#11838), SWAR TSV scanning (#11839). And the tracker's most-consequential item: \"Now that Blood programming language is out, what will happen to Rune?\" — #11876, closed as a duplicate of #11868, which stays open for a maintainer's reply (\"Will Rune in Rust continue to be maintained alongside Blood Rune?\").rune · issue #11868Why it matters rune-factory bet on Rune; the weekly upstream reminder it just shipped will carry the answer.",
+       "text": "Rune perf sprint, and the community asks the hard question — 191 commits, 195 PRs opened, 191 merged — mostly performance: \"make place_inner incremental on rebuilds and remove quadratic fast_clean_own cap\" (#11845), \"register-resident VP8L multi-group tile decoding\" (#11838), SWAR TSV scanning (#11839). And the tracker's most-consequential item: \"Now that Blood programming language is out, what will happen to Rune?\" — #11876, closed as a duplicate of #11868, which stays open for a maintainer's reply (\"Will Rune in Rust continue to be maintained alongside Blood Rune?\"). — rune · issue #11868 — Why it matters: rune-factory bet on Rune; the weekly upstream reminder it just shipped will carry the answer.",
        "links": [
         {
          "text": "#11845",
@@ -873,7 +873,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "Blood v0.0.19 — first public pre-alpha\"Native-compiling systems language and self-hosting compiler.\" Highlights in its own words: fast incremental checks, explicit effects and \"testing without mocks\", no GC, bundled share/skill/ guide. Warnings: unaudited crypto, non-reproducible private-CI builds, terminate TLS in front.blood · release v0.0.19Why it matters the language ships with a SKILL.md — built to be driven by agents, like everything else in this organization.",
+       "text": "Blood v0.0.19 — first public pre-alpha — \"Native-compiling systems language and self-hosting compiler.\" Highlights in its own words: fast incremental checks, explicit effects and \"testing without mocks\", no GC, bundled share/skill/ guide. Warnings: unaudited crypto, non-reproducible private-CI builds, terminate TLS in front. — blood · release v0.0.19 — Why it matters: the language ships with a SKILL.md — built to be driven by agents, like everything else in this organization.",
        "links": [
         {
          "text": "release v0.0.19",
@@ -882,7 +882,7 @@
        ]
       },
       {
-       "text": "Darkline ships eight releases in a dayDesktop v1.5.2 through v1.5.7 plus two iOS betas, promoted through gated green builds. Notable merge: the updater \"run[s] verified Windows setup directly without PowerShell\" (#696).darkline · 30 PRs opened, 26 mergedWhy it matters a PDF reader with train-schedule releases; the gated-promotion flow is the same shape our lab's promote gate uses.",
+       "text": "Darkline ships eight releases in a day — Desktop v1.5.2 through v1.5.7 plus two iOS betas, promoted through gated green builds. Notable merge: the updater \"run[s] verified Windows setup directly without PowerShell\" (#696). — darkline · 30 PRs opened, 26 merged — Why it matters: a PDF reader with train-schedule releases; the gated-promotion flow is the same shape our lab's promote gate uses.",
        "links": [
         {
          "text": "v1.5.7",
@@ -895,7 +895,7 @@
        ]
       },
       {
-       "text": "Isocast: five alphas, agents can run a showv0.0.12 through v0.0.16 in the window; the commits that changed its README are titled \"Isocast 0.0.12: agents can run a show, with history and undo\" (60d13ab9) and \"Isocast 0.0.14: a smooth window, Search and searchable Settings\" (45ae1443).isocast · 23 commits, 5 releasesWhy it matters an OBS alternative with CLI and MCP control — the recording half of a headless media stack.",
+       "text": "Isocast: five alphas, agents can run a show — v0.0.12 through v0.0.16 in the window; the commits that changed its README are titled \"Isocast 0.0.12: agents can run a show, with history and undo\" (60d13ab9) and \"Isocast 0.0.14: a smooth window, Search and searchable Settings\" (45ae1443). — isocast · 23 commits, 5 releases — Why it matters: an OBS alternative with CLI and MCP control — the recording half of a headless media stack.",
        "links": [
         {
          "text": "v0.0.16",
@@ -912,7 +912,7 @@
        ]
       },
       {
-       "text": "Also releasedcrypt v0.3.0 and v0.3.1 (local-first mail), thorn v0.3.10, psychoscript v0.21.0, and opencode-mobile iOS v0.575.11 plus Android v0.9.15.anomalyco · 21 releases across the org",
+       "text": "Also released — crypt v0.3.0 and v0.3.1 (local-first mail), thorn v0.3.10, psychoscript v0.21.0, and opencode-mobile iOS v0.575.11 plus Android v0.9.15. — anomalyco · 21 releases across the org",
        "links": [
         {
          "text": "v0.3.1",
@@ -948,7 +948,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "models.dev: the catalog churns, twice over one model115 PRs opened, 96 merged — mostly provider catalog syncs. DeepSeek V4 Pro was deprecated (#17749, merged 07:02 UTC) and restored (#17750, 07:13 UTC) eleven minutes apart. Open issues flag MiniMax listing retired models (#17752) and ask for moonshotai/kimi-k3.2-flash (#17684).models.dev · 9 issues openedWhy it matters our model pins are only as fresh as this database; the kimi-k3.2-flash entry is the gate for the test below.",
+       "text": "models.dev: the catalog churns, twice over one model — 115 PRs opened, 96 merged — mostly provider catalog syncs. DeepSeek V4 Pro was deprecated (#17749, merged 07:02 UTC) and restored (#17750, 07:13 UTC) eleven minutes apart. Open issues flag MiniMax listing retired models (#17752) and ask for moonshotai/kimi-k3.2-flash (#17684). — models.dev · 9 issues opened — Why it matters: our model pins are only as fresh as this database; the kimi-k3.2-flash entry is the gate for the test below.",
        "links": [
         {
          "text": "#17749",
@@ -969,7 +969,7 @@
        ]
       },
       {
-       "text": "browse: iframes and lent tabsAn iframe option for input tools behind a Labs toggle (#699), and tabs — lent tabs included — can now have narrower allowed-sites lists (#694). A Windows issue opened and closed as completed within 14 minutes: calls from elevated or ssh sessions were read as dead processes (#705).browse · 13 commits, 13 PRs mergedWhy it matters agent browser control is converging on the same scoping ideas as computer-use; the permission model is the part worth reading.",
+       "text": "browse: iframes and lent tabs — An iframe option for input tools behind a Labs toggle (#699), and tabs — lent tabs included — can now have narrower allowed-sites lists (#694). A Windows issue opened and closed as completed within 14 minutes: calls from elevated or ssh sessions were read as dead processes (#705). — browse · 13 commits, 13 PRs merged — Why it matters: agent browser control is converging on the same scoping ideas as computer-use; the permission model is the part worth reading.",
        "links": [
         {
          "text": "#699",
@@ -986,7 +986,7 @@
        ]
       },
       {
-       "text": "hex: dictation polish and a Neural Engine wishiOS Labs switch \"fix words as you type\" (#4351); meeting microphone mute and unmute from the CLI and /control (#4360). Open issue: run Parakeet v3 on the Neural Engine through Core ML (#4384).hex · 28 PRs opened, 25 merged, 37 issues",
+       "text": "hex: dictation polish and a Neural Engine wish — iOS Labs switch \"fix words as you type\" (#4351); meeting microphone mute and unmute from the CLI and /control (#4360). Open issue: run Parakeet v3 on the Neural Engine through Core ML (#4384). — hex · 28 PRs opened, 25 merged, 37 issues",
        "links": [
         {
          "text": "#4351",
@@ -1003,7 +1003,7 @@
        ]
       },
       {
-       "text": "tear: recordings grow a memorySystem recordings now record messages, timers and faults (#352) and show them in the player (#353); a cross-realm DST controller fix landed too (#354).tear · 6 commits, 6 PRs mergedWhy it matters proofkit's /proof runs the tear model tests — this is our proof pipeline getting a replayable record.",
+       "text": "tear: recordings grow a memory — System recordings now record messages, timers and faults (#352) and show them in the player (#353); a cross-realm DST controller fix landed too (#354). — tear · 6 commits, 6 PRs merged — Why it matters: proofkit's /proof runs the tear model tests — this is our proof pipeline getting a replayable record.",
        "links": [
         {
          "text": "#352",
@@ -1020,7 +1020,7 @@
        ]
       },
       {
-       "text": "nightmail: prices re-read, advisories patched\"Price pages: every vendor price read again, and fixes from a page-by-page audit\" (#1476); dashboard bumps domutils 4.1.2 \"for two new advisories\" (#1474).nightmail · 4 PRs merged",
+       "text": "nightmail: prices re-read, advisories patched — \"Price pages: every vendor price read again, and fixes from a page-by-page audit\" (#1476); dashboard bumps domutils 4.1.2 \"for two new advisories\" (#1474). — nightmail · 4 PRs merged",
        "links": [
         {
          "text": "#1476",
@@ -1044,7 +1044,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "blood-benchmarks: a public yardstickNew repository: \"reproducible, zero-unsafe Blood benchmarks against Rust, C, C++, Go, Zig, and Rattle\"; its README commit is the \"Initial public benchmarks snapshot (Blood v0.0.19)\". Two open PRs bump the pinned toolchain to 0.0.19 (#1, #2).blood-benchmarks · created 20:25 UTCWhy it matters Rattle is in our own tag list; these are numbers we can re-run against before trusting Blood anywhere near the lab.",
+       "text": "blood-benchmarks: a public yardstick — New repository: \"reproducible, zero-unsafe Blood benchmarks against Rust, C, C++, Go, Zig, and Rattle\"; its README commit is the \"Initial public benchmarks snapshot (Blood v0.0.19)\". Two open PRs bump the pinned toolchain to 0.0.19 (#1, #2). — blood-benchmarks · created 20:25 UTC — Why it matters: Rattle is in our own tag list; these are numbers we can re-run against before trusting Blood anywhere near the lab.",
        "links": [
         {
          "text": "#1",
@@ -1057,7 +1057,7 @@
        ]
       },
       {
-       "text": "baku: Blender without Python, one C ABI at a time\"Agent-first headless Blender\" merged 35 PRs: bake to the active colour attribute (#491), \"restore full Cycles shader graph parity for liquids and precipitation\" (#487), and the Farm C ABI with a Blood 0.0.19 binding (#486).baku · 35 commits, 35 PRs mergedWhy it matters headless 3D with CLI and MCP control is the missing piece for any render-heavy plugin the lab sketches.",
+       "text": "baku: Blender without Python, one C ABI at a time — \"Agent-first headless Blender\" merged 35 PRs: bake to the active colour attribute (#491), \"restore full Cycles shader graph parity for liquids and precipitation\" (#487), and the Farm C ABI with a Blood 0.0.19 binding (#486). — baku · 35 commits, 35 PRs merged — Why it matters: headless 3D with CLI and MCP control is the missing piece for any render-heavy plugin the lab sketches.",
        "links": [
         {
          "text": "#491",
@@ -1074,7 +1074,7 @@
        ]
       },
       {
-       "text": "psychoscript: abort semantics for confined JSstdlib gains AbortController, AbortSignal and DOMException (#448), and the runtime upgrades to Blood 0.0.19 (#447).psychoscript · v0.21.0Why it matters a confined JS runtime with abort semantics is exactly what a plugin sandbox wants; our Code Mode work should watch its shape.",
+       "text": "psychoscript: abort semantics for confined JS — stdlib gains AbortController, AbortSignal and DOMException (#448), and the runtime upgrades to Blood 0.0.19 (#447). — psychoscript · v0.21.0 — Why it matters: a confined JS runtime with abort semantics is exactly what a plugin sandbox wants; our Code Mode work should watch its shape.",
        "links": [
         {
          "text": "#448",
@@ -1742,7 +1742,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "Next.js canaries court TypeScript 7Three canaries (v16.6.0-canary.30–32); merged: \"stop inserting deprecated esModuleInterop on TypeScript 7+\" (#103761) and \"Don't claim fork-server worker kills when sending the signal failed\" (#103777).next.js · 49 PRs opened, 28 mergedWhy it matters TS 7 is arriving in the patch notes of tools we pin before it arrives in ours; the flags repo is already patching for it.",
+       "text": "Next.js canaries court TypeScript 7 — Three canaries (v16.6.0-canary.30–32); merged: \"stop inserting deprecated esModuleInterop on TypeScript 7+\" (#103761) and \"Don't claim fork-server worker kills when sending the signal failed\" (#103777). — next.js · 49 PRs opened, 28 merged — Why it matters: TS 7 is arriving in the patch notes of tools we pin before it arrives in ours; the flags repo is already patching for it.",
        "links": [
         {
          "text": "v16.6.0-canary.30–32",
@@ -1759,7 +1759,7 @@
        ]
       },
       {
-       "text": "The AI SDK ships a harness for every agent — including oursOne changeset wave at 15:43 UTC published 35 releases: ai@7.1.18, @ai-sdk/gateway@4.0.179, @ai-sdk/code-mode@2.0.18, and a harness family — @ai-sdk/harness-opencode@2.0.12 alongside harness-claude-code, harness-codex, harness-cursor, harness-cline, harness-github-copilot, harness-grok-build, harness-deepagents, harness-acp, harness-fx and harness-pi. Merged: createClaudeCode({ agents }) (#26662) and createClaudeCode({ managedSettings }) (#26667), image results in OpenAI webSearch (#26668), and code-mode schema-depth fixes (#26675, #26676).ai · 57 PRs opened, 29 mergedWhy it matters agent interop is becoming a package interface, and OpenCode has a first-class slot in it.",
+       "text": "The AI SDK ships a harness for every agent — including ours — One changeset wave at 15:43 UTC published 35 releases: ai@7.1.18, @ai-sdk/gateway@4.0.179, @ai-sdk/code-mode@2.0.18, and a harness family — @ai-sdk/harness-opencode@2.0.12 alongside harness-claude-code, harness-codex, harness-cursor, harness-cline, harness-github-copilot, harness-grok-build, harness-deepagents, harness-acp, harness-fx and harness-pi. Merged: createClaudeCode({ agents }) (#26662) and createClaudeCode({ managedSettings }) (#26667), image results in OpenAI webSearch (#26668), and code-mode schema-depth fixes (#26675, #26676). — ai · 57 PRs opened, 29 merged — Why it matters: agent interop is becoming a package interface, and OpenCode has a first-class slot in it.",
        "links": [
         {
          "text": "ai@7.1.18",
@@ -1792,7 +1792,7 @@
        ]
       },
       {
-       "text": "Turborepo: Yarn catalogs and patches\"Resolve catalog: in Yarn packageExtensions when pruning\" (#15580) and keeping Berry patch descriptors for package-extension dependencies (#15581). Its description still names the ambition: \"The build system for coding agents.\"turborepo · 4 commits, 4 PRs merged",
+       "text": "Turborepo: Yarn catalogs and patches — \"Resolve catalog: in Yarn packageExtensions when pruning\" (#15580) and keeping Berry patch descriptors for package-extension dependencies (#15581). Its description still names the ambition: \"The build system for coding agents.\" — turborepo · 4 commits, 4 PRs merged",
        "links": [
         {
          "text": "#15580",
@@ -1816,7 +1816,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "flags: 8 releases, TS 7.1 mappers\"Support TypeScript 7.1 content mappers for .flags files\" (#795), \"Batch resolver provider reads with concurrent flags\" (#793), \"Isolate flag errors in bulk evaluation\" (#789); releases flags@5.0.0-standard.10–11 across the SDK packages.flags · 7 PRs opened, 12 merged, 8 releases",
+       "text": "flags: 8 releases, TS 7.1 mappers — \"Support TypeScript 7.1 content mappers for .flags files\" (#795), \"Batch resolver provider reads with concurrent flags\" (#793), \"Isolate flag errors in bulk evaluation\" (#789); releases flags@5.0.0-standard.10–11 across the SDK packages. — flags · 7 PRs opened, 12 merged, 8 releases",
        "links": [
         {
          "text": "#795",
@@ -1833,7 +1833,7 @@
        ]
       },
       {
-       "text": "eve: the approval loop gets legibleeve@1.25.0, @eve/agent-browser@0.5.0, @eve/self-improvement@0.9.0. Merged: \"remove default max-steps cap … allow experimental.harness on defineDynamic subagents\" (#8220), \"resume code-mode program when its only approval is denied\" (#8212), \"say a person declined the call when an approval is denied\" (#8218), \"record cross-principal question responders in steeredBy\" (#8210).eve · 18 commits, 18 PRs mergedWhy it matters eve is polishing exactly where proof-by-approval lives: a denial must be legible to the agent, and one denied approval must not hang the program.",
+       "text": "eve: the approval loop gets legible — eve@1.25.0, @eve/agent-browser@0.5.0, @eve/self-improvement@0.9.0. Merged: \"remove default max-steps cap … allow experimental.harness on defineDynamic subagents\" (#8220), \"resume code-mode program when its only approval is denied\" (#8212), \"say a person declined the call when an approval is denied\" (#8218), \"record cross-principal question responders in steeredBy\" (#8210). — eve · 18 commits, 18 PRs merged — Why it matters: eve is polishing exactly where proof-by-approval lives: a denial must be legible to the agent, and one denied approval must not hang the program.",
        "links": [
         {
          "text": "eve@1.25.0",
@@ -1866,7 +1866,7 @@
        ]
       },
       {
-       "text": "streamdown and sdk releasesstreamdown@2.8.4 with @streamdown/mermaid@2.0.0 and remend@1.5.3; the generated sdk v1.28.81 (\"Generate VERCEL 1.28.81\") with its README noting the TypeScript SDK changes.streamdown · sdk · 5 + 1 releases",
+       "text": "streamdown and sdk releases — streamdown@2.8.4 with @streamdown/mermaid@2.0.0 and remend@1.5.3; the generated sdk v1.28.81 (\"Generate VERCEL 1.28.81\") with its README noting the TypeScript SDK changes. — streamdown · sdk · 5 + 1 releases",
        "links": [
         {
          "text": "streamdown@2.8.4",
@@ -1894,7 +1894,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "vercel-plugin: docs that resync themselvesAll seven merges are skill syncs from upstream commits: \"[skills] Resync workflow from vercel/workflow@37fd50d\" (#565), \"[skills] Resync ai-sdk from vercel/ai@a6c12c7\" (#559), plus firewall, schedules, ci, create-a-backend and client-side-security.vercel-plugin · 7 PRs merged, 0 openedWhy it matters a knowledge plugin that rebuilds itself from upstream commits is the shape our lab plugins could copy — OKF bundles are already commit-shaped.",
+       "text": "vercel-plugin: docs that resync themselves — All seven merges are skill syncs from upstream commits: \"[skills] Resync workflow from vercel/workflow@37fd50d\" (#565), \"[skills] Resync ai-sdk from vercel/ai@a6c12c7\" (#559), plus firewall, schedules, ci, create-a-backend and client-side-security. — vercel-plugin · 7 PRs merged, 0 opened — Why it matters: a knowledge plugin that rebuilds itself from upstream commits is the shape our lab plugins could copy — OKF bundles are already commit-shaped.",
        "links": [
         {
          "text": "#565",
@@ -1907,7 +1907,7 @@
        ]
       },
       {
-       "text": "vercel-rs, chat, board, nomadvercel-rs: \"survive a lost keepalive probe on silent responses\" (#72). chat: \"preview AI tools and check thread subscriptions\" (#1379). board — \"A message board for agents. Channels, threads, and tasks for your team and its coding agents\" — took one dependency PR. nomad published Nomad 2.0.5+vercel16 and merged a perf PR (#31).vercel-rs · chat · board · nomad",
+       "text": "vercel-rs, chat, board, nomad — vercel-rs: \"survive a lost keepalive probe on silent responses\" (#72). chat: \"preview AI tools and check thread subscriptions\" (#1379). board — \"A message board for agents. Channels, threads, and tasks for your team and its coding agents\" — took one dependency PR. nomad published Nomad 2.0.5+vercel16 and merged a perf PR (#31). — vercel-rs · chat · board · nomad",
        "links": [
         {
          "text": "#72",
@@ -3624,7 +3624,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "framework: an escape wave in two branchesv13.49.0 and v12.78.0 published within five minutes of each other. The pair to read: \"[13.x] Escape @class, @style and @method attribute values\" (#63093, backported as #63092) and \"Escape action text in notification mail subcopy\" (#63091, backport #63090). The docs now warn that @lang and @choice do not escape output (#11551, #11552). The release also carries a file-validation bypass fix with non-empty input collisions (#63011, merged Dec 18).framework · v13.49.0 · v12.78.0Why it matters our work app renders Blade components with @class and @style on user-controlled values every day; this is an audit list, not news.",
+       "text": "framework: an escape wave in two branches — v13.49.0 and v12.78.0 published within five minutes of each other. The pair to read: \"[13.x] Escape @class, @style and @method attribute values\" (#63093, backported as #63092) and \"Escape action text in notification mail subcopy\" (#63091, backport #63090). The docs now warn that @lang and @choice do not escape output (#11551, #11552). The release also carries a file-validation bypass fix with non-empty input collisions (#63011, merged Dec 18). — framework · v13.49.0 · v12.78.0 — Why it matters: our work app renders Blade components with @class and @style on user-controlled values every day; this is an audit list, not news.",
        "links": [
         {
          "text": "#63093",
@@ -3665,7 +3665,7 @@
        ]
       },
       {
-       "text": "framework: a measurable perf wave in v13.49.0The release carries a wave of allocation and lookup cuts, each merged Dec 18 and shipped here: \"Cache constructor reflection in Container\" (#62997), \"Reduce per-iteration overhead in Blade loops\" (#63018), \"Reduce overhead when resolving route dependencies\" (#63022), plus a dozen more across routing, validation and collections.framework · 13 commits, 19 PRs merged in the windowWhy it matters these land without API changes — a free speedup to re-bench our app against at the next upgrade.",
+       "text": "framework: a measurable perf wave in v13.49.0 — The release carries a wave of allocation and lookup cuts, each merged Dec 18 and shipped here: \"Cache constructor reflection in Container\" (#62997), \"Reduce per-iteration overhead in Blade loops\" (#63018), \"Reduce overhead when resolving route dependencies\" (#63022), plus a dozen more across routing, validation and collections. — framework · 13 commits, 19 PRs merged in the window — Why it matters: these land without API changes — a free speedup to re-bench our app against at the next upgrade.",
        "links": [
         {
          "text": "#62997",
@@ -3682,7 +3682,7 @@
        ]
       },
       {
-       "text": "ai and mcp: small, pointedThe AI SDK repo now tests against PHP 8.6 (#1314) and fixed Laravel 12 console commands with Rector (#1317). mcp: \"Fix 500 on authorization server metadata with an encoded trailing slash\" (#451).ai · mcp · 3 + 1 commits",
+       "text": "ai and mcp: small, pointed — The AI SDK repo now tests against PHP 8.6 (#1314) and fixed Laravel 12 console commands with Rector (#1317). mcp: \"Fix 500 on authorization server metadata with an encoded trailing slash\" (#451). — ai · mcp · 3 + 1 commits",
        "links": [
         {
          "text": "#1314",
@@ -3710,7 +3710,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "cloud-cli v0.8.19 and baton v0.1.7cloud-cli: Baton bump (#131), \"Fix live views repeating when text has a line break\" (#130), \"Sync spec: Resend delivery method gains smtp\" (#129). baton — the shared terminal-UI layer — fixes the same redraw bug: \"Count line breaks inside a line when redrawing\" (#31).cloud-cli · baton · v0.8.19 · v0.1.7",
+       "text": "cloud-cli v0.8.19 and baton v0.1.7 — cloud-cli: Baton bump (#131), \"Fix live views repeating when text has a line break\" (#130), \"Sync spec: Resend delivery method gains smtp\" (#129). baton — the shared terminal-UI layer — fixes the same redraw bug: \"Count line breaks inside a line when redrawing\" (#31). — cloud-cli · baton · v0.8.19 · v0.1.7",
        "links": [
         {
          "text": "#131",
@@ -3739,7 +3739,7 @@
        ]
       },
       {
-       "text": "Frontend plumbing: wayfinder, vite, echo, streamvite-plugin-wayfinder shipped three releases, v0.1.13–15: \"Stop the rebuild loop in vite build --watch\" (#48) and \"Show Artisan errors and lift the output limit\" (#47). vite-plugin v3.2.2; echo v2.6.4 after a Dependabot wave; stream v0.3.20 (\"Fix flaky stream tests and audit failures in CI\", #76).vite-plugin-wayfinder · vite-plugin · echo · stream",
+       "text": "Frontend plumbing: wayfinder, vite, echo, stream — vite-plugin-wayfinder shipped three releases, v0.1.13–15: \"Stop the rebuild loop in vite build --watch\" (#48) and \"Show Artisan errors and lift the output limit\" (#47). vite-plugin v3.2.2; echo v2.6.4 after a Dependabot wave; stream v0.3.20 (\"Fix flaky stream tests and audit failures in CI\", #76). — vite-plugin-wayfinder · vite-plugin · echo · stream",
        "links": [
         {
          "text": "v0.1.13–15",
@@ -3783,7 +3783,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "The framework is being rebuilt twice, in the openrust-framework (42 commits, 38 PRs merged): \"Create and read native inet columns on PostgreSQL\" (#1421), \"Read and create column types Laravel doesn't know\" (#1420), \"Let an app choose which forwarded headers it trusts\" (#1424). go-framework (24 commits): \"Report the client's thread and run IDs in AG-UI streams\" (#812), \"Redact API keys that AI providers quote in their errors\" (#811). Both cut releases: rust v0.5.0, go v0.5.0.rust-framework · go-framework · rust · goWhy it matters this is no longer an experiment on a branch: two parallel framework implementations are taking PRs at PHP's own pace.",
+       "text": "The framework is being rebuilt twice, in the open — rust-framework (42 commits, 38 PRs merged): \"Create and read native inet columns on PostgreSQL\" (#1421), \"Read and create column types Laravel doesn't know\" (#1420), \"Let an app choose which forwarded headers it trusts\" (#1424). go-framework (24 commits): \"Report the client's thread and run IDs in AG-UI streams\" (#812), \"Redact API keys that AI providers quote in their errors\" (#811). Both cut releases: rust v0.5.0, go v0.5.0. — rust-framework · go-framework · rust · go — Why it matters: this is no longer an experiment on a branch: two parallel framework implementations are taking PRs at PHP's own pace.",
        "links": [
         {
          "text": "#1421",
@@ -3816,7 +3816,7 @@
        ]
       },
       {
-       "text": "Agent Stack and the starter fleetlater — \"a demo of Laravel's Agent Stack\" — pushed with one open PR; roster (\"Detect packages & approaches in use within a Laravel project\") merged a PR; maestro, the \"Laravel Starter Kit Orchestrator\", merged one. The fourteen cloud-starter-* repos each took one commit in the same 08:17–08:19 UTC push, with cloud-starter-kits taking 14; the new managed-queues-rails prepared managed_queues 0.0.1, then 0.0.2, for RubyGems.later · roster · maestro · cloud-starter-*",
+       "text": "Agent Stack and the starter fleet — later — \"a demo of Laravel's Agent Stack\" — pushed with one open PR; roster (\"Detect packages & approaches in use within a Laravel project\") merged a PR; maestro, the \"Laravel Starter Kit Orchestrator\", merged one. The fourteen cloud-starter-* repos each took one commit in the same 08:17–08:19 UTC push, with cloud-starter-kits taking 14; the new managed-queues-rails prepared managed_queues 0.0.1, then 0.0.2, for RubyGems. — later · roster · maestro · cloud-starter-*",
        "links": [
         {
          "text": "later",
@@ -4163,7 +4163,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "shop-catalog: new and public\"Standalone offline shop catalog and whole-pack price comparison\" — created 16:13 UTC, two commits by Rob Winkky: \"Initial Shop Catalog implementation\" and \"Match material requirements and audit catalog specifications before comparing offers\".shop-catalog · repoWhy it matters offline-first and specification-driven — the homestead's price brain, built in the open.",
+       "text": "shop-catalog: new and public — \"Standalone offline shop catalog and whole-pack price comparison\" — created 16:13 UTC, two commits by Rob Winkky: \"Initial Shop Catalog implementation\" and \"Match material requirements and audit catalog specifications before comparing offers\". — shop-catalog · repo — Why it matters: offline-first and specification-driven — the homestead's price brain, built in the open.",
        "links": [
         {
          "text": "repo",
@@ -4172,7 +4172,7 @@
        ]
       },
       {
-       "text": "cad-workshop: multi-retailer listings and a hardened onboarding33 commits (16 Rob Winkky, 17 CAD Workshop). Three PRs merged: multiple retailer listings with dated availability per catalog item (#10), \"consent guard, resumable installs, disk preflight, wiring detection\" (#12), and a stale packet view test plus install-route docs (#11).cad-workshop · 33 commits, 3 PRs merged",
+       "text": "cad-workshop: multi-retailer listings and a hardened onboarding — 33 commits (16 Rob Winkky, 17 CAD Workshop). Three PRs merged: multiple retailer listings with dated availability per catalog item (#10), \"consent guard, resumable installs, disk preflight, wiring detection\" (#12), and a stale packet view test plus install-route docs (#11). — cad-workshop · 33 commits, 3 PRs merged",
        "links": [
         {
          "text": "#10",
@@ -4189,7 +4189,7 @@
        ]
       },
       {
-       "text": "rune-factory: the upstream reminder shipsPR #7 — \"a weekly reminder of how far upstream Rune has moved\" — merged, along with retiring the app-webgl and suite-webgl builds (#8), a TOML pin-check fix (#6), and the lean-feature measurement doc (#9). Seven of its eleven commits are Oracle Lab's.rune-factory · 11 commits, 4 PRs mergedWhy it matters with 191 Rune commits and a \"what happens to Rune\" issue upstream today, this reminder earns its keep this week.",
+       "text": "rune-factory: the upstream reminder ships — PR #7 — \"a weekly reminder of how far upstream Rune has moved\" — merged, along with retiring the app-webgl and suite-webgl builds (#8), a TOML pin-check fix (#6), and the lean-feature measurement doc (#9). Seven of its eleven commits are Oracle Lab's. — rune-factory · 11 commits, 4 PRs merged — Why it matters: with 191 Rune commits and a \"what happens to Rune\" issue upstream today, this reminder earns its keep this week.",
        "links": [
         {
          "text": "#7",
@@ -4210,7 +4210,7 @@
        ]
       },
       {
-       "text": "opencode-proofkit: review findings, each with a testPR #37 \"fix: the open review findings, each with a test\" merged; six README commits document the proof contract as it changes. Eight of nine commits are Oracle Lab's.opencode-proofkit · 9 commits, 1 PR merged",
+       "text": "opencode-proofkit: review findings, each with a test — PR #37 \"fix: the open review findings, each with a test\" merged; six README commits document the proof contract as it changes. Eight of nine commits are Oracle Lab's. — opencode-proofkit · 9 commits, 1 PR merged",
        "links": [
         {
          "text": "#37",
@@ -4494,7 +4494,7 @@
      "ordered": true,
      "items": [
       {
-       "text": "Check Kimi K3.2 Flash in OpenCode's own catalog (models.dev) Hypothesis The bookmark quotes OpenCode Go shipping Kimi K3.2 Flash at a $15 limit, while anomalyco/models.dev issue #17684 still asks for moonshotai/kimi-k3.2-flash. Our OpenCode CLI reads models.dev, not tweets — so we expect the catalog entry to land within days of the quote. Passes when models.dev lists kimi-k3.2-flash under moonshotai and one OpenCode session pinned to it completes a fixed proof prompt. Fails when the entry is still missing at the re-check, or the pinned session errors before the prompt answers. From card 3 S · about 45 minutes Test",
+       "text": "Check Kimi K3.2 Flash in OpenCode's own catalog (models.dev) — Hypothesis The bookmark quotes OpenCode Go shipping Kimi K3.2 Flash at a $15 limit, while anomalyco/models.dev issue #17684 still asks for moonshotai/kimi-k3.2-flash. Our OpenCode CLI reads models.dev, not tweets — so we expect the catalog entry to land within days of the quote. — Passes when models.dev lists kimi-k3.2-flash under moonshotai and one OpenCode session pinned to it completes a fixed proof prompt. Fails when the entry is still missing at the re-check, or the pinned session errors before the prompt answers. — From card 3 — S · about 45 minutes Test",
        "links": [
         {
          "text": "card 3",

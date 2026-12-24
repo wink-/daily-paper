@@ -150,6 +150,22 @@ class EditionFilesTest(Built):
         self.assertEqual(self.read("latest.md"), markdown)
         self.assertEqual(self.read("latest.json"), self.read(f"data/{DAY.isoformat()}.json"))
 
+    def test_a_card_s_parts_are_joined_with_a_dash_and_its_label_gets_its_colon(self):
+        # A card holds a heading, a body, its sources and "Why it matters": four blocks of the page. Read as one
+        # line, they ran into each other, "in preview"A new terminal client" and "releaseWhy it matters". The parts
+        # are joined with a dash, and the label has its colon, in the Markdown and in the JSON alike.
+        page = briefs.brief(DAY).replace('rune/pull/1">PR</a></p></li>',
+                                         'rune/pull/1">PR</a></p><p class="why"><strong>Why it matters</strong> a second client is worth a try.</p></li>', 1)
+        (self.root / f"{DAY.isoformat()}.html").write_text(page, encoding="utf-8")
+        agent.write(self.root)
+        line = next(l for l in self.read(f"{DAY.isoformat()}.md").splitlines() if "An item" in l)
+        self.assertEqual(line, "- An item — What changed, in a sentence. — repo · [PR](https://github.com/anomalyco/rune/pull/1)"
+                              " — Why it matters: a second client is worth a try.")
+        item = next(item for section in self.read(f"data/{DAY.isoformat()}.json")["sections"] for block in section["blocks"]
+                    for item in block.get("items", []) if "An item" in item["text"])
+        self.assertEqual(item["text"], "An item — What changed, in a sentence. — repo · PR — Why it matters: a second client is worth a try.")
+        self.assertEqual([link["text"] for link in item["links"]], ["PR"])
+
     def test_building_again_changes_nothing(self):
         written, unchanged = agent.write(self.root)
         self.assertEqual((written, unchanged), ([], 9))
@@ -389,6 +405,21 @@ class RepositoryTest(unittest.TestCase):
         self.assertIn("$24 backup dish, $5 ESP32s doing eSIM and WiFi sensing: the price of lab-adjacent hardware keeps falling. (", line)
         self.assertTrue(line.endswith(f"([4]({page}#bm-04), [5]({page}#bm-05), [21]({page}#bm-21))"), line)
         self.assertIsNone(re.search(r"[$\d]\[\d+\]\(", markdown), "a link whose shown text sits inside a number")
+
+    def test_no_card_of_the_editions_runs_its_parts_together(self):
+        # Every file for agents is the builder's. In the four briefs a card's "Why it matters" followed its sources
+        # with nothing between them, and its heading ran into its body: both now stand apart, in every edition.
+        cards = 0
+        for edition in agent.collect(REPOSITORY)[0]:
+            markdown = agent.markdown(edition)
+            self.assertIsNone(re.search(r"\SWhy it matters", markdown), edition["date"])
+            for section in edition["sections"]:
+                for block in section["blocks"]:
+                    for item in block.get("items", []):
+                        if "Why it matters" in item["text"]:
+                            cards += 1
+                            self.assertIn(" — Why it matters: ", item["text"], (edition["date"], item["text"][:90]))
+        self.assertGreater(cards, 60)
 
     def test_the_repository_s_files_for_agents_are_what_its_editions_give(self):
         self.assertEqual(agent.check(REPOSITORY), [])
