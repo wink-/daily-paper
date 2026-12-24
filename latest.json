@@ -845,7 +845,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "opencode-native: a Rust client, in preview\"A new terminal client for OpenCode, written in Rust… uses the same server, which is included in the download.\" Preview.9 ran its full suite on Linux and Windows in CI.opencode · releaseWhy it matters a second client on one server means our plugins and automations should behave the same — worth a worktree try before we rely on it.",
+       "text": "opencode-native: a Rust client, in preview — \"A new terminal client for OpenCode, written in Rust… uses the same server, which is included in the download.\" Preview.9 ran its full suite on Linux and Windows in CI. — opencode · release — Why it matters: a second client on one server means our plugins and automations should behave the same — worth a worktree try before we rely on it.",
        "links": [
         {
          "text": "release",
@@ -854,7 +854,7 @@
        ]
       },
       {
-       "text": "Desktop gets an experimental Home folderMerged at 10:51 today: \"replace No project with an experimental Home folder.\" Upstream keeps investing in the exact surface Rob's new Tasks panel lives on.opencode · #75716Why it matters our Desktop-side work should track the switcher changes before they move again.",
+       "text": "Desktop gets an experimental Home folder — Merged at 10:51 today: \"replace No project with an experimental Home folder.\" Upstream keeps investing in the exact surface Rob's new Tasks panel lives on. — opencode · #75716 — Why it matters: our Desktop-side work should track the switcher changes before they move again.",
        "links": [
         {
          "text": "#75716",
@@ -863,7 +863,7 @@
        ]
       },
       {
-       "text": "Rune: two commits, one pinned pinRune itself landed prose wrapping (#11932) and a paint fix (#11914). In opencode, Desktop's rune pin was bumped to 60692252b9 at 17:41 (#75705) and reverted to the pre-EG2 pin at 18:19 (#75717) the same evening.rune · #11932 · #75717Why it matters our Desktop rides a pinned Rune; the pin's churn says wait for the dust to settle before updating ours.",
+       "text": "Rune: two commits, one pinned pin — Rune itself landed prose wrapping (#11932) and a paint fix (#11914). In opencode, Desktop's rune pin was bumped to 60692252b9 at 17:41 (#75705) and reverted to the pre-EG2 pin at 18:19 (#75717) the same evening. — rune · #11932 · #75717 — Why it matters: our Desktop rides a pinned Rune; the pin's churn says wait for the dust to settle before updating ours.",
        "links": [
         {
          "text": "#11932",
@@ -887,7 +887,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "Blood 0.0.20 to 0.0.22: three pre-alpha releases in one windowAnomaly's busiest repository in the window, with 861 pull requests opened and 825 merged, published v0.0.20 at 16:02 UTC yesterday, v0.0.21 at 22:05 and v0.0.22 at 05:33 today, each marked \"early pre-alpha\" with cryptography and TLS \"unaudited\". 0.0.20 fixes memory-safety bugs in the ownership checker; 0.0.21 adds Windows x86-64 archives built and verified by a three-stage bootstrap; 0.0.22 refuses private field reads across package boundaries and invalidates existing query caches.blood · 0.0.20 · 0.0.21 · 0.0.22Why it matters Blood changes nightly and without compatibility promises: a pin is a decision to revisit, and the benchmarks Anomaly pinned at 06:41 UTC already trail the language by three releases.",
+       "text": "Blood 0.0.20 to 0.0.22: three pre-alpha releases in one window — Anomaly's busiest repository in the window, with 861 pull requests opened and 825 merged, published v0.0.20 at 16:02 UTC yesterday, v0.0.21 at 22:05 and v0.0.22 at 05:33 today, each marked \"early pre-alpha\" with cryptography and TLS \"unaudited\". 0.0.20 fixes memory-safety bugs in the ownership checker; 0.0.21 adds Windows x86-64 archives built and verified by a three-stage bootstrap; 0.0.22 refuses private field reads across package boundaries and invalidates existing query caches. — blood · 0.0.20 · 0.0.21 · 0.0.22 — Why it matters: Blood changes nightly and without compatibility promises: a pin is a decision to revisit, and the benchmarks Anomaly pinned at 06:41 UTC already trail the language by three releases.",
        "links": [
         {
          "text": "0.0.20",
@@ -904,7 +904,7 @@
        ]
       },
       {
-       "text": "Crypt 0.3.2: agents survive restarts\"Crypt opens again when an agent's helper is running, and agents stay connected when Crypt restarts.\" A mail client that treats agents as first-class residents.crypt · releaseWhy it matters the lab's mail automations hit exactly this lock-and-restart shape.",
+       "text": "Crypt 0.3.2: agents survive restarts — \"Crypt opens again when an agent's helper is running, and agents stay connected when Crypt restarts.\" A mail client that treats agents as first-class residents. — crypt · release — Why it matters: the lab's mail automations hit exactly this lock-and-restart shape.",
        "links": [
         {
          "text": "release",
@@ -913,7 +913,7 @@
        ]
       },
       {
-       "text": "Browse 0.5.2: signed Windows binaries\"Windows binaries are now signed and timestamped, MCP instructions share one unified skill resource,\" plus iframe and snapshot fixes; the README now says so (commit).browse · releaseWhy it matters computer-use from Windows workers gets installable without warnings.",
+       "text": "Browse 0.5.2: signed Windows binaries — \"Windows binaries are now signed and timestamped, MCP instructions share one unified skill resource,\" plus iframe and snapshot fixes; the README now says so (commit). — browse · release — Why it matters: computer-use from Windows workers gets installable without warnings.",
        "links": [
         {
          "text": "commit",
@@ -926,7 +926,7 @@
        ]
       },
       {
-       "text": "Darkline ships four point releases and two iOS betasv1.5.8 through v1.5.11 in one day, plus iOS betas; the site grew task pages and an auto-versioned llms-full.txt (#721, #722).darkline · v1.5.11Why it matters llms-full.txt as a release artifact is a pattern our docs could copy.",
+       "text": "Darkline ships four point releases and two iOS betas — v1.5.8 through v1.5.11 in one day, plus iOS betas; the site grew task pages and an auto-versioned llms-full.txt (#721, #722). — darkline · v1.5.11 — Why it matters: llms-full.txt as a release artifact is a pattern our docs could copy.",
        "links": [
         {
          "text": "v1.5.11",
@@ -935,7 +935,7 @@
        ]
       },
       {
-       "text": "Thorn 0.3.11–0.3.13; Thermite 0.0.7; mobile iOS buildThe Blood package manager shipped three releases; thermite gained \"Automatic S3 state bucket bootstrap\" for agents' infrastructure; opencode-mobile published iOS v0.575.12.thorn · release · thermiteWhy it matters thermite's S3 bootstrap removes a credential-bearing step our deploy notes still do by hand.",
+       "text": "Thorn 0.3.11–0.3.13; Thermite 0.0.7; mobile iOS build — The Blood package manager shipped three releases; thermite gained \"Automatic S3 state bucket bootstrap\" for agents' infrastructure; opencode-mobile published iOS v0.575.12. — thorn · release · thermite — Why it matters: thermite's S3 bootstrap removes a credential-bearing step our deploy notes still do by hand.",
        "links": [
         {
          "text": "release",
@@ -959,7 +959,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "blood-benchmarks: the yardstick arrivesCreated December 22; today it pinned the Blood toolchain to 0.0.19 (#1) and added a 28-search bgrep vs ripgrep 16.0.0 suite (#5). Both landed in the README.blood-benchmarks · #5Why it matters the compiler claim now has a public corpus to calibrate against — 69 times smaller than the claimed monorepo, a reference point and not the baseline.",
+       "text": "blood-benchmarks: the yardstick arrives — Created December 22; today it pinned the Blood toolchain to 0.0.19 (#1) and added a 28-search bgrep vs ripgrep 16.0.0 suite (#5). Both landed in the README. — blood-benchmarks · #5 — Why it matters: the compiler claim now has a public corpus to calibrate against — 69 times smaller than the claimed monorepo, a reference point and not the baseline.",
        "links": [
         {
          "text": "#5",
@@ -968,7 +968,7 @@
        ]
       },
       {
-       "text": "bpack splits into Blood libraries\"Split into Blood libraries, update to Blood 0.0.19, and add CI\" — the OCI builder re-organizes around the language it is written in.bpack · commitWhy it matters Blood's standard library is assembling in public; our builds can track it.",
+       "text": "bpack splits into Blood libraries — \"Split into Blood libraries, update to Blood 0.0.19, and add CI\" — the OCI builder re-organizes around the language it is written in. — bpack · commit — Why it matters: Blood's standard library is assembling in public; our builds can track it.",
        "links": [
         {
          "text": "commit",
@@ -977,7 +977,7 @@
        ]
       },
       {
-       "text": "models.dev: 97 merged, two by handMostly automated catalog syncs; hand-landed were a vercel/auto router alias (#17862) and a fix syncing hand-authored router entries (#17864). Issue #17867 (open): a provider limit overriding a base limit for gemini-4-carbon.models.dev · #17862Why it matters it is the model catalog our tools read; the gemini-4-carbon limit bug could bite any of our scripts.",
+       "text": "models.dev: 97 merged, two by hand — Mostly automated catalog syncs; hand-landed were a vercel/auto router alias (#17862) and a fix syncing hand-authored router entries (#17864). Issue #17867 (open): a provider limit overriding a base limit for gemini-4-carbon. — models.dev · #17862 — Why it matters: it is the model catalog our tools read; the gemini-4-carbon limit bug could bite any of our scripts.",
        "links": [
         {
          "text": "open",
@@ -990,7 +990,7 @@
        ]
       },
       {
-       "text": "psychoscript: Blood's sharp edges, filedThree open issues land on the Blood language: loops over built-ins running past timeout_ms (#476), strings silently cut at 2^24 characters (#475), and Date.parse returning NaN (#471).psychoscript · #475Why it matters if the lab writes Blood, these are the corners that bite first.",
+       "text": "psychoscript: Blood's sharp edges, filed — Three open issues land on the Blood language: loops over built-ins running past timeout_ms (#476), strings silently cut at 2^24 characters (#475), and Date.parse returning NaN (#471). — psychoscript · #475 — Why it matters: if the lab writes Blood, these are the corners that bite first.",
        "links": [
         {
          "text": "#475",
@@ -1674,7 +1674,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "Next.js: a server fast-path dayMerged on canary: lazy Web Response/Request fast paths with coalesced stream delivery (#103710), combined request stores and sync warm execution (#103711), pre-indexed .rsc and segment prefetches (#103795), memoized RouteModule.prepare (#103639). Turbopack gained Module Federation remote consumption (#97625).next.js · #103710 · #97625Why it matters the latency floor for any agent UI we might serve from Next.js keeps dropping, in the project's own words \"perf(server)\".",
+       "text": "Next.js: a server fast-path day — Merged on canary: lazy Web Response/Request fast paths with coalesced stream delivery (#103710), combined request stores and sync warm execution (#103711), pre-indexed .rsc and segment prefetches (#103795), memoized RouteModule.prepare (#103639). Turbopack gained Module Federation remote consumption (#97625). — next.js · #103710 · #97625 — Why it matters: the latency floor for any agent UI we might serve from Next.js keeps dropping, in the project's own words \"perf(server)\".",
        "links": [
         {
          "text": "#103710",
@@ -1687,7 +1687,7 @@
        ]
       },
       {
-       "text": "The AI SDK's harness layer, tuned25 merged: sandbox bootstrap combined into one command (#26726), sandbox lookups cached during turn startup (#26727), Codex RPCs optimized (#26728, #26730), sandbox templates in the HarnessAgent examples (#26733). AGENTS.md now \"distinguish[es] provider layer from harness layer\" (#26721). 137 releases, including @ai-sdk/harness-opencode@2.0.13 and 2.0.14.ai · #26726 · #26721Why it matters Vercel builds agent harnesses — one of them for OpenCode — as products, not demos.",
+       "text": "The AI SDK's harness layer, tuned — 25 merged: sandbox bootstrap combined into one command (#26726), sandbox lookups cached during turn startup (#26727), Codex RPCs optimized (#26728, #26730), sandbox templates in the HarnessAgent examples (#26733). AGENTS.md now \"distinguish[es] provider layer from harness layer\" (#26721). 137 releases, including @ai-sdk/harness-opencode@2.0.13 and 2.0.14. — ai · #26726 · #26721 — Why it matters: Vercel builds agent harnesses — one of them for OpenCode — as products, not demos.",
        "links": [
         {
          "text": "#26726",
@@ -1700,7 +1700,7 @@
        ]
       },
       {
-       "text": "Next.js writes rules for agentsMerged: \"Add public repository publishing guidance for agents\" (#103798) and a next-performance skill that documents --json for Request Insights (#103765); the MCP package quick start clarified localDev access (#103589). Turborepo released v2.11.18-canary.2 with 24 PRs opened.next.js · #103798 · canary.34Why it matters repositories are becoming agent-readable on purpose; our own AGENTS.md habits are the same move, smaller.",
+       "text": "Next.js writes rules for agents — Merged: \"Add public repository publishing guidance for agents\" (#103798) and a next-performance skill that documents --json for Request Insights (#103765); the MCP package quick start clarified localDev access (#103589). Turborepo released v2.11.18-canary.2 with 24 PRs opened. — next.js · #103798 · canary.34 — Why it matters: repositories are becoming agent-readable on purpose; our own AGENTS.md habits are the same move, smaller.",
        "links": [
         {
          "text": "#103798",
@@ -3201,7 +3201,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "framework 13.x: correctness and leaks18 merged, 32 opened. Cursor pagination no longer repeats rows when the query has an orWhere (#63096); queued broadcast notifications implementing ShouldBeEncrypted are encrypted (#63116); production 404s hide model and enum class names (#63108); PreventStaleDatabaseReads joins the middleware priority list (#63085); Vite's prefetch assets move to a route (#62973).framework · #63096 · #63108Why it matters two of these are correctness fixes our work app should inherit at its next framework upgrade; one is a leak we would rather never ship.",
+       "text": "framework 13.x: correctness and leaks — 18 merged, 32 opened. Cursor pagination no longer repeats rows when the query has an orWhere (#63096); queued broadcast notifications implementing ShouldBeEncrypted are encrypted (#63116); production 404s hide model and enum class names (#63108); PreventStaleDatabaseReads joins the middleware priority list (#63085); Vite's prefetch assets move to a route (#62973). — framework · #63096 · #63108 — Why it matters: two of these are correctness fixes our work app should inherit at its next framework upgrade; one is a leak we would rather never ship.",
        "links": [
         {
          "text": "#63096",
@@ -3214,7 +3214,7 @@
        ]
       },
       {
-       "text": "octane, echo, passportOctane gained WithApplicationSandbox to boot once for all tests (#1209) and a Swoole concurrently fix (#1208). Echo added acquire()/release() to share channels between listeners (#569) and released v2.6.5. Passport identifies resolved clients only by resolvable identifier (#1978, merged); a follow-up asks for re-approval on native-app redirects (#1979, open).octane · #1209 · echo · #569Why it matters Octane's test boot alone would cut our worktree test times; the passport follow-up matters if the work app ever grows a native client.",
+       "text": "octane, echo, passport — Octane gained WithApplicationSandbox to boot once for all tests (#1209) and a Swoole concurrently fix (#1208). Echo added acquire()/release() to share channels between listeners (#569) and released v2.6.5. Passport identifies resolved clients only by resolvable identifier (#1978, merged); a follow-up asks for re-approval on native-app redirects (#1979, open). — octane · #1209 · echo · #569 — Why it matters: Octane's test boot alone would cut our worktree test times; the passport follow-up matters if the work app ever grows a native client.",
        "links": [
         {
          "text": "#1979",
@@ -3231,7 +3231,7 @@
        ]
       },
       {
-       "text": "mcp and ai: protocol edgesMCP now answers header errors with a null id when the request id is neither string nor integer (#453, merged) — protocol correctness for any MCP server. The AI SDK loads skills saved with a UTF-8 BOM (#1310, merged); open issues ask for a transcription timeout that is not hard-wired to 30 (#1319) and a detected-language field (#1320).mcp · #453 · ai · #1310Why it matters if our Laravel app exposes MCP, #453 is a fix to mirror; #1319 is the transcription edge we would hit in production.",
+       "text": "mcp and ai: protocol edges — MCP now answers header errors with a null id when the request id is neither string nor integer (#453, merged) — protocol correctness for any MCP server. The AI SDK loads skills saved with a UTF-8 BOM (#1310, merged); open issues ask for a transcription timeout that is not hard-wired to 30 (#1319) and a detected-language field (#1320). — mcp · #453 · ai · #1310 — Why it matters: if our Laravel app exposes MCP, #453 is a fix to mirror; #1319 is the transcription edge we would hit in production.",
        "links": [
         {
          "text": "#1319",
@@ -3300,7 +3300,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "surveyor: schema truth without a database\"Read a model's columns from the migrations without a database\" (#153), squashed schemas and raw SQL read too (#157); 44 commits, 35 merged, 8 releases in a day. Its own description: \"a powerful (mostly) static analysis tool\" for PHP and Laravel.surveyor · #153 · v0.4.6Why it matters this is how an agent reads a Laravel app's schema without booting it — the exact capability our lab would want against a copy of our work app.",
+       "text": "surveyor: schema truth without a database — \"Read a model's columns from the migrations without a database\" (#153), squashed schemas and raw SQL read too (#157); 44 commits, 35 merged, 8 releases in a day. Its own description: \"a powerful (mostly) static analysis tool\" for PHP and Laravel. — surveyor · #153 · v0.4.6 — Why it matters: this is how an agent reads a Laravel app's schema without booting it — the exact capability our lab would want against a copy of our work app.",
        "links": [
         {
          "text": "#153",
@@ -3313,7 +3313,7 @@
        ]
       },
       {
-       "text": "ranger and wayfinder: the types around the appRanger collects Inertia props shared outside the middleware (#71) and JSON responses of any shape (#66). Wayfinder merged 20, mostly a [next] typing series, including \"Add the upgrade guide and document the 1.0 promises\" (#361) — it is walking toward 1.0.ranger · #71 · wayfinder · #361Why it matters together with surveyor, the trio gives tooling (and agents) a typed picture of a Laravel app end to end.",
+       "text": "ranger and wayfinder: the types around the app — Ranger collects Inertia props shared outside the middleware (#71) and JSON responses of any shape (#66). Wayfinder merged 20, mostly a [next] typing series, including \"Add the upgrade guide and document the 1.0 promises\" (#361) — it is walking toward 1.0. — ranger · #71 · wayfinder · #361 — Why it matters: together with surveyor, the trio gives tooling (and agents) a typed picture of a Laravel app end to end.",
        "links": [
         {
          "text": "#71",
@@ -3326,7 +3326,7 @@
        ]
       },
       {
-       "text": "rust-framework and go-framework gain real authTaylor merged \"personal access tokens and session authentication for API routes\" into both experimental stacks (rust #1435, go #867); rust also isolates other tasks from an agent's spans while it waits (#1450). go-framework took 72 opened issues today; rust-framework 38.rust-framework · #1435Why it matters the APIs we code against stay PHP; parity here matters only when one of these becomes the recommended path — worth watching, not adopting.",
+       "text": "rust-framework and go-framework gain real auth — Taylor merged \"personal access tokens and session authentication for API routes\" into both experimental stacks (rust #1435, go #867); rust also isolates other tasks from an agent's spans while it waits (#1450). go-framework took 72 opened issues today; rust-framework 38. — rust-framework · #1435 — Why it matters: the APIs we code against stay PHP; parity here matters only when one of these becomes the recommended path — worth watching, not adopting.",
        "links": [
         {
          "text": "#1435",
@@ -3570,7 +3570,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "opencode-tasks: a task desk for agentsCreated 20:19 UTC, announced as \"an agent-submitted task list that requires explicit click acceptance in the session side panel\" for OpenCode Desktop. Five PRs merged, releases v0.1.1 and v0.1.2, a Windows installer for the junction path, a composer pill and a pending-tasks notification.opencode-tasks · #1 · v0.1.1Why it matters it is the human gate the lab's automations were missing: agents submit, Rob clicks.",
+       "text": "opencode-tasks: a task desk for agents — Created 20:19 UTC, announced as \"an agent-submitted task list that requires explicit click acceptance in the session side panel\" for OpenCode Desktop. Five PRs merged, releases v0.1.1 and v0.1.2, a Windows installer for the junction path, a composer pill and a pending-tasks notification. — opencode-tasks · #1 · v0.1.1 — Why it matters: it is the human gate the lab's automations were missing: agents submit, Rob clicks.",
        "links": [
         {
          "text": "#1",
@@ -3583,7 +3583,7 @@
        ]
       },
       {
-       "text": "daily-paper: corrections and a sharper promptYesterday's edition got five corrections (#17) and the editor's prompt was tightened to read issue states from the API, order items in time and quote the linked page (#18). Both merged by 13:27 UTC yesterday, inside the window. The feed and agent files were rebuilt by github-actions[bot].daily-paper · #17 · #18Why it matters the paper checks itself harder today because of it.",
+       "text": "daily-paper: corrections and a sharper prompt — Yesterday's edition got five corrections (#17) and the editor's prompt was tightened to read issue states from the API, order items in time and quote the linked page (#18). Both merged by 13:27 UTC yesterday, inside the window. The feed and agent files were rebuilt by github-actions[bot]. — daily-paper · #17 · #18 — Why it matters: the paper checks itself harder today because of it.",
        "links": [
         {
          "text": "#17",
@@ -3596,7 +3596,7 @@
        ]
       },
       {
-       "text": "Twitter-bookmarks: a one-card dayThe archiver wrote the 2026-12-23 archive at 03:52 UTC and committed it under Rob's own account: exactly one post, by @LukeParkerDev — the fourth one-card day since the daily pages began on November 30, after December 8, 12 and 14 (the last five days: 24, 23, 14, 4, one).Twitter-bookmarks · commitWhy it matters the bookmarks half runs thin because the source ran thin, not because the paper skipped it.",
+       "text": "Twitter-bookmarks: a one-card day — The archiver wrote the 2026-12-23 archive at 03:52 UTC and committed it under Rob's own account: exactly one post, by @LukeParkerDev — the fourth one-card day since the daily pages began on November 30, after December 8, 12 and 14 (the last five days: 24, 23, 14, 4, one). — Twitter-bookmarks · commit — Why it matters: the bookmarks half runs thin because the source ran thin, not because the paper skipped it.",
        "links": [
         {
          "text": "commit",
@@ -3787,7 +3787,7 @@
      "ordered": true,
      "items": [
       {
-       "text": "Calibrate Blood's cold compile on Anomaly's blood-benchmarks: a reference point for the 120 s claim Hypothesis LukeParkerDev's card (card 1) calls the current Blood compiler 120 seconds cold on a 4,000,000-SLOC monorepo. anomalyco/blood-benchmarks — created December 22, pinned to Blood 0.0.19 — holds 57,790 lines of Blood in 162 files, 69 times smaller: it cannot confirm or refute that baseline, but a cold build of it gives a reference point to scale from. Passes when the corpus builds cold on the pinned 0.0.19 toolchain on one named machine, three runs land within half of their median, and the median time for the whole corpus is recorded under eval/results as a reference point, multiplied by 69 and set beside 120 s without deciding the claim. Fails when the corpus cannot be built on the pinned toolchain or the three runs disagree by more than half, in which case there is no public reference point today and the claim waits for its compiler. From card 1 S · about one hour Test",
+       "text": "Calibrate Blood's cold compile on Anomaly's blood-benchmarks: a reference point for the 120 s claim — Hypothesis LukeParkerDev's card (card 1) calls the current Blood compiler 120 seconds cold on a 4,000,000-SLOC monorepo. anomalyco/blood-benchmarks — created December 22, pinned to Blood 0.0.19 — holds 57,790 lines of Blood in 162 files, 69 times smaller: it cannot confirm or refute that baseline, but a cold build of it gives a reference point to scale from. — Passes when the corpus builds cold on the pinned 0.0.19 toolchain on one named machine, three runs land within half of their median, and the median time for the whole corpus is recorded under eval/results as a reference point, multiplied by 69 and set beside 120 s without deciding the claim. Fails when the corpus cannot be built on the pinned toolchain or the three runs disagree by more than half, in which case there is no public reference point today and the claim waits for its compiler. — From card 1 — S · about one hour Test",
        "links": [
         {
          "text": "card 1",

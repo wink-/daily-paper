@@ -980,6 +980,20 @@ class RepositoryTest(unittest.TestCase):
         self.assertEqual(prompt.count("`pushed_at` at or after the window's start"), 3, "each of the three organizations keeps repositories pushed since the window began")
         self.assertNotIn("`pushed_at` inside the window", prompt, "a repository pushed again after the window closed was active inside it")
 
+    def test_the_editor_prompt_names_no_path_of_the_machine_and_still_says_where_to_work_and_how_to_clean_up(self):
+        # The prompt is published with the repository. It carried the home directory of one machine's checkout and
+        # the name of its temporary directory; it now says the same things without them.
+        prompt = (REPOSITORY / "editor-prompt.md").read_text(encoding="utf-8")
+        self.assertIsNone(re.search(r"(?<![\w>])/(?:home|tmp|root|Users|var|opt|mnt|srv|etc)/", prompt), "a path of the machine the editor runs on")
+        for gone in ("workspaces/", "~/"):
+            self.assertNotIn(gone, prompt, gone)
+        for must in ("Work in this checkout of the public repository wink-/daily-paper, the directory this run starts in",
+                     "If the checkout is missing, clone https://github.com/wink-/daily-paper.git",
+                     'git config user.name "Oracle Newsroom"',
+                     "remove the temporary files this run wrote",
+                     "remove nothing there that this run did not create"):
+            self.assertIn(must, prompt, must)
+
     def test_the_repository_passes_before_a_push_too(self):
         out, err = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):

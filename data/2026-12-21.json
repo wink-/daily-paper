@@ -660,7 +660,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "An Orchestrator Agent Moves Into OpenCode ItselfThree open PRs add a built-in Orchestrator: the agent in core, /orchestrator onboarding in the TUI, and settings and onboarding in the desktop app — orchestration becoming a shipped surface, not a plugin.opencode · #74075, #74076, #74077Why it matters the lab runs multi-step work through opencode today; a built-in orchestrator changes what our own glue needs to do.",
+       "text": "An Orchestrator Agent Moves Into OpenCode Itself — Three open PRs add a built-in Orchestrator: the agent in core, /orchestrator onboarding in the TUI, and settings and onboarding in the desktop app — orchestration becoming a shipped surface, not a plugin. — opencode · #74075, #74076, #74077 — Why it matters: the lab runs multi-step work through opencode today; a built-in orchestrator changes what our own glue needs to do.",
        "links": [
         {
          "text": "#74075",
@@ -677,7 +677,7 @@
        ]
       },
       {
-       "text": "Remote GUI Plugins Get a Gate, One Day After 2.6.6Following yesterday's GUI-plugin release: an opt-in flag for remote GUI plugins with the trust popup removed (#74017), file delivery moved to experimental routes (#74201), and a fix for plugin ui.fileTree loading and session scoping (#74000, merged).opencode · PRs #74017, #74201 open; #74000 mergedWhy it matters proofkit is exactly the kind of plugin this gate is for; the opt-in default decides whether our UI reaches other users.",
+       "text": "Remote GUI Plugins Get a Gate, One Day After 2.6.6 — Following yesterday's GUI-plugin release: an opt-in flag for remote GUI plugins with the trust popup removed (#74017), file delivery moved to experimental routes (#74201), and a fix for plugin ui.fileTree loading and session scoping (#74000, merged). — opencode · PRs #74017, #74201 open; #74000 merged — Why it matters: proofkit is exactly the kind of plugin this gate is for; the opt-in default decides whether our UI reaches other users.",
        "links": [
         {
          "text": "#74017",
@@ -694,7 +694,7 @@
        ]
       },
       {
-       "text": "Rune Prints Numbers Into OpenCode All NightRune merged 392 PRs in the window; opencode bumped its Rune pin repeatedly with measurements attached: 16.6% faster first frame and 27.7 MiB less heap (#74158), 13.7% and 27.6 MiB (#74123), first frame down to 68.6 ms (#74186). Rune itself pipelined X11 startup (#11101) and reused the fontconfig catalog (#11102).opencode, rune · mergedWhy it matters every claim above is a lab re-measurement opportunity, and Rune is the toolkit under any UI work we do.",
+       "text": "Rune Prints Numbers Into OpenCode All Night — Rune merged 392 PRs in the window; opencode bumped its Rune pin repeatedly with measurements attached: 16.6% faster first frame and 27.7 MiB less heap (#74158), 13.7% and 27.6 MiB (#74123), first frame down to 68.6 ms (#74186). Rune itself pipelined X11 startup (#11101) and reused the fontconfig catalog (#11102). — opencode, rune · merged — Why it matters: every claim above is a lab re-measurement opportunity, and Rune is the toolkit under any UI work we do.",
        "links": [
         {
          "text": "#74158",
@@ -719,7 +719,7 @@
        ]
       },
       {
-       "text": "Code Mode Changes Shape Under UsA proposal raises the Code Mode shell output cap to 4 MiB (#74292, open), while the standalone webfetch tool was removed outright (#74271, merged) — the tool surface the lab scripts against is being actively redrawn.opencode · #74292 open, #74271 mergedWhy it matters our automation reads webfetch and Code Mode output caps; both moved in one day.",
+       "text": "Code Mode Changes Shape Under Us — A proposal raises the Code Mode shell output cap to 4 MiB (#74292, open), while the standalone webfetch tool was removed outright (#74271, merged) — the tool surface the lab scripts against is being actively redrawn. — opencode · #74292 open, #74271 merged — Why it matters: our automation reads webfetch and Code Mode output caps; both moved in one day.",
        "links": [
         {
          "text": "#74292",
@@ -743,7 +743,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "Crypt: Four Releases and a Pinned Toolchainv0.2.0 through v0.2.3 in twelve hours — drawer overlap, resize, Keychain unlock, sync and security fixes — plus the Blood 0.0.4 build toolchain published with hashes.crypt · 5 releases, 7 PRs opened, 4 merged, 14 issues",
+       "text": "Crypt: Four Releases and a Pinned Toolchain — v0.2.0 through v0.2.3 in twelve hours — drawer overlap, resize, Keychain unlock, sync and security fixes — plus the Blood 0.0.4 build toolchain published with hashes. — crypt · 5 releases, 7 PRs opened, 4 merged, 14 issues",
        "links": [
         {
          "text": "v0.2.3",
@@ -756,7 +756,7 @@
        ]
       },
       {
-       "text": "Darkline Learns to Sign PDFs1.4.0 adds PAdES B-B/B-T/B-LT/B-LTA signing with PKCS#12, PEM, DER, macOS Keychain, Windows Personal and PKCS#11 certificates, verifying in a local browser worker with zero uploads; 1.3.1 and 1.3.0 landed the same evening, with an iOS beta.darkline · 4 releases, 30 PRs opened, 24 merged",
+       "text": "Darkline Learns to Sign PDFs — 1.4.0 adds PAdES B-B/B-T/B-LT/B-LTA signing with PKCS#12, PEM, DER, macOS Keychain, Windows Personal and PKCS#11 certificates, verifying in a local browser worker with zero uploads; 1.3.1 and 1.3.0 landed the same evening, with an iOS beta. — darkline · 4 releases, 30 PRs opened, 24 merged",
        "links": [
         {
          "text": "1.4.0",
@@ -777,7 +777,7 @@
        ]
       },
       {
-       "text": "OpenCode Mobile Ships Four Builds, Thermite OneiOS v0.575.1 and v0.573.2, Android v0.9.13 and v0.9.12. Thermite v0.0.5, its fourth release and its first in the window, changed 22 files under its Blood library. OpenCode itself published none today after yesterday's 2.6.6.opencode-mobile, thermite · 5 releases between them",
+       "text": "OpenCode Mobile Ships Four Builds, Thermite One — iOS v0.575.1 and v0.573.2, Android v0.9.13 and v0.9.12. Thermite v0.0.5, its fourth release and its first in the window, changed 22 files under its Blood library. OpenCode itself published none today after yesterday's 2.6.6. — opencode-mobile, thermite · 5 releases between them",
        "links": [
         {
          "text": "v0.575.1",
@@ -813,7 +813,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "Baku Rebuilds Blender From the Inside26 merged PRs: the native SDNA scene engine and Rust library linker (#434), native asset, texture and image commands (#438), a standalone baku-lib SDK (#426), a Cycles worker built without Blender (#432), and a farm guard verified in Tear (#430).baku · 28 PRs opened, 26 mergedWhy it matters the lab's CAD and 3D plans run through Baku; the SDK split and the Blender-free worker change how we would call it.",
+       "text": "Baku Rebuilds Blender From the Inside — 26 merged PRs: the native SDNA scene engine and Rust library linker (#434), native asset, texture and image commands (#438), a standalone baku-lib SDK (#426), a Cycles worker built without Blender (#432), and a farm guard verified in Tear (#430). — baku · 28 PRs opened, 26 merged — Why it matters: the lab's CAD and 3D plans run through Baku; the SDK split and the Blender-free worker change how we would call it.",
        "links": [
         {
          "text": "#434",
@@ -838,7 +838,7 @@
        ]
       },
       {
-       "text": "models.dev Gets a Data-Quality Crowd59 commits, 76 PRs and 44 issues: readers audit prices and catalogs — five providers missing the required opencodeai field (#17446, open), cache-read prices exceeding input prices (#17449, open).models.dev · 44 issues openedWhy it matters opencode reads this catalog; its data quality is our model list's quality.",
+       "text": "models.dev Gets a Data-Quality Crowd — 59 commits, 76 PRs and 44 issues: readers audit prices and catalogs — five providers missing the required opencodeai field (#17446, open), cache-read prices exceeding input prices (#17449, open). — models.dev · 44 issues opened — Why it matters: opencode reads this catalog; its data quality is our model list's quality.",
        "links": [
         {
          "text": "#17446",
@@ -851,7 +851,7 @@
        ]
       },
       {
-       "text": "The Long Tail Moved Toopsychoscript (the confined JS runtime) 4 commits; browse (the browser MCP) 3; hex (voice dictation) 14 commits and 15 fresh issues; wrath 16; tear 2; opentui-index 1; spaceman 1 commit and 10 issues; deadbolt two PRs opened (#502, #503) with no default-branch commits.8 repositories · counts in the table above",
+       "text": "The Long Tail Moved Too — psychoscript (the confined JS runtime) 4 commits; browse (the browser MCP) 3; hex (voice dictation) 14 commits and 15 fresh issues; wrath 16; tear 2; opentui-index 1; spaceman 1 commit and 10 issues; deadbolt two PRs opened (#502, #503) with no default-branch commits. — 8 repositories · counts in the table above",
        "links": [
         {
          "text": "#502",
@@ -875,7 +875,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "What Thermite's Blood Library SaysThe embedding reference shows a host granting thermite filesystem, clock, network and process services through provide blocks, then driving stack.stage(name), plan(), apply(plan) and abort() as library calls. Our inference: the lab's deploy manifest ideas have an executable upstream shape now; worth reading before we build our own.thermite · v0.0.5",
+       "text": "What Thermite's Blood Library Says — The embedding reference shows a host granting thermite filesystem, clock, network and process services through provide blocks, then driving stack.stage(name), plan(), apply(plan) and abort() as library calls. Our inference: the lab's deploy manifest ideas have an executable upstream shape now; worth reading before we build our own. — thermite · v0.0.5",
        "links": [
         {
          "text": "v0.0.5",
@@ -884,7 +884,7 @@
        ]
       },
       {
-       "text": "Plugin Machinery the Lab Depends On MovedPlugin-host startup got faster (#74431, merged), but a reported leak remains open: plugin reloads leak Node resolve hooks and a failing watch can break a good load (#74420, open). opencode also proposed enriching LiteLLM models from models.dev (#74424, open) and bumping opentui to 0.9.19 (#74297, open).opencode · 2 merged, 2 openWhy it matters proofkit loads and reloads through this exact path.",
+       "text": "Plugin Machinery the Lab Depends On Moved — Plugin-host startup got faster (#74431, merged), but a reported leak remains open: plugin reloads leak Node resolve hooks and a failing watch can break a good load (#74420, open). opencode also proposed enriching LiteLLM models from models.dev (#74424, open) and bumping opentui to 0.9.19 (#74297, open). — opencode · 2 merged, 2 open — Why it matters: proofkit loads and reloads through this exact path.",
        "links": [
         {
          "text": "#74431",
@@ -1314,7 +1314,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "The AI SDK Published 100 Packages in One WaveBetween 23:36 and 23:42 UTC the monorepo released ai@7.1.16 on the 7 line and ai@5.0.302 on the 5 line, plus ~98 package releases — gateway, sandbox, workflow, code-mode, and a full harness-* family (harness-opencode@2.0.9). Version Packages PRs #26465 and #26489 merged; #26543 is already open for the next wave.ai · 100 releases, 33 PRs merged",
+       "text": "The AI SDK Published 100 Packages in One Wave — Between 23:36 and 23:42 UTC the monorepo released ai@7.1.16 on the 7 line and ai@5.0.302 on the 5 line, plus ~98 package releases — gateway, sandbox, workflow, code-mode, and a full harness-* family (harness-opencode@2.0.9). Version Packages PRs #26465 and #26489 merged; #26543 is already open for the next wave. — ai · 100 releases, 33 PRs merged",
        "links": [
         {
          "text": "ai@7.1.16",
@@ -1343,7 +1343,7 @@
        ]
       },
       {
-       "text": "Next.js Ships Compact Manifests; Turborepo Stays QuietCanary v16.6.0-canary.28 carries compact production manifests (#103667, merged) and a fix for per-request memory over-retention in ReplayableNodeStream (#103642, merged). Open: Turbopack CSS Modules as mergeable ES modules (#103662) and replacing chunks that failed early (#103669). Turborepo did not push in the window.next.js · 14 PRs opened, 2 merged, 1 release",
+       "text": "Next.js Ships Compact Manifests; Turborepo Stays Quiet — Canary v16.6.0-canary.28 carries compact production manifests (#103667, merged) and a fix for per-request memory over-retention in ReplayableNodeStream (#103642, merged). Open: Turbopack CSS Modules as mergeable ES modules (#103662) and replacing chunks that failed early (#103669). Turborepo did not push in the window. — next.js · 14 PRs opened, 2 merged, 1 release",
        "links": [
         {
          "text": "v16.6.0-canary.28",
@@ -1368,7 +1368,7 @@
        ]
       },
       {
-       "text": "Workflow Hardens Replay Across SDK Versionsworkflow@5.13.2 shipped after a fix that serializes hook wakes from older SDKs before replay (#6234, merged) — durability across version skew, exactly the property a long-running agent needs.workflow · 1 release, 2 merged",
+       "text": "Workflow Hardens Replay Across SDK Versions — workflow@5.13.2 shipped after a fix that serializes hook wakes from older SDKs before replay (#6234, merged) — durability across version skew, exactly the property a long-running agent needs. — workflow · 1 release, 2 merged",
        "links": [
         {
          "text": "workflow@5.13.2",
@@ -1442,7 +1442,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "Eve: 22 PRs in a Day Toward an Agent PlatformOpen PRs add dynamic webSearch with an Exa provider and a URL policy (#8122), requester-only responders on ask (#8130), workflow-returning defineDynamic() (#8129), an actor differential-testing fuzzer and /eve/v1 HTTP parity (#8110). Open issues benchmark a 15.7x snapshot-identity miss (#8125) and ask for on-demand schedules (#8127).eve · 22 PRs opened, 5 issues",
+       "text": "Eve: 22 PRs in a Day Toward an Agent Platform — Open PRs add dynamic webSearch with an Exa provider and a URL policy (#8122), requester-only responders on ask (#8130), workflow-returning defineDynamic() (#8129), an actor differential-testing fuzzer and /eve/v1 HTTP parity (#8110). Open issues benchmark a 15.7x snapshot-identity miss (#8125) and ask for on-demand schedules (#8127). — eve · 22 PRs opened, 5 issues",
        "links": [
         {
          "text": "#8122",
@@ -1471,7 +1471,7 @@
        ]
       },
       {
-       "text": "Board and Chat: The Agent Office Keeps GrowingBoard proposed efficiency and coordination skills for its factory (#1153, closed without merging) and wants Sentry as a source (#1150, open). Chat merged a Slack dropdown fix (#1368) and took card-layout issues (#1369, #1370) plus a Slack bare-mentions bug (#1371, open).board, chat · 1 merged, 5 issues",
+       "text": "Board and Chat: The Agent Office Keeps Growing — Board proposed efficiency and coordination skills for its factory (#1153, closed without merging) and wants Sentry as a source (#1150, open). Chat merged a Slack dropdown fix (#1368) and took card-layout issues (#1369, #1370) plus a Slack bare-mentions bug (#1371, open). — board, chat · 1 merged, 5 issues",
        "links": [
         {
          "text": "#1153",
@@ -1500,7 +1500,7 @@
        ]
       },
       {
-       "text": "vercel-plugin Resyncs Its SkillsSeven open PRs pull workflow, ai-sdk, firewall, schedules, CI, backend and security skills back onto current docs (#559, #565) — a knowledge plugin kept fresh by automation.vercel-plugin · 7 PRs opened",
+       "text": "vercel-plugin Resyncs Its Skills — Seven open PRs pull workflow, ai-sdk, firewall, schedules, CI, backend and security skills back onto current docs (#559, #565) — a knowledge plugin kept fresh by automation. — vercel-plugin · 7 PRs opened",
        "links": [
         {
          "text": "#559",
@@ -1524,7 +1524,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "A Supported OpenCode Bridge Now Exists in the AI SDKThe @ai-sdk/harness-opencode package released at 2.0.9 alongside harnesses for Claude Code, Codex, Cursor and Grok Build — our inference, from the release list alone: Vercel treats opencode as a first-class agent backend. If it does what its name says, the lab's agents could call AI SDK tools without custom glue; that is worth checking against its README before any test.ai · harness-opencode@2.0.9",
+       "text": "A Supported OpenCode Bridge Now Exists in the AI SDK — The @ai-sdk/harness-opencode package released at 2.0.9 alongside harnesses for Claude Code, Codex, Cursor and Grok Build — our inference, from the release list alone: Vercel treats opencode as a first-class agent backend. If it does what its name says, the lab's agents could call AI SDK tools without custom glue; that is worth checking against its README before any test. — ai · harness-opencode@2.0.9",
        "links": [
         {
          "text": "harness-opencode@2.0.9",
@@ -1533,7 +1533,7 @@
        ]
       },
       {
-       "text": "The Building Blocks Mirror the Lab's ShelfGateway 4.0.177, sandbox-vercel 1.0.221 and code-mode 2.0.16 released in the same wave. Their names map onto choices the lab already made — inference gateway, scratch execution, tool calls written as code. The useful comparison is not adoption but parity: what their sandbox gives that our worktree-plus-scratch does not.ai · code-mode@2.0.16, sandbox-vercel@1.0.221",
+       "text": "The Building Blocks Mirror the Lab's Shelf — Gateway 4.0.177, sandbox-vercel 1.0.221 and code-mode 2.0.16 released in the same wave. Their names map onto choices the lab already made — inference gateway, scratch execution, tool calls written as code. The useful comparison is not adoption but parity: what their sandbox gives that our worktree-plus-scratch does not. — ai · code-mode@2.0.16, sandbox-vercel@1.0.221",
        "links": [
         {
          "text": "code-mode@2.0.16",
@@ -1765,7 +1765,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "cad-workshop: A Hardware-Aware Onboarding DayEight commits by the CAD Workshop automation: hardware-aware setup onboarding with a 30-second cancel countdown (plus the native Windows Baku pin bumped to 0.7.5-hiprt.3), shop fixtures and cut nesting, Imperial assembly docs, and two rounds of dogfood polish.cad-workshop · 8 commits, all \"CAD Workshop\"",
+       "text": "cad-workshop: A Hardware-Aware Onboarding Day — Eight commits by the CAD Workshop automation: hardware-aware setup onboarding with a 30-second cancel countdown (plus the native Windows Baku pin bumped to 0.7.5-hiprt.3), shop fixtures and cut nesting, Imperial assembly docs, and two rounds of dogfood polish. — cad-workshop · 8 commits, all \"CAD Workshop\"",
        "links": [
         {
          "text": "plus the native Windows Baku pin bumped to 0.7.5-hiprt.3",
@@ -1774,7 +1774,7 @@
        ]
       },
       {
-       "text": "daily-paper: The Brief Went LiveEleven commits shipped the brief layout this paper now uses: PRs #8 (the brief with files for agents and a bookmark ledger) and #9 (review follow-ups) merged by Rob, with Oracle Lab authoring five commits, Oracle Newsroom one, and github-actions[bot] rebuilding the feed.daily-paper · 11 commits, 4 PRs opened and merged",
+       "text": "daily-paper: The Brief Went Live — Eleven commits shipped the brief layout this paper now uses: PRs #8 (the brief with files for agents and a bookmark ledger) and #9 (review follow-ups) merged by Rob, with Oracle Lab authoring five commits, Oracle Newsroom one, and github-actions[bot] rebuilding the feed. — daily-paper · 11 commits, 4 PRs opened and merged",
        "links": [
         {
          "text": "#8",
@@ -1787,7 +1787,7 @@
        ]
       },
       {
-       "text": "Twitter-bookmarks: Last Night's ArchiveThe nightly archive commit landed under Rob's own name: \"Bookmarks for 2026-12-20 (23 posts)\" — the 23 cards this edition digests below.Twitter-bookmarks · dfe4c37",
+       "text": "Twitter-bookmarks: Last Night's Archive — The nightly archive commit landed under Rob's own name: \"Bookmarks for 2026-12-20 (23 posts)\" — the 23 cards this edition digests below. — Twitter-bookmarks · dfe4c37",
        "links": [
         {
          "text": "dfe4c37",
@@ -2743,7 +2743,7 @@
      "ordered": true,
      "items": [
       {
-       "text": "Aim the /date-craft checker at this paper's date math Hypothesis the checker finds at least one real ambiguity or UTC off-by-one in the paper's scripts or editions; PR #9 already fixed one window bug here, so the ground is not clean. Passes when a confirmed finding from the checker is fixed and committed in a worktree. Fails when the checker runs clean across scripts/ and the latest edition with no real finding. From card 17 S · about two hours Test",
+       "text": "Aim the /date-craft checker at this paper's date math — Hypothesis the checker finds at least one real ambiguity or UTC off-by-one in the paper's scripts or editions; PR #9 already fixed one window bug here, so the ground is not clean. — Passes when a confirmed finding from the checker is fixed and committed in a worktree. Fails when the checker runs clean across scripts/ and the latest edition with no real finding. — From card 17 — S · about two hours Test",
        "links": [
         {
          "text": "card 17",
@@ -2752,7 +2752,7 @@
        ]
       },
       {
-       "text": "Render three BetterUI cards in a scratch OpenCode plugin Hypothesis the MIT Rune component kit drops into a lab plugin without patching Rune internals, since it targets OpenCode's own UI runtime. Passes when three components render in a scratch plugin and a click-to-reply card returns a choice. Fails when components need Rune forks or break against the current dev build. From card 9 M · about half a day Test",
+       "text": "Render three BetterUI cards in a scratch OpenCode plugin — Hypothesis the MIT Rune component kit drops into a lab plugin without patching Rune internals, since it targets OpenCode's own UI runtime. — Passes when three components render in a scratch plugin and a click-to-reply card returns a choice. Fails when components need Rune forks or break against the current dev build. — From card 9 — M · about half a day Test",
        "links": [
         {
          "text": "card 9",

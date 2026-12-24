@@ -845,7 +845,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "2.6.7, in Its Own WordsPersistent mode on more models \"keeping the agent working through a task to a verified result\" (#74258), Markdown/JSON session export (#74448), inline HTML previews in Files (#72714), and screen-reader work across the desktop app.opencode · v2.6.7Why it matters the lab runs 2.6.x daily; export and previews change what our tooling can read back from a session.",
+       "text": "2.6.7, in Its Own Words — Persistent mode on more models \"keeping the agent working through a task to a verified result\" (#74258), Markdown/JSON session export (#74448), inline HTML previews in Files (#72714), and screen-reader work across the desktop app. — opencode · v2.6.7 — Why it matters: the lab runs 2.6.x daily; export and previews change what our tooling can read back from a session.",
        "links": [
         {
          "text": "#74258",
@@ -866,7 +866,7 @@
        ]
       },
       {
-       "text": "The Rust Client's Seventh Previewopencode-native 0.1.0-preview.7 adds a quiet, prose-first transcript with a single live activity line, and states plainly which platforms were actually run. A second front-end on one server is an architecture claim: the interface is swappable.opencode · preview.7Why it matters if the Rust client stabilizes, our TUI-facing assumptions get a second consumer to stay honest against.",
+       "text": "The Rust Client's Seventh Preview — opencode-native 0.1.0-preview.7 adds a quiet, prose-first transcript with a single live activity line, and states plainly which platforms were actually run. A second front-end on one server is an architecture claim: the interface is swappable. — opencode · preview.7 — Why it matters: if the Rust client stabilizes, our TUI-facing assumptions get a second consumer to stay honest against.",
        "links": [
         {
          "text": "preview.7",
@@ -875,7 +875,7 @@
        ]
       },
       {
-       "text": "Code Mode Settles; the Big Proposals Don'tMerged in this window: the 1 MiB Code Mode shell-output cap (#74292). The webfetch removal (#74271) had merged at 03:54 UTC on 21 December, before the window began. Still open after two days: the Orchestrator trio (#74075–#74077) and the MITNC-1.0 license proposal (#74174).opencode · 1 merged, 4 openWhy it matters our automation reads output caps and fetches pages by URL; the cap moved this window, the fetch tool the window before.",
+       "text": "Code Mode Settles; the Big Proposals Don't — Merged in this window: the 1 MiB Code Mode shell-output cap (#74292). The webfetch removal (#74271) had merged at 03:54 UTC on 21 December, before the window began. Still open after two days: the Orchestrator trio (#74075–#74077) and the MITNC-1.0 license proposal (#74174). — opencode · 1 merged, 4 open — Why it matters: our automation reads output caps and fetches pages by URL; the cap moved this window, the fetch tool the window before.",
        "links": [
         {
          "text": "#74292",
@@ -900,7 +900,7 @@
        ]
       },
       {
-       "text": "Rune Spends the Day on Allocation378 merged PRs are dominated by performance: SWAR scans for zstd and SVG (#11606, #11592), AVIF and YUV chroma work (#11608, #11601), pooled scratch buffers across text and kit-core.rune · 378 merged of 398 openedWhy it matters Rune renders every plugin surface we build on; its frame budget is our frame budget.",
+       "text": "Rune Spends the Day on Allocation — 378 merged PRs are dominated by performance: SWAR scans for zstd and SVG (#11606, #11592), AVIF and YUV chroma work (#11608, #11601), pooled scratch buffers across text and kit-core. — rune · 378 merged of 398 opened — Why it matters: Rune renders every plugin surface we build on; its frame budget is our frame budget.",
        "links": [
         {
          "text": "#11606",
@@ -921,7 +921,7 @@
        ]
       },
       {
-       "text": "Isocast Wants Agents to Run the ShowA self-described \"free, open-source OBS alternative for Mac\" — every source recorded as its own file, CLI and MCP control, Rust on Apple silicon — opened \"Isocast 0.0.12: agents can run a show, with history and undo\" (#363, open) plus setup checkpoints (#362, open), and packaging asks for Homebrew, Scoop, WinGet, AppImage (#364–#366).isocast · 1 commit, 6 PRs opened, 4 issuesWhy it matters an MCP-controlled studio is a computer-use target the lab could drive from opencode.",
+       "text": "Isocast Wants Agents to Run the Show — A self-described \"free, open-source OBS alternative for Mac\" — every source recorded as its own file, CLI and MCP control, Rust on Apple silicon — opened \"Isocast 0.0.12: agents can run a show, with history and undo\" (#363, open) plus setup checkpoints (#362, open), and packaging asks for Homebrew, Scoop, WinGet, AppImage (#364–#366). — isocast · 1 commit, 6 PRs opened, 4 issues — Why it matters: an MCP-controlled studio is a computer-use target the lab could drive from opencode.",
        "links": [
         {
          "text": "#363",
@@ -953,7 +953,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "Darkline's PDF Engine Gets Fast and Small1.5.1 ships streaming Flate image reduction, parallel Deflate and 64-bit xref fixes for 2 GB files; 1.5.0 adds cross-tab copy-paste, drawing tools and auto-reload. Two iOS betas landed with them.darkline · 4 releases, 70 PRs opened, 58 merged",
+       "text": "Darkline's PDF Engine Gets Fast and Small — 1.5.1 ships streaming Flate image reduction, parallel Deflate and 64-bit xref fixes for 2 GB files; 1.5.0 adds cross-tab copy-paste, drawing tools and auto-reload. Two iOS betas landed with them. — darkline · 4 releases, 70 PRs opened, 58 merged",
        "links": [
         {
          "text": "1.5.1",
@@ -966,7 +966,7 @@
        ]
       },
       {
-       "text": "Crypt Keeps Its Daily Cadencev0.2.4 through v0.2.7 between 12:36 and 18:30 UTC — the second consecutive day of four releases, after yesterday's v0.2.0–v0.2.3.crypt · 4 releases, 11 issues",
+       "text": "Crypt Keeps Its Daily Cadence — v0.2.4 through v0.2.7 between 12:36 and 18:30 UTC — the second consecutive day of four releases, after yesterday's v0.2.0–v0.2.3. — crypt · 4 releases, 11 issues",
        "links": [
         {
          "text": "v0.2.4",
@@ -979,7 +979,7 @@
        ]
       },
       {
-       "text": "Thermite Seals Secrets Out of Its Driversv0.0.6: plugin drivers now run with PsychoScript VM labels for secrets — unsupported operations on a secret handle fail closed with TypeError — and base64/hex transforms run host-side so secret bytes never enter the driver VM.thermite · 1 releaseWhy it matters fail-closed secret handling in a plugin VM is the exact property proofkit wants.",
+       "text": "Thermite Seals Secrets Out of Its Drivers — v0.0.6: plugin drivers now run with PsychoScript VM labels for secrets — unsupported operations on a secret handle fail closed with TypeError — and base64/hex transforms run host-side so secret bytes never enter the driver VM. — thermite · 1 release — Why it matters: fail-closed secret handling in a plugin VM is the exact property proofkit wants.",
        "links": [
         {
          "text": "v0.0.6",
@@ -988,7 +988,7 @@
        ]
       },
       {
-       "text": "Mobile Builds and a Thorn Tagopencode-mobile published iOS v0.575.6, iOS v0.575.2 and Android v0.9.14; thorn tagged v0.3.9 with a README refresh (5b01358).opencode-mobile, thorn · 4 releases",
+       "text": "Mobile Builds and a Thorn Tag — opencode-mobile published iOS v0.575.6, iOS v0.575.2 and Android v0.9.14; thorn tagged v0.3.9 with a README refresh (5b01358). — opencode-mobile, thorn · 4 releases",
        "links": [
         {
          "text": "v0.575.6",
@@ -1024,7 +1024,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "Baku Cuts Blender Out Entirely\"Port tear, ba-bench and test suites to NativeEngine and delete blender-sys / libbaku\" (#454, merged), the daemon, commands and farm child on the native engine (#448), and the bundled Cycles worker in the CLI and SDK (#444).baku · 17 commits, 17 mergedWhy it matters the lab's 3D path no longer needs Blender installed; the SDK split changes how we would call it.",
+       "text": "Baku Cuts Blender Out Entirely — \"Port tear, ba-bench and test suites to NativeEngine and delete blender-sys / libbaku\" (#454, merged), the daemon, commands and farm child on the native engine (#448), and the bundled Cycles worker in the CLI and SDK (#444). — baku · 17 commits, 17 merged — Why it matters: the lab's 3D path no longer needs Blender installed; the SDK split changes how we would call it.",
        "links": [
         {
          "text": "#454",
@@ -1041,7 +1041,7 @@
        ]
       },
       {
-       "text": "models.dev Becomes the 5.6 Switchboard116 commits of catalog sync, with Claude Opus 5.6 and Sonnet 5.6 added for several providers (#17600) — while issue reports ask for the same models on Bedrock (#17562, open) and flag outdated providers (#17626, open).models.dev · 141 PRs opened, 116 merged, 17 issuesWhy it matters opencode reads this catalog; what is missing here is missing in our model list.",
+       "text": "models.dev Becomes the 5.6 Switchboard — 116 commits of catalog sync, with Claude Opus 5.6 and Sonnet 5.6 added for several providers (#17600) — while issue reports ask for the same models on Bedrock (#17562, open) and flag outdated providers (#17626, open). — models.dev · 141 PRs opened, 116 merged, 17 issues — Why it matters: opencode reads this catalog; what is missing here is missing in our model list.",
        "links": [
         {
          "text": "#17600",
@@ -1058,7 +1058,7 @@
        ]
       },
       {
-       "text": "Browse and Hex Polish the Capture Pathbrowse: fresh snapshots on stale-ref errors behind a Labs toggle (#679), press-and-hold (#666), one-at-a-time MCP calls per tab (#678). hex: 26 commits on screenshots, HUD and recordings, plus Indonesian dictation and an Italian interface.browse, hex · README refresh (a256cc5)",
+       "text": "Browse and Hex Polish the Capture Path — browse: fresh snapshots on stale-ref errors behind a Labs toggle (#679), press-and-hold (#666), one-at-a-time MCP calls per tab (#678). hex: 26 commits on screenshots, HUD and recordings, plus Indonesian dictation and an Italian interface. — browse, hex · README refresh (a256cc5)",
        "links": [
         {
          "text": "#679",
@@ -1079,7 +1079,7 @@
        ]
       },
       {
-       "text": "Nightmail and Tear Grind the Edgesnightmail: hosted sends now answer senders written as Name <address> (#1472), transactions survive pooled connections (#1462). tear opened 52 issues in its compatibility sweep — the tracking issue (#329, open) orders the queue.nightmail, tear · 18 commits between them",
+       "text": "Nightmail and Tear Grind the Edges — nightmail: hosted sends now answer senders written as Name <address> (#1472), transactions survive pooled connections (#1462). tear opened 52 issues in its compatibility sweep — the tracking issue (#329, open) orders the queue. — nightmail, tear · 18 commits between them",
        "links": [
         {
          "text": "#1472",
@@ -1107,7 +1107,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "The Plugin Surface the Lab Loads ThroughOpen PRs: a one-time toast when an enabled plugin fails to start (#74863), and refusing packages that reuse guarded plugin IDs (#75105). A third — passing the new value to GUI plugin Store value-changed listeners (#74977) — closed without merging mid-window.opencode · 2 open, 1 closed unmergedWhy it matters proofkit loads, fails and registers through exactly these paths.",
+       "text": "The Plugin Surface the Lab Loads Through — Open PRs: a one-time toast when an enabled plugin fails to start (#74863), and refusing packages that reuse guarded plugin IDs (#75105). A third — passing the new value to GUI plugin Store value-changed listeners (#74977) — closed without merging mid-window. — opencode · 2 open, 1 closed unmerged — Why it matters: proofkit loads, fails and registers through exactly these paths.",
        "links": [
         {
          "text": "#74863",
@@ -1124,7 +1124,7 @@
        ]
       },
       {
-       "text": "A Voice Front Door, Proposed\"Call a session by voice with local speech models\" is open as #75130, with the matching feature request at #75129 (open) — local speech models, no cloud round trip.opencode · PR + issue openWhy it matters the lab already runs local transcription; this is the same idea pointed at the agent.",
+       "text": "A Voice Front Door, Proposed — \"Call a session by voice with local speech models\" is open as #75130, with the matching feature request at #75129 (open) — local speech models, no cloud round trip. — opencode · PR + issue open — Why it matters: the lab already runs local transcription; this is the same idea pointed at the agent.",
        "links": [
         {
          "text": "#75130",
@@ -1835,7 +1835,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "The AI SDK Adds the 5.6 Models — Three Times Over\"feat(anthropic): add the 5.6 models\" merged on three lines (#26590, #26591, #26592), with strict tool schemas adapted for Claude 5.6 (#26609) and GPT-Live-1.2 plus speechEagerness (#26587). Async client tools stream real outputs mid-loop (#26481).ai · 137 releases, 45 merged, ai@7.1.17",
+       "text": "The AI SDK Adds the 5.6 Models — Three Times Over — \"feat(anthropic): add the 5.6 models\" merged on three lines (#26590, #26591, #26592), with strict tool schemas adapted for Claude 5.6 (#26609) and GPT-Live-1.2 plus speechEagerness (#26587). Async client tools stream real outputs mid-loop (#26481). — ai · 137 releases, 45 merged, ai@7.1.17",
        "links": [
         {
          "text": "#26590",
@@ -1868,7 +1868,7 @@
        ]
       },
       {
-       "text": "Next.js Pushes 23 Commits, Publishes NothingA buffered sendResponse fast path (#103640, merged), cross-language LTO enabled (#98001) then disabled on macOS to fix canary builds (#103693), and Turbopack chunk-group fixes (#103691). No release in the window — canary.28 published Dec 20, 23:41 UTC, before it began.next.js · 22 merged, 4 issues",
+       "text": "Next.js Pushes 23 Commits, Publishes Nothing — A buffered sendResponse fast path (#103640, merged), cross-language LTO enabled (#98001) then disabled on macOS to fix canary builds (#103693), and Turbopack chunk-group fixes (#103691). No release in the window — canary.28 published Dec 20, 23:41 UTC, before it began. — next.js · 22 merged, 4 issues",
        "links": [
         {
          "text": "#103640",
@@ -1889,7 +1889,7 @@
        ]
       },
       {
-       "text": "Turborepo Bans Direct Env Accessv2.11.18-canary.1 carries a clippy rule banning direct process-environment access (#15558), PTY resize on pane changes (#15564), and pnpm catalog parsing fixes.turborepo · 1 release, 13 merged",
+       "text": "Turborepo Bans Direct Env Access — v2.11.18-canary.1 carries a clippy rule banning direct process-environment access (#15558), PTY resize on pane changes (#15564), and pnpm catalog parsing fixes. — turborepo · 1 release, 13 merged",
        "links": [
         {
          "text": "v2.11.18-canary.1",
@@ -1991,7 +1991,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "Flags Learns Build-Time ImportsA Vite and Vitest plugin for .flags imports merged (#782) along with import-size reporting (#786); eight more PRs opened in the window — the SDK is becoming a build-step citizen.flags · 12 PRs opened, 4 merged",
+       "text": "Flags Learns Build-Time Imports — A Vite and Vitest plugin for .flags imports merged (#782) along with import-size reporting (#786); eight more PRs opened in the window — the SDK is becoming a build-step citizen. — flags · 12 PRs opened, 4 merged",
        "links": [
         {
          "text": "#782",
@@ -2004,7 +2004,7 @@
        ]
       },
       {
-       "text": "Streamdown Hardens Streaming MarkdownMermaid diagrams get rehype-harden URL restrictions (#840), code blocks stay incomplete until the real closing fence (#851), and highlighters reload after failure (#852).streamdown · 7 merged",
+       "text": "Streamdown Hardens Streaming Markdown — Mermaid diagrams get rehype-harden URL restrictions (#840), code blocks stay incomplete until the real closing fence (#851), and highlighters reload after failure (#852). — streamdown · 7 merged",
        "links": [
         {
          "text": "#840",
@@ -2021,7 +2021,7 @@
        ]
       },
       {
-       "text": "Chat Gains Tool Filters; Board Hits a Version Skewchat merged tool include/exclude filters (#1378) and mentionsBot with toMarkdown() (#1377). board took no commits; an open issue reports CLI 68.5.0 updating grants via PATCH while board 0.87.1 serves only POST (#1154, open).chat, board · 3 merged, 2 issues",
+       "text": "Chat Gains Tool Filters; Board Hits a Version Skew — chat merged tool include/exclude filters (#1378) and mentionsBot with toMarkdown() (#1377). board took no commits; an open issue reports CLI 68.5.0 updating grants via PATCH while board 0.87.1 serves only POST (#1154, open). — chat, board · 3 merged, 2 issues",
        "links": [
         {
          "text": "#1378",
@@ -2049,7 +2049,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "The OpenCode Harness Kept Shipping Through the Wave@ai-sdk/harness-opencode released 2.0.10 and 2.0.11 hours apart, while the harness family gained providerOptions passthrough (#26578) and Claude Code turn-ending via providerOptions.claudeCode.endTurn (#26614). Our inference, from the release list: opencode is a maintained first-class backend there; worth reading the harness README before any lab glue is written.ai · 2 harness-opencode releases",
+       "text": "The OpenCode Harness Kept Shipping Through the Wave — @ai-sdk/harness-opencode released 2.0.10 and 2.0.11 hours apart, while the harness family gained providerOptions passthrough (#26578) and Claude Code turn-ending via providerOptions.claudeCode.endTurn (#26614). Our inference, from the release list: opencode is a maintained first-class backend there; worth reading the harness README before any lab glue is written. — ai · 2 harness-opencode releases",
        "links": [
         {
          "text": "2.0.10",
@@ -2070,7 +2070,7 @@
        ]
       },
       {
-       "text": "Code Mode's Failure Modes Are Our CanaryTwo open issues report code-mode tool signatures rendering unknown through $ref and union hops (#26556, #26557). The lab scripts tools-as-code the same way; their edge cases are where ours will bite. Gateway quirks surfaced too: Token Pass cache misses (#26561) and 413s on small webp (#26562), both open.ai · 16 issues opened",
+       "text": "Code Mode's Failure Modes Are Our Canary — Two open issues report code-mode tool signatures rendering unknown through $ref and union hops (#26556, #26557). The lab scripts tools-as-code the same way; their edge cases are where ours will bite. Gateway quirks surfaced too: Token Pass cache misses (#26561) and 413s on small webp (#26562), both open. — ai · 16 issues opened",
        "links": [
         {
          "text": "#26556",
@@ -3730,7 +3730,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "framework 13.x Hoards Its Wins; 14.x Clears the Attic13.x caches trait boot methods across model reboots (#63032), per-abstract resolving callbacks (#63071) and NumberFormatter instances (#63040), and builds terminable middleware only when terminating (#63075). 14.x removes Bootstrap 3 and Semantic UI pagination views (#63031) and fails tests that leak transactions (#63063).framework · 22 merged, 27 openedWhy it matters these are boot-path and container wins our work app inherits on the next 13.x bump, our inference from the PR titles.",
+       "text": "framework 13.x Hoards Its Wins; 14.x Clears the Attic — 13.x caches trait boot methods across model reboots (#63032), per-abstract resolving callbacks (#63071) and NumberFormatter instances (#63040), and builds terminable middleware only when terminating (#63075). 14.x removes Bootstrap 3 and Semantic UI pagination views (#63031) and fails tests that leak transactions (#63063). — framework · 22 merged, 27 opened — Why it matters: these are boot-path and container wins our work app inherits on the next 13.x bump, our inference from the PR titles.",
        "links": [
         {
          "text": "#63032",
@@ -3759,7 +3759,7 @@
        ]
       },
       {
-       "text": "Escaping Fixes Line Up, UnmergedOpen PRs would escape action text in notification mail subcopy (#63091 13.x, #63090 12.x) and @class, @style, @method attribute values (#63093, #63092), plus a cursorPaginate() duplicate-rows fix with orWhere (#63096).framework · 5 open, in-windowWhy it matters when they merge, both maintained lines change rendered output; our app uses mail and Blade attributes daily, our inference.",
+       "text": "Escaping Fixes Line Up, Unmerged — Open PRs would escape action text in notification mail subcopy (#63091 13.x, #63090 12.x) and @class, @style, @method attribute values (#63093, #63092), plus a cursorPaginate() duplicate-rows fix with orWhere (#63096). — framework · 5 open, in-window — Why it matters: when they merge, both maintained lines change rendered output; our app uses mail and Blade attributes daily, our inference.",
        "links": [
         {
          "text": "#63091",
@@ -3784,7 +3784,7 @@
        ]
       },
       {
-       "text": "laravel/ai Ships v1.7.0v1.7.0 adds a Bedrock conversation cache point (#1276), agent guidance (#1296) and plain provider file IDs in store fake assertions (#1295).ai · 1 release, 1 merged in windowWhy it matters the AI package our stack calls gained cache and guidance controls; worth reading before our next agent endpoint, our inference.",
+       "text": "laravel/ai Ships v1.7.0 — v1.7.0 adds a Bedrock conversation cache point (#1276), agent guidance (#1296) and plain provider file IDs in store fake assertions (#1295). — ai · 1 release, 1 merged in window — Why it matters: the AI package our stack calls gained cache and guidance controls; worth reading before our next agent endpoint, our inference.",
        "links": [
         {
          "text": "v1.7.0",
@@ -3805,7 +3805,7 @@
        ]
       },
       {
-       "text": "mcp's OAuth Metadata Stumbles on %2FAn open issue reports the OAuth authorization-server metadata route 500s on an encoded trailing slash (#450), with the fix open as #451.mcp · 1 issue, 1 PR, both openWhy it matters our MCP endpoints sit behind OAuth metadata discovery; a one-character URL breaks discovery, our inference.",
+       "text": "mcp's OAuth Metadata Stumbles on %2F — An open issue reports the OAuth authorization-server metadata route 500s on an encoded trailing slash (#450), with the fix open as #451. — mcp · 1 issue, 1 PR, both open — Why it matters: our MCP endpoints sit behind OAuth metadata discovery; a one-character URL breaks discovery, our inference.",
        "links": [
         {
          "text": "#450",
@@ -3939,7 +3939,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "The Rust and Go Ports Run Bug Sweepsrust-framework opened 15 issues and go-framework 16 in a day. The AI-shaped ones stand out: a tool call fixed by repair_tool_call runs without its approval check (#1360, open); go's AI SDK merges streamed tool calls that carry no index (#782, open) and reports a cut-off stream as finished (#781, open); two overlapping routes stop the boot (#787, open).rust-framework, go-framework · 31 issues between them",
+       "text": "The Rust and Go Ports Run Bug Sweeps — rust-framework opened 15 issues and go-framework 16 in a day. The AI-shaped ones stand out: a tool call fixed by repair_tool_call runs without its approval check (#1360, open); go's AI SDK merges streamed tool calls that carry no index (#782, open) and reports a cut-off stream as finished (#781, open); two overlapping routes stop the boot (#787, open). — rust-framework, go-framework · 31 issues between them",
        "links": [
         {
          "text": "#1360",
@@ -3960,7 +3960,7 @@
        ]
       },
       {
-       "text": "Steady Core Packagesreverb fixed stale-connection channel pruning (#432) and Redis presence on PHP 8.6 (#433); cashier-stripe now fetches every page of invoice payments (#1902); passport resolves the resource server only when a bearer token is validated (#1976); sanctum's push was CI-only.reverb, cashier-stripe, passport · 5 merges",
+       "text": "Steady Core Packages — reverb fixed stale-connection channel pruning (#432) and Redis presence on PHP 8.6 (#433); cashier-stripe now fetches every page of invoice payments (#1902); passport resolves the resource server only when a bearer token is validated (#1976); sanctum's push was CI-only. — reverb, cashier-stripe, passport · 5 merges",
        "links": [
         {
          "text": "#432",
@@ -3981,7 +3981,7 @@
        ]
       },
       {
-       "text": "Docs Follow the CodePasskeys in starter kits documented (#11535, merged) and lockForNoKeyUpdate (#11548, merged); open PRs would warn that @lang and @choice do not escape output (#11551, #11552).docs · 3 merged, 2 open",
+       "text": "Docs Follow the Code — Passkeys in starter kits documented (#11535, merged) and lockForNoKeyUpdate (#11548, merged); open PRs would warn that @lang and @choice do not escape output (#11551, #11552). — docs · 3 merged, 2 open",
        "links": [
         {
          "text": "#11535",
@@ -4013,7 +4013,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "The Merge Set Our Next Bump InheritsCashier invoice pagination (#1902), reverb's pruning and PHP 8.6 fixes (#432, #433), passport's lazy resource-server resolution (#1976) and octane's RoadRunner type handling (#1204) are all merged on the lines a work app runs. Our inference, checked against the PR titles: each is a drop-in on the next package bump; none changes an API we call.4 packages · 5 merged PRs",
+       "text": "The Merge Set Our Next Bump Inherits — Cashier invoice pagination (#1902), reverb's pruning and PHP 8.6 fixes (#432, #433), passport's lazy resource-server resolution (#1976) and octane's RoadRunner type handling (#1204) are all merged on the lines a work app runs. Our inference, checked against the PR titles: each is a drop-in on the next package bump; none changes an API we call. — 4 packages · 5 merged PRs",
        "links": [
         {
          "text": "#1902",
@@ -4038,7 +4038,7 @@
        ]
       },
       {
-       "text": "Baton Is Becoming Laravel Cloud's Handsbaton v0.1.6 waits up to two seconds for piped input (#28) and cloud-cli now bumps @laravel/baton directly (#125) — the CLI's agent-facing tool is versioned and pinned like a dependency, our inference from the merge list.baton, cloud-cli · 2 releases",
+       "text": "Baton Is Becoming Laravel Cloud's Hands — baton v0.1.6 waits up to two seconds for piped input (#28) and cloud-cli now bumps @laravel/baton directly (#125) — the CLI's agent-facing tool is versioned and pinned like a dependency, our inference from the merge list. — baton, cloud-cli · 2 releases",
        "links": [
         {
          "text": "#28",
@@ -4300,7 +4300,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "engine-pattern: A New Public LaboratoryCreated at 00:20 UTC — \"bounded browser replay/accessibility experiment (no new UI engine)\". Two PRs merged in its first hours: an ubuntu-22.04 runner for sandboxed preflight (#1) and M1–M3: a hybrid WebGL2 fixture, Arm A H2/H3/H7 verification and an H5 benchmark (#2). Oracle Lab wrote 11 of its 13 commits; the README landed twice (ea24e6f).engine-pattern · new, 13 commits, 2 merged",
+       "text": "engine-pattern: A New Public Laboratory — Created at 00:20 UTC — \"bounded browser replay/accessibility experiment (no new UI engine)\". Two PRs merged in its first hours: an ubuntu-22.04 runner for sandboxed preflight (#1) and M1–M3: a hybrid WebGL2 fixture, Arm A H2/H3/H7 verification and an H5 benchmark (#2). Oracle Lab wrote 11 of its 13 commits; the README landed twice (ea24e6f). — engine-pattern · new, 13 commits, 2 merged",
        "links": [
         {
          "text": "#1",
@@ -4317,7 +4317,7 @@
        ]
       },
       {
-       "text": "cad-workshop's Imperial Week ContinuesTwenty-three commits: an English-unit board library with inch/foot filters, woodshop DFM warnings, Imperial defaults, and a 3D part viewer emitting standalone model.html. Rob Winkky wrote 12, CAD Workshop 9, Antigravity 2. The README churned five times (ca813bb).cad-workshop · 23 commits, 4 of 5 PRs merged",
+       "text": "cad-workshop's Imperial Week Continues — Twenty-three commits: an English-unit board library with inch/foot filters, woodshop DFM warnings, Imperial defaults, and a 3D part viewer emitting standalone model.html. Rob Winkky wrote 12, CAD Workshop 9, Antigravity 2. The README churned five times (ca813bb). — cad-workshop · 23 commits, 4 of 5 PRs merged",
        "links": [
         {
          "text": "ca813bb",
@@ -4326,7 +4326,7 @@
        ]
       },
       {
-       "text": "daily-paper Gains Its Third OrganizationEleven commits shipped Laravel Watch (#13, merged 18:07 UTC) — this edition is the first brief with it — plus five corrections to yesterday's edition (#10), the six-check editor prompt (#11) and Markdown link placement (#12).daily-paper · 11 commits, 4 merged",
+       "text": "daily-paper Gains Its Third Organization — Eleven commits shipped Laravel Watch (#13, merged 18:07 UTC) — this edition is the first brief with it — plus five corrections to yesterday's edition (#10), the six-check editor prompt (#11) and Markdown link placement (#12). — daily-paper · 11 commits, 4 merged",
        "links": [
         {
          "text": "#13",
@@ -4347,7 +4347,7 @@
        ]
       },
       {
-       "text": "Twitter-bookmarks: Last Night's ArchiveThe nightly commit landed under Rob's own name: \"Bookmarks for 2026-12-21 (14 posts)\" — f2a87cd — the 14 cards this edition digests below.Twitter-bookmarks · 1 commit",
+       "text": "Twitter-bookmarks: Last Night's Archive — The nightly commit landed under Rob's own name: \"Bookmarks for 2026-12-21 (14 posts)\" — f2a87cd — the 14 cards this edition digests below. — Twitter-bookmarks · 1 commit",
        "links": [
         {
          "text": "f2a87cd",
@@ -5025,7 +5025,7 @@
      "ordered": true,
      "items": [
       {
-       "text": "Hand opencode a code map and count the tokens Hypothesis a static code map — file outline plus a function/call index for daily-paper — pasted into an opencode session cuts the input tokens and tool calls a navigation-heavy task needs, per Google's 40–60% claim. Passes when the mapped run of a fixed task uses at least 20% fewer input tokens or tool calls than the unmapped run, both measured with the same counter. Fails when savings land under 20%, or the map itself costs more tokens than it saves. From card 13 M · about half a day Test",
+       "text": "Hand opencode a code map and count the tokens — Hypothesis a static code map — file outline plus a function/call index for daily-paper — pasted into an opencode session cuts the input tokens and tool calls a navigation-heavy task needs, per Google's 40–60% claim. — Passes when the mapped run of a fixed task uses at least 20% fewer input tokens or tool calls than the unmapped run, both measured with the same counter. Fails when savings land under 20%, or the map itself costs more tokens than it saves. — From card 13 — M · about half a day Test",
        "links": [
         {
          "text": "card 13",

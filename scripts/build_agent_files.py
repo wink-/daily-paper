@@ -178,11 +178,38 @@ def table_of(node: checker.Node, day: dt.date) -> dict:
     return {"type": "table", "kind": " ".join(name for name in node.classes if name != "grid"), "columns": columns, "rows": rows}
 
 
+CARD_BLOCKS = ("h3", "h4", "p", "div", "blockquote", "table", "pre", "dl")  # a child of an item that is a block of its own
+
+
+def line_of(item: checker.Node) -> checker.Node:
+    """The element whose text reads as one item of a list. Its nested lists are left out: they follow as `items`.
+    An item written as a card holds several blocks, a heading, a body, its sources and "Why it matters"; read as one
+    line, they ran into each other. When an item holds more than one block, its blocks are joined with a dash, and
+    the label gets its colon, as a story's does."""
+    parts = [child for child in item.children if not (isinstance(child, checker.Node) and child.tag in ("ul", "ol"))]
+    card = sum(1 for child in parts if isinstance(child, checker.Node) and child.tag in CARD_BLOCKS) > 1
+    text = checker.Node("li", {}, item.line)
+    started = False
+    for child in parts:
+        block = card and isinstance(child, checker.Node) and child.tag in CARD_BLOCKS
+        if block:
+            if started:
+                text.children.append(checker.Text(" \u2014 ", child.line))
+            if child.has_class("why"):
+                label = child.first("strong")
+                labelled = checker.Node(child.tag, child.attrs, child.line)
+                labelled.children = ([checker.Text(f"{label.text()}: ", child.line)] if label is not None else []) + [c for c in child.children if c is not label]
+                child = labelled
+            started = True
+        if block or not card or not (isinstance(child, checker.Text) and not child.data.strip()):
+            text.children.append(child)
+    return text
+
+
 def list_of(node: checker.Node, day: dt.date) -> dict:
     items = []
     for item in checker.items_of(node):
-        text = checker.Node("li", {}, item.line)
-        text.children = [child for child in item.children if not (isinstance(child, checker.Node) and child.tag in ("ul", "ol"))]
+        text = line_of(item)
         nested = [list_of(child, day) for child in item.children if isinstance(child, checker.Node) and child.tag in ("ul", "ol")]
         entry = rich(text, day)
         if nested:
