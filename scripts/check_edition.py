@@ -120,6 +120,7 @@ KPIS = (4, 8)
 LEDGER_COLUMNS = 7
 GIST_WORDS = 14
 ANGLE_WORDS = 12
+WATCH_RECHECK_SINCE = dt.date(2026, 12, 26)  # from this edition on, every Watch row's angle says its "re-check when"
 CARD_ID = re.compile(r"^bm-(\d{2,})$")
 WHOLE_NUMBER = re.compile(r"\d+")
 TABLE_CELL = re.compile(r"(\d+|-|–|—)")
@@ -977,6 +978,9 @@ def check_brief(report: Report, file: str, doc: Node, paper: Node, root: Path, d
                 elif not claim or not ours:
                     report.add(file, "ledger", f"the angle of row {index} labels what the author claims with [claim] and what we read into it with [ours]",
                                angle.line)
+                elif verdict == "watch" and day >= WATCH_RECHECK_SINCE and not re.search(r"re-check when\b", text, re.I):
+                    report.add(file, "ledger", f'the angle of Watch row {index} says its "re-check when", the words and an event to wait for; it reads '
+                               f'"{text[:40]}"', angle.line)
                 if verdict in VERDICTS and kind in KINDS and number is not None:
                     key = (VERDICTS.index(verdict), KIND_RANK[kind], number)
                     if previous is not None and key < previous:
