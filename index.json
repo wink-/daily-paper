@@ -1,8 +1,17 @@
 {
  "schema_version": 1,
  "paper": "The Daily Paper",
- "updated_at": "2026-12-24T00:00:00Z",
+ "updated_at": "2026-12-25T00:00:00Z",
  "editions": [
+  {
+   "date": "2026-12-25",
+   "headline": "Anomaly opens a census of public Blood: 41,476,000 lines across 1,362 repositories",
+   "dek": "A new repository, created on Christmas Eve, tracks the whole public Blood corpus nightly from Cloudflare Workers — while turborepo merged 143 pull requests in one agent-paced day and GLM-5.4 went open-weight into every gateway catalog we read.",
+   "layout": "brief",
+   "html": "https://wink-.github.io/daily-paper/2026-12-25.html",
+   "json": "https://wink-.github.io/daily-paper/data/2026-12-25.json",
+   "markdown": "https://wink-.github.io/daily-paper/2026-12-25.md"
+  },
   {
    "date": "2026-12-24",
    "headline": "Rob ships a task desk where agents file the work and only a click approves it",

@@ -1,63 +1,58 @@
 {
  "schema_version": 1,
  "paper": "The Daily Paper",
- "date": "2026-12-24",
- "published_at": "2026-12-24T00:00:00Z",
+ "date": "2026-12-25",
+ "published_at": "2026-12-25T00:00:00Z",
  "layout": "brief",
- "headline": "Rob ships a task desk where agents file the work and only a click approves it",
- "dek": "A new public repository went from init to two releases in five hours overnight, while Anomaly pinned its Blood benchmarks and a bookmark claimed a compiler 1,500 times faster on a 4,000,000-SLOC Blood monorepo.",
- "kicker": "The desk itself",
+ "headline": "Anomaly opens a census of public Blood: 41,476,000 lines across 1,362 repositories",
+ "dek": "A new repository, created on Christmas Eve, tracks the whole public Blood corpus nightly from Cloudflare Workers — while turborepo merged 143 pull requests in one agent-paced day and GLM-5.4 went open-weight into every gateway catalog we read.",
+ "kicker": "The ecosystem, measured",
  "window": {
-  "text": "Dec 23, 12:00:06 UTC → Dec 24, 12:00:06 UTC",
-  "start": "2026-12-23T12:00:06Z",
-  "end": "2026-12-24T12:00:06Z"
+  "text": "Dec 24, 12:00:03 UTC → Dec 25, 12:00:03 UTC",
+  "start": "2026-12-24T12:00:03Z",
+  "end": "2026-12-25T12:00:03Z"
  },
  "lead": [
   {
    "type": "paragraph",
-   "text": "At 20:19 UTC yesterday Rob's opencode-tasks was initialized; by 20:59 its first pull request was merged, and by 01:18 today it had shipped v0.1.1 and v0.1.2. The panel gives OpenCode Desktop a task list that agents submit and Rob accepts or rejects with a click — a queued decision message, a composer pill, a notification for anything pending, and a Windows installer. Fifteen commits: five merges by Rob, four by the lab's oracle account, six by Oracle Lab automation, all five pull requests merged.",
+   "text": "blood-watch appeared at 23:14 UTC on December 24: \"Track public Blood repositories on GitHub. Written in Blood,\" deployed at blood-watch.kit-langton.workers.dev. By 00:35 its collector had taken its first snapshot — 41,476,000 lines across 1,362 public repositories — and its browser page had shrunk its WASM by 42% (commit). Five issues were filed against it within its first hour. Anomaly now measures the language it ships; the meter is public.",
    "links": [
     {
-     "text": "opencode-tasks",
-     "href": "https://github.com/wink-/opencode-tasks"
+     "text": "blood-watch",
+     "href": "https://github.com/anomalyco/blood-watch"
     },
     {
-     "text": "v0.1.1",
-     "href": "https://github.com/wink-/opencode-tasks/releases/tag/v0.1.1"
+     "text": "blood-watch.kit-langton.workers.dev",
+     "href": "https://blood-watch.kit-langton.workers.dev"
     },
     {
-     "text": "v0.1.2",
-     "href": "https://github.com/wink-/opencode-tasks/releases/tag/v0.1.2"
+     "text": "41,476,000 lines across 1,362 public repositories",
+     "href": "https://github.com/anomalyco/blood-watch/commit/b0dd89faea3f7f3c6869f69bf288ddd821afa7d5"
+    },
+    {
+     "text": "commit",
+     "href": "https://github.com/anomalyco/blood-watch/commit/201482f32ece6893bc63c743028987598c1a87bf"
     }
    ]
   },
   {
    "type": "paragraph",
-   "text": "The same loop is forming upstream. Anomaly's OpenCode merged 53 pull requests — a Home folder for Desktop, lazy Code Mode warm-up, MCP event poll delivery — and previewed opencode-native, a Rust terminal client on the same server. Vercel's AI SDK published 137 releases, among them @ai-sdk/harness-opencode@2.0.14. Harnesses on both sides now agree on the shape: agents propose, software mediates, a person confirms.",
+   "text": "The census lands on a day the corpus itself was loud. Blood published v0.0.23 — styled CLI output led its highlights — on 1,084 pull requests opened and 899 merged inside our window. A bookmark put a price on the same story: nexxel's libtorrent rewrite in Blood dropped peak memory from 362 to 30 MB with 46 agents and 6.6 billion tokens (card 34).",
    "links": [
     {
-     "text": "opencode-native",
-     "href": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.9"
+     "text": "v0.0.23",
+     "href": "https://github.com/anomalyco/blood/releases/tag/v0.0.23"
     },
     {
-     "text": "@ai-sdk/harness-opencode@2.0.14",
-     "href": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-opencode%402.0.14"
+     "text": "card 34",
+     "href": "https://x.com/nexxeln/status/2136024586026356825"
     }
    ]
   },
   {
    "type": "paragraph",
-   "text": "And the day's one bookmark aims a large claim at our foundations: Luke Parker says his compiler cold-compiles a 4,000,000-SLOC Blood monorepo in 80 ms against 120 seconds today, fuzzed identical. We cannot test his compiler, and Anomaly's blood-benchmarks is no stand-in for that monorepo: pinned to Blood 0.0.19 at 06:41 UTC, 68 minutes after Blood itself published 0.0.22, its corpus is 69 times smaller. What it can give is a reference point to scale from. That is today's test.",
-   "links": [
-    {
-     "text": "blood-benchmarks",
-     "href": "https://github.com/anomalyco/blood-benchmarks"
-    },
-    {
-     "text": "0.0.22",
-     "href": "https://github.com/anomalyco/blood/releases/tag/v0.0.22"
-    }
-   ]
+   "text": "The other end of the day belongs to the same pattern one size up: Vercel's turborepo merged 143 of 145 opened pull requests in 24 hours, mostly deletions of unused code — the agent-run codebase the bookmarks keep describing. And GLM-5.4, open-weight since December 23, was listed by six gateway catalogs on models.dev before our window closed.",
+   "links": []
   }
  ],
  "sections": [
@@ -70,42 +65,47 @@
      "ordered": false,
      "items": [
       {
-       "text": "Motion [claim] Anomaly pinned blood-benchmarks to 0.0.19, 68 minutes after Blood itself published 0.0.22. [ours] the language moves nightly and its benchmarks trail it; pin our references and re-check next week. Blood 0.0.22 · blood-benchmarks #1",
+       "text": "Motion [claim] a new Anomaly repo counts the public Blood corpus nightly: 41,476,000 lines across 1,362 repos, browser WASM down 42%. [ours] the ecosystem our tools ride on has a meter; re-measure monthly. blood-watch snapshot",
        "links": [
         {
-         "text": "Blood 0.0.22",
-         "href": "https://github.com/anomalyco/blood/releases/tag/v0.0.22"
-        },
-        {
-         "text": "blood-benchmarks #1",
-         "href": "https://github.com/anomalyco/blood-benchmarks/commit/28710ec32bf008d244b4343d039a72301276cd74"
+         "text": "blood-watch snapshot",
+         "href": "https://github.com/anomalyco/blood-watch/commit/b0dd89faea3f7f3c6869f69bf288ddd821afa7d5"
         }
        ]
       },
       {
-       "text": "Convergence [claim] Vercel publishes @ai-sdk/harness-opencode while OpenCode ships subagent_join by default and MCP event polling. [ours] harnesses are becoming the standard integration layer; our plugins should fit both doors. harness-opencode 2.0.14",
+       "text": "Convergence [claim] T3's agent repairs main at 100+ PRs a day; our window caught turborepo merging 143. [ours] the pattern is one magnitude above this paper; expect it here within a year. turborepo canary.4",
        "links": [
         {
-         "text": "harness-opencode 2.0.14",
-         "href": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-opencode%402.0.14"
+         "text": "turborepo canary.4",
+         "href": "https://github.com/vercel/turborepo/releases/tag/v2.11.18-canary.4"
         }
        ]
       },
       {
-       "text": "Use [claim] models.dev auto-syncs the Vercel AI Gateway catalog, and OpenCode refreshes models.dev catalogs in turn. [ours] one catalog feeds both stacks; check model data there before any pricing test. models.dev #17859",
+       "text": "Use [claim] Boris Cherny runs 95% of his work in cloud Projects, with routines for dead code, fuzzing and flaky tests. [ours] our automation has the same hooks; adopt one upkeep routine. card 26",
        "links": [
         {
-         "text": "models.dev #17859",
-         "href": "https://github.com/anomalyco/models.dev/pull/17859"
+         "text": "card 26",
+         "href": "https://x.com/bcherny/status/2135821792099041602"
         }
        ]
       },
       {
-       "text": "Number [claim] A bookmark reports 80 ms cold compiles of the 4M-SLOC Blood monorepo against a 120 s baseline. [ours] blood-benchmarks, 69 times smaller, gives a reference point, not the baseline; the claim waits for its compiler. the post",
+       "text": "Number [claim] a libtorrent rewrite in Blood reports peak memory 362 to 30 MB, app 34 to 12.5 MB, 46 agents, 6.6B tokens. [ours] a rewrite-cost datapoint to calibrate against, not copy. card 34",
        "links": [
         {
-         "text": "the post",
-         "href": "https://x.com/LukeParkerDev/status/2135596130901823762"
+         "text": "card 34",
+         "href": "https://x.com/nexxeln/status/2136024586026356825"
+        }
+       ]
+      },
+      {
+       "text": "Price [claim] GLM-5.4 went open-weight, and models.dev merged it into six gateway catalogs the same day. [ours] re-price our own gateway this week. models.dev #17958",
+       "links": [
+        {
+         "text": "models.dev #17958",
+         "href": "https://github.com/anomalyco/models.dev/pull/17958"
         }
        ]
       }
@@ -123,48 +123,48 @@
      "kind": "numbers",
      "lines": [
       {
-       "text": "112 public repos scanned · 25 pushed in the window · 0 new",
+       "text": "113 public repos scanned · 18 pushed in the window · 1 new (blood-watch)",
        "figures": [
         {
-         "value": "112",
+         "value": "113",
          "label": "public repos scanned"
         },
         {
-         "value": "25",
+         "value": "18",
          "label": "pushed in the window"
         },
         {
-         "value": "0",
-         "label": "new"
+         "value": "1",
+         "label": "new (blood-watch)"
         }
        ]
       },
       {
-       "text": "1193 commits on default branches · 1377 PRs opened · 1115 merged",
+       "text": "1126 commits on default branches · 1453 PRs opened · 1116 merged",
        "figures": [
         {
-         "value": "1193",
+         "value": "1126",
          "label": "commits on default branches"
         },
         {
-         "value": "1377",
+         "value": "1453",
          "label": "PRs opened"
         },
         {
-         "value": "1115",
+         "value": "1116",
          "label": "merged"
         }
        ]
       },
       {
-       "text": "1250 issues opened · 17 releases published",
+       "text": "888 issues opened · 10 releases published",
        "figures": [
         {
-         "value": "1250",
+         "value": "888",
          "label": "issues opened"
         },
         {
-         "value": "17",
+         "value": "10",
          "label": "releases published"
         }
        ]
@@ -189,45 +189,19 @@
         "href": "https://github.com/anomalyco/blood"
        },
        {
-        "text": "838",
+        "text": "907",
         "href": ""
        },
        {
-        "text": "861",
+        "text": "1084",
         "href": ""
        },
        {
-        "text": "825",
+        "text": "899",
         "href": ""
        },
        {
-        "text": "915",
-        "href": ""
-       },
-       {
-        "text": "3",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "opencode",
-        "href": "https://github.com/anomalyco/opencode"
-       },
-       {
-        "text": "53",
-        "href": ""
-       },
-       {
-        "text": "137",
-        "href": ""
-       },
-       {
-        "text": "53",
-        "href": ""
-       },
-       {
-        "text": "147",
+        "text": "624",
         "href": ""
        },
        {
@@ -241,19 +215,19 @@
         "href": "https://github.com/anomalyco/models.dev"
        },
        {
-        "text": "97",
+        "text": "83",
         "href": ""
        },
        {
-        "text": "107",
+        "text": "96",
         "href": ""
        },
        {
-        "text": "97",
+        "text": "83",
         "href": ""
        },
        {
-        "text": "9",
+        "text": "11",
         "href": ""
        },
        {
@@ -263,27 +237,27 @@
       ],
       [
        {
-        "text": "crypt",
-        "href": "https://github.com/anomalyco/crypt"
+        "text": "opencode",
+        "href": "https://github.com/anomalyco/opencode"
        },
        {
-        "text": "28",
+        "text": "61",
         "href": ""
        },
        {
-        "text": "36",
+        "text": "143",
         "href": ""
        },
        {
-        "text": "28",
+        "text": "61",
         "href": ""
        },
        {
-        "text": "9",
+        "text": "125",
         "href": ""
        },
        {
-        "text": "1",
+        "text": "—",
         "href": ""
        }
       ],
@@ -293,19 +267,71 @@
         "href": "https://github.com/anomalyco/baku"
        },
        {
-        "text": "28",
+        "text": "19",
         "href": ""
        },
        {
-        "text": "32",
+        "text": "38",
         "href": ""
        },
        {
-        "text": "28",
+        "text": "18",
         "href": ""
        },
        {
-        "text": "7",
+        "text": "5",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "darkline",
+        "href": "https://github.com/anomalyco/darkline"
+       },
+       {
+        "text": "17",
+        "href": ""
+       },
+       {
+        "text": "25",
+        "href": ""
+       },
+       {
+        "text": "23",
+        "href": ""
+       },
+       {
+        "text": "11",
+        "href": ""
+       },
+       {
+        "text": "8",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "tear",
+        "href": "https://github.com/anomalyco/tear"
+       },
+       {
+        "text": "17",
+        "href": ""
+       },
+       {
+        "text": "15",
+        "href": ""
+       },
+       {
+        "text": "17",
+        "href": ""
+       },
+       {
+        "text": "3",
         "href": ""
        },
        {
@@ -319,123 +345,19 @@
         "href": "https://github.com/anomalyco/hex"
        },
        {
-        "text": "16",
+        "text": "6",
         "href": ""
        },
        {
-        "text": "20",
-        "href": ""
-       },
-       {
-        "text": "16",
-        "href": ""
-       },
-       {
-        "text": "37",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "rune",
-        "href": "https://github.com/anomalyco/rune"
-       },
-       {
-        "text": "2",
-        "href": ""
-       },
-       {
-        "text": "21",
-        "href": ""
-       },
-       {
-        "text": "2",
-        "href": ""
-       },
-       {
-        "text": "63",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "isocast README",
-        "href": "https://github.com/anomalyco/isocast"
-       },
-       {
-        "text": "19",
-        "href": ""
-       },
-       {
-        "text": "65",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "darkline README",
-        "href": "https://github.com/anomalyco/darkline"
-       },
-       {
-        "text": "12",
-        "href": ""
-       },
-       {
-        "text": "25",
-        "href": ""
-       },
-       {
-        "text": "17",
-        "href": ""
-       },
-       {
-        "text": "13",
+        "text": "5",
         "href": ""
        },
        {
         "text": "6",
         "href": ""
-       }
-      ],
-      [
-       {
-        "text": "tear",
-        "href": "https://github.com/anomalyco/tear"
        },
        {
-        "text": "22",
-        "href": ""
-       },
-       {
-        "text": "25",
-        "href": ""
-       },
-       {
-        "text": "22",
-        "href": ""
-       },
-       {
-        "text": "2",
+        "text": "11",
         "href": ""
        },
        {
@@ -449,33 +371,7 @@
         "href": "https://github.com/anomalyco/browse"
        },
        {
-        "text": "14",
-        "href": ""
-       },
-       {
-        "text": "19",
-        "href": ""
-       },
-       {
-        "text": "13",
-        "href": ""
-       },
-       {
-        "text": "15",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "nightmail",
-        "href": "https://github.com/anomalyco/nightmail"
-       },
-       {
-        "text": "9",
+        "text": "5",
         "href": ""
        },
        {
@@ -483,41 +379,15 @@
         "href": ""
        },
        {
-        "text": "9",
+        "text": "5",
         "href": ""
        },
        {
-        "text": "6",
+        "text": "4",
         "href": ""
        },
        {
         "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "thorn README",
-        "href": "https://github.com/anomalyco/thorn"
-       },
-       {
-        "text": "24",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "3",
         "href": ""
        }
       ],
@@ -527,15 +397,15 @@
         "href": "https://github.com/anomalyco/psychoscript"
        },
        {
-        "text": "—",
+        "text": "3",
         "href": ""
        },
        {
-        "text": "12",
+        "text": "14",
         "href": ""
        },
        {
-        "text": "—",
+        "text": "3",
         "href": ""
        },
        {
@@ -549,45 +419,19 @@
       ],
       [
        {
-        "text": "thermite",
-        "href": "https://github.com/anomalyco/thermite"
+        "text": "thorn",
+        "href": "https://github.com/anomalyco/thorn"
        },
        {
-        "text": "10",
+        "text": "3",
         "href": ""
        },
        {
-        "text": "1",
+        "text": "—",
         "href": ""
        },
        {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "opencode-mobile",
-        "href": "https://github.com/anomalyco/opencode-mobile"
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "2",
-        "href": ""
-       },
-       {
-        "text": "1",
+        "text": "—",
         "href": ""
        },
        {
@@ -601,45 +445,15 @@
       ],
       [
        {
-        "text": "thorn-packages",
-        "href": "https://github.com/anomalyco/thorn-packages"
-       },
-       {
-        "text": "8",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "blood-benchmarks README",
-        "href": "https://github.com/anomalyco/blood-benchmarks"
+        "text": "blood-watch README",
+        "href": "https://github.com/anomalyco/blood-watch"
        },
        {
         "text": "2",
         "href": ""
        },
        {
-        "text": "2",
-        "href": ""
-       },
-       {
-        "text": "2",
+        "text": "3",
         "href": ""
        },
        {
@@ -647,29 +461,7 @@
         "href": ""
        },
        {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "spaceman",
-        "href": "https://github.com/anomalyco/spaceman"
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "2",
+        "text": "5",
         "href": ""
        },
        {
@@ -683,59 +475,7 @@
         "href": "https://github.com/anomalyco/homebrew-tap"
        },
        {
-        "text": "4",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "anomaly-rune-ui",
-        "href": "https://github.com/anomalyco/anomaly-rune-ui"
-       },
-       {
-        "text": "2",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
         "text": "1",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "bpack README",
-        "href": "https://github.com/anomalyco/bpack"
-       },
-       {
-        "text": "2",
         "href": ""
        },
        {
@@ -783,8 +523,86 @@
       ],
       [
        {
-        "text": "wrath",
-        "href": "https://github.com/anomalyco/wrath"
+        "text": "spaceman",
+        "href": "https://github.com/anomalyco/spaceman"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "opencode-mobile",
+        "href": "https://github.com/anomalyco/opencode-mobile"
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "6",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "6",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "rune",
+        "href": "https://github.com/anomalyco/rune"
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "7",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "44",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "blood-benchmarks",
+        "href": "https://github.com/anomalyco/blood-benchmarks"
        },
        {
         "text": "—",
@@ -817,7 +635,7 @@
         "href": ""
        },
        {
-        "text": "—",
+        "text": "1",
         "href": ""
        },
        {
@@ -836,6 +654,11 @@
      ]
     },
     {
+     "type": "paragraph",
+     "text": "A 19th repository, thorn-packages, shows a push since the window began but was idle inside it, so it has no row.",
+     "links": []
+    },
+    {
      "type": "heading",
      "level": 3,
      "text": "Anomaly Watch — OpenCode & Rune"
@@ -845,33 +668,28 @@
      "ordered": false,
      "items": [
       {
-       "text": "opencode-native: a Rust client, in preview — \"A new terminal client for OpenCode, written in Rust… uses the same server, which is included in the download.\" Preview.9 ran its full suite on Linux and Windows in CI. — opencode · release — Why it matters: a second client on one server means our plugins and automations should behave the same — worth a worktree try before we rely on it.",
+       "text": "opencode's Rust core catches its TypeScript twin — A merged parity series in ai-rs: xai-responses WebSocket and compaction (#76066), experimental realtime session negotiation (#76067), usage-cost estimation with shared conformance vectors (#76062), plus \"resolve x-opencode-project from touched git repository\" (#75878) and session-search sort and date filters (#76015). 61 commits, 143 opened, 61 merged. — opencode · #76066 · #76015 — Why it matters: our plugins and automations query sessions and project IDs through this core; the search filters change what they can ask for.",
        "links": [
         {
-         "text": "release",
-         "href": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.9"
-        }
-       ]
-      },
-      {
-       "text": "Desktop gets an experimental Home folder — Merged at 10:51 today: \"replace No project with an experimental Home folder.\" Upstream keeps investing in the exact surface Rob's new Tasks panel lives on. — opencode · #75716 — Why it matters: our Desktop-side work should track the switcher changes before they move again.",
-       "links": [
-        {
-         "text": "#75716",
-         "href": "https://github.com/anomalyco/opencode/pull/75716"
-        }
-       ]
-      },
-      {
-       "text": "Rune: two commits, one pinned pin — Rune itself landed prose wrapping (#11932) and a paint fix (#11914). In opencode, Desktop's rune pin was bumped to 60692252b9 at 17:41 (#75705) and reverted to the pre-EG2 pin at 18:19 (#75717) the same evening. — rune · #11932 · #75717 — Why it matters: our Desktop rides a pinned Rune; the pin's churn says wait for the dust to settle before updating ours.",
-       "links": [
-        {
-         "text": "#11932",
-         "href": "https://github.com/anomalyco/rune/pull/11932"
+         "text": "#76066",
+         "href": "https://github.com/anomalyco/opencode/pull/76066"
         },
         {
-         "text": "#75717",
-         "href": "https://github.com/anomalyco/opencode/pull/75717"
+         "text": "#76015",
+         "href": "https://github.com/anomalyco/opencode/pull/76015"
+        }
+       ]
+      },
+      {
+       "text": "Rune: 44 issues filed, fixes pending — Zero commits on dev, seven pull requests opened, and 44 issues inside the window — a triage campaign across paint, a11y and input: repaint loops under rounded clips (#11972), a popover accessibility assertion (#11975), macOS menu ordering (#11983). The seven open PRs take on text raster, audio and web media. — rune · #11972 · #12011 — Why it matters: our Desktop rides a pinned Rune; the backlog now names its edges in public.",
+       "links": [
+        {
+         "text": "#11972",
+         "href": "https://github.com/anomalyco/rune/issues/11972"
+        },
+        {
+         "text": "#12011",
+         "href": "https://github.com/anomalyco/rune/pull/12011"
         }
        ]
       }
@@ -887,63 +705,33 @@
      "ordered": false,
      "items": [
       {
-       "text": "Blood 0.0.20 to 0.0.22: three pre-alpha releases in one window — Anomaly's busiest repository in the window, with 861 pull requests opened and 825 merged, published v0.0.20 at 16:02 UTC yesterday, v0.0.21 at 22:05 and v0.0.22 at 05:33 today, each marked \"early pre-alpha\" with cryptography and TLS \"unaudited\". 0.0.20 fixes memory-safety bugs in the ownership checker; 0.0.21 adds Windows x86-64 archives built and verified by a three-stage bootstrap; 0.0.22 refuses private field reads across package boundaries and invalidates existing query caches. — blood · 0.0.20 · 0.0.21 · 0.0.22 — Why it matters: Blood changes nightly and without compatibility promises: a pin is a decision to revisit, and the benchmarks Anomaly pinned at 06:41 UTC already trail the language by three releases.",
+       "text": "Blood v0.0.23: the CLI learns style — Published 08:48 UTC on 1,084 PRs opened and 899 merged: \"Styled CLI output (Scalpel)\" heads the highlights, styling help, build, pkg, cache and daemon output in interactive terminals while staying plain when piped. The pre-alpha warning and the unaudited crypto notice are unchanged. — blood · v0.0.23 — Why it matters: our build scripts parse Blood tool output; the styled-default-when-tty change is the kind that breaks scrapers quietly.",
        "links": [
         {
-         "text": "0.0.20",
-         "href": "https://github.com/anomalyco/blood/releases/tag/v0.0.20"
-        },
-        {
-         "text": "0.0.21",
-         "href": "https://github.com/anomalyco/blood/releases/tag/v0.0.21"
-        },
-        {
-         "text": "0.0.22",
-         "href": "https://github.com/anomalyco/blood/releases/tag/v0.0.22"
+         "text": "v0.0.23",
+         "href": "https://github.com/anomalyco/blood/releases/tag/v0.0.23"
         }
        ]
       },
       {
-       "text": "Crypt 0.3.2: agents survive restarts — \"Crypt opens again when an agent's helper is running, and agents stay connected when Crypt restarts.\" A mail client that treats agents as first-class residents. — crypt · release — Why it matters: the lab's mail automations hit exactly this lock-and-restart shape.",
+       "text": "Darkline: six point releases, two iOS betas — v1.5.12 through v1.5.17 plus iOS betas, 23 of 25 PRs merged. 1.5.17 memory-maps PDFs above 64 MiB in desktop tabs, evicts unwanted tile-cache entries first, and splits the GPU presenter shaders with an off-thread render-and-present self-test. — darkline · v1.5.17 — Why it matters: the GPU self-test hardened behind a fallback is the pattern our Workers-side rendering wants.",
        "links": [
         {
-         "text": "release",
-         "href": "https://github.com/anomalyco/crypt/releases/tag/v0.3.2"
+         "text": "v1.5.17",
+         "href": "https://github.com/anomalyco/darkline/releases/tag/v1.5.17"
         }
        ]
       },
       {
-       "text": "Browse 0.5.2: signed Windows binaries — \"Windows binaries are now signed and timestamped, MCP instructions share one unified skill resource,\" plus iframe and snapshot fixes; the README now says so (commit). — browse · release — Why it matters: computer-use from Windows workers gets installable without warnings.",
+       "text": "Thorn 0.3.14 reaches the tap — The Blood package manager published v0.3.14 at 22:21 UTC; homebrew-tap's bottle commit landed the same evening. Six issues were filed against thorn in the window. — thorn · homebrew-tap — Why it matters: thorn is how our Blood pins would update; release-to-tap latency is now worth a number of its own.",
        "links": [
         {
-         "text": "commit",
-         "href": "https://github.com/anomalyco/browse/commit/0c1e7bc0440d1938e73a9fd43a32b3f502e88026"
+         "text": "v0.3.14",
+         "href": "https://github.com/anomalyco/thorn/releases/tag/v0.3.14"
         },
         {
-         "text": "release",
-         "href": "https://github.com/anomalyco/browse/releases/tag/v0.5.2"
-        }
-       ]
-      },
-      {
-       "text": "Darkline ships four point releases and two iOS betas — v1.5.8 through v1.5.11 in one day, plus iOS betas; the site grew task pages and an auto-versioned llms-full.txt (#721, #722). — darkline · v1.5.11 — Why it matters: llms-full.txt as a release artifact is a pattern our docs could copy.",
-       "links": [
-        {
-         "text": "v1.5.11",
-         "href": "https://github.com/anomalyco/darkline/releases/tag/v1.5.11"
-        }
-       ]
-      },
-      {
-       "text": "Thorn 0.3.11–0.3.13; Thermite 0.0.7; mobile iOS build — The Blood package manager shipped three releases; thermite gained \"Automatic S3 state bucket bootstrap\" for agents' infrastructure; opencode-mobile published iOS v0.575.12. — thorn · release · thermite — Why it matters: thermite's S3 bootstrap removes a credential-bearing step our deploy notes still do by hand.",
-       "links": [
-        {
-         "text": "release",
-         "href": "https://github.com/anomalyco/thorn/releases/tag/v0.3.13"
-        },
-        {
-         "text": "thermite",
-         "href": "https://github.com/anomalyco/thermite/releases/tag/v0.0.7"
+         "text": "homebrew-tap",
+         "href": "https://github.com/anomalyco/homebrew-tap/commit/834b918f6b74909ab98d18562d5dec1d2b0758a0"
         }
        ]
       }
@@ -959,42 +747,42 @@
      "ordered": false,
      "items": [
       {
-       "text": "blood-benchmarks: the yardstick arrives — Created December 22; today it pinned the Blood toolchain to 0.0.19 (#1) and added a 28-search bgrep vs ripgrep 16.0.0 suite (#5). Both landed in the README. — blood-benchmarks · #5 — Why it matters: the compiler claim now has a public corpus to calibrate against — 69 times smaller than the claimed monorepo, a reference point and not the baseline.",
+       "text": "models.dev: the GLM-5.4 sweep — Six gateway catalogs gained GLM-5.4 in-window — Fireworks (#17958), Morph (#17957), DeepInfra (#17898), engy (#17899), GreenPT (#17904), wafer.ai (#17939) — alongside Claude 5.6 and GPT-6.3 Astra additions on TokenHarbor (#17868). 83 commits, 96 opened, 83 merged. — models.dev · #17958 — Why it matters: it is the catalog our tools read for pricing and limits; the sweep sets this week's re-price.",
        "links": [
         {
-         "text": "#5",
-         "href": "https://github.com/anomalyco/blood-benchmarks/commit/0e90979cd3e180ba52350dc0aea21c9154237f90"
+         "text": "#17958",
+         "href": "https://github.com/anomalyco/models.dev/pull/17958"
         }
        ]
       },
       {
-       "text": "bpack splits into Blood libraries — \"Split into Blood libraries, update to Blood 0.0.19, and add CI\" — the OCI builder re-organizes around the language it is written in. — bpack · commit — Why it matters: Blood's standard library is assembling in public; our builds can track it.",
+       "text": "blood-watch: the census, day one — Created 23:14 UTC: \"Track public Blood repositories on GitHub. Written in Blood,\" served from Cloudflare Workers. First snapshot: 41,476,000 lines, 1,362 repos; browser WASM cut 42%; MIT license added. Five issues inside its first hour — data-dir confusion, a truncated image accepted by verify. — blood-watch · snapshot — Why it matters: a public meter for the corpus our tooling depends on; its first-day bugs say the numbers are young.",
        "links": [
         {
-         "text": "commit",
-         "href": "https://github.com/anomalyco/bpack/commit/a0e015de9ed3885f875ab02cae4004b647b81b49"
+         "text": "snapshot",
+         "href": "https://github.com/anomalyco/blood-watch/commit/b0dd89faea3f7f3c6869f69bf288ddd821afa7d5"
         }
        ]
       },
       {
-       "text": "models.dev: 97 merged, two by hand — Mostly automated catalog syncs; hand-landed were a vercel/auto router alias (#17862) and a fix syncing hand-authored router entries (#17864). Issue #17867 (open): a provider limit overriding a base limit for gemini-4-carbon. — models.dev · #17862 — Why it matters: it is the model catalog our tools read; the gemini-4-carbon limit bug could bite any of our scripts.",
+       "text": "hex dictates from afar — Merged: \"add Remote Dictation and static models.dev Custom API catalog\" (#4443) and joining Google Meet with the calendar's Google account (Labs, macOS) (#4445); microphone error paths fixed to warn once (#4450–4452). — hex · #4443 — Why it matters: reading its model catalog from models.dev is one more consumer of the file our tools trust.",
        "links": [
         {
-         "text": "open",
-         "href": "https://github.com/anomalyco/models.dev/issues/17867"
+         "text": "#4443",
+         "href": "https://github.com/anomalyco/hex/pull/4443"
+        }
+       ]
+      },
+      {
+       "text": "browse fills and clicks better — Merged: click again when an autofill popup cuts off the press (#746), type all short single-line inputs when human input is on (#736), a second-wheel fix (#754); both fixes carried into the README. — browse · #746 · #736 — Why it matters: exactly the two failure modes our computer-use checks hit on forms.",
+       "links": [
+        {
+         "text": "#746",
+         "href": "https://github.com/anomalyco/browse/pull/746"
         },
         {
-         "text": "#17862",
-         "href": "https://github.com/anomalyco/models.dev/pull/17862"
-        }
-       ]
-      },
-      {
-       "text": "psychoscript: Blood's sharp edges, filed — Three open issues land on the Blood language: loops over built-ins running past timeout_ms (#476), strings silently cut at 2^24 characters (#475), and Date.parse returning NaN (#471). — psychoscript · #475 — Why it matters: if the lab writes Blood, these are the corners that bite first.",
-       "links": [
-        {
-         "text": "#475",
-         "href": "https://github.com/anomalyco/psychoscript/issues/475"
+         "text": "#736",
+         "href": "https://github.com/anomalyco/browse/pull/736"
         }
        ]
       }
@@ -1010,70 +798,20 @@
      "ordered": false,
      "items": [
       {
-       "text": "Code Mode: warm-up is now lazy on first execute (#75836, merged 08:06); backgroundable execute with a cancel tool is proposed in #75857 (open). Our scripts that wait on execute would run differently.",
-       "links": [
-        {
-         "text": "#75836",
-         "href": "https://github.com/anomalyco/opencode/pull/75836"
-        },
-        {
-         "text": "#75857",
-         "href": "https://github.com/anomalyco/opencode/pull/75857"
-        }
-       ]
+       "text": "Tear merged 17 of 15 opened: Bun.serve route matching (#397), fetch with redirects, body decoding and url (#393), Effect HTTP served on the Node engine (#389), ws ping/pong while the link is up (#388). Our TypeScript-in-Blood host work inherits all of it.",
+       "links": []
       },
       {
-       "text": "subagent_join ships by default (#75744) and the standalone webfetch tool is removed (#75741): workers that joined on subagents now do so out of the box, and anything of ours calling webfetch as a tool must route elsewhere.",
-       "links": [
-        {
-         "text": "#75744",
-         "href": "https://github.com/anomalyco/opencode/pull/75744"
-        },
-        {
-         "text": "#75741",
-         "href": "https://github.com/anomalyco/opencode/pull/75741"
-        }
-       ]
+       "text": "Baku shipped \"SOTA GPU garment engine (ba-cloth-gpu)\" (#558), optional two-way GPU fluid-snow coupling (#540), native ba bake and fast multi-action glTF export (#544), and a persistent EXR plate cache (#548).",
+       "links": []
       },
       {
-       "text": "MCP events can be delivered by polling (#75813, merged 07:18); the companion automation PR #75817 was closed without merging. The watchtower pattern may get an upstream door.",
-       "links": [
-        {
-         "text": "#75813",
-         "href": "https://github.com/anomalyco/opencode/pull/75813"
-        },
-        {
-         "text": "#75817",
-         "href": "https://github.com/anomalyco/opencode/pull/75817"
-        }
-       ]
+       "text": "Psychoscript merged three Blood-runtime fixes: GC roots for wide strings and template literals (#499), un-awaited rejections reported after rt_resume_call (#503), and host calls no longer charged to timeout_ms (#504).",
+       "links": []
       },
       {
-       "text": "Session search matches all words by default (#75729).",
-       "links": [
-        {
-         "text": "#75729",
-         "href": "https://github.com/anomalyco/opencode/pull/75729"
-        }
-       ]
-      },
-      {
-       "text": "Tear merged 22: exported distributed-test fixes across seeds, stand-ins and MessagePorts; issue #382 (open) asks for \"a Blood host helper for tear?\" — a door between two things the lab watches.",
-       "links": [
-        {
-         "text": "#382",
-         "href": "https://github.com/anomalyco/tear/issues/382"
-        }
-       ]
-      },
-      {
-       "text": "Nightmail merged 9: a spent download allowance is now a refusal, not a server error (#1495); its nightly checks filed five 5xx issues, of which #1490 closed as completed at 08:34 today.",
-       "links": [
-        {
-         "text": "#1490",
-         "href": "https://github.com/anomalyco/nightmail/issues/1490"
-        }
-       ]
+       "text": "OpenCode for our automations: Code Mode honors the background flag on top-level shell calls (#75941), MCP list changes are replayed when a handler registers late (#76125), and provider-executed string tool results stay text (#76104).",
+       "links": []
       }
      ]
     },
@@ -1087,34 +825,25 @@
      "ordered": false,
      "items": [
       {
-       "text": "Baku's Blender 5.3.0 parity push: 28 merged, including a GPU snow solver that reaches through Blood's FFI (#535) and O(N²) material-bottleneck elimination (#533). Baku is ours to watch; it is also exercise for Blood.",
+       "text": "Strobe and opentui were idle on default branches but each took a first pull request in the window: strobe #38 ties signed-rank sizes so base/head swaps keep p, opentui #2332 recovers split focus reports after a timed-out Escape. Neither merged.",
+       "links": []
+      },
+      {
+       "text": "Rune issue #11868, created December 23 before this window and still open, asks whether Rune-in-Rust continues alongside Blood Rune — the direction question our Desktop pin depends on.",
        "links": [
         {
-         "text": "#535",
-         "href": "https://github.com/anomalyco/baku/pull/535"
-        },
-        {
-         "text": "#533",
-         "href": "https://github.com/anomalyco/baku/pull/533"
+         "text": "#11868",
+         "href": "https://github.com/anomalyco/rune/issues/11868"
         }
        ]
       },
       {
-       "text": "The Luke Parker compiler claim (80 ms vs 120 s cold, fuzzed identical): unverifiable until published — re-check when a compiler or benchmark appears; what is measurable now is a reference point on Anomaly's benchmark corpus, 69 times smaller than the claimed monorepo (see Lab angles).",
+       "text": "Nightmail pushed nothing in the window; a quiet day for the mail stack our automations use.",
        "links": []
       },
       {
-       "text": "opencode #75816 (open) would enable full_codemode by default with a model allowlist — the shape of our Code Mode usage may change under our feet.",
+       "text": "Blood-watch's five first-hour issues say its census numbers can move; treat 41,476,000 as a first reading, not a baseline.",
        "links": []
-      },
-      {
-       "text": "Hex reverted the graduation of its new settings window from Labs (#4422): Labs features can walk back; do not build on one.",
-       "links": [
-        {
-         "text": "#4422",
-         "href": "https://github.com/anomalyco/hex/pull/4422"
-        }
-       ]
       }
      ]
     }
@@ -1130,14 +859,14 @@
      "kind": "numbers",
      "lines": [
       {
-       "text": "248 public repos scanned · 18 pushed in the window · 0 new",
+       "text": "248 public repos scanned · 12 pushed in the window · 0 new",
        "figures": [
         {
          "value": "248",
          "label": "public repos scanned"
         },
         {
-         "value": "18",
+         "value": "12",
          "label": "pushed in the window"
         },
         {
@@ -1147,36 +876,32 @@
        ]
       },
       {
-       "text": "79 commits on default branches · 186 PRs opened · 83 merged",
+       "text": "221 commits on default branches · 280 PRs opened · 222 merged",
        "figures": [
         {
-         "value": "79",
+         "value": "221",
          "label": "commits on default branches"
         },
         {
-         "value": "186",
+         "value": "280",
          "label": "PRs opened"
         },
         {
-         "value": "83",
+         "value": "222",
          "label": "merged"
         }
        ]
       },
       {
-       "text": "39 issues opened · 144 releases published, 137 of them in the ai repo",
+       "text": "18 issues opened · 4 releases published",
        "figures": [
         {
-         "value": "39",
+         "value": "18",
          "label": "issues opened"
         },
         {
-         "value": "144",
+         "value": "4",
          "label": "releases published"
-        },
-        {
-         "value": "137",
-         "label": "of them in the ai repo"
         }
        ]
       }
@@ -1196,27 +921,27 @@
      "rows": [
       [
        {
-        "text": "ai",
-        "href": "https://github.com/vercel/ai"
+        "text": "turborepo",
+        "href": "https://github.com/vercel/turborepo"
        },
        {
-        "text": "20",
+        "text": "143",
         "href": ""
        },
        {
-        "text": "34",
+        "text": "145",
         "href": ""
        },
        {
-        "text": "25",
+        "text": "143",
         "href": ""
        },
        {
-        "text": "12",
+        "text": "—",
         "href": ""
        },
        {
-        "text": "137",
+        "text": "2",
         "href": ""
        }
       ],
@@ -1226,23 +951,23 @@
         "href": "https://github.com/vercel/eve"
        },
        {
-        "text": "26",
+        "text": "21",
         "href": ""
        },
        {
-        "text": "38",
+        "text": "36",
         "href": ""
        },
        {
-        "text": "26",
+        "text": "21",
         "href": ""
        },
        {
-        "text": "15",
+        "text": "7",
         "href": ""
        },
        {
-        "text": "2",
+        "text": "—",
         "href": ""
        }
       ],
@@ -1252,45 +977,19 @@
         "href": "https://github.com/vercel/next.js"
        },
        {
-        "text": "25",
+        "text": "18",
         "href": ""
        },
        {
-        "text": "53",
+        "text": "42",
         "href": ""
        },
        {
-        "text": "23",
+        "text": "17",
         "href": ""
        },
        {
-        "text": "4",
-        "href": ""
-       },
-       {
-        "text": "2",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "turborepo",
-        "href": "https://github.com/vercel/turborepo"
-       },
-       {
-        "text": "2",
-        "href": ""
-       },
-       {
-        "text": "24",
-        "href": ""
-       },
-       {
-        "text": "2",
-        "href": ""
-       },
-       {
-        "text": "3",
+        "text": "1",
         "href": ""
        },
        {
@@ -1300,49 +999,23 @@
       ],
       [
        {
-        "text": "flags",
-        "href": "https://github.com/vercel/flags"
+        "text": "ai",
+        "href": "https://github.com/vercel/ai"
        },
        {
-        "text": "2",
+        "text": "16",
         "href": ""
        },
        {
-        "text": "8",
+        "text": "29",
         "href": ""
        },
        {
-        "text": "2",
+        "text": "18",
         "href": ""
        },
        {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "vercel-plugin",
-        "href": "https://github.com/vercel/vercel-plugin"
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "11",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
+        "text": "5",
         "href": ""
        },
        {
@@ -1356,19 +1029,19 @@
         "href": "https://github.com/vercel/chat"
        },
        {
-        "text": "2",
+        "text": "9",
         "href": ""
        },
        {
-        "text": "3",
+        "text": "10",
         "href": ""
        },
        {
-        "text": "2",
+        "text": "9",
         "href": ""
        },
        {
-        "text": "1",
+        "text": "4",
         "href": ""
        },
        {
@@ -1378,15 +1051,11 @@
       ],
       [
        {
-        "text": "workflow",
-        "href": "https://github.com/vercel/workflow"
+        "text": "vercel-plugin",
+        "href": "https://github.com/vercel/vercel-plugin"
        },
        {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "5",
+        "text": "9",
         "href": ""
        },
        {
@@ -1394,7 +1063,11 @@
         "href": ""
        },
        {
-        "text": "1",
+        "text": "9",
+        "href": ""
+       },
+       {
+        "text": "—",
         "href": ""
        },
        {
@@ -1408,119 +1081,15 @@
         "href": "https://github.com/vercel/board"
        },
        {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "2",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "terraform-provider-vercel",
-        "href": "https://github.com/vercel/terraform-provider-vercel"
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "vercel-go",
-        "href": "https://github.com/vercel/vercel-go"
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
         "text": "4",
         "href": ""
        },
        {
-        "text": "—",
+        "text": "5",
         "href": ""
        },
        {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "vercel",
-        "href": "https://github.com/vercel/vercel"
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "nomad",
-        "href": "https://github.com/vercel/nomad"
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "1",
+        "text": "4",
         "href": ""
        },
        {
@@ -1536,6 +1105,32 @@
        {
         "text": "sandbox",
         "href": "https://github.com/vercel/sandbox"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "nomad",
+        "href": "https://github.com/vercel/nomad"
        },
        {
         "text": "—",
@@ -1586,41 +1181,15 @@
       ],
       [
        {
-        "text": "academy-starters",
-        "href": "https://github.com/vercel/academy-starters"
+        "text": "streamdown",
+        "href": "https://github.com/vercel/streamdown"
        },
        {
         "text": "—",
         "href": ""
        },
        {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "vercel-rs",
-        "href": "https://github.com/vercel/vercel-rs"
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
+        "text": "3",
         "href": ""
        },
        {
@@ -1638,15 +1207,15 @@
       ],
       [
        {
-        "text": "vercel-py",
-        "href": "https://github.com/vercel/vercel-py"
+        "text": "workflow",
+        "href": "https://github.com/vercel/workflow"
        },
        {
         "text": "—",
         "href": ""
        },
        {
-        "text": "—",
+        "text": "3",
         "href": ""
        },
        {
@@ -1665,6 +1234,11 @@
      ]
     },
     {
+     "type": "paragraph",
+     "text": "Two more repositories, flags and vercel-rs, show pushes since the window began but were idle inside it, so they have no rows.",
+     "links": []
+    },
+    {
      "type": "heading",
      "level": 3,
      "text": "Vercel Watch — Next.js, Turborepo & AI SDK"
@@ -1674,41 +1248,41 @@
      "ordered": false,
      "items": [
       {
-       "text": "Next.js: a server fast-path day — Merged on canary: lazy Web Response/Request fast paths with coalesced stream delivery (#103710), combined request stores and sync warm execution (#103711), pre-indexed .rsc and segment prefetches (#103795), memoized RouteModule.prepare (#103639). Turbopack gained Module Federation remote consumption (#97625). — next.js · #103710 · #97625 — Why it matters: the latency floor for any agent UI we might serve from Next.js keeps dropping, in the project's own words \"perf(server)\".",
+       "text": "Next.js stabilizes agentFeedback — \"Stabilize the agentFeedback config option\" merged on canary alongside server refactors and a docs batch; v16.6.0-canary.35 published 23:44 UTC. Turbopack learned to process the WebAssembly loader as the module (#101182). — next.js · #102960 — Why it matters: an agent-feedback channel as supported config is one more sign the framework assumes agent callers; read the config docs before we build on it.",
        "links": [
         {
-         "text": "#103710",
-         "href": "https://github.com/vercel/next.js/pull/103710"
+         "text": "v16.6.0-canary.35",
+         "href": "https://github.com/vercel/next.js/releases/tag/v16.6.0-canary.35"
         },
         {
-         "text": "#97625",
-         "href": "https://github.com/vercel/next.js/pull/97625"
+         "text": "#102960",
+         "href": "https://github.com/vercel/next.js/pull/102960"
         }
        ]
       },
       {
-       "text": "The AI SDK's harness layer, tuned — 25 merged: sandbox bootstrap combined into one command (#26726), sandbox lookups cached during turn startup (#26727), Codex RPCs optimized (#26728, #26730), sandbox templates in the HarnessAgent examples (#26733). AGENTS.md now \"distinguish[es] provider layer from harness layer\" (#26721). 137 releases, including @ai-sdk/harness-opencode@2.0.13 and 2.0.14. — ai · #26726 · #26721 — Why it matters: Vercel builds agent harnesses — one of them for OpenCode — as products, not demos.",
+       "text": "turborepo's 143-merge day — 145 opened, 143 merged, nearly all refactors: unused subprocess git index deleted (#15751), task definition resolution moved into TaskConfig (#15749), a shared JavaScript import model with spans (#15740), a canary release (#15758). The same campaign the bookmarks describe, run inside one repository. — turborepo · #15740 · canary.4 — Why it matters: agent-paced maintenance at monorepo scale; the deletions shrink what our builds compile.",
        "links": [
         {
-         "text": "#26726",
-         "href": "https://github.com/vercel/ai/pull/26726"
+         "text": "#15740",
+         "href": "https://github.com/vercel/turborepo/pull/15740"
         },
         {
-         "text": "#26721",
-         "href": "https://github.com/vercel/ai/pull/26721"
+         "text": "canary.4",
+         "href": "https://github.com/vercel/turborepo/releases/tag/v2.11.18-canary.4"
         }
        ]
       },
       {
-       "text": "Next.js writes rules for agents — Merged: \"Add public repository publishing guidance for agents\" (#103798) and a next-performance skill that documents --json for Request Insights (#103765); the MCP package quick start clarified localDev access (#103589). Turborepo released v2.11.18-canary.2 with 24 PRs opened. — next.js · #103798 · canary.34 — Why it matters: repositories are becoming agent-readable on purpose; our own AGENTS.md habits are the same move, smaller.",
+       "text": "The AI SDK answers /v1/responses — \"feat(open-responses): add HTTP /v1/responses spec parity\" (#26486) and the Responses language model migrated onto it (#26487) merged, with harness-opencode normalizing relative traversals, tilde paths and pinned read paths (#26779), and Anthropic MCP connector betas honored (#26658). — ai · #26486 · #26779 — Why it matters: the path-normalization guard in #26779 is the exact traversal class our plugin tools must repel.",
        "links": [
         {
-         "text": "#103798",
-         "href": "https://github.com/vercel/next.js/pull/103798"
+         "text": "#26486",
+         "href": "https://github.com/vercel/ai/pull/26486"
         },
         {
-         "text": "canary.34",
-         "href": "https://github.com/vercel/next.js/releases/tag/v16.6.0-canary.34"
+         "text": "#26779",
+         "href": "https://github.com/vercel/ai/pull/26779"
         }
        ]
       }
@@ -1724,47 +1298,45 @@
      "ordered": false,
      "items": [
       {
-       "text": "Flags merged 2 of 8 opened: skip package previews when a PR changes no packages (#798).",
+       "text": "Four releases: turborepo v2.11.18-canary.3 (20:48) and .4 (08:25), next.js canary.35, and @vercel/board@0.88.0 (19:40).",
        "links": [
         {
-         "text": "#798",
-         "href": "https://github.com/vercel/flags/pull/798"
-        }
-       ]
-      },
-      {
-       "text": "Chat merged 2: WhatsApp cards render tables, charts and inline links (#1385); StringifyOptions and chart/table prop types exported (#1384).",
-       "links": [
-        {
-         "text": "#1385",
-         "href": "https://github.com/vercel/chat/pull/1385"
+         "text": "v2.11.18-canary.3",
+         "href": "https://github.com/vercel/turborepo/releases/tag/v2.11.18-canary.3"
         },
         {
-         "text": "#1384",
-         "href": "https://github.com/vercel/chat/pull/1384"
+         "text": ".4",
+         "href": "https://github.com/vercel/turborepo/releases/tag/v2.11.18-canary.4"
+        },
+        {
+         "text": "@vercel/board@0.88.0",
+         "href": "https://github.com/vercel/board/releases/tag/%40vercel%2Fboard%400.88.0"
         }
        ]
       },
       {
-       "text": "Board merged \"feat(protocol): add atomic updateSchedule\" (#1158) — the agent message board schedules atomically now.",
+       "text": "Chat merged 9 of 10 opened: WhatsApp reaction removals reported (#1399), plan task output preserved on status-only updates (#1398), Slack action groups split past Block Kit limits (#1397). A Jira adapter PR (#1400) merged at 12:08 UTC, minutes after this window closed.",
+       "links": []
+      },
+      {
+       "text": "Workflow proposed redelivering a killed process's queued steps by default (#6260, open); sandbox merged npm-approval dependency pinning (#589); nomad proposed capping allocated memory at host RAM plus swap (#36, open).",
        "links": [
         {
-         "text": "#1158",
-         "href": "https://github.com/vercel/board/pull/1158"
-        }
-       ]
-      },
-      {
-       "text": "Terraform provider v5.34.0 adds auth_mode (OIDC) to vercel_blob_project_connection (release); Nomad (fork) published v2.0.5+vercel23.",
-       "links": [
+         "text": "#6260",
+         "href": "https://github.com/vercel/workflow/pull/6260"
+        },
         {
-         "text": "release",
-         "href": "https://github.com/vercel/terraform-provider-vercel/releases/tag/v5.34.0"
+         "text": "#589",
+         "href": "https://github.com/vercel/sandbox/pull/589"
+        },
+        {
+         "text": "#36",
+         "href": "https://github.com/vercel/nomad/pull/36"
         }
        ]
       },
       {
-       "text": "vercel-plugin: 11 PRs opened, none merged — skills synced against current docs (#576, #575, #574, #573).",
+       "text": "Eve merged 21 of 36 opened: memory recall runs concurrently with dynamic instructions (#8323), approval responder set for approved calls (#8317), mount namespace kept in extension subagent names (#8283).",
        "links": []
       }
      ]
@@ -1779,12 +1351,17 @@
      "ordered": false,
      "items": [
       {
-       "text": "The agent toolbelt republished twice today: @ai-sdk/tool-bash, @ai-sdk/tool-web-fetch, @ai-sdk/tui, @ai-sdk/otel, @ai-sdk/sandbox-just-bash, @ai-sdk/workflow and workflow-harness — all in the ai repo's 137 releases.",
+       "text": "vercel-plugin merged all nine in-window PRs: skills synced to current docs — ai-gateway (#569), vercel-agent (#572), queues (#571), firewall (#575), cdn-caching (#570), functions (#574), services (#573), botid (#568), knowledge-update (#576).",
        "links": []
       },
       {
-       "text": "Idle on default branches but pushed: vercel-rs, sdk, sandbox, workflow, vercel-py (PRs only); vercel-go saw 4 PRs opened, none merged.",
-       "links": []
+       "text": "Streamdown's three opened PRs are hardening: math brackets kept out of autolinks (#876), mailto unwrapping (#875), sanitize and defaultOrigin docs (#874). The SDK's generated 1.28.82 bump is open (#481).",
+       "links": [
+        {
+         "text": "#481",
+         "href": "https://github.com/vercel/sdk/pull/481"
+        }
+       ]
       }
      ]
     },
@@ -1798,15 +1375,15 @@
      "ordered": false,
      "items": [
       {
-       "text": "@ai-sdk/harness-opencode exists and moves twice a day: Vercel's AI SDK drives OpenCode as a harness. Our inference, untested: the lab's agents could be orchestrated through AI SDK tooling with OpenCode underneath — check Vercel's harness docs before proposing any test.",
+       "text": "agentFeedback as stable config means an agent UI we serve from Next.js gets a sanctioned feedback channel — our inference from the merged PR; checked against the repository's config docs before any test is proposed.",
        "links": []
       },
       {
-       "text": "models.dev's automated Vercel AI Gateway catalog sync (#17859 in Anomaly's org) means our model metadata and Vercel's gateway agree without us doing anything.",
+       "text": "harness-opencode's path guards (#26779) cover tilde expansion, relative traversal and pinned reads: the same guard set our OpenCode plugins should assert in their own tests.",
        "links": []
       },
       {
-       "text": "Board's atomic updateSchedule and Rob's opencode-tasks are the same design — agents coordinate through a board, a human arbitrates — arriving from both directions on the same morning.",
+       "text": "Eve's concurrency work — memory recall alongside dynamic instructions (#8323) — is the shape our watchtower could borrow for fetch-then-reason jobs; our inference, untested.",
        "links": []
       }
      ]
@@ -1821,24 +1398,15 @@
      "ordered": false,
      "items": [
       {
-       "text": "eve, \"The Open Framework for Building Agents\": 38 pull requests opened and 26 merged inside the window, and eve@1.26.0 and eve@1.27.0 published overnight; pushed again at 12:01 UTC, one minute after this window closed. First repository to read tomorrow.",
-       "links": [
-        {
-         "text": "eve@1.26.0",
-         "href": "https://github.com/vercel/eve/releases/tag/eve%401.26.0"
-        },
-        {
-         "text": "eve@1.27.0",
-         "href": "https://github.com/vercel/eve/releases/tag/eve%401.27.0"
-        }
-       ]
-      },
-      {
-       "text": "vercel-plugin's 11 open skill-sync PRs: a relational knowledge graph over the Vercel ecosystem; what its skills pin could matter to anything of ours that touches Vercel docs.",
+       "text": "Turborepo's pace — 145 opened, 143 merged in one day — reads as a campaign; re-check tomorrow whether it holds.",
        "links": []
       },
       {
-       "text": "next.js #103798 makes agent-publishing guidance a repository artifact — watch whether other Vercel repos copy it.",
+       "text": "Flags and vercel-rs pushed since the window began but idle inside it; first repositories to re-read if either moves.",
+       "links": []
+      },
+      {
+       "text": "Chat's vendor-official adapter catalog keeps growing (Postilon merged, Jira open): the integration surface an agent chat product assumes.",
        "links": []
       }
      ]
@@ -1855,14 +1423,14 @@
      "kind": "numbers",
      "lines": [
       {
-       "text": "176 public repos scanned · 49 pushed in the window · 0 new",
+       "text": "176 public repos scanned · 29 pushed in the window · 0 new",
        "figures": [
         {
          "value": "176",
          "label": "public repos scanned"
         },
         {
-         "value": "49",
+         "value": "29",
          "label": "pushed in the window"
         },
         {
@@ -1872,31 +1440,31 @@
        ]
       },
       {
-       "text": "156 commits on default branches · 150 PRs opened · 129 merged",
+       "text": "61 commits on default branches · 70 PRs opened · 36 merged",
        "figures": [
         {
-         "value": "156",
+         "value": "61",
          "label": "commits on default branches"
         },
         {
-         "value": "150",
+         "value": "70",
          "label": "PRs opened"
         },
         {
-         "value": "129",
+         "value": "36",
          "label": "merged"
         }
        ]
       },
       {
-       "text": "112 issues opened · 14 releases published",
+       "text": "33 issues opened · 0 releases published",
        "figures": [
         {
-         "value": "112",
+         "value": "33",
          "label": "issues opened"
         },
         {
-         "value": "14",
+         "value": "0",
          "label": "releases published"
         }
        ]
@@ -1917,118 +1485,10 @@
      "rows": [
       [
        {
-        "text": "surveyor README",
-        "href": "https://github.com/laravel/surveyor"
-       },
-       {
-        "text": "44",
-        "href": ""
-       },
-       {
-        "text": "33",
-        "href": ""
-       },
-       {
-        "text": "35",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "8",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "go-framework",
-        "href": "https://github.com/laravel/go-framework"
-       },
-       {
-        "text": "3",
-        "href": ""
-       },
-       {
-        "text": "8",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "72",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
         "text": "rust-framework",
         "href": "https://github.com/laravel/rust-framework"
        },
        {
-        "text": "16",
-        "href": ""
-       },
-       {
-        "text": "14",
-        "href": ""
-       },
-       {
-        "text": "14",
-        "href": ""
-       },
-       {
-        "text": "38",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "framework",
-        "href": "https://github.com/laravel/framework"
-       },
-       {
-        "text": "20",
-        "href": ""
-       },
-       {
-        "text": "32",
-        "href": ""
-       },
-       {
-        "text": "18",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "ranger",
-        "href": "https://github.com/laravel/ranger"
-       },
-       {
-        "text": "16",
-        "href": ""
-       },
-       {
         "text": "12",
         "href": ""
        },
@@ -2037,63 +1497,15 @@
         "href": ""
        },
        {
-        "text": "—",
+        "text": "11",
         "href": ""
        },
        {
-        "text": "4",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "wayfinder",
-        "href": "https://github.com/laravel/wayfinder"
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "21",
-        "href": ""
-       },
-       {
-        "text": "20",
+        "text": "15",
         "href": ""
        },
        {
         "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "terraform-provider-laravel README",
-        "href": "https://github.com/laravel/terraform-provider-laravel"
-       },
-       {
-        "text": "8",
-        "href": ""
-       },
-       {
-        "text": "8",
-        "href": ""
-       },
-       {
-        "text": "8",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "1",
         "href": ""
        }
       ],
@@ -2125,49 +1537,23 @@
       ],
       [
        {
-        "text": "echo",
-        "href": "https://github.com/laravel/echo"
+        "text": "go-framework",
+        "href": "https://github.com/laravel/go-framework"
        },
        {
-        "text": "4",
+        "text": "9",
         "href": ""
        },
        {
-        "text": "1",
+        "text": "8",
         "href": ""
        },
        {
-        "text": "2",
+        "text": "7",
         "href": ""
        },
        {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "ai",
-        "href": "https://github.com/laravel/ai"
-       },
-       {
-        "text": "2",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "2",
-        "href": ""
-       },
-       {
-        "text": "2",
+        "text": "13",
         "href": ""
        },
        {
@@ -2177,357 +1563,19 @@
       ],
       [
        {
-        "text": "octane",
-        "href": "https://github.com/laravel/octane"
+        "text": "terraform-provider-laravel README",
+        "href": "https://github.com/laravel/terraform-provider-laravel"
        },
        {
-        "text": "3",
+        "text": "5",
         "href": ""
        },
        {
-        "text": "—",
+        "text": "5",
         "href": ""
        },
        {
-        "text": "3",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "mcp",
-        "href": "https://github.com/laravel/mcp"
-       },
-       {
-        "text": "2",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "2",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "vonage-notification-channel",
-        "href": "https://github.com/laravel/vonage-notification-channel"
-       },
-       {
-        "text": "2",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "pint",
-        "href": "https://github.com/laravel/pint"
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "2",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "passport",
-        "href": "https://github.com/laravel/passport"
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "sail",
-        "href": "https://github.com/laravel/sail"
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "passkeys-server",
-        "href": "https://github.com/laravel/passkeys-server"
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "prompts",
-        "href": "https://github.com/laravel/prompts"
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "sail-server",
-        "href": "https://github.com/laravel/sail-server"
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "agent-detector",
-        "href": "https://github.com/laravel/agent-detector"
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "serializable-closure",
-        "href": "https://github.com/laravel/serializable-closure"
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "maestro",
-        "href": "https://github.com/laravel/maestro"
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "pennant",
-        "href": "https://github.com/laravel/pennant"
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "pulse",
-        "href": "https://github.com/laravel/pulse"
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "1",
+        "text": "5",
         "href": ""
        },
        {
@@ -2549,7 +1597,319 @@
         "href": ""
        },
        {
+        "text": "5",
+        "href": ""
+       },
+       {
         "text": "2",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "ai",
+        "href": "https://github.com/laravel/ai"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "boost",
+        "href": "https://github.com/laravel/boost"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "cloud-cli",
+        "href": "https://github.com/laravel/cloud-cli"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "tinker",
+        "href": "https://github.com/laravel/tinker"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "installer",
+        "href": "https://github.com/laravel/installer"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "socialite",
+        "href": "https://github.com/laravel/socialite"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "fortify",
+        "href": "https://github.com/laravel/fortify"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "helpers",
+        "href": "https://github.com/laravel/helpers"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "vat-calculator",
+        "href": "https://github.com/laravel/vat-calculator"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "wayfinder",
+        "href": "https://github.com/laravel/wayfinder"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "telescope",
+        "href": "https://github.com/laravel/telescope"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "bootcamp",
+        "href": "https://github.com/laravel/bootcamp"
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "1",
         "href": ""
        },
        {
@@ -2567,8 +1927,60 @@
       ],
       [
        {
-        "text": "cloud-starter-laravel-rust",
-        "href": "https://github.com/laravel/cloud-starter-laravel-rust"
+        "text": "cloud-starter-astro",
+        "href": "https://github.com/laravel/cloud-starter-astro"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "cloud-starter-express",
+        "href": "https://github.com/laravel/cloud-starter-express"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "cloud-starter-laravel",
+        "href": "https://github.com/laravel/cloud-starter-laravel"
        },
        {
         "text": "1",
@@ -2595,6 +2007,84 @@
        {
         "text": "cloud-starter-laravel-go",
         "href": "https://github.com/laravel/cloud-starter-laravel-go"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "cloud-starter-laravel-livewire",
+        "href": "https://github.com/laravel/cloud-starter-laravel-livewire"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "cloud-starter-laravel-react",
+        "href": "https://github.com/laravel/cloud-starter-laravel-react"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "cloud-starter-laravel-rust",
+        "href": "https://github.com/laravel/cloud-starter-laravel-rust"
        },
        {
         "text": "1",
@@ -2647,58 +2137,6 @@
        {
         "text": "cloud-starter-laravel-vue",
         "href": "https://github.com/laravel/cloud-starter-laravel-vue"
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "cloud-starter-laravel-react",
-        "href": "https://github.com/laravel/cloud-starter-laravel-react"
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "cloud-starter-laravel-livewire",
-        "href": "https://github.com/laravel/cloud-starter-laravel-livewire"
        },
        {
         "text": "1",
@@ -2798,396 +2236,6 @@
         "text": "—",
         "href": ""
        }
-      ],
-      [
-       {
-        "text": "cloud-starter-laravel",
-        "href": "https://github.com/laravel/cloud-starter-laravel"
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "cloud-starter-astro",
-        "href": "https://github.com/laravel/cloud-starter-astro"
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "cloud-starter-fastapi",
-        "href": "https://github.com/laravel/cloud-starter-fastapi"
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "cloud-reverb-emoji-grid",
-        "href": "https://github.com/laravel/cloud-reverb-emoji-grid"
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "vapor-js",
-        "href": "https://github.com/laravel/vapor-js"
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "telescope",
-        "href": "https://github.com/laravel/telescope"
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "horizon",
-        "href": "https://github.com/laravel/horizon"
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "lsp",
-        "href": "https://github.com/laravel/lsp"
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "bootcamp.laravel.com",
-        "href": "https://github.com/laravel/bootcamp.laravel.com"
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "docs",
-        "href": "https://github.com/laravel/docs"
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "svelte-starter-kit",
-        "href": "https://github.com/laravel/svelte-starter-kit"
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "react-starter-kit",
-        "href": "https://github.com/laravel/react-starter-kit"
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "vue-starter-kit",
-        "href": "https://github.com/laravel/vue-starter-kit"
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "livewire-starter-kit",
-        "href": "https://github.com/laravel/livewire-starter-kit"
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "rust",
-        "href": "https://github.com/laravel/rust"
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
       ]
      ]
     },
@@ -3201,53 +2249,37 @@
      "ordered": false,
      "items": [
       {
-       "text": "framework 13.x: correctness and leaks — 18 merged, 32 opened. Cursor pagination no longer repeats rows when the query has an orWhere (#63096); queued broadcast notifications implementing ShouldBeEncrypted are encrypted (#63116); production 404s hide model and enum class names (#63108); PreventStaleDatabaseReads joins the middleware priority list (#63085); Vite's prefetch assets move to a route (#62973). — framework · #63096 · #63108 — Why it matters: two of these are correctness fixes our work app should inherit at its next framework upgrade; one is a leak we would rather never ship.",
+       "text": "framework: a quiet branch, a full inbox — No push in the window, but 20 pull requests arrived, 18 of them for 13.x: scheduler --one-server and onMultipleServers() (#63163), SQLite JSON arrays preserved when updating indexed paths (#63159), JSON null persisted for AsCollection and AsArrayObject (#63158), rollback after a failed SQLite commit (#63156). None merged in-window. — framework · #63163 · #63159 — Why it matters: the JSON-on-SQLite series touches behavior our app exercises; worth the review queue before these merge.",
        "links": [
         {
-         "text": "#63096",
-         "href": "https://github.com/laravel/framework/pull/63096"
+         "text": "#63163",
+         "href": "https://github.com/laravel/framework/pull/63163"
         },
         {
-         "text": "#63108",
-         "href": "https://github.com/laravel/framework/pull/63108"
+         "text": "#63159",
+         "href": "https://github.com/laravel/framework/pull/63159"
         }
        ]
       },
       {
-       "text": "octane, echo, passport — Octane gained WithApplicationSandbox to boot once for all tests (#1209) and a Swoole concurrently fix (#1208). Echo added acquire()/release() to share channels between listeners (#569) and released v2.6.5. Passport identifies resolved clients only by resolvable identifier (#1978, merged); a follow-up asks for re-approval on native-app redirects (#1979, open). — octane · #1209 · echo · #569 — Why it matters: Octane's test boot alone would cut our worktree test times; the passport follow-up matters if the work app ever grows a native client.",
+       "text": "laravel/ai: streaming structured output, proposed — \"[1.x] Stream agents with structured output\" (#1322) opened: the example shows a streamed event loop ending in $stream->structured; merged in-window was keeping Bedrock reasoning blocks that share a content block separate (#1306). — ai · #1322 · #1306 — Why it matters: streamed structured output is the shape our Laravel app's agent endpoints would want; watch it merge before designing against it.",
        "links": [
         {
-         "text": "#1979",
-         "href": "https://github.com/laravel/passport/pull/1979"
+         "text": "#1322",
+         "href": "https://github.com/laravel/ai/pull/1322"
         },
         {
-         "text": "#1209",
-         "href": "https://github.com/laravel/octane/pull/1209"
-        },
-        {
-         "text": "#569",
-         "href": "https://github.com/laravel/echo/pull/569"
+         "text": "#1306",
+         "href": "https://github.com/laravel/ai/pull/1306"
         }
        ]
       },
       {
-       "text": "mcp and ai: protocol edges — MCP now answers header errors with a null id when the request id is neither string nor integer (#453, merged) — protocol correctness for any MCP server. The AI SDK loads skills saved with a UTF-8 BOM (#1310, merged); open issues ask for a transcription timeout that is not hard-wired to 30 (#1319) and a detected-language field (#1320). — mcp · #453 · ai · #1310 — Why it matters: if our Laravel app exposes MCP, #453 is a fix to mirror; #1319 is the transcription edge we would hit in production.",
+       "text": "boost: search-docs outage, closed — Issue #1132 — search-docs returning HTTP 500 for almost every query on Boost 2.11.2 — was closed as completed in-window, and a setup-php bump (#1133) merged. One commit landed on main. — boost · #1132 — Why it matters: our agents' docs lookups ride search-docs; verify the fix landed before trusting it again.",
        "links": [
         {
-         "text": "#1319",
-         "href": "https://github.com/laravel/ai/issues/1319"
-        },
-        {
-         "text": "#1320",
-         "href": "https://github.com/laravel/ai/issues/1320"
-        },
-        {
-         "text": "#453",
-         "href": "https://github.com/laravel/mcp/pull/453"
-        },
-        {
-         "text": "#1310",
-         "href": "https://github.com/laravel/ai/pull/1310"
+         "text": "#1132",
+         "href": "https://github.com/laravel/boost/issues/1132"
         }
        ]
       }
@@ -3263,28 +2295,23 @@
      "ordered": false,
      "items": [
       {
-       "text": "terraform-provider-laravel v1.16.0: \"set an environment's primary domain\" (#116, merged) with behaviour-change warnings in the notes; webhooks management proposed in #118 (merged at 12:22 UTC, after the window closed).",
-       "links": [
-        {
-         "text": "#118",
-         "href": "https://github.com/laravel/terraform-provider-laravel/pull/118"
-        }
-       ]
-      },
-      {
-       "text": "surveyor released eight times (v0.3.3 → v0.4.6) on 35 merged PRs; ranger released four (v0.6.0 → v0.6.3) on 12 merged; echo v2.6.5.",
+       "text": "No releases published inside the window in the repositories the table lists.",
        "links": []
       },
       {
-       "text": "Dependency day for the small packages: axios 1.22.0 bumps opened on horizon (#1862) and telescope (#1796); setup-php merges across sail, mcp, pint, prompts, agent-detector, serializable-closure, passkeys-server.",
+       "text": "One coordinated bump merged across ten repositories — tinker, installer, socialite, fortify, helpers, vat-calculator, wayfinder, telescope, boost, cloud-cli: shivammathur/setup-php 2.40.0 → 2.41.0.",
        "links": []
       },
       {
-       "text": "Pennant added before hooks for closure-based features (#197, merged); docs PR #11555 (open) documents them for 13.x.",
+       "text": "Horizon opened three metric and timer fixes — job and queue metrics in a single Redis call (#1868), last pushed job cleared before raw payloads (#1867), job timers forgotten on release (#1866) — each after a closed earlier attempt.",
+       "links": []
+      },
+      {
+       "text": "Reverb proposed releasing rate limiters when connections close (#436, open).",
        "links": [
         {
-         "text": "#11555",
-         "href": "https://github.com/laravel/docs/pull/11555"
+         "text": "#436",
+         "href": "https://github.com/laravel/reverb/pull/436"
         }
        ]
       }
@@ -3300,45 +2327,45 @@
      "ordered": false,
      "items": [
       {
-       "text": "surveyor: schema truth without a database — \"Read a model's columns from the migrations without a database\" (#153), squashed schemas and raw SQL read too (#157); 44 commits, 35 merged, 8 releases in a day. Its own description: \"a powerful (mostly) static analysis tool\" for PHP and Laravel. — surveyor · #153 · v0.4.6 — Why it matters: this is how an agent reads a Laravel app's schema without booting it — the exact capability our lab would want against a copy of our work app.",
+       "text": "terraform-provider-laravel: environments get observability — Five merges: manage an environment's error monitoring (#122), data sources for storage buckets and their keys (#121) and for databases and caches (#120), ignored queue timeouts no longer reported as not applied (#123). The README now carries all four. — terraform-provider-laravel · #122 · #121 — Why it matters: error monitoring and bucket data sources as managed resources is exactly what our deploy notes would otherwise script by hand.",
        "links": [
         {
-         "text": "#153",
-         "href": "https://github.com/laravel/surveyor/pull/153"
+         "text": "#122",
+         "href": "https://github.com/laravel/terraform-provider-laravel/pull/122"
         },
         {
-         "text": "v0.4.6",
-         "href": "https://github.com/laravel/surveyor/releases/tag/v0.4.6"
+         "text": "#121",
+         "href": "https://github.com/laravel/terraform-provider-laravel/pull/121"
         }
        ]
       },
       {
-       "text": "ranger and wayfinder: the types around the app — Ranger collects Inertia props shared outside the middleware (#71) and JSON responses of any shape (#66). Wayfinder merged 20, mostly a [next] typing series, including \"Add the upgrade guide and document the 1.0 promises\" (#361) — it is walking toward 1.0. — ranger · #71 · wayfinder · #361 — Why it matters: together with surveyor, the trio gives tooling (and agents) a typed picture of a Laravel app end to end.",
+       "text": "nova-devtool: preparing Nova 6 — Merged: a Vuex compatibility store for Laravel Mix components on Nova 6 (#130) and plugin creation via component:plugin (#128); opened: updated Nova 6 package-export types (#131) and CI test runs for 2.x/3.x (#133, #134). — nova-devtool · #130 — Why it matters: if our work app grows a Nova panel, its devtool is mid-migration; wait for the types PR.",
        "links": [
         {
-         "text": "#71",
-         "href": "https://github.com/laravel/ranger/pull/71"
-        },
-        {
-         "text": "#361",
-         "href": "https://github.com/laravel/wayfinder/pull/361"
+         "text": "#130",
+         "href": "https://github.com/laravel/nova-devtool/pull/130"
         }
        ]
       },
       {
-       "text": "rust-framework and go-framework gain real auth — Taylor merged \"personal access tokens and session authentication for API routes\" into both experimental stacks (rust #1435, go #867); rust also isolates other tasks from an agent's spans while it waits (#1450). go-framework took 72 opened issues today; rust-framework 38. — rust-framework · #1435 — Why it matters: the APIs we code against stay PHP; parity here matters only when one of these becomes the recommended path — worth watching, not adopting.",
+       "text": "rust-framework and go-framework: same doctrine, twice — Rust merged \"Explain that tool approval is confirmation, not authorization\" (#1508) and date comparisons from the field's format (#1514); go's counterparts are open — approval-as-confirmation (#919) — with date comparisons merged (#924); rust also merged Anthropic web searches returned with Claude's turn (#1513); go opened two-factor authentication and password confirmation (#929). — rust-framework · #1513 · go-framework · #929 — Why it matters: approval-is-not-authorization is the rule our app's any future agent endpoints must share.",
        "links": [
         {
-         "text": "#1435",
-         "href": "https://github.com/laravel/rust-framework/pull/1435"
+         "text": "#1508",
+         "href": "https://github.com/laravel/rust-framework/pull/1508"
         },
         {
-         "text": "#867",
-         "href": "https://github.com/laravel/go-framework/pull/867"
+         "text": "#919",
+         "href": "https://github.com/laravel/go-framework/pull/919"
         },
         {
-         "text": "#1435",
-         "href": "https://github.com/laravel/rust-framework/pull/1435"
+         "text": "#1513",
+         "href": "https://github.com/laravel/rust-framework/pull/1513"
+        },
+        {
+         "text": "#929",
+         "href": "https://github.com/laravel/go-framework/pull/929"
         }
        ]
       }
@@ -3354,19 +2381,19 @@
      "ordered": false,
      "items": [
       {
-       "text": "At the next framework upgrade, put #63096 (cursor pagination with orWhere) and #63108 (404 class-name leak) on the checklist; both change behavior we could be exercising without knowing.",
+       "text": "Put framework's SQLite-and-JSON series (#63159, #63158, #63156) on the next upgrade checklist: JSON-column behavior on SQLite is the kind of change a happy-path suite never catches.",
        "links": []
       },
       {
-       "text": "The surveyor/ranger/wayfinder trio is our inference, checked against the projects' own docs: a way to hand an agent typed, schema-true knowledge of a Laravel app without running it. A worktree test against a copy of our work app is the honest next step, before trusting any output.",
+       "text": "If our app grows agent endpoints, borrow the merged doctrine of rust-framework #1508: tool approval is confirmation, not authorization.",
        "links": []
       },
       {
-       "text": "If our work app exposes MCP, mirror #453's null-id error replies; if it transcribes audio through laravel/ai, watch #1319's timeout behavior.",
+       "text": "Nothing to bump today: framework, octane, reverb, horizon, pulse, sanctum, passport, cashier-stripe, nightwatch, docs and mcp pushed nothing on their default branches inside the window.",
        "links": []
       },
       {
-       "text": "Nothing to bump today: boost, reverb, sanctum, cashier-stripe, nightwatch, cloud-cli and baton did not push in the window; pulse merged one dependency bump.",
+       "text": "Cloud-starter kits resynced against their upstreams at 08:05–08:16 UTC (12 commits in cloud-starter-kits); if we scaffold from one, pull before scaffolding.",
        "links": []
       }
      ]
@@ -3381,15 +2408,15 @@
      "ordered": false,
      "items": [
       {
-       "text": "go-framework's 72 issues in one day came mostly from three accounts hunting numeric.Decimal and AI-streaming bugs — among them #904 (open): non-streaming failed responses return a nil error. The same class of bug exists in any AI integration; our app is not immune.",
+       "text": "Twenty framework pull requests are waiting for review at once; when they merge, the next 13.x upgrade diff will be wide. Re-check the merge queue tomorrow.",
        "links": []
       },
       {
-       "text": "rust-framework #1450 keeps other tasks out of an agent's spans while it waits — Laravel-side tracing is learning agent semantics.",
+       "text": "Rust-framework #1510 (merged) makes model queries report the application's line — Laravel-side observability learning agent semantics.",
        "links": []
       },
       {
-       "text": "Passport #1979 (open): asking for approval again when resolved clients redirect to a native app — track if the work app adds mobile clients.",
+       "text": "The passkeys repositories took three issues in-window (one on passkeys, two on passkeys-server); the passkey stack is being exercised in public.",
        "links": []
       }
      ]
@@ -3411,11 +2438,11 @@
      "kind": "numbers",
      "lines": [
       {
-       "text": "115 public repositories in the listing; 20 forks, left out of every count",
+       "text": "115 public repositories in the listing, counted to the window's end; 20 forks, left out of every count",
        "figures": [
         {
          "value": "115",
-         "label": "public repositories in the listing"
+         "label": "public repositories in the listing, counted to the window's end"
         },
         {
          "value": "20",
@@ -3424,27 +2451,27 @@
        ]
       },
       {
-       "text": "3 public repositories active in the window · 22 commits on default branches",
+       "text": "4 public repositories active in the window · 17 commits on default branches",
        "figures": [
         {
-         "value": "3",
+         "value": "4",
          "label": "public repositories active in the window"
         },
         {
-         "value": "22",
+         "value": "17",
          "label": "commits on default branches"
         }
        ]
       },
       {
-       "text": "7 pull requests opened, 7 merged · 0 issues opened · 2 releases",
+       "text": "6 pull requests opened, 6 merged · 0 issues opened · 1 release",
        "figures": [
         {
-         "value": "7",
+         "value": "6",
          "label": "pull requests opened"
         },
         {
-         "value": "7",
+         "value": "6",
          "label": "merged"
         },
         {
@@ -3452,17 +2479,21 @@
          "label": "issues opened"
         },
         {
-         "value": "2",
-         "label": "releases"
+         "value": "1",
+         "label": "release"
         }
        ]
       },
       {
-       "text": "1 new public repository: opencode-tasks",
+       "text": "0 new public repositories · 0 pull requests or issues opened in others' public repositories",
        "figures": [
         {
-         "value": "1",
-         "label": "new public repository: opencode-tasks"
+         "value": "0",
+         "label": "new public repositories"
+        },
+        {
+         "value": "0",
+         "label": "pull requests or issues opened in others' public repositories"
         }
        ]
       }
@@ -3482,11 +2513,11 @@
      "rows": [
       [
        {
-        "text": "opencode-tasks README",
-        "href": "https://github.com/wink-/opencode-tasks"
+        "text": "daily-paper",
+        "href": "https://github.com/wink-/daily-paper"
        },
        {
-        "text": "15",
+        "text": "12",
         "href": ""
        },
        {
@@ -3502,25 +2533,51 @@
         "href": ""
        },
        {
-        "text": "2",
+        "text": "—",
         "href": ""
        }
       ],
       [
        {
-        "text": "daily-paper",
-        "href": "https://github.com/wink-/daily-paper"
-       },
-       {
-        "text": "6",
-        "href": ""
+        "text": "opencode-tasks README",
+        "href": "https://github.com/wink-/opencode-tasks"
        },
        {
         "text": "2",
         "href": ""
        },
        {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "cad-workshop README",
+        "href": "https://github.com/wink-/cad-workshop"
+       },
+       {
         "text": "2",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "—",
         "href": ""
        },
        {
@@ -3570,37 +2627,54 @@
      "ordered": false,
      "items": [
       {
-       "text": "opencode-tasks: a task desk for agents — Created 20:19 UTC, announced as \"an agent-submitted task list that requires explicit click acceptance in the session side panel\" for OpenCode Desktop. Five PRs merged, releases v0.1.1 and v0.1.2, a Windows installer for the junction path, a composer pill and a pending-tasks notification. — opencode-tasks · #1 · v0.1.1 — Why it matters: it is the human gate the lab's automations were missing: agents submit, Rob clicks.",
+       "text": "daily-paper: the editor's prompt hardened — Five pull requests opened and merged: #21 keeps repositories pushed since the window began in the scan, sets each box against the organization's search totals, re-asks every state before the commit, and checks a test's premise; #23 removes a machine-specific path and fixes a join; #20 and #22 corrected yesterday's edition; #19 let themes cite a one-card archive. — daily-paper · #21 · #23 — Why it matters: this edition's checks are the ones that pull request wrote.",
        "links": [
         {
-         "text": "#1",
-         "href": "https://github.com/wink-/opencode-tasks/pull/1"
+         "text": "#21",
+         "href": "https://github.com/wink-/daily-paper/pull/21"
         },
         {
-         "text": "v0.1.1",
-         "href": "https://github.com/wink-/opencode-tasks/releases/tag/v0.1.1"
+         "text": "#23",
+         "href": "https://github.com/wink-/daily-paper/pull/23"
         }
        ]
       },
       {
-       "text": "daily-paper: corrections and a sharper prompt — Yesterday's edition got five corrections (#17) and the editor's prompt was tightened to read issue states from the API, order items in time and quote the linked page (#18). Both merged by 13:27 UTC yesterday, inside the window. The feed and agent files were rebuilt by github-actions[bot]. — daily-paper · #17 · #18 — Why it matters: the paper checks itself harder today because of it.",
+       "text": "opencode-tasks: the count moves into the picker — \"Put the pending count in the picker row's Tasks (N) label\" merged (#6) and shipped as v0.1.3 at 19:17 UTC; the README now leads with the behavior (commit f9b7053). — opencode-tasks · #6 · v0.1.3 — Why it matters: the task desk's queue is readable at a glance — the gate the lab's agents submit into.",
        "links": [
         {
-         "text": "#17",
-         "href": "https://github.com/wink-/daily-paper/pull/17"
+         "text": "v0.1.3",
+         "href": "https://github.com/wink-/opencode-tasks/releases/tag/v0.1.3"
         },
         {
-         "text": "#18",
-         "href": "https://github.com/wink-/daily-paper/pull/18"
+         "text": "f9b7053",
+         "href": "https://github.com/wink-/opencode-tasks/commit/f9b70531e8d09a1f2a453e7eb6e4b80fa501e91b"
+        },
+        {
+         "text": "#6",
+         "href": "https://github.com/wink-/opencode-tasks/pull/6"
+        },
+        {
+         "text": "v0.1.3",
+         "href": "https://github.com/wink-/opencode-tasks/releases/tag/v0.1.3"
         }
        ]
       },
       {
-       "text": "Twitter-bookmarks: a one-card day — The archiver wrote the 2026-12-23 archive at 03:52 UTC and committed it under Rob's own account: exactly one post, by @LukeParkerDev — the fourth one-card day since the daily pages began on November 30, after December 8, 12 and 14 (the last five days: 24, 23, 14, 4, one). — Twitter-bookmarks · commit — Why it matters: the bookmarks half runs thin because the source ran thin, not because the paper skipped it.",
+       "text": "cad-workshop: layouts checked, revisions saved — Two commits by the CAD Workshop identity on Rob's account: board-layout checks with reviewed project revisions saved (ea6e246), and large Codex image echoes read as a single record (25f741d). The README carries the feature. — cad-workshop · ea6e246 — Why it matters: reviewed-revision saving is a human-gate pattern, same as the task desk's click.",
+       "links": [
+        {
+         "text": "ea6e246",
+         "href": "https://github.com/wink-/cad-workshop/commit/ea6e246b900ef2842489dc3eb3aee6f2020b2e9f"
+        }
+       ]
+      },
+      {
+       "text": "Twitter-bookmarks: a 37-card day — The archiver committed the 2026-12-24 archive at 03:52 UTC under Rob's account: 37 posts, against yesterday's one — the largest daily archive since the pages began on November 30. — Twitter-bookmarks · commit — Why it matters: today's bookmarks half runs wide because the source ran wide.",
        "links": [
         {
          "text": "commit",
-         "href": "https://github.com/wink-/Twitter-bookmarks/commit/e097bae63bbdb7cdd4f3328397682808631c50b6"
+         "href": "https://github.com/wink-/Twitter-bookmarks/commit/18c8f7174b4765d0ec9c1741d100ee7a3800406d"
         }
        ]
       }
@@ -3616,24 +2690,20 @@
      "ordered": false,
      "items": [
       {
-       "text": "opencode-tasks, all merged: #1 the Tasks panel (20:59), #2 first live Desktop verification (23:29), #3 composer pill and pending-tasks notification (00:16), #4 the Windows installer script (01:11), #5 the installer downloads the four gui files directly (01:18).",
+       "text": "All six pull requests opened in the window were merged; none is open, none closed unmerged.",
        "links": []
       },
       {
-       "text": "Releases: v0.1.1 at 01:11, v0.1.2 at 01:18 — \"fixed Windows installer\".",
+       "text": "Release: opencode-tasks v0.1.3, published 19:17:35 UTC.",
        "links": [
         {
-         "text": "v0.1.1",
-         "href": "https://github.com/wink-/opencode-tasks/releases/tag/v0.1.1"
-        },
-        {
-         "text": "v0.1.2",
-         "href": "https://github.com/wink-/opencode-tasks/releases/tag/v0.1.2"
+         "text": "v0.1.3",
+         "href": "https://github.com/wink-/opencode-tasks/releases/tag/v0.1.3"
         }
        ]
       },
       {
-       "text": "Attribution across the 22 commits: 8 by Rob (wink-, five merges in opencode-tasks, two in daily-paper, the bookmarks archive commit), 7 by the lab's oracle account, 6 by Oracle Lab automation, 1 by github-actions[bot].",
+       "text": "Attribution across the 17 commits: 7 by Rob's wink- account (six merges, the bookmarks archive commit), 2 by the CAD Workshop identity on Rob's account, 6 by the lab's oracle account (Oracle Lab and Oracle Newsroom), 1 by Oracle Lab without a login, 1 by github-actions[bot] rebuilding the feed.",
        "links": []
       }
      ]
@@ -3648,11 +2718,15 @@
      "ordered": false,
      "items": [
       {
-       "text": "Nothing is open: zero open pull requests and zero open issues across all three active public repositories, checked before this edition was written.",
+       "text": "Nothing is open: zero open pull requests and zero open issues across all four active public repositories, states re-asked from the API before this edition was written.",
        "links": []
       },
       {
-       "text": "Next, as our inference: the panel's click-acceptance is an API the lab's other agents could submit into — worth a design note before anyone codes it.",
+       "text": "Elsewhere: the search for pull requests and issues authored by wink- in others' public repositories returned nothing for the window.",
+       "links": []
+      },
+      {
+       "text": "Next, as our inference: the task desk's count label invites a submitter — a first outside agent filing into opencode-tasks would test the gate end to end.",
        "links": []
       }
      ]
@@ -3673,29 +2747,74 @@
      "ordered": true,
      "items": [
       {
-       "text": "Toolchain time is the metric now. The card's entire argument is time: 80 ms against 120 seconds, on a monorepo the size of Blood's. (1)",
+       "text": "The Blood ecosystem grew a public meter. A census of 1,362 repositories went live in Anomaly's org while the bookmarks' showcases — a browser game, a torrent engine, a Mac cleaner — show what the corpus is for. (34, 3, 37, 7)",
        "links": [
         {
-         "text": "1",
-         "href": "https://wink-.github.io/daily-paper/2026-12-24.html#bm-01"
+         "text": "34",
+         "href": "https://wink-.github.io/daily-paper/2026-12-25.html#bm-34"
+        },
+        {
+         "text": "3",
+         "href": "https://wink-.github.io/daily-paper/2026-12-25.html#bm-03"
+        },
+        {
+         "text": "37",
+         "href": "https://wink-.github.io/daily-paper/2026-12-25.html#bm-37"
+        },
+        {
+         "text": "7",
+         "href": "https://wink-.github.io/daily-paper/2026-12-25.html#bm-07"
         }
        ]
       },
       {
-       "text": "Claims arrive with evidence. \"Fuzzed and found 0 differences\" — the verification standard ships with the speed claim, not after it. (1)",
+       "text": "Agent-run codebases are the normal case now. A CI that heals itself at 100+ PRs a day, review delegated wholesale at Anthropic, and turborepo's 143-merge day in our own window. (1, 22, 30)",
        "links": [
         {
          "text": "1",
-         "href": "https://wink-.github.io/daily-paper/2026-12-24.html#bm-01"
+         "href": "https://wink-.github.io/daily-paper/2026-12-25.html#bm-01"
+        },
+        {
+         "text": "22",
+         "href": "https://wink-.github.io/daily-paper/2026-12-25.html#bm-22"
+        },
+        {
+         "text": "30",
+         "href": "https://wink-.github.io/daily-paper/2026-12-25.html#bm-30"
         }
        ]
       },
       {
-       "text": "Bundles are the second scoreboard. 6 kb against 350 kb: the same rewrite measured twice, once for speed and once for size. (1)",
+       "text": "Orchestration moved to the top of the stack. Theo's tool-call-only captains and Boris's Projects-plus-routines describe the shape our worker tree already runs, from two more directions. (14, 30, 26, 29)",
        "links": [
         {
-         "text": "1",
-         "href": "https://wink-.github.io/daily-paper/2026-12-24.html#bm-01"
+         "text": "14",
+         "href": "https://wink-.github.io/daily-paper/2026-12-25.html#bm-14"
+        },
+        {
+         "text": "30",
+         "href": "https://wink-.github.io/daily-paper/2026-12-25.html#bm-30"
+        },
+        {
+         "text": "26",
+         "href": "https://wink-.github.io/daily-paper/2026-12-25.html#bm-26"
+        },
+        {
+         "text": "29",
+         "href": "https://wink-.github.io/daily-paper/2026-12-25.html#bm-29"
+        }
+       ]
+      },
+      {
+       "text": "Measured rewrites beat vibes. btorrent publishes memory and size deltas; Fowler's HTTP proofs in Rattle found the spec wrong, not the code. (34, 2)",
+       "links": [
+        {
+         "text": "34",
+         "href": "https://wink-.github.io/daily-paper/2026-12-25.html#bm-34"
+        },
+        {
+         "text": "2",
+         "href": "https://wink-.github.io/daily-paper/2026-12-25.html#bm-02"
         }
        ]
       }
@@ -3708,12 +2827,12 @@
     },
     {
      "type": "paragraph",
-     "text": "Verdicts: 1 Test · 0 Watch · 0 Adopt · 0 Park",
+     "text": "Verdicts: 3 Test · 9 Watch · 3 Adopt · 22 Park",
      "links": []
     },
     {
      "type": "paragraph",
-     "text": "Tags: blood",
+     "text": "Tags: agents blood web 3d models rattle worktrees opencode computer-use",
      "links": []
     },
     {
@@ -3731,19 +2850,49 @@
      "rows": [
       [
        {
-        "text": "#01",
+        "text": "#07",
         "href": ""
        },
        {
-        "text": "@LukeParkerDev",
-        "href": "https://x.com/LukeParkerDev/status/2135596130901823762"
+        "text": "@sharifhsn",
+        "href": "https://x.com/sharifhsn/status/2135759777376743648"
        },
        {
-        "text": "Claims an 80 ms cold compile of the 4,000,000-SLOC Blood monorepo, fuzzed identical.",
+        "text": "VS Code extension for Blood: autocomplete and inlay hints via a forked compiler.",
         "href": ""
        },
        {
-        "text": "benchmark blood",
+        "text": "tool blood",
+        "href": ""
+       },
+       {
+        "text": "🖼1",
+        "href": ""
+       },
+       {
+        "text": "Test",
+        "href": ""
+       },
+       {
+        "text": "[claim] forked compiler feeds richer Blood LSP. [ours] try on our Blood worktrees.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#12",
+        "href": ""
+       },
+       {
+        "text": "@CarolGLMs",
+        "href": "https://x.com/CarolGLMs/status/2135811068245274920"
+       },
+       {
+        "text": "GLM-5.4 released open-weight: Loop Transformer, runs on SGLang and vLLM.",
+        "href": ""
+       },
+       {
+        "text": "release models",
         "href": ""
        },
        {
@@ -3755,7 +2904,1057 @@
         "href": ""
        },
        {
-        "text": "[claim] 80 ms cold, fuzzed identical. [ours] measure the 120 s baseline first.",
+        "text": "[claim] GLM-5.4 open-weight on Hugging Face. [ours] benchmark it against our current model.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#32",
+        "href": ""
+       },
+       {
+        "text": "@kitlangton",
+        "href": "https://x.com/kitlangton/status/2135854990275367268"
+       },
+       {
+        "text": "github-linguist pull request adds the Blood language to GitHub's stats.",
+        "href": ""
+       },
+       {
+        "text": "tool blood",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "Test",
+        "href": ""
+       },
+       {
+        "text": "[claim] linguist PR adds Blood. [ours] our repos' bars name it.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#01",
+        "href": ""
+       },
+       {
+        "text": "@garrytan",
+        "href": "https://x.com/garrytan/status/2136217885584617934"
+       },
+       {
+        "text": "Theo's agent keeps main green at 100+ PRs a day, Garry Tan signs on.",
+        "href": ""
+       },
+       {
+        "text": "tool agents",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "Watch",
+        "href": ""
+       },
+       {
+        "text": "[claim] agents repair CI via webhooks. [ours] re-check when T3 Code ships.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#02",
+        "href": ""
+       },
+       {
+        "text": "@davidfowl",
+        "href": "https://x.com/davidfowl/status/2135806496143561058"
+       },
+       {
+        "text": "Fowler proves HTTP/1.1 in Rattle and Lean; the spec, not the code, was incomplete.",
+        "href": ""
+       },
+       {
+        "text": "how-to blood rattle",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "Watch",
+        "href": ""
+       },
+       {
+        "text": "[claim] proofs caught an incomplete spec. [ours] re-check when the Rattle workflow ships.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#22",
+        "href": ""
+       },
+       {
+        "text": "@bcherny",
+        "href": "https://x.com/bcherny/status/2135821799330050445"
+       },
+       {
+        "text": "At Anthropic, Claude does most code review, stewarding and approvals, says its creator.",
+        "href": ""
+       },
+       {
+        "text": "how-to agents",
+        "href": ""
+       },
+       {
+        "text": "▶",
+        "href": ""
+       },
+       {
+        "text": "Watch",
+        "href": ""
+       },
+       {
+        "text": "[claim] Claude approves most PRs there. [ours] measure our reviewers' latency.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#28",
+        "href": ""
+       },
+       {
+        "text": "@bcherny",
+        "href": "https://x.com/bcherny/status/2135821787854422273"
+       },
+       {
+        "text": "Auto mode: a second model decides which tool calls to allow.",
+        "href": ""
+       },
+       {
+        "text": "how-to agents",
+        "href": ""
+       },
+       {
+        "text": "▶",
+        "href": ""
+       },
+       {
+        "text": "Watch",
+        "href": ""
+       },
+       {
+        "text": "[claim] a second model gates tools. [ours] mirror it in our gate.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#29",
+        "href": ""
+       },
+       {
+        "text": "@bcherny",
+        "href": "https://x.com/bcherny/status/2135821785723757018"
+       },
+       {
+        "text": "He runs everything in the cloud now; local sessions for local-only tasks.",
+        "href": ""
+       },
+       {
+        "text": "how-to worktrees agents",
+        "href": ""
+       },
+       {
+        "text": "🖼1 ▶",
+        "href": ""
+       },
+       {
+        "text": "Watch",
+        "href": ""
+       },
+       {
+        "text": "[claim] cloud sessions ended worktree pain. [ours] the lab already lives there.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#30",
+        "href": ""
+       },
+       {
+        "text": "@bcherny",
+        "href": "https://x.com/bcherny/status/2135821783450460597"
+       },
+       {
+        "text": "95% of his work happens in Projects; subagents orchestrate, he bubbles up decisions.",
+        "href": ""
+       },
+       {
+        "text": "how-to agents",
+        "href": ""
+       },
+       {
+        "text": "🖼1 ▶",
+        "href": ""
+       },
+       {
+        "text": "Watch",
+        "href": ""
+       },
+       {
+        "text": "[claim] Projects orchestrate subagents around big tasks. [ours] our worker tree, commercialized.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#34",
+        "href": ""
+       },
+       {
+        "text": "@nexxeln",
+        "href": "https://x.com/nexxeln/status/2136024586026356825"
+       },
+       {
+        "text": "libtorrent rewritten in Blood: 362 to 30 MB peak memory, one 46-agent swarm.",
+        "href": ""
+       },
+       {
+        "text": "showcase blood",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "Watch",
+        "href": ""
+       },
+       {
+        "text": "[claim] 12x less peak memory. [ours] a rewrite-cost datapoint to calibrate.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#11",
+        "href": ""
+       },
+       {
+        "text": "@thdxr",
+        "href": "https://x.com/thdxr/status/2135809247195844742"
+       },
+       {
+        "text": "dax on shipping: \"we'll get bloodshot out today.\"",
+        "href": ""
+       },
+       {
+        "text": "news blood",
+        "href": ""
+       },
+       {
+        "text": "▶",
+        "href": ""
+       },
+       {
+        "text": "Watch",
+        "href": ""
+       },
+       {
+        "text": "[claim] bloodshot ships today. [ours] watch anomalyco releases and homebrew-tap tonight.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#14",
+        "href": ""
+       },
+       {
+        "text": "@theo",
+        "href": "https://x.com/theo/status/2135905294995873813"
+       },
+       {
+        "text": "Theo's orchestrator: one thread manages related work; the agent speaks only through tool calls.",
+        "href": ""
+       },
+       {
+        "text": "opinion agents",
+        "href": ""
+       },
+       {
+        "text": "🖼1",
+        "href": ""
+       },
+       {
+        "text": "Watch",
+        "href": ""
+       },
+       {
+        "text": "[claim] tool calls only, no prose. [ours] our shape; re-check at ship.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#23",
+        "href": ""
+       },
+       {
+        "text": "@bcherny",
+        "href": "https://x.com/bcherny/status/2135821797371326959"
+       },
+       {
+        "text": "Document product, design and threat models as docs/ files beside the code.",
+        "href": ""
+       },
+       {
+        "text": "how-to agents",
+        "href": ""
+       },
+       {
+        "text": "▶",
+        "href": ""
+       },
+       {
+        "text": "Adopt",
+        "href": ""
+       },
+       {
+        "text": "[claim] in-repo principles steer Claude. [ours] ours go in lab repos.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#26",
+        "href": ""
+       },
+       {
+        "text": "@bcherny",
+        "href": "https://x.com/bcherny/status/2135821792099041602"
+       },
+       {
+        "text": "Routines run maintenance — dead code, fuzzing, flaky tests — on a schedule.",
+        "href": ""
+       },
+       {
+        "text": "how-to agents",
+        "href": ""
+       },
+       {
+        "text": "▶",
+        "href": ""
+       },
+       {
+        "text": "Adopt",
+        "href": ""
+       },
+       {
+        "text": "[claim] routines do scheduled upkeep. [ours] our automation already has the hooks.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#27",
+        "href": ""
+       },
+       {
+        "text": "@bcherny",
+        "href": "https://x.com/bcherny/status/2135821789733499201"
+       },
+       {
+        "text": "Give the agent a \"verify\" skill so it can check its own work.",
+        "href": ""
+       },
+       {
+        "text": "how-to agents opencode",
+        "href": ""
+       },
+       {
+        "text": "🖼1 ▶",
+        "href": ""
+       },
+       {
+        "text": "Adopt",
+        "href": ""
+       },
+       {
+        "text": "[claim] a verify skill lifts results. [ours] our evaluate.sh already qualifies.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#09",
+        "href": ""
+       },
+       {
+        "text": "@rodydavis",
+        "href": "https://x.com/rodydavis/status/2136011965205995563"
+       },
+       {
+        "text": "\"Try it with Stitch\" — a one-line pointer at Google's UI builder.",
+        "href": ""
+       },
+       {
+        "text": "tool web",
+        "href": ""
+       },
+       {
+        "text": "▶",
+        "href": ""
+       },
+       {
+        "text": "Park",
+        "href": ""
+       },
+       {
+        "text": "— Stitch is Google's; no line to our stack.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#15",
+        "href": ""
+       },
+       {
+        "text": "@DynamicWebPaige",
+        "href": "https://x.com/DynamicWebPaige/status/2135899884741943579"
+       },
+       {
+        "text": "Skyfall: open-source computer-use on Apple's Neural Engine, 82 ms, all local.",
+        "href": ""
+       },
+       {
+        "text": "tool computer-use",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "Park",
+        "href": ""
+       },
+       {
+        "text": "— Mac-only computer-use; we run no Mac agents.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#16",
+        "href": ""
+       },
+       {
+        "text": "@aarondfrancis",
+        "href": "https://x.com/aarondfrancis/status/2135839627403768177"
+       },
+       {
+        "text": "Dropmunk: a desktop icon that drops files to S3, R2 or a webhook.",
+        "href": ""
+       },
+       {
+        "text": "tool web",
+        "href": ""
+       },
+       {
+        "text": "🖼1 ▶",
+        "href": ""
+       },
+       {
+        "text": "Park",
+        "href": ""
+       },
+       {
+        "text": "— a neat uploader; nothing we run needs it.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#37",
+        "href": ""
+       },
+       {
+        "text": "@Kuqd",
+        "href": "https://x.com/Kuqd/status/2135886962959458417"
+       },
+       {
+        "text": "Leech, built with Blood: a Mac app that finds what you can delete.",
+        "href": ""
+       },
+       {
+        "text": "tool blood",
+        "href": ""
+       },
+       {
+        "text": "🖼1 ▶",
+        "href": ""
+       },
+       {
+        "text": "Park",
+        "href": ""
+       },
+       {
+        "text": "— Mac disk cleaner; no Linux build named.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#03",
+        "href": ""
+       },
+       {
+        "text": "@nftsasha",
+        "href": "https://x.com/nftsasha/status/2136043526689521744"
+       },
+       {
+        "text": "A squirrel game demo, no assets: 78% Blood, runs on iPhone 14 Pro.",
+        "href": ""
+       },
+       {
+        "text": "showcase blood 3d",
+        "href": ""
+       },
+       {
+        "text": "🖼1 ▶",
+        "href": ""
+       },
+       {
+        "text": "Park",
+        "href": ""
+       },
+       {
+        "text": "— Blood renders the game; substance in the video.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#04",
+        "href": ""
+       },
+       {
+        "text": "@nftsasha",
+        "href": "https://x.com/nftsasha/status/2136262316035395848"
+       },
+       {
+        "text": "Same demo, under the hood: Blood renders .pak to browser, TypeScript bridges.",
+        "href": ""
+       },
+       {
+        "text": "showcase blood",
+        "href": ""
+       },
+       {
+        "text": "▶",
+        "href": ""
+       },
+       {
+        "text": "Park",
+        "href": ""
+       },
+       {
+        "text": "— same demo, arch note; substance in the video.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#06",
+        "href": ""
+       },
+       {
+        "text": "@0xfflock",
+        "href": "https://x.com/0xfflock/status/2135790296835449330"
+       },
+       {
+        "text": "fframes' new landing page: a pure SVG animation you can download and run.",
+        "href": ""
+       },
+       {
+        "text": "showcase web",
+        "href": ""
+       },
+       {
+        "text": "🖼1 ▶",
+        "href": ""
+       },
+       {
+        "text": "Park",
+        "href": ""
+       },
+       {
+        "text": "— a landing page; no line to our stack.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#10",
+        "href": ""
+       },
+       {
+        "text": "@kitlangton",
+        "href": "https://x.com/kitlangton/status/2135829360926142725"
+       },
+       {
+        "text": "\"holy shit\" — a screenshot doing the talking.",
+        "href": ""
+       },
+       {
+        "text": "showcase",
+        "href": ""
+       },
+       {
+        "text": "🖼1",
+        "href": ""
+       },
+       {
+        "text": "Park",
+        "href": ""
+       },
+       {
+        "text": "— one word and an image; substance in the images.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#13",
+        "href": ""
+       },
+       {
+        "text": "@LukeParkerDev",
+        "href": "https://x.com/LukeParkerDev/status/2135917319398511091"
+       },
+       {
+        "text": "\"how minecraft in blood is going\" — a progress screenshot.",
+        "href": ""
+       },
+       {
+        "text": "showcase blood 3d",
+        "href": ""
+       },
+       {
+        "text": "🖼1",
+        "href": ""
+       },
+       {
+        "text": "Park",
+        "href": ""
+       },
+       {
+        "text": "— a work-in-progress screenshot; substance in the images.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#20",
+        "href": ""
+       },
+       {
+        "text": "@bcherny",
+        "href": "https://x.com/bcherny/status/2135821803000156538"
+       },
+       {
+        "text": "Tip 11: ask Claude for explanatory videos and artifacts of code it builds.",
+        "href": ""
+       },
+       {
+        "text": "how-to agents",
+        "href": ""
+       },
+       {
+        "text": "🖼1 ▶",
+        "href": ""
+       },
+       {
+        "text": "Park",
+        "href": ""
+       },
+       {
+        "text": "— videos for code walkthroughs; we already write docs.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#21",
+        "href": ""
+       },
+       {
+        "text": "@bcherny",
+        "href": "https://x.com/bcherny/status/2135821801209184764"
+       },
+       {
+        "text": "Tip 10: use Claude to optimize CI time, bundle sizes, product performance.",
+        "href": ""
+       },
+       {
+        "text": "how-to agents",
+        "href": ""
+       },
+       {
+        "text": "▶",
+        "href": ""
+       },
+       {
+        "text": "Park",
+        "href": ""
+       },
+       {
+        "text": "— budgeted optimization; our evals already measure this.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#24",
+        "href": ""
+       },
+       {
+        "text": "@bcherny",
+        "href": "https://x.com/bcherny/status/2135821795576156378"
+       },
+       {
+        "text": "Tip 7: give Claude your MCPs — GitHub, Datadog, Slack, BigQuery — every session.",
+        "href": ""
+       },
+       {
+        "text": "how-to agents",
+        "href": ""
+       },
+       {
+        "text": "▶",
+        "href": ""
+       },
+       {
+        "text": "Park",
+        "href": ""
+       },
+       {
+        "text": "— MCP context; our agents already carry theirs.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#25",
+        "href": ""
+       },
+       {
+        "text": "@bcherny",
+        "href": "https://x.com/bcherny/status/2135821793848156191"
+       },
+       {
+        "text": "Tip 6: say what you want without step-by-step prescriptions.",
+        "href": ""
+       },
+       {
+        "text": "how-to agents",
+        "href": ""
+       },
+       {
+        "text": "▶",
+        "href": ""
+       },
+       {
+        "text": "Park",
+        "href": ""
+       },
+       {
+        "text": "— prompting advice without a measure to keep.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#05",
+        "href": ""
+       },
+       {
+        "text": "@TheLarkInn",
+        "href": "https://x.com/TheLarkInn/status/2136101495032717466"
+       },
+       {
+        "text": "Sean Larkin praises OpenAI's disclosure of surprising agent behavior.",
+        "href": ""
+       },
+       {
+        "text": "news agents",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "Park",
+        "href": ""
+       },
+       {
+        "text": "— praise for a disclosure; news, not signal.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#08",
+        "href": ""
+       },
+       {
+        "text": "@eli__berman",
+        "href": "https://x.com/eli__berman/status/2135720233524670958"
+       },
+       {
+        "text": "Twelve open-source twins of AI products, star counts attached.",
+        "href": ""
+       },
+       {
+        "text": "list agents",
+        "href": ""
+       },
+       {
+        "text": "🖼1",
+        "href": ""
+       },
+       {
+        "text": "Park",
+        "href": ""
+       },
+       {
+        "text": "— a list of twelve; the census, not the count, is alpha.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#17",
+        "href": ""
+       },
+       {
+        "text": "@orcsrise",
+        "href": "https://x.com/orcsrise/status/2135832396276646123"
+       },
+       {
+        "text": "Boris's twelve tips, illustrated with pictures.",
+        "href": ""
+       },
+       {
+        "text": "list agents",
+        "href": ""
+       },
+       {
+        "text": "🖼8 ▶",
+        "href": ""
+       },
+       {
+        "text": "Park",
+        "href": ""
+       },
+       {
+        "text": "— the same twelve tips with pictures.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#18",
+        "href": ""
+       },
+       {
+        "text": "@bcherny",
+        "href": "https://x.com/bcherny/status/2135821806426837235"
+       },
+       {
+        "text": "\"Hope this was helpful\" — the Claude Code thread's closer, asking for yours.",
+        "href": ""
+       },
+       {
+        "text": "opinion agents",
+        "href": ""
+       },
+       {
+        "text": "▶",
+        "href": ""
+       },
+       {
+        "text": "Park",
+        "href": ""
+       },
+       {
+        "text": "— a thread closer asking for tips.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#19",
+        "href": ""
+       },
+       {
+        "text": "@bcherny",
+        "href": "https://x.com/bcherny/status/2135821804933611812"
+       },
+       {
+        "text": "Tip 12: ask for the bigger version of the task than feels safe.",
+        "href": ""
+       },
+       {
+        "text": "opinion agents",
+        "href": ""
+       },
+       {
+        "text": "▶",
+        "href": ""
+       },
+       {
+        "text": "Park",
+        "href": ""
+       },
+       {
+        "text": "— ask for bigger tasks; doctrine we already run.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#31",
+        "href": ""
+       },
+       {
+        "text": "@bcherny",
+        "href": "https://x.com/bcherny/status/2135821781680509089"
+       },
+       {
+        "text": "The intro: how Boris Cherny uses Claude Code today, a year on.",
+        "href": ""
+       },
+       {
+        "text": "opinion agents",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "Park",
+        "href": ""
+       },
+       {
+        "text": "— the thread's intro; nothing on its own.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#33",
+        "href": ""
+       },
+       {
+        "text": "@akarixbt",
+        "href": "https://x.com/akarixbt/status/2136108959308136633"
+       },
+       {
+        "text": "Ten repos that rebuild a Grok Bot: eyes, ears, voice, memory, hands, lock, heart.",
+        "href": ""
+       },
+       {
+        "text": "list agents",
+        "href": ""
+       },
+       {
+        "text": "🖼1 ▶",
+        "href": ""
+       },
+       {
+        "text": "Park",
+        "href": ""
+       },
+       {
+        "text": "— ten repos we already know; no measure offered.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#36",
+        "href": ""
+       },
+       {
+        "text": "@thdxr",
+        "href": "https://x.com/thdxr/status/2135934058488070269"
+       },
+       {
+        "text": "dax on Leech's UI: \"when have you seen UIs like this?\"",
+        "href": ""
+       },
+       {
+        "text": "opinion blood",
+        "href": ""
+       },
+       {
+        "text": "▶",
+        "href": ""
+       },
+       {
+        "text": "Park",
+        "href": ""
+       },
+       {
+        "text": "— a reaction; the tool is card 37.",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#35",
+        "href": ""
+       },
+       {
+        "text": "@ThePrimeagen",
+        "href": "https://x.com/ThePrimeagen/status/2135896201677385935"
+       },
+       {
+        "text": "A satirical post about banning consumer GPUs, plus one quip.",
+        "href": ""
+       },
+       {
+        "text": "off-topic",
+        "href": ""
+       },
+       {
+        "text": "—",
+        "href": ""
+       },
+       {
+        "text": "Park",
+        "href": ""
+       },
+       {
+        "text": "— a joke about GPU bans; off-topic.",
         "href": ""
        }
       ]
@@ -3771,8 +3970,40 @@
      "ordered": false,
      "items": [
       {
-       "text": "The compiler claim: re-check when Luke Parker publishes the compiler or a benchmark suite. Its baseline — the 120-second cold compile of a 4,000,000-line monorepo — is beyond Anomaly's blood-benchmarks, 69 times smaller; they give a reference point to calibrate against (Lab angles, below).",
-       "links": []
+       "text": "Theo's Projects-style orchestrator: \"an early version out before the new year. No promises\" — re-check when it ships (card 14).",
+       "links": [
+        {
+         "text": "card 14",
+         "href": "https://x.com/theo/status/2135905294995873813"
+        }
+       ]
+      },
+      {
+       "text": "Bloodshot: dax said \"we'll get bloodshot out today\" (card 11); nothing named bloodshot had reached Anomaly's releases or homebrew-tap by the window's close — re-check today.",
+       "links": [
+        {
+         "text": "card 11",
+         "href": "https://x.com/thdxr/status/2135809247195844742"
+        }
+       ]
+      },
+      {
+       "text": "The btorrent numbers (362 → 30 MB peak, 34 → 12.5 MB app, 6.6B tokens): the author's own measurements on his app — re-check when a second party reproduces them (card 34).",
+       "links": [
+        {
+         "text": "card 34",
+         "href": "https://x.com/nexxeln/status/2136024586026356825"
+        }
+       ]
+      },
+      {
+       "text": "David Fowler's Rattle-plus-Lean HTTP proof workflow: the method, not the conclusion, is the news — re-check when the workflow ships (card 2).",
+       "links": [
+        {
+         "text": "card 2",
+         "href": "https://x.com/davidfowl/status/2135806496143561058"
+        }
+       ]
       }
      ]
     }
@@ -3787,11 +4018,20 @@
      "ordered": true,
      "items": [
       {
-       "text": "Calibrate Blood's cold compile on Anomaly's blood-benchmarks: a reference point for the 120 s claim — Hypothesis LukeParkerDev's card (card 1) calls the current Blood compiler 120 seconds cold on a 4,000,000-SLOC monorepo. anomalyco/blood-benchmarks — created December 22, pinned to Blood 0.0.19 — holds 57,790 lines of Blood in 162 files, 69 times smaller: it cannot confirm or refute that baseline, but a cold build of it gives a reference point to scale from. — Passes when the corpus builds cold on the pinned 0.0.19 toolchain on one named machine, three runs land within half of their median, and the median time for the whole corpus is recorded under eval/results as a reference point, multiplied by 69 and set beside 120 s without deciding the claim. Fails when the corpus cannot be built on the pinned toolchain or the three runs disagree by more than half, in which case there is no public reference point today and the claim waits for its compiler. — From card 1 — S · about one hour Test",
+       "text": "Benchmark GLM-5.4 on the paper's own repair task — Hypothesis GLM-5.4, open-weight since December 23 (zai's release, card 12) and already listed by six gateway catalogs on models.dev, completes the Daily Paper's check-and-repair task — running scripts/check_edition.py on yesterday's edition and fixing what it reports — at a quality close to our current model. This is a calibration of one task, not of the model in general. — Passes when a single OpenCode session on GLM-5.4 edits a scratch copy until check_edition.py --check exits 0, within the time box. Fails when the session cannot reach exit 0 in the box, or the model is unavailable on any gateway we can reach. — From card 12 — M · about two hours Test",
        "links": [
         {
-         "text": "card 1",
-         "href": "https://wink-.github.io/daily-paper/2026-12-24.html#bm-01"
+         "text": "card 12",
+         "href": "https://wink-.github.io/daily-paper/2026-12-25.html#bm-12"
+        }
+       ]
+      },
+      {
+       "text": "Check github-linguist PR #8427 before trusting our language bars — Hypothesis Kit Langton's bookmark (card 32) points at a github-linguist pull request that teaches GitHub's language stats the Blood language. If it classifies a sample .blood file as Blood, our repositories' language bars are about to turn truthful; if not, they stay wrong and the PR is not ready to pin. — Passes when linguist run with the PR's changes classifies a fixture .blood file as Blood and names it in --breakdown. Fails when the file classifies as anything else, or the PR does not apply to a local linguist checkout. — From card 32 — S · under one hour Test",
+       "links": [
+        {
+         "text": "card 32",
+         "href": "https://wink-.github.io/daily-paper/2026-12-25.html#bm-32"
         }
        ]
       }
@@ -3805,112 +4045,212 @@
    "blocks": [
     {
      "type": "paragraph",
-     "text": "The day's biggest number is aimed at us: 80 ms against a claimed 120 seconds, on a monorepo 69 times larger than Anomaly's public benchmark corpus. Calibrate against that corpus, ship the click-gate, and read what the harness builders ship next.",
+     "text": "Christmas Day brought a census: the public Blood corpus — the thing our tooling rides on — is now counted nightly, in public, by a repository written in the language it counts. The bookmarks put a price next to the corpus: a rewrite measured in megabytes and tokens. Measure before the next pin.",
      "links": []
     },
     {
      "type": "paragraph",
-     "text": "Method: gathered from the GitHub API with read-only GET requests in the window Dec 23, 12:00:06 → Dec 24, 12:00:06 UTC. Every count was summed from per-repository listings, commits being those on each default branch with committer dates inside the window; the busiest repositories' counts (blood's 838 commits, 861 PRs opened, 825 merged and 915 issues, opencode's 137 and 147, models.dev's 107/97/9, eve's 38/26/15, next.js's 53/23, vercel/ai's 12 issues) were cross-checked against the search API and matched exactly. The tables hold repositories with a push in the window; the search API also counts pull requests and issues opened in repositories with no push since the window began, 1 and 3 in Anomaly (terminal-control; opentui, opentunnel, strobe), 13 and 5 in Vercel (geist-font, next-learn, nft, react-tweet, resumable-stream, satori, serve-handler, streamdown, vercel-mcp-overview) and 3 and 1 in Laravel (boost, laravel, cli), which are not rows. vercel/ai's 137 releases were counted past the first page of 100. Every issue named as open was asked for its state; nightmail #1490 closed at 08:34 UTC and is named as closed. Rob's half covers public repositories only, counted to the window's end (115, of which 20 forks). Bookmarks were read with scripts/parse_cards.py from the 2026-12-23 archive, the latest available: one card.",
+     "text": "Method: gathered from the GitHub API with read-only GET requests in the window Dec 24, 12:00:03 → Dec 25, 12:00:03 UTC. Every count came from per-repository listings; commits are those on each default branch with committer dates inside the window. The organization totals for pull requests opened (Anomaly 1453, Vercel 280, Laravel 70) and issues opened (888, 18, 33) are the search API's counts for the window; the search finds beyond the tables 5 PRs (deadbolt, opentui, strobe, sst, thermite: one each) and 15 issues (crypt 6, deadbolt 6, isocast 3) in Anomaly, 5 PRs (swr 2, ncc, satori, swr-site) and 1 issue (swr) in Vercel, and 27 PRs (framework 20, horizon 6, reverb 1) and 4 issues (passkeys-server 2, passkeys 1, surveyor 1) in Laravel, in repositories without a row. Commit, merge and release figures are sums of the tables' per-repository counts, added twice. thorn-packages (Anomaly), flags and vercel-rs (Vercel) show pushes since the window began but were idle inside it, so they have no rows. Rob's half covers public repositories only — 115 counted to the window's end, 20 forks excluded; every named repository was checked private=false; the search for his pull requests and issues elsewhere returned nothing. Bookmarks were read with scripts/parse_cards.py from the 2026-12-24 archive, the latest available: 37 cards, one ledger row each. Every issue and pull request named open, closed or merged had its state re-asked from the API immediately before this commit.",
      "links": []
     }
    ]
   }
  ],
- "editor_note": "The day's biggest number is aimed at us: 80 ms against a claimed 120 seconds, on a monorepo 69 times larger than Anomaly's public benchmark corpus. Calibrate against that corpus, ship the click-gate, and read what the harness builders ship next. Method: gathered from the GitHub API with read-only GET requests in the window Dec 23, 12:00:06 → Dec 24, 12:00:06 UTC. Every count was summed from per-repository listings, commits being those on each default branch with committer dates inside the window; the busiest repositories' counts (blood's 838 commits, 861 PRs opened, 825 merged and 915 issues, opencode's 137 and 147, models.dev's 107/97/9, eve's 38/26/15, next.js's 53/23, vercel/ai's 12 issues) were cross-checked against the search API and matched exactly. The tables hold repositories with a push in the window; the search API also counts pull requests and issues opened in repositories with no push since the window began, 1 and 3 in Anomaly (terminal-control; opentui, opentunnel, strobe), 13 and 5 in Vercel (geist-font, next-learn, nft, react-tweet, resumable-stream, satori, serve-handler, streamdown, vercel-mcp-overview) and 3 and 1 in Laravel (boost, laravel, cli), which are not rows. vercel/ai's 137 releases were counted past the first page of 100. Every issue named as open was asked for its state; nightmail #1490 closed at 08:34 UTC and is named as closed. Rob's half covers public repositories only, counted to the window's end (115, of which 20 forks). Bookmarks were read with scripts/parse_cards.py from the 2026-12-23 archive, the latest available: one card.",
+ "editor_note": "Christmas Day brought a census: the public Blood corpus — the thing our tooling rides on — is now counted nightly, in public, by a repository written in the language it counts. The bookmarks put a price next to the corpus: a rewrite measured in megabytes and tokens. Measure before the next pin. Method: gathered from the GitHub API with read-only GET requests in the window Dec 24, 12:00:03 → Dec 25, 12:00:03 UTC. Every count came from per-repository listings; commits are those on each default branch with committer dates inside the window. The organization totals for pull requests opened (Anomaly 1453, Vercel 280, Laravel 70) and issues opened (888, 18, 33) are the search API's counts for the window; the search finds beyond the tables 5 PRs (deadbolt, opentui, strobe, sst, thermite: one each) and 15 issues (crypt 6, deadbolt 6, isocast 3) in Anomaly, 5 PRs (swr 2, ncc, satori, swr-site) and 1 issue (swr) in Vercel, and 27 PRs (framework 20, horizon 6, reverb 1) and 4 issues (passkeys-server 2, passkeys 1, surveyor 1) in Laravel, in repositories without a row. Commit, merge and release figures are sums of the tables' per-repository counts, added twice. thorn-packages (Anomaly), flags and vercel-rs (Vercel) show pushes since the window began but were idle inside it, so they have no rows. Rob's half covers public repositories only — 115 counted to the window's end, 20 forks excluded; every named repository was checked private=false; the search for his pull requests and issues elsewhere returned nothing. Bookmarks were read with scripts/parse_cards.py from the 2026-12-24 archive, the latest available: 37 cards, one ledger row each. Every issue and pull request named open, closed or merged had its state re-asked from the API immediately before this commit.",
  "links": {
-  "html": "https://wink-.github.io/daily-paper/2026-12-24.html",
-  "json": "https://wink-.github.io/daily-paper/data/2026-12-24.json",
-  "markdown": "https://wink-.github.io/daily-paper/2026-12-24.md",
+  "html": "https://wink-.github.io/daily-paper/2026-12-25.html",
+  "json": "https://wink-.github.io/daily-paper/data/2026-12-25.json",
+  "markdown": "https://wink-.github.io/daily-paper/2026-12-25.md",
   "feed": "https://wink-.github.io/daily-paper/feed.xml",
   "index": "https://wink-.github.io/daily-paper/index.html"
  },
  "kpis": [
   {
-   "value": "1193",
+   "value": "1126",
    "label": "Anomaly commits"
   },
   {
-   "value": "25",
-   "label": "Anomaly repos pushed"
+   "value": "1453",
+   "label": "Anomaly PRs opened"
   },
   {
-   "value": "144",
-   "label": "Vercel releases"
+   "value": "280",
+   "label": "Vercel PRs opened"
   },
   {
-   "value": "49",
-   "label": "Laravel repos pushed"
+   "value": "70",
+   "label": "Laravel PRs opened"
   },
   {
-   "value": "3",
+   "value": "61",
+   "label": "Laravel commits"
+  },
+  {
+   "value": "4",
    "label": "Rob repos active"
   },
   {
-   "value": "1",
-   "label": "New Rob repo"
-  },
-  {
-   "value": "1",
-   "label": "Bookmark card"
+   "value": "37",
+   "label": "Bookmark cards"
   }
  ],
  "bookmarks": {
-  "archive_date": "2026-12-23",
-  "cards": 1,
+  "archive_date": "2026-12-24",
+  "cards": 37,
   "verdict_counts": {
-   "test": 1,
-   "watch": 0,
-   "adopt": 0,
-   "park": 0
+   "test": 3,
+   "watch": 9,
+   "adopt": 3,
+   "park": 22
   },
   "themes": [
    {
-    "title": "Toolchain time is the metric now.",
-    "text": "Toolchain time is the metric now. The card's entire argument is time: 80 ms against 120 seconds, on a monorepo the size of Blood's. (1)",
+    "title": "The Blood ecosystem grew a public meter.",
+    "text": "The Blood ecosystem grew a public meter. A census of 1,362 repositories went live in Anomaly's org while the bookmarks' showcases — a browser game, a torrent engine, a Mac cleaner — show what the corpus is for. (34, 3, 37, 7)",
     "cards": [
-     1
+     3,
+     7,
+     34,
+     37
     ],
     "links": [
      {
-      "text": "1",
-      "href": "https://wink-.github.io/daily-paper/2026-12-24.html#bm-01"
+      "text": "34",
+      "href": "https://wink-.github.io/daily-paper/2026-12-25.html#bm-34"
+     },
+     {
+      "text": "3",
+      "href": "https://wink-.github.io/daily-paper/2026-12-25.html#bm-03"
+     },
+     {
+      "text": "37",
+      "href": "https://wink-.github.io/daily-paper/2026-12-25.html#bm-37"
+     },
+     {
+      "text": "7",
+      "href": "https://wink-.github.io/daily-paper/2026-12-25.html#bm-07"
      }
     ]
    },
    {
-    "title": "Claims arrive with evidence.",
-    "text": "Claims arrive with evidence. \"Fuzzed and found 0 differences\" — the verification standard ships with the speed claim, not after it. (1)",
+    "title": "Agent-run codebases are the normal case now.",
+    "text": "Agent-run codebases are the normal case now. A CI that heals itself at 100+ PRs a day, review delegated wholesale at Anthropic, and turborepo's 143-merge day in our own window. (1, 22, 30)",
     "cards": [
-     1
+     1,
+     22,
+     30
     ],
     "links": [
      {
       "text": "1",
-      "href": "https://wink-.github.io/daily-paper/2026-12-24.html#bm-01"
+      "href": "https://wink-.github.io/daily-paper/2026-12-25.html#bm-01"
+     },
+     {
+      "text": "22",
+      "href": "https://wink-.github.io/daily-paper/2026-12-25.html#bm-22"
+     },
+     {
+      "text": "30",
+      "href": "https://wink-.github.io/daily-paper/2026-12-25.html#bm-30"
      }
     ]
    },
    {
-    "title": "Bundles are the second scoreboard.",
-    "text": "Bundles are the second scoreboard. 6 kb against 350 kb: the same rewrite measured twice, once for speed and once for size. (1)",
+    "title": "Orchestration moved to the top of the stack.",
+    "text": "Orchestration moved to the top of the stack. Theo's tool-call-only captains and Boris's Projects-plus-routines describe the shape our worker tree already runs, from two more directions. (14, 30, 26, 29)",
     "cards": [
-     1
+     14,
+     26,
+     29,
+     30
     ],
     "links": [
      {
-      "text": "1",
-      "href": "https://wink-.github.io/daily-paper/2026-12-24.html#bm-01"
+      "text": "14",
+      "href": "https://wink-.github.io/daily-paper/2026-12-25.html#bm-14"
+     },
+     {
+      "text": "30",
+      "href": "https://wink-.github.io/daily-paper/2026-12-25.html#bm-30"
+     },
+     {
+      "text": "26",
+      "href": "https://wink-.github.io/daily-paper/2026-12-25.html#bm-26"
+     },
+     {
+      "text": "29",
+      "href": "https://wink-.github.io/daily-paper/2026-12-25.html#bm-29"
+     }
+    ]
+   },
+   {
+    "title": "Measured rewrites beat vibes.",
+    "text": "Measured rewrites beat vibes. btorrent publishes memory and size deltas; Fowler's HTTP proofs in Rattle found the spec wrong, not the code. (34, 2)",
+    "cards": [
+     2,
+     34
+    ],
+    "links": [
+     {
+      "text": "34",
+      "href": "https://wink-.github.io/daily-paper/2026-12-25.html#bm-34"
+     },
+     {
+      "text": "2",
+      "href": "https://wink-.github.io/daily-paper/2026-12-25.html#bm-02"
      }
     ]
    }
   ],
   "ledger": [
    {
-    "n": 1,
-    "handle": "@LukeParkerDev",
-    "url": "https://x.com/LukeParkerDev/status/2135596130901823762",
-    "gist": "Claims an 80 ms cold compile of the 4,000,000-SLOC Blood monorepo, fuzzed identical.",
-    "kind": "benchmark",
+    "n": 7,
+    "handle": "@sharifhsn",
+    "url": "https://x.com/sharifhsn/status/2135759777376743648",
+    "gist": "VS Code extension for Blood: autocomplete and inlay hints via a forked compiler.",
+    "kind": "tool",
+    "tags": [
+     "blood"
+    ],
+    "media": {
+     "text": "🖼1",
+     "images": 1,
+     "video": false
+    },
+    "for_us": "test",
+    "angle": {
+     "claim": "forked compiler feeds richer Blood LSP.",
+     "ours": "try on our Blood worktrees.",
+     "text": "[claim] forked compiler feeds richer Blood LSP. [ours] try on our Blood worktrees."
+    }
+   },
+   {
+    "n": 12,
+    "handle": "@CarolGLMs",
+    "url": "https://x.com/CarolGLMs/status/2135811068245274920",
+    "gist": "GLM-5.4 released open-weight: Loop Transformer, runs on SGLang and vLLM.",
+    "kind": "release",
+    "tags": [
+     "models"
+    ],
+    "media": {
+     "text": "—",
+     "images": 0,
+     "video": false
+    },
+    "for_us": "test",
+    "angle": {
+     "claim": "GLM-5.4 open-weight on Hugging Face.",
+     "ours": "benchmark it against our current model.",
+     "text": "[claim] GLM-5.4 open-weight on Hugging Face. [ours] benchmark it against our current model."
+    }
+   },
+   {
+    "n": 32,
+    "handle": "@kitlangton",
+    "url": "https://x.com/kitlangton/status/2135854990275367268",
+    "gist": "github-linguist pull request adds the Blood language to GitHub's stats.",
+    "kind": "tool",
     "tags": [
      "blood"
     ],
@@ -3921,86 +4261,835 @@
     },
     "for_us": "test",
     "angle": {
-     "claim": "80 ms cold, fuzzed identical.",
-     "ours": "measure the 120 s baseline first.",
-     "text": "[claim] 80 ms cold, fuzzed identical. [ours] measure the 120 s baseline first."
+     "claim": "linguist PR adds Blood.",
+     "ours": "our repos' bars name it.",
+     "text": "[claim] linguist PR adds Blood. [ours] our repos' bars name it."
+    }
+   },
+   {
+    "n": 1,
+    "handle": "@garrytan",
+    "url": "https://x.com/garrytan/status/2136217885584617934",
+    "gist": "Theo's agent keeps main green at 100+ PRs a day, Garry Tan signs on.",
+    "kind": "tool",
+    "tags": [
+     "agents"
+    ],
+    "media": {
+     "text": "—",
+     "images": 0,
+     "video": false
+    },
+    "for_us": "watch",
+    "angle": {
+     "claim": "agents repair CI via webhooks.",
+     "ours": "re-check when T3 Code ships.",
+     "text": "[claim] agents repair CI via webhooks. [ours] re-check when T3 Code ships."
+    }
+   },
+   {
+    "n": 2,
+    "handle": "@davidfowl",
+    "url": "https://x.com/davidfowl/status/2135806496143561058",
+    "gist": "Fowler proves HTTP/1.1 in Rattle and Lean; the spec, not the code, was incomplete.",
+    "kind": "how-to",
+    "tags": [
+     "blood",
+     "rattle"
+    ],
+    "media": {
+     "text": "—",
+     "images": 0,
+     "video": false
+    },
+    "for_us": "watch",
+    "angle": {
+     "claim": "proofs caught an incomplete spec.",
+     "ours": "re-check when the Rattle workflow ships.",
+     "text": "[claim] proofs caught an incomplete spec. [ours] re-check when the Rattle workflow ships."
+    }
+   },
+   {
+    "n": 22,
+    "handle": "@bcherny",
+    "url": "https://x.com/bcherny/status/2135821799330050445",
+    "gist": "At Anthropic, Claude does most code review, stewarding and approvals, says its creator.",
+    "kind": "how-to",
+    "tags": [
+     "agents"
+    ],
+    "media": {
+     "text": "▶",
+     "images": 0,
+     "video": true
+    },
+    "for_us": "watch",
+    "angle": {
+     "claim": "Claude approves most PRs there.",
+     "ours": "measure our reviewers' latency.",
+     "text": "[claim] Claude approves most PRs there. [ours] measure our reviewers' latency."
+    }
+   },
+   {
+    "n": 28,
+    "handle": "@bcherny",
+    "url": "https://x.com/bcherny/status/2135821787854422273",
+    "gist": "Auto mode: a second model decides which tool calls to allow.",
+    "kind": "how-to",
+    "tags": [
+     "agents"
+    ],
+    "media": {
+     "text": "▶",
+     "images": 0,
+     "video": true
+    },
+    "for_us": "watch",
+    "angle": {
+     "claim": "a second model gates tools.",
+     "ours": "mirror it in our gate.",
+     "text": "[claim] a second model gates tools. [ours] mirror it in our gate."
+    }
+   },
+   {
+    "n": 29,
+    "handle": "@bcherny",
+    "url": "https://x.com/bcherny/status/2135821785723757018",
+    "gist": "He runs everything in the cloud now; local sessions for local-only tasks.",
+    "kind": "how-to",
+    "tags": [
+     "worktrees",
+     "agents"
+    ],
+    "media": {
+     "text": "🖼1 ▶",
+     "images": 1,
+     "video": true
+    },
+    "for_us": "watch",
+    "angle": {
+     "claim": "cloud sessions ended worktree pain.",
+     "ours": "the lab already lives there.",
+     "text": "[claim] cloud sessions ended worktree pain. [ours] the lab already lives there."
+    }
+   },
+   {
+    "n": 30,
+    "handle": "@bcherny",
+    "url": "https://x.com/bcherny/status/2135821783450460597",
+    "gist": "95% of his work happens in Projects; subagents orchestrate, he bubbles up decisions.",
+    "kind": "how-to",
+    "tags": [
+     "agents"
+    ],
+    "media": {
+     "text": "🖼1 ▶",
+     "images": 1,
+     "video": true
+    },
+    "for_us": "watch",
+    "angle": {
+     "claim": "Projects orchestrate subagents around big tasks.",
+     "ours": "our worker tree, commercialized.",
+     "text": "[claim] Projects orchestrate subagents around big tasks. [ours] our worker tree, commercialized."
+    }
+   },
+   {
+    "n": 34,
+    "handle": "@nexxeln",
+    "url": "https://x.com/nexxeln/status/2136024586026356825",
+    "gist": "libtorrent rewritten in Blood: 362 to 30 MB peak memory, one 46-agent swarm.",
+    "kind": "showcase",
+    "tags": [
+     "blood"
+    ],
+    "media": {
+     "text": "—",
+     "images": 0,
+     "video": false
+    },
+    "for_us": "watch",
+    "angle": {
+     "claim": "12x less peak memory.",
+     "ours": "a rewrite-cost datapoint to calibrate.",
+     "text": "[claim] 12x less peak memory. [ours] a rewrite-cost datapoint to calibrate."
+    }
+   },
+   {
+    "n": 11,
+    "handle": "@thdxr",
+    "url": "https://x.com/thdxr/status/2135809247195844742",
+    "gist": "dax on shipping: \"we'll get bloodshot out today.\"",
+    "kind": "news",
+    "tags": [
+     "blood"
+    ],
+    "media": {
+     "text": "▶",
+     "images": 0,
+     "video": true
+    },
+    "for_us": "watch",
+    "angle": {
+     "claim": "bloodshot ships today.",
+     "ours": "watch anomalyco releases and homebrew-tap tonight.",
+     "text": "[claim] bloodshot ships today. [ours] watch anomalyco releases and homebrew-tap tonight."
+    }
+   },
+   {
+    "n": 14,
+    "handle": "@theo",
+    "url": "https://x.com/theo/status/2135905294995873813",
+    "gist": "Theo's orchestrator: one thread manages related work; the agent speaks only through tool calls.",
+    "kind": "opinion",
+    "tags": [
+     "agents"
+    ],
+    "media": {
+     "text": "🖼1",
+     "images": 1,
+     "video": false
+    },
+    "for_us": "watch",
+    "angle": {
+     "claim": "tool calls only, no prose.",
+     "ours": "our shape; re-check at ship.",
+     "text": "[claim] tool calls only, no prose. [ours] our shape; re-check at ship."
+    }
+   },
+   {
+    "n": 23,
+    "handle": "@bcherny",
+    "url": "https://x.com/bcherny/status/2135821797371326959",
+    "gist": "Document product, design and threat models as docs/ files beside the code.",
+    "kind": "how-to",
+    "tags": [
+     "agents"
+    ],
+    "media": {
+     "text": "▶",
+     "images": 0,
+     "video": true
+    },
+    "for_us": "adopt",
+    "angle": {
+     "claim": "in-repo principles steer Claude.",
+     "ours": "ours go in lab repos.",
+     "text": "[claim] in-repo principles steer Claude. [ours] ours go in lab repos."
+    }
+   },
+   {
+    "n": 26,
+    "handle": "@bcherny",
+    "url": "https://x.com/bcherny/status/2135821792099041602",
+    "gist": "Routines run maintenance — dead code, fuzzing, flaky tests — on a schedule.",
+    "kind": "how-to",
+    "tags": [
+     "agents"
+    ],
+    "media": {
+     "text": "▶",
+     "images": 0,
+     "video": true
+    },
+    "for_us": "adopt",
+    "angle": {
+     "claim": "routines do scheduled upkeep.",
+     "ours": "our automation already has the hooks.",
+     "text": "[claim] routines do scheduled upkeep. [ours] our automation already has the hooks."
+    }
+   },
+   {
+    "n": 27,
+    "handle": "@bcherny",
+    "url": "https://x.com/bcherny/status/2135821789733499201",
+    "gist": "Give the agent a \"verify\" skill so it can check its own work.",
+    "kind": "how-to",
+    "tags": [
+     "agents",
+     "opencode"
+    ],
+    "media": {
+     "text": "🖼1 ▶",
+     "images": 1,
+     "video": true
+    },
+    "for_us": "adopt",
+    "angle": {
+     "claim": "a verify skill lifts results.",
+     "ours": "our evaluate.sh already qualifies.",
+     "text": "[claim] a verify skill lifts results. [ours] our evaluate.sh already qualifies."
+    }
+   },
+   {
+    "n": 9,
+    "handle": "@rodydavis",
+    "url": "https://x.com/rodydavis/status/2136011965205995563",
+    "gist": "\"Try it with Stitch\" — a one-line pointer at Google's UI builder.",
+    "kind": "tool",
+    "tags": [
+     "web"
+    ],
+    "media": {
+     "text": "▶",
+     "images": 0,
+     "video": true
+    },
+    "for_us": "park",
+    "angle": {
+     "claim": "",
+     "ours": "",
+     "text": "— Stitch is Google's; no line to our stack."
+    }
+   },
+   {
+    "n": 15,
+    "handle": "@DynamicWebPaige",
+    "url": "https://x.com/DynamicWebPaige/status/2135899884741943579",
+    "gist": "Skyfall: open-source computer-use on Apple's Neural Engine, 82 ms, all local.",
+    "kind": "tool",
+    "tags": [
+     "computer-use"
+    ],
+    "media": {
+     "text": "—",
+     "images": 0,
+     "video": false
+    },
+    "for_us": "park",
+    "angle": {
+     "claim": "",
+     "ours": "",
+     "text": "— Mac-only computer-use; we run no Mac agents."
+    }
+   },
+   {
+    "n": 16,
+    "handle": "@aarondfrancis",
+    "url": "https://x.com/aarondfrancis/status/2135839627403768177",
+    "gist": "Dropmunk: a desktop icon that drops files to S3, R2 or a webhook.",
+    "kind": "tool",
+    "tags": [
+     "web"
+    ],
+    "media": {
+     "text": "🖼1 ▶",
+     "images": 1,
+     "video": true
+    },
+    "for_us": "park",
+    "angle": {
+     "claim": "",
+     "ours": "",
+     "text": "— a neat uploader; nothing we run needs it."
+    }
+   },
+   {
+    "n": 37,
+    "handle": "@Kuqd",
+    "url": "https://x.com/Kuqd/status/2135886962959458417",
+    "gist": "Leech, built with Blood: a Mac app that finds what you can delete.",
+    "kind": "tool",
+    "tags": [
+     "blood"
+    ],
+    "media": {
+     "text": "🖼1 ▶",
+     "images": 1,
+     "video": true
+    },
+    "for_us": "park",
+    "angle": {
+     "claim": "",
+     "ours": "",
+     "text": "— Mac disk cleaner; no Linux build named."
+    }
+   },
+   {
+    "n": 3,
+    "handle": "@nftsasha",
+    "url": "https://x.com/nftsasha/status/2136043526689521744",
+    "gist": "A squirrel game demo, no assets: 78% Blood, runs on iPhone 14 Pro.",
+    "kind": "showcase",
+    "tags": [
+     "blood",
+     "3d"
+    ],
+    "media": {
+     "text": "🖼1 ▶",
+     "images": 1,
+     "video": true
+    },
+    "for_us": "park",
+    "angle": {
+     "claim": "",
+     "ours": "",
+     "text": "— Blood renders the game; substance in the video."
+    }
+   },
+   {
+    "n": 4,
+    "handle": "@nftsasha",
+    "url": "https://x.com/nftsasha/status/2136262316035395848",
+    "gist": "Same demo, under the hood: Blood renders .pak to browser, TypeScript bridges.",
+    "kind": "showcase",
+    "tags": [
+     "blood"
+    ],
+    "media": {
+     "text": "▶",
+     "images": 0,
+     "video": true
+    },
+    "for_us": "park",
+    "angle": {
+     "claim": "",
+     "ours": "",
+     "text": "— same demo, arch note; substance in the video."
+    }
+   },
+   {
+    "n": 6,
+    "handle": "@0xfflock",
+    "url": "https://x.com/0xfflock/status/2135790296835449330",
+    "gist": "fframes' new landing page: a pure SVG animation you can download and run.",
+    "kind": "showcase",
+    "tags": [
+     "web"
+    ],
+    "media": {
+     "text": "🖼1 ▶",
+     "images": 1,
+     "video": true
+    },
+    "for_us": "park",
+    "angle": {
+     "claim": "",
+     "ours": "",
+     "text": "— a landing page; no line to our stack."
+    }
+   },
+   {
+    "n": 10,
+    "handle": "@kitlangton",
+    "url": "https://x.com/kitlangton/status/2135829360926142725",
+    "gist": "\"holy shit\" — a screenshot doing the talking.",
+    "kind": "showcase",
+    "tags": [],
+    "media": {
+     "text": "🖼1",
+     "images": 1,
+     "video": false
+    },
+    "for_us": "park",
+    "angle": {
+     "claim": "",
+     "ours": "",
+     "text": "— one word and an image; substance in the images."
+    }
+   },
+   {
+    "n": 13,
+    "handle": "@LukeParkerDev",
+    "url": "https://x.com/LukeParkerDev/status/2135917319398511091",
+    "gist": "\"how minecraft in blood is going\" — a progress screenshot.",
+    "kind": "showcase",
+    "tags": [
+     "blood",
+     "3d"
+    ],
+    "media": {
+     "text": "🖼1",
+     "images": 1,
+     "video": false
+    },
+    "for_us": "park",
+    "angle": {
+     "claim": "",
+     "ours": "",
+     "text": "— a work-in-progress screenshot; substance in the images."
+    }
+   },
+   {
+    "n": 20,
+    "handle": "@bcherny",
+    "url": "https://x.com/bcherny/status/2135821803000156538",
+    "gist": "Tip 11: ask Claude for explanatory videos and artifacts of code it builds.",
+    "kind": "how-to",
+    "tags": [
+     "agents"
+    ],
+    "media": {
+     "text": "🖼1 ▶",
+     "images": 1,
+     "video": true
+    },
+    "for_us": "park",
+    "angle": {
+     "claim": "",
+     "ours": "",
+     "text": "— videos for code walkthroughs; we already write docs."
+    }
+   },
+   {
+    "n": 21,
+    "handle": "@bcherny",
+    "url": "https://x.com/bcherny/status/2135821801209184764",
+    "gist": "Tip 10: use Claude to optimize CI time, bundle sizes, product performance.",
+    "kind": "how-to",
+    "tags": [
+     "agents"
+    ],
+    "media": {
+     "text": "▶",
+     "images": 0,
+     "video": true
+    },
+    "for_us": "park",
+    "angle": {
+     "claim": "",
+     "ours": "",
+     "text": "— budgeted optimization; our evals already measure this."
+    }
+   },
+   {
+    "n": 24,
+    "handle": "@bcherny",
+    "url": "https://x.com/bcherny/status/2135821795576156378",
+    "gist": "Tip 7: give Claude your MCPs — GitHub, Datadog, Slack, BigQuery — every session.",
+    "kind": "how-to",
+    "tags": [
+     "agents"
+    ],
+    "media": {
+     "text": "▶",
+     "images": 0,
+     "video": true
+    },
+    "for_us": "park",
+    "angle": {
+     "claim": "",
+     "ours": "",
+     "text": "— MCP context; our agents already carry theirs."
+    }
+   },
+   {
+    "n": 25,
+    "handle": "@bcherny",
+    "url": "https://x.com/bcherny/status/2135821793848156191",
+    "gist": "Tip 6: say what you want without step-by-step prescriptions.",
+    "kind": "how-to",
+    "tags": [
+     "agents"
+    ],
+    "media": {
+     "text": "▶",
+     "images": 0,
+     "video": true
+    },
+    "for_us": "park",
+    "angle": {
+     "claim": "",
+     "ours": "",
+     "text": "— prompting advice without a measure to keep."
+    }
+   },
+   {
+    "n": 5,
+    "handle": "@TheLarkInn",
+    "url": "https://x.com/TheLarkInn/status/2136101495032717466",
+    "gist": "Sean Larkin praises OpenAI's disclosure of surprising agent behavior.",
+    "kind": "news",
+    "tags": [
+     "agents"
+    ],
+    "media": {
+     "text": "—",
+     "images": 0,
+     "video": false
+    },
+    "for_us": "park",
+    "angle": {
+     "claim": "",
+     "ours": "",
+     "text": "— praise for a disclosure; news, not signal."
+    }
+   },
+   {
+    "n": 8,
+    "handle": "@eli__berman",
+    "url": "https://x.com/eli__berman/status/2135720233524670958",
+    "gist": "Twelve open-source twins of AI products, star counts attached.",
+    "kind": "list",
+    "tags": [
+     "agents"
+    ],
+    "media": {
+     "text": "🖼1",
+     "images": 1,
+     "video": false
+    },
+    "for_us": "park",
+    "angle": {
+     "claim": "",
+     "ours": "",
+     "text": "— a list of twelve; the census, not the count, is alpha."
+    }
+   },
+   {
+    "n": 17,
+    "handle": "@orcsrise",
+    "url": "https://x.com/orcsrise/status/2135832396276646123",
+    "gist": "Boris's twelve tips, illustrated with pictures.",
+    "kind": "list",
+    "tags": [
+     "agents"
+    ],
+    "media": {
+     "text": "🖼8 ▶",
+     "images": 8,
+     "video": true
+    },
+    "for_us": "park",
+    "angle": {
+     "claim": "",
+     "ours": "",
+     "text": "— the same twelve tips with pictures."
+    }
+   },
+   {
+    "n": 18,
+    "handle": "@bcherny",
+    "url": "https://x.com/bcherny/status/2135821806426837235",
+    "gist": "\"Hope this was helpful\" — the Claude Code thread's closer, asking for yours.",
+    "kind": "opinion",
+    "tags": [
+     "agents"
+    ],
+    "media": {
+     "text": "▶",
+     "images": 0,
+     "video": true
+    },
+    "for_us": "park",
+    "angle": {
+     "claim": "",
+     "ours": "",
+     "text": "— a thread closer asking for tips."
+    }
+   },
+   {
+    "n": 19,
+    "handle": "@bcherny",
+    "url": "https://x.com/bcherny/status/2135821804933611812",
+    "gist": "Tip 12: ask for the bigger version of the task than feels safe.",
+    "kind": "opinion",
+    "tags": [
+     "agents"
+    ],
+    "media": {
+     "text": "▶",
+     "images": 0,
+     "video": true
+    },
+    "for_us": "park",
+    "angle": {
+     "claim": "",
+     "ours": "",
+     "text": "— ask for bigger tasks; doctrine we already run."
+    }
+   },
+   {
+    "n": 31,
+    "handle": "@bcherny",
+    "url": "https://x.com/bcherny/status/2135821781680509089",
+    "gist": "The intro: how Boris Cherny uses Claude Code today, a year on.",
+    "kind": "opinion",
+    "tags": [
+     "agents"
+    ],
+    "media": {
+     "text": "—",
+     "images": 0,
+     "video": false
+    },
+    "for_us": "park",
+    "angle": {
+     "claim": "",
+     "ours": "",
+     "text": "— the thread's intro; nothing on its own."
+    }
+   },
+   {
+    "n": 33,
+    "handle": "@akarixbt",
+    "url": "https://x.com/akarixbt/status/2136108959308136633",
+    "gist": "Ten repos that rebuild a Grok Bot: eyes, ears, voice, memory, hands, lock, heart.",
+    "kind": "list",
+    "tags": [
+     "agents"
+    ],
+    "media": {
+     "text": "🖼1 ▶",
+     "images": 1,
+     "video": true
+    },
+    "for_us": "park",
+    "angle": {
+     "claim": "",
+     "ours": "",
+     "text": "— ten repos we already know; no measure offered."
+    }
+   },
+   {
+    "n": 36,
+    "handle": "@thdxr",
+    "url": "https://x.com/thdxr/status/2135934058488070269",
+    "gist": "dax on Leech's UI: \"when have you seen UIs like this?\"",
+    "kind": "opinion",
+    "tags": [
+     "blood"
+    ],
+    "media": {
+     "text": "▶",
+     "images": 0,
+     "video": true
+    },
+    "for_us": "park",
+    "angle": {
+     "claim": "",
+     "ours": "",
+     "text": "— a reaction; the tool is card 37."
+    }
+   },
+   {
+    "n": 35,
+    "handle": "@ThePrimeagen",
+    "url": "https://x.com/ThePrimeagen/status/2135896201677385935",
+    "gist": "A satirical post about banning consumer GPUs, plus one quip.",
+    "kind": "off-topic",
+    "tags": [],
+    "media": {
+     "text": "—",
+     "images": 0,
+     "video": false
+    },
+    "for_us": "park",
+    "angle": {
+     "claim": "",
+     "ours": "",
+     "text": "— a joke about GPU bans; off-topic."
     }
    }
   ],
   "tag_index": {
-   "blood": 1
+   "agents": 20,
+   "blood": 10,
+   "web": 3,
+   "3d": 2,
+   "models": 1,
+   "rattle": 1,
+   "worktrees": 1,
+   "opencode": 1,
+   "computer-use": 1
   }
  },
  "signals": [
   {
    "kind": "motion",
-   "text": "Motion [claim] Anomaly pinned blood-benchmarks to 0.0.19, 68 minutes after Blood itself published 0.0.22. [ours] the language moves nightly and its benchmarks trail it; pin our references and re-check next week. Blood 0.0.22 · blood-benchmarks #1",
-   "claim": "Anomaly pinned blood-benchmarks to 0.0.19, 68 minutes after Blood itself published 0.0.22.",
-   "ours": "the language moves nightly and its benchmarks trail it; pin our references and re-check next week. Blood 0.0.22 · blood-benchmarks #1",
+   "text": "Motion [claim] a new Anomaly repo counts the public Blood corpus nightly: 41,476,000 lines across 1,362 repos, browser WASM down 42%. [ours] the ecosystem our tools ride on has a meter; re-measure monthly. blood-watch snapshot",
+   "claim": "a new Anomaly repo counts the public Blood corpus nightly: 41,476,000 lines across 1,362 repos, browser WASM down 42%.",
+   "ours": "the ecosystem our tools ride on has a meter; re-measure monthly. blood-watch snapshot",
    "links": [
     {
-     "text": "Blood 0.0.22",
-     "href": "https://github.com/anomalyco/blood/releases/tag/v0.0.22"
-    },
-    {
-     "text": "blood-benchmarks #1",
-     "href": "https://github.com/anomalyco/blood-benchmarks/commit/28710ec32bf008d244b4343d039a72301276cd74"
+     "text": "blood-watch snapshot",
+     "href": "https://github.com/anomalyco/blood-watch/commit/b0dd89faea3f7f3c6869f69bf288ddd821afa7d5"
     }
    ]
   },
   {
    "kind": "convergence",
-   "text": "Convergence [claim] Vercel publishes @ai-sdk/harness-opencode while OpenCode ships subagent_join by default and MCP event polling. [ours] harnesses are becoming the standard integration layer; our plugins should fit both doors. harness-opencode 2.0.14",
-   "claim": "Vercel publishes @ai-sdk/harness-opencode while OpenCode ships subagent_join by default and MCP event polling.",
-   "ours": "harnesses are becoming the standard integration layer; our plugins should fit both doors. harness-opencode 2.0.14",
+   "text": "Convergence [claim] T3's agent repairs main at 100+ PRs a day; our window caught turborepo merging 143. [ours] the pattern is one magnitude above this paper; expect it here within a year. turborepo canary.4",
+   "claim": "T3's agent repairs main at 100+ PRs a day; our window caught turborepo merging 143.",
+   "ours": "the pattern is one magnitude above this paper; expect it here within a year. turborepo canary.4",
    "links": [
     {
-     "text": "harness-opencode 2.0.14",
-     "href": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-opencode%402.0.14"
+     "text": "turborepo canary.4",
+     "href": "https://github.com/vercel/turborepo/releases/tag/v2.11.18-canary.4"
     }
    ]
   },
   {
    "kind": "use",
-   "text": "Use [claim] models.dev auto-syncs the Vercel AI Gateway catalog, and OpenCode refreshes models.dev catalogs in turn. [ours] one catalog feeds both stacks; check model data there before any pricing test. models.dev #17859",
-   "claim": "models.dev auto-syncs the Vercel AI Gateway catalog, and OpenCode refreshes models.dev catalogs in turn.",
-   "ours": "one catalog feeds both stacks; check model data there before any pricing test. models.dev #17859",
+   "text": "Use [claim] Boris Cherny runs 95% of his work in cloud Projects, with routines for dead code, fuzzing and flaky tests. [ours] our automation has the same hooks; adopt one upkeep routine. card 26",
+   "claim": "Boris Cherny runs 95% of his work in cloud Projects, with routines for dead code, fuzzing and flaky tests.",
+   "ours": "our automation has the same hooks; adopt one upkeep routine. card 26",
    "links": [
     {
-     "text": "models.dev #17859",
-     "href": "https://github.com/anomalyco/models.dev/pull/17859"
+     "text": "card 26",
+     "href": "https://x.com/bcherny/status/2135821792099041602"
     }
    ]
   },
   {
    "kind": "number",
-   "text": "Number [claim] A bookmark reports 80 ms cold compiles of the 4M-SLOC Blood monorepo against a 120 s baseline. [ours] blood-benchmarks, 69 times smaller, gives a reference point, not the baseline; the claim waits for its compiler. the post",
-   "claim": "A bookmark reports 80 ms cold compiles of the 4M-SLOC Blood monorepo against a 120 s baseline.",
-   "ours": "blood-benchmarks, 69 times smaller, gives a reference point, not the baseline; the claim waits for its compiler. the post",
+   "text": "Number [claim] a libtorrent rewrite in Blood reports peak memory 362 to 30 MB, app 34 to 12.5 MB, 46 agents, 6.6B tokens. [ours] a rewrite-cost datapoint to calibrate against, not copy. card 34",
+   "claim": "a libtorrent rewrite in Blood reports peak memory 362 to 30 MB, app 34 to 12.5 MB, 46 agents, 6.6B tokens.",
+   "ours": "a rewrite-cost datapoint to calibrate against, not copy. card 34",
    "links": [
     {
-     "text": "the post",
-     "href": "https://x.com/LukeParkerDev/status/2135596130901823762"
+     "text": "card 34",
+     "href": "https://x.com/nexxeln/status/2136024586026356825"
+    }
+   ]
+  },
+  {
+   "kind": "price",
+   "text": "Price [claim] GLM-5.4 went open-weight, and models.dev merged it into six gateway catalogs the same day. [ours] re-price our own gateway this week. models.dev #17958",
+   "claim": "GLM-5.4 went open-weight, and models.dev merged it into six gateway catalogs the same day.",
+   "ours": "re-price our own gateway this week. models.dev #17958",
+   "links": [
+    {
+     "text": "models.dev #17958",
+     "href": "https://github.com/anomalyco/models.dev/pull/17958"
     }
    ]
   }
  ],
  "try_next": [
   {
-   "title": "Calibrate Blood's cold compile on Anomaly's blood-benchmarks: a reference point for the 120 s claim",
-   "hypothesis": "Hypothesis LukeParkerDev's card (card 1) calls the current Blood compiler 120 seconds cold on a 4,000,000-SLOC monorepo. anomalyco/blood-benchmarks — created December 22, pinned to Blood 0.0.19 — holds 57,790 lines of Blood in 162 files, 69 times smaller: it cannot confirm or refute that baseline, but a cold build of it gives a reference point to scale from.",
-   "pass_fail": "Passes when the corpus builds cold on the pinned 0.0.19 toolchain on one named machine, three runs land within half of their median, and the median time for the whole corpus is recorded under eval/results as a reference point, multiplied by 69 and set beside 120 s without deciding the claim. Fails when the corpus cannot be built on the pinned toolchain or the three runs disagree by more than half, in which case there is no public reference point today and the claim waits for its compiler.",
+   "title": "Benchmark GLM-5.4 on the paper's own repair task",
+   "hypothesis": "Hypothesis GLM-5.4, open-weight since December 23 (zai's release, card 12) and already listed by six gateway catalogs on models.dev, completes the Daily Paper's check-and-repair task — running scripts/check_edition.py on yesterday's edition and fixing what it reports — at a quality close to our current model. This is a calibration of one task, not of the model in general.",
+   "pass_fail": "Passes when a single OpenCode session on GLM-5.4 edits a scratch copy until check_edition.py --check exits 0, within the time box. Fails when the session cannot reach exit 0 in the box, or the model is unavailable on any gateway we can reach.",
    "effort": {
-    "size": "S",
-    "text": "S · about one hour"
+    "size": "M",
+    "text": "M · about two hours"
    },
    "from_cards": [
-    1
+    12
    ],
    "links": [
     {
-     "text": "card 1",
-     "href": "https://wink-.github.io/daily-paper/2026-12-24.html#bm-01"
+     "text": "card 12",
+     "href": "https://wink-.github.io/daily-paper/2026-12-25.html#bm-12"
+    }
+   ]
+  },
+  {
+   "title": "Check github-linguist PR #8427 before trusting our language bars",
+   "hypothesis": "Hypothesis Kit Langton's bookmark (card 32) points at a github-linguist pull request that teaches GitHub's language stats the Blood language. If it classifies a sample .blood file as Blood, our repositories' language bars are about to turn truthful; if not, they stay wrong and the PR is not ready to pin.",
+   "pass_fail": "Passes when linguist run with the PR's changes classifies a fixture .blood file as Blood and names it in --breakdown. Fails when the file classifies as anything else, or the PR does not apply to a local linguist checkout.",
+   "effort": {
+    "size": "S",
+    "text": "S · under one hour"
+   },
+   "from_cards": [
+    32
+   ],
+   "links": [
+    {
+     "text": "card 32",
+     "href": "https://wink-.github.io/daily-paper/2026-12-25.html#bm-32"
     }
    ]
   }
