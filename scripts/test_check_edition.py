@@ -994,6 +994,22 @@ class RepositoryTest(unittest.TestCase):
                      "remove nothing there that this run did not create"):
             self.assertIn(must, prompt, must)
 
+    def test_the_editor_prompt_asks_states_without_links_failing_starts_re_checks_list_counts_and_real_timestamps(self):
+        # Five corrections of the 2026-12-25 edition: a state written in a sentence without a link was stale; a test
+        # passed without any work; six of nine Watch rows gave no "re-check when"; a list of nine was called ten; a
+        # clock time was inferred. And the boxes' two bases are written down, so that nobody repairs them.
+        prompt = (REPOSITORY / "editor-prompt.md").read_text(encoding="utf-8")
+        for must in (
+            'in its angle, the shortest "re-check when", naming an event a reader can see happen',
+            "A test's pass condition must fail on its starting state",
+            "seed known defects when it reports nothing",
+            "on those two lines the table need not add up to the box",
+            "A count that precedes a list is counted on the list",
+            "A state written in a sentence that carries no link is asked for all the same",
+            "A clock time comes from the API's own timestamps",
+        ):
+            self.assertIn(must, prompt, must)
+
     def test_the_repository_passes_before_a_push_too(self):
         out, err = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):

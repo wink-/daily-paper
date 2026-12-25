@@ -626,6 +626,20 @@ class SignalsTest(Sandbox):
 
 
 class LedgerTest(Sandbox):
+    def test_a_watch_row_of_an_edition_from_december_26_on_says_its_re_check_when(self):
+        # The rubric asks every Watch row for its shortest "re-check when"; the 2026-12-25 edition left it off six of
+        # nine. From 2026-12-26 on the checker holds the rows to it; earlier editions keep the shape they passed with.
+        day = dt.date(2026, 12, 26)
+        self.edition(day, page=brief(day))
+        self.assertOne('the angle of Watch row 2 says its "re-check when"')
+        self.edition(day, page=brief(day).replace("[ours] nothing to test without the device", "[ours] re-check when the device ships"))
+        self.assertEqual(self.problems(), [])
+
+    def test_editions_before_december_26_are_not_held_to_the_re_check_when(self):
+        for day in (DAY, dt.date(2026, 12, 25)):
+            self.edition(day, page=brief(day))
+            self.assertEqual(self.problems(), [], day)
+
     def test_every_card_is_a_row(self):
         page = brief()
         start, end = page.index('        <tr id="bm-03"'), page.index("        </tr>\n", page.index('        <tr id="bm-03"')) + len("        </tr>\n")
