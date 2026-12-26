@@ -15,7 +15,7 @@
  "lead": [
   {
    "type": "paragraph",
-   "text": "The day's answer belonged to bloodshot, the name yesterday's edition left at \"re-check today\". The repository appeared at v0.1.0 on December 25 at 22:15 UTC, two minutes after its first commit, with the release notes doing the describing: a deterministic, code-first GPU motion graphics and film studio written in Blood. v0.1.1 followed at 23:58 with Linux x86_64 CLI builds signed with Anomaly's ed25519 release key, distributed through Homebrew and AUR. In its first hours the repository took 68 commits, 76 pull requests, 67 merges, 52 issues and three README rewrites.",
+   "text": "The day's answer belonged to bloodshot, the name yesterday's edition left at \"re-check today\". The repository appeared at v0.1.0 on December 25 at 22:15 UTC, within three minutes of its first commit, with the release notes doing the describing: a deterministic, code-first GPU motion graphics and film studio written in Blood. v0.1.1 followed at 23:58 with Linux x86_64 CLI builds signed with Anomaly's ed25519 release key, distributed through Homebrew and AUR. In its first hours the repository took 68 commits, 76 pull requests, 67 merges, 52 issues and three README rewrites.",
    "links": [
     {
      "text": "bloodshot",
@@ -966,15 +966,15 @@
        "links": []
       },
       {
-       "text": "blood-watch's \"programming language star ladder and velocity\" (#11) and its Windows x64 CLI fix (#10) merged minutes after the window closed; its CI workflow PR (#9) closed unmerged.",
+       "text": "blood-watch's Windows x64 CLI fix (#10) and its Linux and Windows x64 CI workflow (#11) merged minutes after the window closed; its star ladder and velocity feature (#9) closed unmerged.",
        "links": [
-        {
-         "text": "#11",
-         "href": "https://github.com/anomalyco/blood-watch/pull/11"
-        },
         {
          "text": "#10",
          "href": "https://github.com/anomalyco/blood-watch/pull/10"
+        },
+        {
+         "text": "#11",
+         "href": "https://github.com/anomalyco/blood-watch/pull/11"
         },
         {
          "text": "#9",
@@ -1384,11 +1384,15 @@
        ]
       },
       {
-       "text": "Turborepo kept the refactor pace — 82 commits, 82 merges: the trace vocabulary exported from the core crate (#15736), task definition resolution moved to TaskConfig::resolve, docs converted to CliCommand. Canary v2.11.18-canary.5 packaged it. — turborepo · release",
+       "text": "Turborepo kept the refactor pace — 82 commits, 82 merges: seven commands converted to CliCommand, from the binary itself (#15748, 16:09 UTC) through trace (#15788) and the daemon (#15803) to the docs (#15824, 22:55 UTC). Canary v2.11.18-canary.5 packaged it. — turborepo · release",
        "links": [
         {
-         "text": "#15736",
-         "href": "https://github.com/vercel/turborepo/pull/15736"
+         "text": "#15748",
+         "href": "https://github.com/vercel/turborepo/pull/15748"
+        },
+        {
+         "text": "#15824",
+         "href": "https://github.com/vercel/turborepo/pull/15824"
         },
         {
          "text": "v2.11.18-canary.5",
@@ -4263,7 +4267,7 @@
      "ordered": true,
      "items": [
       {
-       "text": "Smoke FTLC (Rysana) on our worker and time one C probe — Hypothesis FTLC, the compiler Rysana released on Christmas Day (card 4), installs on our Linux x86_64 worker from its installer and compiles a small C probe into a binary that runs and prints what it should. Its 405× headline is a geometric mean over its own corpus — a RocksDB build replayed against GCC 16 at -O3 on one thread — and our box has no GCC installed, so this test cannot decide that claim; it is a calibration of install-and-run here, with one absolute wall-clock datapoint recorded. — Passes when the installer completes in scratch, the probe compiles, the binary runs with the expected output, and the compile-plus-run wall-clock is recorded in the result log. Fails when the installer refuses, the probe fails to build, the binary misbehaves — or the probe passes before any edit, which voids the test (checked first: ftlc is absent on this machine today). — From card 4 — S · about one hour Test",
+       "text": "Smoke FTLC (Rysana) on our worker and time one C probe — Hypothesis FTLC, the compiler Rysana released on Christmas Day (card 4), installs on our Linux arm64 worker from its installer and compiles a small C probe into a binary that runs and prints what it should. Its 405× headline is a geometric mean over its own corpus — a RocksDB build replayed against GCC 16 at -O3 on one thread — and our box has no GCC installed, so this test cannot decide that claim; it is a calibration of install-and-run here, with one absolute wall-clock datapoint recorded. — Passes when the installer completes in scratch, the probe compiles, the binary runs with the expected output, and the compile-plus-run wall-clock is recorded in the result log. Fails when the installer refuses, the probe fails to build, the binary misbehaves — or the probe passes before any edit, which voids the test (checked first: ftlc is absent on this machine today). — From card 4 — S · about one hour Test",
        "links": [
         {
          "text": "card 4",
@@ -4272,7 +4276,7 @@
        ]
       },
       {
-       "text": "Drive Blood Browser (Context.dev) on our worker: HTML, screenshot, one MCP call — Hypothesis blood-browser, the 26 MB headless browser Context.dev wrote in Blood and released in our window (card 16), installs on Linux x64 from its install script and returns the post-JavaScript HTML and a screenshot of a local test page, and its built-in MCP server answers one tool call — the capability a computer-use plugin of ours would ride. Its published multipliers (3.8× faster crawl, 34× less memory versus chrome-headless-shell 151) are not re-measured here: no Chromium baseline is installed on this box, so the test is a calibration of install-and-drive, not of the numbers. — Passes when blood-browser html returns the rendered HTML of a local page, blood-browser screenshot writes a PNG, and blood-browser mcp answers one tool call, all within the box. Fails when the installer fails, any step errors, or the MCP server does not respond — or any step succeeds before the tool is installed, which voids the test (checked first: blood-browser is absent on this machine today). — From card 16 — M · about two hours Test",
+       "text": "Drive Blood Browser (Context.dev) on our worker: HTML, screenshot, one MCP call — Hypothesis blood-browser, the 26 MB headless browser Context.dev wrote in Blood and released in our window (card 16), installs on Linux arm64 from its install script, which covers x64 and Arm64, and returns the post-JavaScript HTML and a screenshot of a local test page, and its built-in MCP server answers one tool call — the capability a computer-use plugin of ours would ride. Its published multipliers (3.8× faster crawl, 34× less memory versus chrome-headless-shell 151) are not re-measured here: no Chromium baseline is installed on this box, so the test is a calibration of install-and-drive, not of the numbers. — Passes when blood-browser html returns the rendered HTML of a local page, blood-browser screenshot writes a PNG, and blood-browser mcp answers one tool call, all within the box. Fails when the installer fails, any step errors, or the MCP server does not respond — or any step succeeds before the tool is installed, which voids the test (checked first: blood-browser is absent on this machine today). — From card 16 — M · about two hours Test",
        "links": [
         {
          "text": "card 16",
@@ -5421,7 +5425,7 @@
  "try_next": [
   {
    "title": "Smoke FTLC (Rysana) on our worker and time one C probe",
-   "hypothesis": "Hypothesis FTLC, the compiler Rysana released on Christmas Day (card 4), installs on our Linux x86_64 worker from its installer and compiles a small C probe into a binary that runs and prints what it should. Its 405× headline is a geometric mean over its own corpus — a RocksDB build replayed against GCC 16 at -O3 on one thread — and our box has no GCC installed, so this test cannot decide that claim; it is a calibration of install-and-run here, with one absolute wall-clock datapoint recorded.",
+   "hypothesis": "Hypothesis FTLC, the compiler Rysana released on Christmas Day (card 4), installs on our Linux arm64 worker from its installer and compiles a small C probe into a binary that runs and prints what it should. Its 405× headline is a geometric mean over its own corpus — a RocksDB build replayed against GCC 16 at -O3 on one thread — and our box has no GCC installed, so this test cannot decide that claim; it is a calibration of install-and-run here, with one absolute wall-clock datapoint recorded.",
    "pass_fail": "Passes when the installer completes in scratch, the probe compiles, the binary runs with the expected output, and the compile-plus-run wall-clock is recorded in the result log. Fails when the installer refuses, the probe fails to build, the binary misbehaves — or the probe passes before any edit, which voids the test (checked first: ftlc is absent on this machine today).",
    "effort": {
     "size": "S",
@@ -5439,7 +5443,7 @@
   },
   {
    "title": "Drive Blood Browser (Context.dev) on our worker: HTML, screenshot, one MCP call",
-   "hypothesis": "Hypothesis blood-browser, the 26 MB headless browser Context.dev wrote in Blood and released in our window (card 16), installs on Linux x64 from its install script and returns the post-JavaScript HTML and a screenshot of a local test page, and its built-in MCP server answers one tool call — the capability a computer-use plugin of ours would ride. Its published multipliers (3.8× faster crawl, 34× less memory versus chrome-headless-shell 151) are not re-measured here: no Chromium baseline is installed on this box, so the test is a calibration of install-and-drive, not of the numbers.",
+   "hypothesis": "Hypothesis blood-browser, the 26 MB headless browser Context.dev wrote in Blood and released in our window (card 16), installs on Linux arm64 from its install script, which covers x64 and Arm64, and returns the post-JavaScript HTML and a screenshot of a local test page, and its built-in MCP server answers one tool call — the capability a computer-use plugin of ours would ride. Its published multipliers (3.8× faster crawl, 34× less memory versus chrome-headless-shell 151) are not re-measured here: no Chromium baseline is installed on this box, so the test is a calibration of install-and-drive, not of the numbers.",
    "pass_fail": "Passes when blood-browser html returns the rendered HTML of a local page, blood-browser screenshot writes a PNG, and blood-browser mcp answers one tool call, all within the box. Fails when the installer fails, any step errors, or the MCP server does not respond — or any step succeeds before the tool is installed, which voids the test (checked first: blood-browser is absent on this machine today).",
    "effort": {
     "size": "M",
