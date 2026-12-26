@@ -1010,6 +1010,19 @@ class RepositoryTest(unittest.TestCase):
         ):
             self.assertIn(must, prompt, must)
 
+    def test_the_editor_prompt_pairs_a_pull_request_number_with_its_title_and_names_the_machine_as_it_is(self):
+        # Two corrections of the 2026-12-26 edition: three pull requests were paired with each other's purposes, and
+        # both tests said the lab worker runs Linux x86_64 where it runs arm64.
+        prompt = (REPOSITORY / "editor-prompt.md").read_text(encoding="utf-8")
+        for must in (
+            "A pull request's number goes with the title and the state the API gives that number",
+            "a purpose or a state is never carried from one number to another",
+            "Where a test runs is named as the machine is",
+            "the lab's worker is Linux arm64",
+            "support for that architecture is read from its release assets",
+        ):
+            self.assertIn(must, prompt, must)
+
     def test_the_repository_passes_before_a_push_too(self):
         out, err = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
