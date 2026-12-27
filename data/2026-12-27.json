@@ -29,7 +29,7 @@
   },
   {
    "type": "paragraph",
-   "text": "The same window put two more bets on the same thesis. Rob's bookmarks carry Forma, a Rust Blender alternative built for agents and quoted at 30,000 stars — the quoter's number, unchecked by us. The npm registry confirms the tool is real: forma-3d 0.4.6, zero dependencies, a ~0.8 MB WASM library, an MCP server included, and a deprecation warning renaming it to sculta-3d that we read running it on the lab's arm64 worker. And Rob's public GitHub shipped blood-forge, a new repository that went v0.1 → v0.7.0 in the window, ending at a 3D solid boolean CSG kernel in blood_poly.wasm. The test below calibrates forma-3d against baku so the claims meet a measurement we control.",
+   "text": "The same window put two more bets on the same thesis. Rob's bookmarks carry Forma, a Rust Blender alternative built for agents and quoted at 30,000 stars — the quoter's number, unchecked by us. The npm registry confirms the tool is real: forma-3d 0.4.6, zero dependencies, an MCP server included, and a deprecation warning renaming it to sculta-3d that we read running it on the lab's arm64 worker. Its package description says \"~0.8 MB WASM library\", the author's figure; the published 0.4.6 carries a 1.28 MB WASM file in a 0.63 MB download. And Rob's public GitHub shipped blood-forge, a new repository that went v0.1 → v0.7.0 in the window, ending at a 3D solid boolean CSG kernel in blood_poly.wasm. The test below calibrates forma-3d against baku so the claims meet a measurement we control.",
    "links": [
     {
      "text": "Forma",
@@ -244,7 +244,7 @@
         "href": ""
        },
        {
-        "text": "0",
+        "text": "1",
         "href": ""
        }
       ],
@@ -711,15 +711,15 @@
        ]
       },
       {
-       "text": "Rune ships 412 PRs and rewrites its docs — 516 commits, 412 pull requests opened and 516 merged in the window, on top of 118 issues. Top of the stream: word_break on Markdown, CodeView, and DiffView, window-placement fixes, Wayland drag handling. The README changed four times, including a new \"thin source-first agent skill and drift check\". — rune · README commit — Why it matters: rune-factory rides Rune; word_break is typography the lab's UI would feel, and an agent skill in-repo is a pattern to copy.",
+       "text": "Rune ships 412 PRs and rewrites its docs — 516 commits, 412 pull requests opened and 516 merged in the window, on top of 118 issues. Top of the stream: word_break on Markdown, CodeView, and DiffView, window-placement fixes, Wayland drag handling. The README changed four times; one change adds a thin, source-first agent skill with a drift check, in the commit titled \"docs(skills): add thin source-first agent skill and drift check\". — rune · the skill's commit — Why it matters: rune-factory rides Rune; word_break is typography the lab's UI would feel, and an agent skill in-repo is a pattern to copy.",
        "links": [
         {
          "text": "word_break on Markdown, CodeView, and DiffView",
          "href": "https://github.com/anomalyco/rune/pulls/12747"
         },
         {
-         "text": "README commit",
-         "href": "https://github.com/anomalyco/rune/commit/a100aaa3eccaf52a2f2d80e982a08c2139c0252d"
+         "text": "the skill's commit",
+         "href": "https://github.com/anomalyco/rune/commit/99005b483e0a2881f2c8d2211206770e5b71cc1c"
         }
        ]
       },
@@ -842,7 +842,7 @@
        ]
       },
       {
-       "text": "Hex dictation fixes — 32 PRs opened, 29 merged: a model unloaded by Free-memory-when-idle reloads when a dictation starts (#4548), custom API requests stop waiting a fixed 100 ms for headers (#4549), Microsoft Store apps appear in the Modes picker on Windows (#4552). — hex · PR",
+       "text": "Hex dictation fixes — 32 PRs opened, 29 merged: a model unloaded by Free-memory-when-idle reloads when a dictation starts (#4548), custom API requests stop waiting a fixed 100 ms for headers (#4549), and Microsoft Store apps appear in the Modes picker on Windows (#4552), that one still open. — hex · PR",
        "links": [
         {
          "text": "PR",
@@ -871,7 +871,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "OpenCode's agent-file fixes — 109 merged in the window include: an agent's prompt survives when its Markdown file has no body (#76615), ACP permission previews are guarded against escaping and oversized files (#76622), and docs explain connected MCP servers that still need sign-in (#76628). — opencode · PR — Why it matters: the lab runs OpenCode with Markdown agents and MCP servers every day; these are our failure modes being fixed upstream.",
+       "text": "OpenCode's agent-file fixes, three still open — 109 pull requests merged in the window. Three fixes that matter to the lab are open, none merged: an agent's prompt survives when its Markdown file has no body (#76615), ACP permission previews are guarded against escaping, special, and oversized files (#76622), and docs explain connected MCP servers that still need sign-in (#76628). — opencode · PR — Why it matters: the lab runs OpenCode with Markdown agents and MCP servers every day; these are our failure modes, with their fixes now proposed upstream.",
        "links": [
         {
          "text": "#76615",
@@ -986,14 +986,14 @@
        ]
       },
       {
-       "text": "13 issues opened · 103 releases published",
+       "text": "13 issues opened · 106 releases published",
        "figures": [
         {
          "value": "13",
          "label": "issues opened"
         },
         {
-         "value": "103",
+         "value": "106",
          "label": "releases published"
         }
        ]
@@ -1034,7 +1034,7 @@
         "href": ""
        },
        {
-        "text": "0",
+        "text": "3",
         "href": ""
        }
       ],
@@ -1244,7 +1244,7 @@
        ]
       },
       {
-       "text": "AI SDK fixes the schema bugs agents feel — The code-mode stream fixed tool-signature generation twice: preserve parent enums in closed schema alternatives and preserve required fields when properties sits next to a typed anyOf/oneOf/allOf (#26836). Also reconnect the inbound MCP SSE stream after the server ends it and accept path-based OAuth issuers with a trailing slash (#26837). — ai · PR — Why it matters: the lab's MCP servers hand agents anyOf-heavy schemas; this is our bug class being fixed at the framework layer.",
+       "text": "AI SDK's schema fixes, proposed and still open — Four pull requests were open at the edition's reading, none merged: two for tool-signature generation in the code-mode stream, preserve parent enums in closed schema alternatives and preserve required fields when properties sits next to a typed anyOf/oneOf/allOf (#26836); and two for MCP, reconnect the inbound MCP SSE stream after the server ends it and accept path-based OAuth issuers with a trailing slash (#26837). — ai · PR — Why it matters: the lab's MCP servers hand agents anyOf-heavy schemas; this is our bug class, with fixes proposed at the framework layer.",
        "links": [
         {
          "text": "preserve parent enums in closed schema alternatives",
@@ -1272,7 +1272,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "The AI SDK's 102-release sweep — 102 releases published in the window, all in one publishing sweep between 00:16 and 00:24 UTC: ai@7.1.21, ai@6.0.354 and ai@5.0.304 — three major lines in lockstep — plus every provider package from @ai-sdk/alibaba to @ai-sdk/zai. The releases column of the table above is this sweep. — ai · releases",
+       "text": "The AI SDK's 102-release sweep — 102 releases published in the window, all in one publishing sweep between 00:16 and 00:24 UTC: ai@7.1.21, ai@6.0.354 and ai@5.0.304 — three major lines in lockstep — plus every provider package from @ai-sdk/alibaba to @ai-sdk/zai. The SDK's 102 in the table's releases column above are this sweep; the column's other three are turborepo's canaries. — ai · releases",
        "links": [
         {
          "text": "releases",
@@ -1314,7 +1314,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "eve: tool-call governance, proposed — The Open Framework for Building Agents opened 5 PRs and merged 5, including preserving usage and cost across mid-call timeouts (#8363) and a board cancel_task tool with scope and idempotency handling. The issue to read: extension/stet — daily limits, approvals and signed receipts for tool calls (open). A second issue reports eve 1.22.0+ bundles domutils 3.2.2 under two CVEs, failing container scans (#8366). — eve · issue — Why it matters: signed receipts and daily limits for tool calls is what lab-guard does for the Oracle Lab, formalized.",
+       "text": "eve: tool-call governance, proposed — The Open Framework for Building Agents opened 5 PRs and merged 5; the merged include preserving usage and cost across mid-call timeouts (#8363), while a board cancel_task tool with scope and idempotency handling is still open. The issue to read: extension/stet — daily limits, approvals and signed receipts for tool calls (open). A second issue reports eve 1.22.0+ bundles domutils 3.2.2 under two CVEs, failing container scans (#8366). — eve · issue — Why it matters: signed receipts and daily limits for tool calls is what lab-guard does for the Oracle Lab, formalized.",
        "links": [
         {
          "text": "board cancel_task tool with scope and idempotency handling",
@@ -1365,7 +1365,7 @@
     },
     {
      "type": "paragraph",
-     "text": "The day's pattern, as our inference checked against the issues' own text: the framework layer is absorbing agent-runtime bugs before we hit them. The AI SDK's code-mode fixes are the schema-generation class the lab's Zod-described MCP servers live with — worth reading the diffs before writing our own guards. Turborepo's refusal to let agents write guidance into Git metadata matches the lab's Git-is-memory doctrine and could be lifted into our repo hooks. And eve's stet proposal — daily limits, approvals, signed receipts — is a receipt pattern for tool calls that lab-guard could adopt in spirit if it lands. Nothing here is ours to act on today; all three are reads, not tests.",
+     "text": "The day's pattern, as our inference checked against the issues' own text: the framework layer is absorbing agent-runtime bugs before we hit them. The AI SDK's proposed code-mode fixes are the schema-generation class the lab's Zod-described MCP servers live with — worth reading the diffs before writing our own guards. Turborepo's refusal to let agents write guidance into Git metadata matches the lab's Git-is-memory doctrine and could be lifted into our repo hooks. And eve's stet proposal — daily limits, approvals, signed receipts — is a receipt pattern for tool calls that lab-guard could adopt in spirit if it lands. Nothing here is ours to act on today; all three are reads, not tests.",
      "links": []
     },
     {
@@ -1375,7 +1375,7 @@
     },
     {
      "type": "paragraph",
-     "text": "vercel-rs was pushed at 06:38 UTC but shows nothing inside the window on its default branch — no commits, PRs, issues or releases — so it takes no row. Streamdown, the AI-streaming markdown renderer, opened 3 PRs (copy links as anchors in the HTML clipboard #883, keep list-item paragraphs on separate lines #881, reuse completed items in streaming lists #880) and an issue about copied table links pasting as buttons (#882); vercel-py filed a replay bug — a sleep woken slightly early loses its timer and the run stays running forever (#622); vercel-plugin documented its working doctor command (#577); speed-insights fixed a sample-rate-of-zero passthrough (#129). chat, flags and board pushed before the window opened: quiet.",
+     "text": "vercel-rs was pushed at 06:38 UTC but shows nothing inside the window on its default branch — no commits, PRs, issues or releases — so it takes no row. Streamdown, the AI-streaming markdown renderer, opened 3 PRs (copy links as anchors in the HTML clipboard #883, keep list-item paragraphs on separate lines #881, reuse completed items in streaming lists #880) and an issue about copied table links pasting as buttons (#882); vercel-py filed a replay bug — a sleep woken slightly early loses its timer and the run stays running forever (#622); vercel-plugin opened a pull request documenting its working doctor command (#577) and speed-insights one that passes a sample rate of 0 to the script (#129); both are open. chat, flags and board pushed before the window opened: quiet.",
      "links": []
     }
    ]
@@ -2342,11 +2342,11 @@
        ]
       },
       {
-       "text": "The Go and Rust ports race on — go-framework: 65 commits, 66 PRs opened, 63 merged, 13 issues. rust-framework: 51 commits, 47 PRs, 46 merged, 30 issues — including an issue asking whether the AI SDK's providers can be used without the agent loop. Argon2i/Argon2id password hashing landed in go-framework (#1011). — go-framework · PR · rust-framework · issue",
+       "text": "The Go and Rust ports race on — go-framework: 65 commits, 66 PRs opened, 63 merged, 13 issues. rust-framework: 51 commits, 47 PRs, 46 merged, 30 issues — including an open issue asking whether the AI SDK's providers can be used without the agent loop. Argon2i/Argon2id password hashing landed in go-framework (#1011). — go-framework · PR · rust-framework · issue",
        "links": [
         {
-         "text": "issue asking whether the AI SDK's providers can be used without the agent loop",
-         "href": "https://github.com/laravel/rust-framework/issues/1611"
+         "text": "open issue asking whether the AI SDK's providers can be used without the agent loop",
+         "href": "https://github.com/laravel/rust-framework/issues/1612"
         },
         {
          "text": "#1011",
@@ -2358,7 +2358,7 @@
         },
         {
          "text": "issue",
-         "href": "https://github.com/laravel/rust-framework/issues/1611"
+         "href": "https://github.com/laravel/rust-framework/issues/1612"
         }
        ]
       },
@@ -2425,11 +2425,15 @@
     },
     {
      "type": "paragraph",
-     "text": "The window's package fixes came from repositories with no push, so they sit outside the table but inside the counts: cashier-stripe uses the invoice currency for zero unit amounts (#1906), keeps price options when calling quantity() (#1905), and fixes division by zero on zero-quantity invoice lines (#1904); scout supports backed enums in all Meilisearch filters (#1038) and fixes a soft-delete filter leaking across indexes (#1037); pulse keeps resolving lazy entries when one throws (#558) and fixes similar numeric-string keys being lost (#559); sanctum makes cant() work with Sanctum::actingAs (#628); pennant fixes numeric string scopes (#200); lsp fixes a crash on static access inside binary expressions (#130); ai opens configuration for automatic Retry-After retries (#1325); laravel changes last_activity from integer to bigInteger for the 2038 problem (#6909); docs documents diffUsing and diffKeysUsing (#11558). Thirteen PRs, nine repositories, all counted in the box.",
+     "text": "Thirteen pull requests proposing package fixes came from repositories with no push, so they sit outside the table but inside the counts; none was merged at the edition's reading. What each proposes: cashier-stripe uses the invoice currency for zero unit amounts (#1906), keeps price options when calling quantity() (#1905), and fixes division by zero on zero-quantity invoice lines (#1904); scout supports backed enums in all Meilisearch filters (#1037) and fixes a soft-delete filter leaking across indexes (#1038); pulse keeps resolving lazy entries when one throws (#558) and fixes similar numeric-string keys being lost (#559); sanctum makes cant() work with Sanctum::actingAs (#628); pennant fixes numeric string scopes (#200); lsp fixes a crash on static access inside binary expressions (#130); ai opens configuration for automatic Retry-After retries (#1325); laravel changes last_activity from integer to bigInteger for the 2038 problem (#6909); docs documents diffUsing and diffKeysUsing (#11558). Thirteen PRs, nine repositories, all counted in the box.",
      "links": [
       {
        "text": "cashier-stripe uses the invoice currency for zero unit amounts",
        "href": "https://github.com/laravel/cashier-stripe/pulls/1906"
+      },
+      {
+       "text": "#1037",
+       "href": "https://github.com/laravel/scout/pulls/1037"
       },
       {
        "text": "#1038",
@@ -3185,7 +3189,7 @@
      "ordered": true,
      "items": [
       {
-       "text": "forma-3d vs baku: one small part, three numbers — Hypothesis forma-3d 0.4.6 — a zero-dependency, ~0.8 MB WASM-backed CLI the npm registry describes as built for AI agents — runs on this Linux arm64 worker (checked today: bunx forma-3d --version prints \"forma 0.4.6\"; the package warns it renamed to sculta-3d). We expect it to model and export one small parametric part next to baku, with startup and RSS in the same league as its viral numbers. This is a calibration: it cannot decide the quoted 30K stars or \"10x faster\" claims, only whether the tool works here and what it costs us. — Passes when a calibration row exists in the lab's eval results recording download size, peak RSS, wall time and a valid export for both forma-3d and baku on the same part — a row that does not exist today (checked: no forma-vs-baku measurement in the lab's eval results). Fails when either tool cannot complete the part, its export fails validation, or forma's startup lands more than 2× baku's on the same box. — From card 03 (Forma / forma-3d on npm) — S · about two hours Test",
+       "text": "forma-3d vs baku: one small part, three numbers — Hypothesis forma-3d 0.4.6 — a zero-dependency, WASM-backed CLI with a 1.28 MB WASM file (the \"~0.8 MB\" in its description is the author's figure) that the npm registry describes as built for AI agents — runs on this Linux arm64 worker (checked today: bunx forma-3d --version prints \"forma 0.4.6\"; the package warns it renamed to sculta-3d). We expect it to model and export one small parametric part next to baku, with startup and RSS in the same league as its viral numbers. This is a calibration: it cannot decide the quoted 30K stars or \"10x faster\" claims, only whether the tool works here and what it costs us. — Passes when a calibration row exists in the lab's eval results recording download size, peak RSS, wall time and a valid export for both forma-3d and baku on the same part — a row that does not exist today (checked: no forma-vs-baku measurement in the lab's eval results). Fails when either tool cannot complete the part, its export fails validation, or forma's startup lands more than 2× baku's on the same box. — From card 03 (Forma / forma-3d on npm) — S · about two hours Test",
        "links": [
         {
          "text": "card 03",
@@ -3217,13 +3221,13 @@
     },
     {
      "type": "paragraph",
-     "text": "Method: counts from the GitHub API with the window's ends applied to listings and searches — commits, pull requests, issues and releases per repository, commits counted once per repository and summed; pull requests opened and issues opened cross-checked against the org-wide search API (anomalyco 1,609/986, vercel 142/13, laravel 168/47). The search surplus beyond the tables sits in repositories without a row: anomalyco — bpack 5 PRs, opencode-mobile 1 PR and 7 issues, opentui 1 PR and 1 issue, blood-benchmarks 1 PR; vercel — vercel 2, streamdown 3 PRs and 1 issue, vercel-py 1 PR and 1 issue, speed-insights 1, vercel-plugin 1; laravel — 13 PRs across ai, lsp, cashier-stripe, sanctum, pulse, scout, pennant, laravel and docs. Rob's half covers his public repositories only: 122 in the listing, 20 forks excluded, and no pull request or issue opened outside his own repositories in the window. Bookmarks read with scripts/parse_cards.py from the 2026-12-26 archive — today's archive was not yet posted — 7 cards, every card read, none of the media loaded or described beyond what the archive says. Every issue and pull request called open above was re-read at commit time. No figure is a partial count; vercel/ai's 102 releases is the complete window count.",
+     "text": "Method: counts from the GitHub API with the window's ends applied to listings and searches — commits, pull requests, issues and releases per repository, commits counted once per repository and summed; pull requests opened and issues opened cross-checked against the org-wide search API (anomalyco 1,609/986, vercel 142/13, laravel 168/47). The search surplus beyond the tables sits in repositories without a row: anomalyco — bpack 5 PRs, opencode-mobile 1 PR and 7 issues, opentui 1 PR and 1 issue, blood-benchmarks 1 PR; vercel — vercel 2, streamdown 3 PRs and 1 issue, vercel-py 1 PR and 1 issue, speed-insights 1, vercel-plugin 1; laravel — 13 PRs across ai, lsp, cashier-stripe, sanctum, pulse, scout, pennant, laravel and docs. Rob's half covers his public repositories only: 122 in the listing, 20 forks excluded, and no pull request or issue opened outside his own repositories in the window. Bookmarks read with scripts/parse_cards.py from the 2026-12-26 archive — today's archive was not yet posted — 7 cards, every card read, none of the media loaded or described beyond what the archive says. Every issue and pull request called open or merged above was re-read for its state at correction time. No figure is a partial count; vercel/ai's 102 releases is the complete window count.",
      "links": []
     }
    ]
   }
  ],
- "editor_note": "No half was quiet today. The through-line is size: a language shipping two patch releases in a day, a benchmark that fits in one issue, an MCP server with zero dependencies, a CAD kernel that lives in one WASM file. Small is what agents can carry, and everyone this paper watches spent the window getting smaller and faster. Believe none of it until it is measured — baku's own issue shows the honest way: median of twenty runs, scripts published, caveats stated. Method: counts from the GitHub API with the window's ends applied to listings and searches — commits, pull requests, issues and releases per repository, commits counted once per repository and summed; pull requests opened and issues opened cross-checked against the org-wide search API (anomalyco 1,609/986, vercel 142/13, laravel 168/47). The search surplus beyond the tables sits in repositories without a row: anomalyco — bpack 5 PRs, opencode-mobile 1 PR and 7 issues, opentui 1 PR and 1 issue, blood-benchmarks 1 PR; vercel — vercel 2, streamdown 3 PRs and 1 issue, vercel-py 1 PR and 1 issue, speed-insights 1, vercel-plugin 1; laravel — 13 PRs across ai, lsp, cashier-stripe, sanctum, pulse, scout, pennant, laravel and docs. Rob's half covers his public repositories only: 122 in the listing, 20 forks excluded, and no pull request or issue opened outside his own repositories in the window. Bookmarks read with scripts/parse_cards.py from the 2026-12-26 archive — today's archive was not yet posted — 7 cards, every card read, none of the media loaded or described beyond what the archive says. Every issue and pull request called open above was re-read at commit time. No figure is a partial count; vercel/ai's 102 releases is the complete window count.",
+ "editor_note": "No half was quiet today. The through-line is size: a language shipping two patch releases in a day, a benchmark that fits in one issue, an MCP server with zero dependencies, a CAD kernel that lives in one WASM file. Small is what agents can carry, and everyone this paper watches spent the window getting smaller and faster. Believe none of it until it is measured — baku's own issue shows the honest way: median of twenty runs, scripts published, caveats stated. Method: counts from the GitHub API with the window's ends applied to listings and searches — commits, pull requests, issues and releases per repository, commits counted once per repository and summed; pull requests opened and issues opened cross-checked against the org-wide search API (anomalyco 1,609/986, vercel 142/13, laravel 168/47). The search surplus beyond the tables sits in repositories without a row: anomalyco — bpack 5 PRs, opencode-mobile 1 PR and 7 issues, opentui 1 PR and 1 issue, blood-benchmarks 1 PR; vercel — vercel 2, streamdown 3 PRs and 1 issue, vercel-py 1 PR and 1 issue, speed-insights 1, vercel-plugin 1; laravel — 13 PRs across ai, lsp, cashier-stripe, sanctum, pulse, scout, pennant, laravel and docs. Rob's half covers his public repositories only: 122 in the listing, 20 forks excluded, and no pull request or issue opened outside his own repositories in the window. Bookmarks read with scripts/parse_cards.py from the 2026-12-26 archive — today's archive was not yet posted — 7 cards, every card read, none of the media loaded or described beyond what the archive says. Every issue and pull request called open or merged above was re-read for its state at correction time. No figure is a partial count; vercel/ai's 102 releases is the complete window count.",
  "links": {
   "html": "https://wink-.github.io/daily-paper/2026-12-27.html",
   "json": "https://wink-.github.io/daily-paper/data/2026-12-27.json",
@@ -3245,7 +3249,7 @@
    "label": "Vercel PRs opened"
   },
   {
-   "value": "103",
+   "value": "106",
    "label": "Vercel releases"
   },
   {
@@ -3554,7 +3558,7 @@
  "try_next": [
   {
    "title": "forma-3d vs baku: one small part, three numbers",
-   "hypothesis": "Hypothesis forma-3d 0.4.6 — a zero-dependency, ~0.8 MB WASM-backed CLI the npm registry describes as built for AI agents — runs on this Linux arm64 worker (checked today: bunx forma-3d --version prints \"forma 0.4.6\"; the package warns it renamed to sculta-3d). We expect it to model and export one small parametric part next to baku, with startup and RSS in the same league as its viral numbers. This is a calibration: it cannot decide the quoted 30K stars or \"10x faster\" claims, only whether the tool works here and what it costs us.",
+   "hypothesis": "Hypothesis forma-3d 0.4.6 — a zero-dependency, WASM-backed CLI with a 1.28 MB WASM file (the \"~0.8 MB\" in its description is the author's figure) that the npm registry describes as built for AI agents — runs on this Linux arm64 worker (checked today: bunx forma-3d --version prints \"forma 0.4.6\"; the package warns it renamed to sculta-3d). We expect it to model and export one small parametric part next to baku, with startup and RSS in the same league as its viral numbers. This is a calibration: it cannot decide the quoted 30K stars or \"10x faster\" claims, only whether the tool works here and what it costs us.",
    "pass_fail": "Passes when a calibration row exists in the lab's eval results recording download size, peak RSS, wall time and a valid export for both forma-3d and baku on the same part — a row that does not exist today (checked: no forma-vs-baku measurement in the lab's eval results). Fails when either tool cannot complete the part, its export fails validation, or forma's startup lands more than 2× baku's on the same box.",
    "effort": {
     "size": "S",
