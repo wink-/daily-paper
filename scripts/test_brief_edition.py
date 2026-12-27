@@ -348,7 +348,7 @@ class LayoutTest(Sandbox):
 class StyleTest(Sandbox):
     def test_the_style_sheet_is_the_repository_s_and_a_changed_one_is_named_at_its_line(self):
         self.edition(DAY)
-        line = self.rewrite(DAY, "  --accent: #b3261e;", "  --accent: #c0392b;")
+        line = self.rewrite(DAY, "  --accent: #2055e1;", "  --accent: #c0392b;")
         self.assertOne("is not templates/edition-brief.css", line)
 
     def test_a_second_style_element_is_named(self):
@@ -771,6 +771,12 @@ class RepositoryTest(unittest.TestCase):
         template = (REPOSITORY / "templates" / "edition-brief.html").read_text(encoding="utf-8")
         style = template.split("<style>\n", 1)[1].split("\n</style>", 1)[0]
         self.assertEqual(style.strip(), CSS.strip())
+
+    def test_the_style_sheet_uses_the_common_ledger_tokens(self):
+        for wanted in ("  --bg: #edf0f4;", "  --ink: #0a0d13;", "  --accent: #2055e1;", "  --highlight: #f4b522;",
+                       "@media (prefers-color-scheme: dark)"):
+            self.assertIn(wanted, CSS, wanted)
+        self.assertNotIn("  --bg: #f4f5f7;", CSS)
 
     def test_the_template_is_a_brief_with_its_parts(self):
         template = (REPOSITORY / "templates" / "edition-brief.html").read_text(encoding="utf-8")
