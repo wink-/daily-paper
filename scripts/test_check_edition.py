@@ -895,6 +895,26 @@ class RepositoryTest(unittest.TestCase):
                      "`vercel`, `laravel`, `models`"):
             self.assertIn(must, prompt, must)
 
+    def test_the_prompt_pairs_each_number_with_its_item_and_each_figure_with_its_source(self):
+        # Seven defects of the 2026-12-27 edition: two release cells left at zero; nine open pull requests written as
+        # merged or fixed, most of them inside grouped claims; two numbers written against the wrong item; a quoted
+        # commit title linked to another commit; and a package description's size standing as a confirmed fact.
+        prompt = (REPOSITORY / "editor-prompt.md").read_text(encoding="utf-8")
+        for must in ("by `published_at` inside the window, prereleases among them as the API lists them",
+                     "each numeric column of each table is added up once more against its box",
+                     "each ribbon figure against the figure it copies",
+                     "for every item called merged, fixed or landed as much as for every item called open",
+                     "is read by its own number, and an open one among merged ones is called open or left out",
+                     "fixed, landed and shipped are claims of state, not titles",
+                     "An item called fixed or landed is asked for the same",
+                     "An issue's number goes with its title and state the same way",
+                     "searched by the description's own words and its number confirmed",
+                     "A quoted phrase is linked to the page that holds it",
+                     "read in the README at the commit linked",
+                     "a README and a release's notes are their author's claims",
+                     "or measured from the published artifact on the day and said so"):
+            self.assertIn(must, prompt, must)
+
     def test_the_prompt_s_sections_are_numbered_and_cross_referenced(self):
         # Thirteen sections. Every reference to one by number names the section it means; none is left over from
         # the twelve the prompt had before Laravel Watch joined.
