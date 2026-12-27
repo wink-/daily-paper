@@ -1,61 +1,47 @@
 {
  "schema_version": 1,
  "paper": "The Daily Paper",
- "date": "2026-12-26",
- "published_at": "2026-12-26T00:00:00Z",
+ "date": "2026-12-27",
+ "published_at": "2026-12-27T00:00:00Z",
  "layout": "brief",
- "headline": "Bloodshot ships: Anomaly's GPU film studio went public and cut two releases overnight",
- "dek": "Anomaly created bloodshot at 22:13 UTC and published v0.1.0 two minutes later — \"a deterministic, code-first GPU motion graphics and film studio written in Blood\" — then v0.1.1 with signed Linux builds, while the Blood repository absorbed 1,203 pull requests.",
- "kicker": "Yesterday's thread, answered",
+ "headline": "One day, three bets that agents want Blender gone — and one honest benchmark to argue with",
+ "dek": "Baku published a 13.6× cold-start benchmark in an issue, a Rust rival went viral in Rob's bookmarks, and Rob's own Blood CAD kernel reached v0.7 — all inside the same window.",
+ "kicker": "Agent-native 3D",
  "window": {
-  "text": "Dec 25, 12:00:04 UTC → Dec 26, 12:00:04 UTC",
-  "start": "2026-12-25T12:00:04Z",
-  "end": "2026-12-26T12:00:04Z"
+  "text": "Dec 26, 12:00:04 UTC → Dec 27, 12:00:04 UTC",
+  "start": "2026-12-26T12:00:04Z",
+  "end": "2026-12-27T12:00:04Z"
  },
  "lead": [
   {
    "type": "paragraph",
-   "text": "The day's answer belonged to bloodshot, the name yesterday's edition left at \"re-check today\". The repository appeared at v0.1.0 on December 25 at 22:15 UTC, within three minutes of its first commit, with the release notes doing the describing: a deterministic, code-first GPU motion graphics and film studio written in Blood. v0.1.1 followed at 23:58 with Linux x86_64 CLI builds signed with Anomaly's ed25519 release key, distributed through Homebrew and AUR. In its first hours the repository took 68 commits, 76 pull requests, 67 merges, 52 issues and three README rewrites.",
+   "text": "Baku, anomalyco's agent-first headless Blender, opened issue #620 with a measurement instead of a claim: one scripted change to a scene of 400 spheres — move one, make it larger, save — timed as the median of 20 runs. Starting Blender 5.2.5 for the change took 720 ms; Baku, with the scene already open, took 53 ms, 13.6× as fast. Every run and every script is published at fasteralternatives.com, and the issue states its own caveats: the gain is not re-starting Blender, and renders were not timed.",
    "links": [
     {
-     "text": "bloodshot",
-     "href": "https://github.com/anomalyco/bloodshot"
+     "text": "issue #620",
+     "href": "https://github.com/anomalyco/baku/issues/620"
     },
     {
-     "text": "v0.1.0",
-     "href": "https://github.com/anomalyco/bloodshot/releases/tag/v0.1.0"
-    },
-    {
-     "text": "v0.1.1",
-     "href": "https://github.com/anomalyco/bloodshot/releases/tag/v0.1.1"
+     "text": "fasteralternatives.com",
+     "href": "https://fasteralternatives.com/runs/blender-baku"
     }
    ]
   },
   {
    "type": "paragraph",
-   "text": "Beneath it, the language moved at full pace: blood took 1,045 commits on dev — 745 of them under Kit Langton's name — 1,203 pull requests opened, 1,040 merged and 651 issues filed, with no release of its own (v0.0.23 had landed at 08:48 UTC, before the window opened). Anomaly also shipped four repositories' worth of native Windows x64 support in one window, from thermite to blood-watch.",
+   "text": "The same window put two more bets on the same thesis. Rob's bookmarks carry Forma, a Rust Blender alternative built for agents and quoted at 30,000 stars — the quoter's number, unchecked by us. The npm registry confirms the tool is real: forma-3d 0.4.6, zero dependencies, a ~0.8 MB WASM library, an MCP server included, and a deprecation warning renaming it to sculta-3d that we read running it on the lab's arm64 worker. And Rob's public GitHub shipped blood-forge, a new repository that went v0.1 → v0.7.0 in the window, ending at a 3D solid boolean CSG kernel in blood_poly.wasm. The test below calibrates forma-3d against baku so the claims meet a measurement we control.",
    "links": [
     {
-     "text": "blood",
-     "href": "https://github.com/anomalyco/blood"
-    }
-   ]
-  },
-  {
-   "type": "paragraph",
-   "text": "The wider current ran the same way: a bookmark-born Blood browser, blood-browser, collected 1,146 stars within a day of creation; Rysana launched FTLC with a 405×-faster-builds claim; and Vercel's eve showed the other direction, merging a fix that feeds AI Gateway models into the pinned OpenCode binary its benchmarks run (vercel/eve#8358).",
-   "links": [
-    {
-     "text": "blood-browser",
-     "href": "https://github.com/context-dot-dev/blood-browser"
+     "text": "Forma",
+     "href": "https://x.com/Villageliar2/status/2136575869296546151"
     },
     {
-     "text": "eve",
-     "href": "https://github.com/vercel/eve"
+     "text": "blood-forge",
+     "href": "https://github.com/wink-/blood-forge"
     },
     {
-     "text": "vercel/eve#8358",
-     "href": "https://github.com/vercel/eve/pull/8358"
+     "text": "3D solid boolean CSG kernel in blood_poly.wasm",
+     "href": "https://github.com/wink-/blood-forge/commit/aec89e11f7d65b6cc23f880aca07d80096b3e2e1"
     }
    ]
   }
@@ -70,47 +56,38 @@
      "ordered": false,
      "items": [
       {
-       "text": "Convergence [claim] three Blood browsers from scratch in days: Hemoglobin, blood-browser, dormer. [ours] the agent-browser layer is being rebuilt cheap; test one. context-dot-dev/blood-browser",
+       "text": "Convergence [claim] Four bookmarked projects compile agent tooling to native or WASM for speed: Forma in Rust, two FTLC builds, a Blood UI kit. [ours] The lab already ships Blood WASM; native-compile is the same bet, one layer up. card 03",
        "links": [
         {
-         "text": "context-dot-dev/blood-browser",
-         "href": "https://github.com/context-dot-dev/blood-browser"
+         "text": "card 03",
+         "href": "https://x.com/Villageliar2/status/2136575869296546151"
         }
        ]
       },
       {
-       "text": "Use [claim] Vercel's eve agent framework benchmarks through a pinned opencode@2.4.2 binary and AI Gateway models. [ours] OpenCode is other labs' harness; keep our plugin surface stable. vercel/eve#8358",
+       "text": "Use [claim] Forma's MCP server slots straight into a Claude config: four tools, npx, no install. [ours] Validates baku's MCP-first design; re-check when Forma publishes rerunnable benchmarks. card 03",
        "links": [
         {
-         "text": "vercel/eve#8358",
-         "href": "https://github.com/vercel/eve/pull/8358"
+         "text": "card 03",
+         "href": "https://x.com/Villageliar2/status/2136575869296546151"
         }
        ]
       },
       {
-       "text": "Motion [claim] thermite, psychoscript and thorn merged native Windows x64 support in one window; blood-watch's fix landed just after it closed. [ours] platforms we don't run get first-class builds before we need them. psychoscript#522",
+       "text": "Motion [claim] Kit Langton, Blood's author: \"blood rune cometh\". [ours] A Blood target for Rune would let lab tools ship native UI. card 01",
        "links": [
         {
-         "text": "psychoscript#522",
-         "href": "https://github.com/anomalyco/psychoscript/pull/522"
+         "text": "card 01",
+         "href": "https://x.com/kitlangton/status/2136579365379183008"
         }
        ]
       },
       {
-       "text": "Number [claim] FTLC claims 405× faster C/C++ builds, 1.21× faster runs, 1.74× smaller binaries than GCC 16 at -O3, its own RocksDB replay. [ours] a compiler claim to calibrate on our scratch C. rysana.com/ftlc",
+       "text": "Number [claim] Forma's table: Blender 953 MB download, 223 MB RAM, 1,306 ms startup; Forma under 2 MB, 6–14 MB, ~15 ms. [ours] The quoter's numbers, unchecked — baku can be measured the same way today. the quoted post",
        "links": [
         {
-         "text": "rysana.com/ftlc",
-         "href": "https://rysana.com/ftlc"
-        }
-       ]
-      },
-      {
-       "text": "Price [claim] an open models.dev PR adds GLM-5.4 to lyceum; the AI SDK merged gateway settings files v5 and v6. [ours] our failover plugin rides these catalogs; re-price weekly. vercel/ai#26802",
-       "links": [
-        {
-         "text": "vercel/ai#26802",
-         "href": "https://github.com/vercel/ai/pull/26802"
+         "text": "the quoted post",
+         "href": "https://x.com/i/status/2136398115724747124"
         }
        ]
       }
@@ -128,53 +105,53 @@
      "kind": "numbers",
      "lines": [
       {
-       "text": "114 public repos scanned · 21 pushed in the window · 1 new (bloodshot)",
+       "text": "115 public repos scanned · 20 pushed in the window · 1 new",
        "figures": [
         {
-         "value": "114",
+         "value": "115",
          "label": "public repos scanned"
         },
         {
-         "value": "21",
+         "value": "20",
          "label": "pushed in the window"
         },
         {
          "value": "1",
-         "label": "new (bloodshot)"
+         "label": "new"
         }
        ]
       },
       {
-       "text": "1423 commits on default branches",
+       "text": "1692 commits on default branches",
        "figures": [
         {
-         "value": "1423",
+         "value": "1692",
          "label": "commits on default branches"
         }
        ]
       },
       {
-       "text": "1726 PRs opened · 1408 merged",
+       "text": "1609 pull requests opened · 1743 merged",
        "figures": [
         {
-         "value": "1726",
-         "label": "PRs opened"
+         "value": "1609",
+         "label": "pull requests opened"
         },
         {
-         "value": "1408",
+         "value": "1743",
          "label": "merged"
         }
        ]
       },
       {
-       "text": "1146 issues opened · 12 releases published",
+       "text": "986 issues opened · 14 releases published",
        "figures": [
         {
-         "value": "1146",
+         "value": "986",
          "label": "issues opened"
         },
         {
-         "value": "12",
+         "value": "14",
          "label": "releases published"
         }
        ]
@@ -195,23 +172,49 @@
      "rows": [
       [
        {
-        "text": "blood",
+        "text": "blood · README",
         "href": "https://github.com/anomalyco/blood"
        },
        {
-        "text": "1045",
+        "text": "841",
         "href": ""
        },
        {
-        "text": "1203",
+        "text": "753",
         "href": ""
        },
        {
-        "text": "1040",
+        "text": "871",
         "href": ""
        },
        {
-        "text": "651",
+        "text": "650",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "rune · README",
+        "href": "https://github.com/anomalyco/rune"
+       },
+       {
+        "text": "516",
+        "href": ""
+       },
+       {
+        "text": "412",
+        "href": ""
+       },
+       {
+        "text": "516",
+        "href": ""
+       },
+       {
+        "text": "118",
         "href": ""
        },
        {
@@ -225,45 +228,19 @@
         "href": "https://github.com/anomalyco/opencode"
        },
        {
-        "text": "53",
+        "text": "109",
         "href": ""
        },
        {
-        "text": "95",
+        "text": "143",
         "href": ""
        },
        {
-        "text": "53",
+        "text": "109",
         "href": ""
        },
        {
-        "text": "125",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "browse",
-        "href": "https://github.com/anomalyco/browse"
-       },
-       {
-        "text": "53",
-        "href": ""
-       },
-       {
-        "text": "91",
-        "href": ""
-       },
-       {
-        "text": "53",
-        "href": ""
-       },
-       {
-        "text": "111",
+        "text": "98",
         "href": ""
        },
        {
@@ -273,27 +250,27 @@
       ],
       [
        {
-        "text": "bloodshot · README",
+        "text": "bloodshot",
         "href": "https://github.com/anomalyco/bloodshot"
        },
        {
-        "text": "68",
+        "text": "63",
         "href": ""
        },
        {
-        "text": "76",
+        "text": "66",
         "href": ""
        },
        {
-        "text": "67",
+        "text": "63",
         "href": ""
        },
        {
-        "text": "52",
+        "text": "62",
         "href": ""
        },
        {
-        "text": "3",
+        "text": "0",
         "href": ""
        }
       ],
@@ -303,71 +280,19 @@
         "href": "https://github.com/anomalyco/models.dev"
        },
        {
-        "text": "71",
+        "text": "52",
         "href": ""
        },
        {
-        "text": "81",
+        "text": "60",
         "href": ""
        },
        {
-        "text": "71",
+        "text": "52",
         "href": ""
        },
        {
-        "text": "8",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "rune",
-        "href": "https://github.com/anomalyco/rune"
-       },
-       {
-        "text": "0",
-        "href": ""
-       },
-       {
-        "text": "56",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       },
-       {
-        "text": "141",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "baku",
-        "href": "https://github.com/anomalyco/baku"
-       },
-       {
-        "text": "54",
-        "href": ""
-       },
-       {
-        "text": "34",
-        "href": ""
-       },
-       {
-        "text": "55",
-        "href": ""
-       },
-       {
-        "text": "3",
+        "text": "2",
         "href": ""
        },
        {
@@ -381,45 +306,45 @@
         "href": "https://github.com/anomalyco/darkline"
        },
        {
-        "text": "26",
+        "text": "44",
         "href": ""
        },
        {
-        "text": "37",
+        "text": "61",
         "href": ""
        },
        {
-        "text": "32",
+        "text": "52",
         "href": ""
        },
        {
-        "text": "19",
+        "text": "10",
         "href": ""
        },
        {
-        "text": "8",
+        "text": "9",
         "href": ""
        }
       ],
       [
        {
-        "text": "hex · README",
-        "href": "https://github.com/anomalyco/hex"
+        "text": "baku",
+        "href": "https://github.com/anomalyco/baku"
        },
        {
-        "text": "14",
+        "text": "34",
         "href": ""
        },
        {
-        "text": "14",
+        "text": "38",
         "href": ""
        },
        {
-        "text": "14",
+        "text": "34",
         "href": ""
        },
        {
-        "text": "19",
+        "text": "1",
         "href": ""
        },
        {
@@ -429,23 +354,49 @@
       ],
       [
        {
-        "text": "psychoscript",
-        "href": "https://github.com/anomalyco/psychoscript"
-       },
-       {
-        "text": "6",
-        "href": ""
+        "text": "hex",
+        "href": "https://github.com/anomalyco/hex"
        },
        {
         "text": "11",
         "href": ""
        },
        {
-        "text": "6",
+        "text": "32",
         "href": ""
        },
        {
-        "text": "6",
+        "text": "29",
+        "href": ""
+       },
+       {
+        "text": "28",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "wrath",
+        "href": "https://github.com/anomalyco/wrath"
+       },
+       {
+        "text": "5",
+        "href": ""
+       },
+       {
+        "text": "10",
+        "href": ""
+       },
+       {
+        "text": "5",
+        "href": ""
+       },
+       {
+        "text": "0",
         "href": ""
        },
        {
@@ -459,41 +410,11 @@
         "href": "https://github.com/anomalyco/tear"
        },
        {
-        "text": "10",
+        "text": "5",
         "href": ""
        },
        {
-        "text": "8",
-        "href": ""
-       },
-       {
-        "text": "10",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "thorn · README",
-        "href": "https://github.com/anomalyco/thorn"
-       },
-       {
-        "text": "9",
-        "href": ""
-       },
-       {
-        "text": "2",
-        "href": ""
-       },
-       {
-        "text": "2",
+        "text": "6",
         "href": ""
        },
        {
@@ -503,19 +424,27 @@
        {
         "text": "1",
         "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
        }
       ],
       [
        {
-        "text": "thermite · README",
-        "href": "https://github.com/anomalyco/thermite"
+        "text": "crypt",
+        "href": "https://github.com/anomalyco/crypt"
        },
        {
         "text": "2",
         "href": ""
        },
        {
-        "text": "3",
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "2",
         "href": ""
        },
        {
@@ -525,42 +454,16 @@
        {
         "text": "0",
         "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
        }
       ],
       [
        {
-        "text": "thorn-packages",
-        "href": "https://github.com/anomalyco/thorn-packages"
+        "text": "isocast · README",
+        "href": "https://github.com/anomalyco/isocast"
        },
        {
-        "text": "4",
+        "text": "2",
         "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "homebrew-tap",
-        "href": "https://github.com/anomalyco/homebrew-tap"
        },
        {
         "text": "4",
@@ -575,103 +478,99 @@
         "href": ""
        },
        {
-        "text": "0",
-        "href": ""
-       },
-       {
-        "text": "0",
+        "text": "1",
         "href": ""
        }
       ],
       [
        {
-        "text": "spaceman",
-        "href": "https://github.com/anomalyco/spaceman"
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "opentunnel",
-        "href": "https://github.com/anomalyco/opentunnel"
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "nightmail",
-        "href": "https://github.com/anomalyco/nightmail"
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "blood-watch",
+        "text": "blood-watch · README",
         "href": "https://github.com/anomalyco/blood-watch"
        },
        {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
         "text": "0",
         "href": ""
        },
        {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "casket · README",
+        "href": "https://github.com/anomalyco/casket"
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "browse",
+        "href": "https://github.com/anomalyco/browse"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
         "text": "3",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "blood-textmate · README",
+        "href": "https://github.com/anomalyco/blood-textmate"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
         "href": ""
        },
        {
@@ -689,15 +588,11 @@
       ],
       [
        {
-        "text": "opencode-mobile",
-        "href": "https://github.com/anomalyco/opencode-mobile"
+        "text": "flicks",
+        "href": "https://github.com/anomalyco/flicks"
        },
        {
-        "text": "0",
-        "href": ""
-       },
-       {
-        "text": "2",
+        "text": "1",
         "href": ""
        },
        {
@@ -705,7 +600,11 @@
         "href": ""
        },
        {
-        "text": "2",
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
         "href": ""
        },
        {
@@ -738,6 +637,58 @@
         "text": "0",
         "href": ""
        }
+      ],
+      [
+       {
+        "text": "psychoscript",
+        "href": "https://github.com/anomalyco/psychoscript"
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "5",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "3",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "transcribe.cpp",
+        "href": "https://github.com/anomalyco/transcribe.cpp"
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "3",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       }
       ]
      ]
     },
@@ -751,40 +702,37 @@
      "ordered": false,
      "items": [
       {
-       "text": "OpenCode fixed what our plugins sit on — Two merges touch the plugin path directly: core now loads \"disk and MCP skills before external plugins\" (#76371, merged) and the CLI reloads local plugins when symlink targets change (#76382, merged). A new issue reports Code Mode execute and opencode.session.* ignoring ask permission rules (#76373, open). — opencode · PR — Why it matters: our plugins and Code Mode sessions live exactly on this path; the permission gap is worth a look before we rely on ask.",
+       "text": "opencode-native 0.1.0-preview.10 — A new terminal client for OpenCode, written in Rust: \"looks and works like the opencode TUI and uses the same server, which is included in the download.\" A preview — the release says it has been run interactively on Linux x64, while the macOS, Windows and Linux arm64/musl downloads are built and signed in CI but not interactively tested on every platform yet. — opencode · release — Why it matters: the lab's worker is Linux arm64: the client is built for this box and untested on it — the same-server download suits headless lab machines.",
        "links": [
         {
-         "text": "#76371",
-         "href": "https://github.com/anomalyco/opencode/pull/76371"
-        },
-        {
-         "text": "#76382",
-         "href": "https://github.com/anomalyco/opencode/pull/76382"
-        },
-        {
-         "text": "#76373",
-         "href": "https://github.com/anomalyco/opencode/issues/76373"
-        },
-        {
-         "text": "PR",
-         "href": "https://github.com/anomalyco/opencode/pull/76371"
+         "text": "release",
+         "href": "https://github.com/anomalyco/opencode/releases/tags/cli-rs-v0.1.0-preview.10"
         }
        ]
       },
       {
-       "text": "Rune ran a validation sweep without merging — Zero commits reached dev, but 56 pull requests were opened and 141 issues filed — a GPU hardening campaign: Metal render-pass and Vulkan bind-group validation, SPIR-V backend wrapping bugs. #12210 and #12211 are open. — rune · issue — Why it matters: Rune is the GPU layer under the tools we watch; a validation sweep this size usually precedes a release.",
+       "text": "Rune ships 412 PRs and rewrites its docs — 516 commits, 412 pull requests opened and 516 merged in the window, on top of 118 issues. Top of the stream: word_break on Markdown, CodeView, and DiffView, window-placement fixes, Wayland drag handling. The README changed four times, including a new \"thin source-first agent skill and drift check\". — rune · README commit — Why it matters: rune-factory rides Rune; word_break is typography the lab's UI would feel, and an agent skill in-repo is a pattern to copy.",
        "links": [
         {
-         "text": "#12210",
-         "href": "https://github.com/anomalyco/rune/issues/12210"
+         "text": "word_break on Markdown, CodeView, and DiffView",
+         "href": "https://github.com/anomalyco/rune/pulls/12747"
         },
         {
-         "text": "#12211",
-         "href": "https://github.com/anomalyco/rune/issues/12211"
+         "text": "README commit",
+         "href": "https://github.com/anomalyco/rune/commit/a100aaa3eccaf52a2f2d80e982a08c2139c0252d"
+        }
+       ]
+      },
+      {
+       "text": "Plugin tool descriptions survive — OpenCode merged 109 PRs and opened 143; one to watch is fix(core): preserve field descriptions from plugin Zod schemas — a fix for plugin tool descriptions being dropped. — opencode · PR — Why it matters: the lab's plugins live and die by their tool descriptions reaching the model.",
+       "links": [
+        {
+         "text": "fix(core): preserve field descriptions from plugin Zod schemas",
+         "href": "https://github.com/anomalyco/opencode/pulls/76621"
         },
         {
-         "text": "issue",
-         "href": "https://github.com/anomalyco/rune/issues/12211"
+         "text": "PR",
+         "href": "https://github.com/anomalyco/opencode/pulls/76621"
         }
        ]
       }
@@ -800,37 +748,42 @@
      "ordered": false,
      "items": [
       {
-       "text": "bloodshot v0.1.0 and v0.1.1 — \"Initial public 0.1.0 release of Bloodshot, a deterministic, code-first GPU motion graphics and film studio written in Blood.\" v0.1.1 added signed Linux x86_64 CLI builds with Homebrew and AUR distribution. Three releases counted, including a pinned Linux sysroot. — bloodshot · v0.1.0 · v0.1.1",
+       "text": "Blood v0.0.24 then v0.0.25, same window — 841 commits, 753 PRs opened, 871 merged, 650 issues — and two releases. v0.0.25 is \"cut directly from v0.0.24 fixing five regressions\", with no breaking changes; both notes carry the pre-alpha warning that crypto and TLS are unaudited. — blood · v0.0.24 · v0.0.25 — Why it matters: blood-forge and blood-gateway build on Blood; five regressions fixed within hours of a release is the pace to track.",
        "links": [
         {
-         "text": "v0.1.0",
-         "href": "https://github.com/anomalyco/bloodshot/releases/tag/v0.1.0"
+         "text": "v0.0.24",
+         "href": "https://github.com/anomalyco/blood/releases/tags/v0.0.24"
         },
         {
-         "text": "v0.1.1",
-         "href": "https://github.com/anomalyco/bloodshot/releases/tag/v0.1.1"
+         "text": "v0.0.25",
+         "href": "https://github.com/anomalyco/blood/releases/tags/v0.0.25"
         }
        ]
       },
       {
-       "text": "thorn v0.3.15, Windows finished — \"finish native Windows x64 build, runtime, and tests\" landed on the README, and \"recatalog 0.3.15 approved builds (95 packages)\" — the installer now covers Windows too. — thorn · v0.3.15 · README commit",
+       "text": "Darkline: nine releases in a day — 1.6.1 → 1.7.3 plus two iOS betas. 1.7.0's notes: drag-to-resize sidebar, internal PDF link hover preview cards, smooth scrolling, quit-when-last-tab-closes. 1.7.3 fixes ruled-table exports keeping trailing columns in Markdown, Word, Excel and JSON. — darkline · v1.7.0 — Why it matters: a free native PDF editor shipping at this cadence is a candidate to replace paid tools in the lab.",
        "links": [
         {
-         "text": "v0.3.15",
-         "href": "https://github.com/anomalyco/thorn/releases/tag/v0.3.15"
-        },
-        {
-         "text": "README commit",
-         "href": "https://github.com/anomalyco/thorn/commit/7f46c885c1388b51f11577f62bf5fbc7ca86820a"
+         "text": "v1.7.0",
+         "href": "https://github.com/anomalyco/darkline/releases/tags/v1.7.0"
         }
        ]
       },
       {
-       "text": "darkline cut six stable releases — v1.6.0 brought \"Direct PDF editing and tables\" — move, resize, reflow and delete text blocks with O(1) undo — plus v1.5.18 through v1.5.22 for redaction, search, undo freezes and Windows printing, and two iOS betas. — darkline · v1.6.0",
+       "text": "Prebuilt speech for Blood Hex — transcribe.cpp published hex-prebuilt-20261226: pinned prebuilt static libraries for Blood Hex — macOS arm64 and Windows x86_64 Vulkan, each with a sha256 in the notes. Hex itself spent the window on dictation fixes, 32 PRs opened. — transcribe.cpp · release — Why it matters: pinned, checksummed models are how the lab likes its dependencies — hex is local dictation without a cloud.",
        "links": [
         {
-         "text": "v1.6.0",
-         "href": "https://github.com/anomalyco/darkline/releases/tag/v1.6.0"
+         "text": "release",
+         "href": "https://github.com/anomalyco/transcribe.cpp/releases/tags/hex-prebuilt-20261226"
+        }
+       ]
+      },
+      {
+       "text": "Isocast 0.0.17 Alpha — The free OBS alternative for Mac published its alpha build; the window also touched its README. Two commits, four PRs opened. — isocast · release",
+       "links": [
+        {
+         "text": "release",
+         "href": "https://github.com/anomalyco/isocast/releases/tags/v0.0.17"
         }
        ]
       }
@@ -846,84 +799,63 @@
      "ordered": false,
      "items": [
       {
-       "text": "browse: the agent's tab, kept — 53 commits and 91 pull requests around agent browser control: Firefox BiDi fixes, shadow-root snapshots, and a README change so \"an agent's tab stays open when the user takes it back with the toolbar button\". A merged PR now accepts Mistral Vibe's inline mcp_servers list (#942). — browse · README commit",
+       "text": "Baku: a benchmark and worker hardening — The 13.6× Blender benchmark (open) sits next to worker fixes: strict FIFO admission for pinned --worker orders (merged 11:14 UTC) and surviving transient worker disconnects (#655). Baku 0.7.5, Blender 5.2.5, median of 20 runs, scripts published. — baku · issue — Why it matters: Rob's fork rides these fixes, and the benchmark is the measurement pattern the lab should reuse.",
        "links": [
         {
-         "text": "#942",
-         "href": "https://github.com/anomalyco/browse/pull/942"
+         "text": "13.6× Blender benchmark",
+         "href": "https://github.com/anomalyco/baku/issues/620"
         },
         {
-         "text": "README commit",
-         "href": "https://github.com/anomalyco/browse/commit/e5f40299bf86cf78e6ce36ae43b3c4797b99ab92"
+         "text": "strict FIFO admission for pinned --worker orders",
+         "href": "https://github.com/anomalyco/baku/pulls/658"
+        },
+        {
+         "text": "issue",
+         "href": "https://github.com/anomalyco/baku/issues/620"
         }
        ]
       },
       {
-       "text": "hex gains a Korean model and steadier streams — The README now recommends \"KoASR Nano 450M as the recommended Korean model\" (#4465), while six merged PRs fixed the SDK's stream ordering, retries and the 64 Ki SSE limit. — hex · README commit",
+       "text": "Tear makes recorded tests replayable — Six PRs harden local-test export: replay database decisions in local tests and pins, preserve recorded JSON bodies and repeated headers, refuse malformed service replies. — tear · PR — Why it matters: deterministic replay of recorded services is the evidence pattern proofkit-style verification wants.",
        "links": [
         {
-         "text": "#4465",
-         "href": "https://github.com/anomalyco/hex/commit/69e2a6186538e24f62e4768af58ae3f62969c998"
-        },
-        {
-         "text": "README commit",
-         "href": "https://github.com/anomalyco/hex/commit/69e2a6186538e24f62e4768af58ae3f62969c998"
-        }
-       ]
-      },
-      {
-       "text": "tear turns known bugs into tests — Merged: \"export a run that ends on a known bug as a passing test\" (#407), plus virtual-clock ordering fixes for host time. — tear · PR",
-       "links": [
-        {
-         "text": "#407",
-         "href": "https://github.com/anomalyco/tear/pull/407"
+         "text": "replay database decisions in local tests and pins",
+         "href": "https://github.com/anomalyco/tear/pulls/416"
         },
         {
          "text": "PR",
-         "href": "https://github.com/anomalyco/tear/pull/407"
+         "href": "https://github.com/anomalyco/tear/pulls/416"
         }
        ]
       },
       {
-       "text": "baku hardened its sandbox, dropped its past — 55 merges: Landlock allowances for CUDA, a garment-solver contact fix, removal of the dead ba-ext v1 subsystem and deprecated CLI flags, and the legacy unwrapped session_rpc transport gone (#612, #611). — baku · PR",
+       "text": "Browse vs Chrome prerendering — Three issues filed around prerendered pages: a page swapped into a lent tab is not checked against its allowlist, a tab stops working after a prerendered link click, and a cancelled click still clicks where it was pressed. A fix for the last one is open as PR #962. — browse · PR — Why it matters: computer-use agents inherit Chrome's prerender surprises; allowlist gaps are security bugs.",
        "links": [
         {
-         "text": "#612",
-         "href": "https://github.com/anomalyco/baku/pull/612"
-        },
-        {
-         "text": "#611",
-         "href": "https://github.com/anomalyco/baku/pull/611"
+         "text": "PR #962",
+         "href": "https://github.com/anomalyco/browse/pulls/962"
         },
         {
          "text": "PR",
-         "href": "https://github.com/anomalyco/baku/pull/612"
+         "href": "https://github.com/anomalyco/browse/pulls/962"
         }
        ]
       },
       {
-       "text": "nightmail binds DMARC to one From — Merged: \"Inbound mail: bind DMARC PASS to one literal From and emit dmarcDomain\" (#1496) — a stricter inbound-mail identity story. — nightmail · PR",
+       "text": "Hex dictation fixes — 32 PRs opened, 29 merged: a model unloaded by Free-memory-when-idle reloads when a dictation starts (#4548), custom API requests stop waiting a fixed 100 ms for headers (#4549), Microsoft Store apps appear in the Modes picker on Windows (#4552). — hex · PR",
        "links": [
         {
-         "text": "#1496",
-         "href": "https://github.com/anomalyco/nightmail/pull/1496"
-        },
-        {
          "text": "PR",
-         "href": "https://github.com/anomalyco/nightmail/pull/1496"
+         "href": "https://github.com/anomalyco/hex/pulls/4548"
         }
        ]
       },
       {
-       "text": "models.dev keeps swallowing catalogs — 71 commits: OpenRouter, NanoGPT, Hugging Face and Kilo catalog syncs merged, new providers (BuildItOmi, DropRouter), and an open PR adding GLM-5.4 to the lyceum catalog (#18061). — models.dev · PR",
+       "text": "models.dev keeps onboarding providers — 60 PRs opened, 52 merged: InferDex (#18128), PopNow, BlazeInfer, an OpenAI-compatible catalog sync. The open-source model database is the intake valve for every new provider name in the window. — models.dev · PR",
        "links": [
         {
-         "text": "#18061",
-         "href": "https://github.com/anomalyco/models.dev/pull/18061"
-        },
-        {
          "text": "PR",
-         "href": "https://github.com/anomalyco/models.dev/pull/18061"
+         "href": "https://github.com/anomalyco/models.dev/pulls/18128"
         }
        ]
       }
@@ -935,20 +867,52 @@
      "text": "Anomaly Watch — Upstream for Our Lab"
     },
     {
-     "type": "paragraph",
-     "text": "Blood itself published nothing today: v0.0.23 was released at 08:48 UTC on December 25, before this window began, and no tag followed inside it. What the window did give our stack: the plugin-loading and symlink-reload fixes in opencode that our plugins ride on, four repositories' worth of Windows x64 builds (thermite, psychoscript #522, thorn, blood-watch) that widen where Blood tooling runs, and models.dev's continued cataloging — the open GLM-5.4 PR would put our gateway's model into one more public catalog.",
-     "links": [
+     "type": "list",
+     "ordered": false,
+     "items": [
       {
-       "text": "v0.0.23",
-       "href": "https://github.com/anomalyco/blood/releases/tag/v0.0.23"
+       "text": "OpenCode's agent-file fixes — 109 merged in the window include: an agent's prompt survives when its Markdown file has no body (#76615), ACP permission previews are guarded against escaping and oversized files (#76622), and docs explain connected MCP servers that still need sign-in (#76628). — opencode · PR — Why it matters: the lab runs OpenCode with Markdown agents and MCP servers every day; these are our failure modes being fixed upstream.",
+       "links": [
+        {
+         "text": "#76615",
+         "href": "https://github.com/anomalyco/opencode/pulls/76615"
+        },
+        {
+         "text": "PR",
+         "href": "https://github.com/anomalyco/opencode/pulls/76615"
+        }
+       ]
       },
       {
-       "text": "#522",
-       "href": "https://github.com/anomalyco/psychoscript/pull/522"
+       "text": "Psychoscript's confined runtime, 5 PRs — No default-branch commits but 5 PRs opened and 3 issues filed in the window: the confined JavaScript runtime for schema-described tools is being worked through its tracker. — psychoscript · repo",
+       "links": [
+        {
+         "text": "repo",
+         "href": "https://github.com/anomalyco/psychoscript"
+        }
+       ]
       },
       {
-       "text": "GLM-5.4 PR",
-       "href": "https://github.com/anomalyco/models.dev/pull/18061"
+       "text": "New: blood-textmate — A new repository for a source.blood TextMate grammar — editors get Blood highlighting the day after the language's v0.0.24/25 releases. Its one commit is the README. — blood-textmate · commit — Why it matters: editor support is how a language stops being a lab curiosity.",
+       "links": [
+        {
+         "text": "commit",
+         "href": "https://github.com/anomalyco/blood-textmate/commit/4db39e947ca0e6bdb40dd884ea913ded95aad127"
+        }
+       ]
+      },
+      {
+       "text": "Casket and blood-watch READMEs — Casket (native build isolation, written in Blood) documented Blood 0.0.23 in its README; blood-watch, which tracks public Blood repositories, fixed Windows x64 paths in its CLI. — casket · README · blood-watch · README",
+       "links": [
+        {
+         "text": "README",
+         "href": "https://github.com/anomalyco/casket/commit/f661d57110ce93b44d76a4a59a62236e19d7de8c"
+        },
+        {
+         "text": "README",
+         "href": "https://github.com/anomalyco/blood-watch/commit/b9cfb25c11b85603b9c3e594d26b0c0f222351d6"
+        }
+       ]
       }
      ]
     },
@@ -958,33 +922,16 @@
      "text": "Anomaly Watch — What to Watch"
     },
     {
-     "type": "list",
-     "ordered": false,
-     "items": [
+     "type": "paragraph",
+     "text": "Quiet in the window, by pushed_at: strobe (agent-native perf CLI + MCP, last push Dec 11), nightmail (pushed Dec 25, 16:59 UTC — hours before the window opened), thermite and thorn (both pushed the morning of Dec 26, before the window). Bpack, with no push in the window, opened 5 PRs hardening its RUN sandbox (drop root, mount /dev/shm, reset SIGPIPE); opencode-mobile filed 7 issues (an Android OOM crash, a permission card hiding its message, autocorrect sending typos) and 1 PR on Text-To-Speech settings; opentui opened 1 PR and 1 issue. All are counted in the org totals, not the table.",
+     "links": [
       {
-       "text": "Rune's 141-issue, 56-PR validation sweep has not merged; watch for the release that absorbs it.",
-       "links": []
+       "text": "strobe",
+       "href": "https://github.com/anomalyco/strobe"
       },
       {
-       "text": "blood-watch's Windows x64 CLI fix (#10) and its Linux and Windows x64 CI workflow (#11) merged minutes after the window closed; its star ladder and velocity feature (#9) closed unmerged.",
-       "links": [
-        {
-         "text": "#10",
-         "href": "https://github.com/anomalyco/blood-watch/pull/10"
-        },
-        {
-         "text": "#11",
-         "href": "https://github.com/anomalyco/blood-watch/pull/11"
-        },
-        {
-         "text": "#9",
-         "href": "https://github.com/anomalyco/blood-watch/pull/9"
-        }
-       ]
-      },
-      {
-       "text": "radiant and wrath were pushed since the window began but show no default-branch activity inside it; their pushes landed on other branches.",
-       "links": []
+       "text": "nightmail",
+       "href": "https://github.com/anomalyco/nightmail"
       }
      ]
     }
@@ -1000,14 +947,14 @@
      "kind": "numbers",
      "lines": [
       {
-       "text": "248 public repos scanned · 11 pushed in the window · 0 new",
+       "text": "248 public repos scanned · 7 pushed in the window · 0 new",
        "figures": [
         {
          "value": "248",
          "label": "public repos scanned"
         },
         {
-         "value": "11",
+         "value": "7",
          "label": "pushed in the window"
         },
         {
@@ -1017,36 +964,36 @@
        ]
       },
       {
-       "text": "105 commits on default branches",
+       "text": "92 commits on default branches",
        "figures": [
         {
-         "value": "105",
+         "value": "92",
          "label": "commits on default branches"
         }
        ]
       },
       {
-       "text": "148 PRs opened · 108 merged",
+       "text": "142 pull requests opened · 95 merged",
        "figures": [
         {
-         "value": "148",
-         "label": "PRs opened"
+         "value": "142",
+         "label": "pull requests opened"
         },
         {
-         "value": "108",
+         "value": "95",
          "label": "merged"
         }
        ]
       },
       {
-       "text": "9 issues opened · 5 releases published",
+       "text": "13 issues opened · 103 releases published",
        "figures": [
         {
-         "value": "9",
+         "value": "13",
          "label": "issues opened"
         },
         {
-         "value": "5",
+         "value": "103",
          "label": "releases published"
         }
        ]
@@ -1071,15 +1018,41 @@
         "href": "https://github.com/vercel/turborepo"
        },
        {
-        "text": "82",
+        "text": "76",
         "href": ""
        },
        {
-        "text": "73",
+        "text": "81",
         "href": ""
        },
        {
-        "text": "82",
+        "text": "77",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "next.js",
+        "href": "https://github.com/vercel/next.js"
+       },
+       {
+        "text": "7",
+        "href": ""
+       },
+       {
+        "text": "28",
+        "href": ""
+       },
+       {
+        "text": "6",
         "href": ""
        },
        {
@@ -1097,23 +1070,23 @@
         "href": "https://github.com/vercel/eve"
        },
        {
-        "text": "11",
+        "text": "5",
         "href": ""
        },
        {
-        "text": "28",
+        "text": "5",
         "href": ""
        },
        {
-        "text": "11",
-        "href": ""
-       },
-       {
-        "text": "0",
+        "text": "5",
         "href": ""
        },
        {
         "text": "3",
+        "href": ""
+       },
+       {
+        "text": "0",
         "href": ""
        }
       ],
@@ -1123,7 +1096,7 @@
         "href": "https://github.com/vercel/ai"
        },
        {
-        "text": "1",
+        "text": "3",
         "href": ""
        },
        {
@@ -1131,29 +1104,7 @@
         "href": ""
        },
        {
-        "text": "3",
-        "href": ""
-       },
-       {
-        "text": "3",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "chat",
-        "href": "https://github.com/vercel/chat"
-       },
-       {
         "text": "6",
-        "href": ""
-       },
-       {
-        "text": "5",
         "href": ""
        },
        {
@@ -1161,63 +1112,7 @@
         "href": ""
        },
        {
-        "text": "2",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "next.js",
-        "href": "https://github.com/vercel/next.js"
-       },
-       {
-        "text": "4",
-        "href": ""
-       },
-       {
-        "text": "9",
-        "href": ""
-       },
-       {
-        "text": "3",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "flags",
-        "href": "https://github.com/vercel/flags"
-       },
-       {
-        "text": "0",
-        "href": ""
-       },
-       {
-        "text": "2",
-        "href": ""
-       },
-       {
-        "text": "2",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       },
-       {
-        "text": "0",
+        "text": "102",
         "href": ""
        }
       ],
@@ -1231,15 +1126,15 @@
         "href": ""
        },
        {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
         "text": "0",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
         "href": ""
        },
        {
@@ -1266,58 +1161,6 @@
        },
        {
         "text": "1",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "board",
-        "href": "https://github.com/vercel/board"
-       },
-       {
-        "text": "0",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       },
-       {
-        "text": "2",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "otel",
-        "href": "https://github.com/vercel/otel"
-       },
-       {
-        "text": "0",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       },
-       {
-        "text": "0",
         "href": ""
        },
        {
@@ -1363,65 +1206,57 @@
      "ordered": false,
      "items": [
       {
-       "text": "Next.js stabilizes agentFeedback — Canary v16.6.0-canary.36 ships \"Stabilize the agentFeedback config option\" (#102960, merged yesterday morning): a top-level next.config key, no longer experimental. An open PR would \"remove dead weight from published next package (-28.5 MiB)\" (#103904). — next.js · release — Why it matters: agent feedback is becoming a framework-native surface, the same direction our paper's agent-facing files take.",
+       "text": "next.js sheds 28.5 MiB of published weight — Seven commits on canary, six PRs merged. The one to note: perf(next): remove dead weight from published next package (-28.5 MiB), merged 23:30 UTC. Around it, CI scaling PRs — Ubuntu Chromium shards up to 64×16 vCPUs with LPT scheduling — and build(next-swc): deduplicate browserslist/wasmparser and size-optimize cold crates. Canary v16.6.0-canary.37 published by next-js-bot. — next.js · commit · release — Why it matters: a smaller install is faster agent cold-start too; the lab's Next.js surfaces pay that tax on every sandbox.",
        "links": [
         {
-         "text": "v16.6.0-canary.36",
-         "href": "https://github.com/vercel/next.js/releases/tag/v16.6.0-canary.36"
+         "text": "perf(next): remove dead weight from published next package (-28.5 MiB)",
+         "href": "https://github.com/vercel/next.js/pulls/103904"
         },
         {
-         "text": "#102960",
-         "href": "https://github.com/vercel/next.js/pull/102960"
+         "text": "build(next-swc): deduplicate browserslist/wasmparser and size-optimize cold crates",
+         "href": "https://github.com/vercel/next.js/pulls/103932"
         },
         {
-         "text": "#103904",
-         "href": "https://github.com/vercel/next.js/pull/103904"
+         "text": "commit",
+         "href": "https://github.com/vercel/next.js/commit/91ab2b2d0c2d05c833b7b26949bf76ca485bd90c"
         },
         {
          "text": "release",
-         "href": "https://github.com/vercel/next.js/releases/tag/v16.6.0-canary.36"
+         "href": "https://github.com/vercel/next.js/releases/tags/v16.6.0-canary.37"
         }
        ]
       },
       {
-       "text": "Turborepo kept the refactor pace — 82 commits, 82 merges: seven commands converted to CliCommand, from the binary itself (#15748, 16:09 UTC) through trace (#15788) and the daemon (#15803) to the docs (#15824, 22:55 UTC). Canary v2.11.18-canary.5 packaged it. — turborepo · release",
+       "text": "Turborepo polices agent guidance in Git — 81 PRs opened, 77 merged, 76 commits — \"the build system for coding agents\", in its own description. Refuse agent guidance writes into Git metadata is open; task inputs match through repository symlinks in affected checks; canary 2.11.18-canary.8 released via PR. — turborepo · PR — Why it matters: Git is the lab's memory; a build tool refusing to let agents write guidance into Git metadata is a guardrail worth copying.",
        "links": [
         {
-         "text": "#15748",
-         "href": "https://github.com/vercel/turborepo/pull/15748"
+         "text": "Refuse agent guidance writes into Git metadata",
+         "href": "https://github.com/vercel/turborepo/pulls/15913"
         },
         {
-         "text": "#15824",
-         "href": "https://github.com/vercel/turborepo/pull/15824"
-        },
-        {
-         "text": "v2.11.18-canary.5",
-         "href": "https://github.com/vercel/turborepo/releases/tag/v2.11.18-canary.5"
-        },
-        {
-         "text": "release",
-         "href": "https://github.com/vercel/turborepo/releases/tag/v2.11.18-canary.5"
-        }
-       ]
-      },
-      {
-       "text": "AI SDK: code-mode limits, quadratic streaming — An open PR wants code mode to \"include input schema limits in tool signatures\" — minimum, maximum, maxLength, maxItems and pattern are enforced but never shown to the model (#26814). An open issue reports \"streaming a long tool input takes quadratic CPU time\" (#26817). Gateway model settings files v5 and v6 were merged (#26802). — ai · PR — Why it matters: our Code Mode use has the same shape: signatures the model sees, limits it doesn't.",
-       "links": [
-        {
-         "text": "#26814",
-         "href": "https://github.com/vercel/ai/pull/26814"
-        },
-        {
-         "text": "#26817",
-         "href": "https://github.com/vercel/ai/issues/26817"
-        },
-        {
-         "text": "#26802",
-         "href": "https://github.com/vercel/ai/pull/26802"
+         "text": "task inputs match through repository symlinks in affected checks",
+         "href": "https://github.com/vercel/turborepo/pulls/15910"
         },
         {
          "text": "PR",
-         "href": "https://github.com/vercel/ai/pull/26814"
+         "href": "https://github.com/vercel/turborepo/pulls/15913"
+        }
+       ]
+      },
+      {
+       "text": "AI SDK fixes the schema bugs agents feel — The code-mode stream fixed tool-signature generation twice: preserve parent enums in closed schema alternatives and preserve required fields when properties sits next to a typed anyOf/oneOf/allOf (#26836). Also reconnect the inbound MCP SSE stream after the server ends it and accept path-based OAuth issuers with a trailing slash (#26837). — ai · PR — Why it matters: the lab's MCP servers hand agents anyOf-heavy schemas; this is our bug class being fixed at the framework layer.",
+       "links": [
+        {
+         "text": "preserve parent enums in closed schema alternatives",
+         "href": "https://github.com/vercel/ai/pulls/26841"
+        },
+        {
+         "text": "reconnect the inbound MCP SSE stream after the server ends it",
+         "href": "https://github.com/vercel/ai/pulls/26842"
+        },
+        {
+         "text": "PR",
+         "href": "https://github.com/vercel/ai/pulls/26841"
         }
        ]
       }
@@ -1437,57 +1272,33 @@
      "ordered": false,
      "items": [
       {
-       "text": "eve shipped three releases — eve@1.28.0 adds allowEmptyStop \"so root sessions can opt into empty-stop recovery retries\" plus session-key resolvers for its Telegram, Slack and Teams channels. @eve/video@0.1.4 and @eve/self-improvement@0.9.1 upgraded vendored runtimes (@vercel/sandbox 5.4.1, MCP server 2.6.0, ai 7.1.20). — eve · eve@1.28.0",
+       "text": "The AI SDK's 102-release sweep — 102 releases published in the window, all in one publishing sweep between 00:16 and 00:24 UTC: ai@7.1.21, ai@6.0.354 and ai@5.0.304 — three major lines in lockstep — plus every provider package from @ai-sdk/alibaba to @ai-sdk/zai. The releases column of the table above is this sweep. — ai · releases",
        "links": [
         {
-         "text": "eve@1.28.0",
-         "href": "https://github.com/vercel/eve/releases/tag/eve%401.28.0"
-        },
-        {
-         "text": "@eve/video@0.1.4",
-         "href": "https://github.com/vercel/eve/releases/tag/%40eve%2Fvideo%400.1.4"
-        },
-        {
-         "text": "@eve/self-improvement@0.9.1",
-         "href": "https://github.com/vercel/eve/releases/tag/%40eve%2Fself-improvement%400.9.1"
-        },
-        {
-         "text": "eve@1.28.0",
-         "href": "https://github.com/vercel/eve/releases/tag/eve%401.28.0"
+         "text": "releases",
+         "href": "https://github.com/vercel/ai/releases"
         }
        ]
       },
       {
-       "text": "flags untied from Next.js internals — Merged: \"Remove the Next.js implementation from @vercel/flags-core\" (#801) and \"Require a live Next.js request before flag evaluation\" (#800). Open: @flags-sdk/precompute for static page variants (#806). — flags · PR",
+       "text": "next.js v16.6.0-canary.37 — Published 23:44 UTC by next-js-bot, on top of the -28.5 MiB perf commit. — next.js · release",
        "links": [
         {
-         "text": "#801",
-         "href": "https://github.com/vercel/flags/pull/801"
-        },
-        {
-         "text": "#800",
-         "href": "https://github.com/vercel/flags/pull/800"
-        },
-        {
-         "text": "#806",
-         "href": "https://github.com/vercel/flags/pull/806"
-        },
-        {
-         "text": "PR",
-         "href": "https://github.com/vercel/flags/pull/801"
+         "text": "release",
+         "href": "https://github.com/vercel/next.js/releases/tags/v16.6.0-canary.37"
         }
        ]
       },
       {
-       "text": "chat gained a vendor-official Jira adapter — Merged: \"add Atlassian's Jira adapter as vendor-official\" (#1400), with MarkdownV2 and link-rendering fixes across Telegram, Slack and WhatsApp. — chat · PR",
+       "text": "sdk generated update — The REST API SDK took its generated update: VERCEL 1.28.82, opened as PR #483. — sdk · PR",
        "links": [
         {
-         "text": "#1400",
-         "href": "https://github.com/vercel/chat/pull/1400"
+         "text": "PR #483",
+         "href": "https://github.com/vercel/sdk/pulls/483"
         },
         {
          "text": "PR",
-         "href": "https://github.com/vercel/chat/pull/1400"
+         "href": "https://github.com/vercel/sdk/pulls/483"
         }
        ]
       }
@@ -1503,57 +1314,45 @@
      "ordered": false,
      "items": [
       {
-       "text": "eve's benchmark bench learned new models — Merged in-window: \"fix(bench): supplement OpenCode config with missing AI Gateway models\" (#8358) — the pinned opencode@2.4.2 binary runs with OPENCODE_DISABLE_MODELS_FETCH=1, so gateway models absent from its compiled catalog \"fail every trial\"; the bench now fetches the catalog entry itself. The default Google benchmark model moved to google/gemini-helium (#8355, merged). — eve · PR",
+       "text": "eve: tool-call governance, proposed — The Open Framework for Building Agents opened 5 PRs and merged 5, including preserving usage and cost across mid-call timeouts (#8363) and a board cancel_task tool with scope and idempotency handling. The issue to read: extension/stet — daily limits, approvals and signed receipts for tool calls (open). A second issue reports eve 1.22.0+ bundles domutils 3.2.2 under two CVEs, failing container scans (#8366). — eve · issue — Why it matters: signed receipts and daily limits for tool calls is what lab-guard does for the Oracle Lab, formalized.",
        "links": [
         {
-         "text": "#8358",
-         "href": "https://github.com/vercel/eve/pull/8358"
+         "text": "board cancel_task tool with scope and idempotency handling",
+         "href": "https://github.com/vercel/eve/pulls/8360"
         },
         {
-         "text": "#8355",
-         "href": "https://github.com/vercel/eve/pull/8355"
+         "text": "extension/stet — daily limits, approvals and signed receipts for tool calls",
+         "href": "https://github.com/vercel/eve/issues/8364"
         },
         {
-         "text": "PR",
-         "href": "https://github.com/vercel/eve/pull/8358"
+         "text": "issue",
+         "href": "https://github.com/vercel/eve/issues/8364"
         }
        ]
       },
       {
-       "text": "workflow's world-postgres gaps — Two open PRs: a polling fallback for live stream readers (#6264) and queueing runs whose first job was never queued (#6263), against an open issue on transaction-mode poolers. — workflow · PR",
+       "text": "Sandbox: symlinks bite cp -r — One commit on main and one merged PR; the open issue: sandbox cp -r a second time fails on symlinks, or leaves a stray link inside the linked directory. — sandbox · issue",
        "links": [
         {
-         "text": "#6264",
-         "href": "https://github.com/vercel/workflow/pull/6264"
+         "text": "sandbox cp -r a second time fails on symlinks, or leaves a stray link inside the linked directory",
+         "href": "https://github.com/vercel/sandbox/issues/593"
         },
         {
-         "text": "#6263",
-         "href": "https://github.com/vercel/workflow/pull/6263"
-        },
-        {
-         "text": "PR",
-         "href": "https://github.com/vercel/workflow/pull/6264"
+         "text": "issue",
+         "href": "https://github.com/vercel/sandbox/issues/593"
         }
        ]
       },
       {
-       "text": "sandbox refreshed its image, sdk generated — Merged: \"refresh Ubuntu security snapshot and coding tools\" (#590). The generated SDK updated to VERCEL 1.28.82 (#482, open). otel has an open PR skipping writes to spans that already ended (#245). — sandbox · PR",
+       "text": "Workflow: hooks and Postgres — Two PRs opened: fix waitForHook() timing out on runs with more than 20 open hooks and direct connection strings plus a shared LISTEN client for world-postgres (#6265). One issue filed, the hook timeout. — workflow · PR",
        "links": [
         {
-         "text": "#590",
-         "href": "https://github.com/vercel/sandbox/pull/590"
-        },
-        {
-         "text": "#482",
-         "href": "https://github.com/vercel/sdk/pull/482"
-        },
-        {
-         "text": "#245",
-         "href": "https://github.com/vercel/otel/pull/245"
+         "text": "fix waitForHook() timing out on runs with more than 20 open hooks",
+         "href": "https://github.com/vercel/workflow/pulls/6267"
         },
         {
          "text": "PR",
-         "href": "https://github.com/vercel/sandbox/pull/590"
+         "href": "https://github.com/vercel/workflow/pulls/6267"
         }
        ]
       }
@@ -1566,7 +1365,7 @@
     },
     {
      "type": "paragraph",
-     "text": "The eve benchmark fix is the day's quiet confession: one of the largest agent platforms measures its models through OpenCode, pinned at 2.4.2, with a workaround to feed it AI Gateway models its compiled catalog lacks. Our plugins run in the same harness family — the plugin-path fixes in Anomaly's opencode today (skills before external plugins, symlink-target reloads) are the ones our surface depends on. The AI SDK's code-mode PR describes a limit our own Code Mode sessions share: a tool signature that cannot express its constraints. Next.js promoting agentFeedback to a stable top-level config option says where framework-native agent surfaces are going — our paper's agent files are a small version of the same bet.",
+     "text": "The day's pattern, as our inference checked against the issues' own text: the framework layer is absorbing agent-runtime bugs before we hit them. The AI SDK's code-mode fixes are the schema-generation class the lab's Zod-described MCP servers live with — worth reading the diffs before writing our own guards. Turborepo's refusal to let agents write guidance into Git metadata matches the lab's Git-is-memory doctrine and could be lifted into our repo hooks. And eve's stet proposal — daily limits, approvals, signed receipts — is a receipt pattern for tool calls that lab-guard could adopt in spirit if it lands. Nothing here is ours to act on today; all three are reads, not tests.",
      "links": []
     },
     {
@@ -1575,36 +1374,9 @@
      "text": "Vercel Watch — What to Watch"
     },
     {
-     "type": "list",
-     "ordered": false,
-     "items": [
-      {
-       "text": "@flags-sdk/precompute (#806, open): static Next.js page variants chosen per request — re-check when it ships a version package.",
-       "links": [
-        {
-         "text": "#806",
-         "href": "https://github.com/vercel/flags/pull/806"
-        }
-       ]
-      },
-      {
-       "text": "The AI SDK's schema-limits PR (#26814) and its quadratic-streaming issue (#26817): both open; either landing changes what our tool signatures can say.",
-       "links": [
-        {
-         "text": "#26814",
-         "href": "https://github.com/vercel/ai/pull/26814"
-        },
-        {
-         "text": "#26817",
-         "href": "https://github.com/vercel/ai/issues/26817"
-        }
-       ]
-      },
-      {
-       "text": "vercel-rs and vercel-py were pushed since the window began but show no default-branch activity inside it.",
-       "links": []
-      }
-     ]
+     "type": "paragraph",
+     "text": "vercel-rs was pushed at 06:38 UTC but shows nothing inside the window on its default branch — no commits, PRs, issues or releases — so it takes no row. Streamdown, the AI-streaming markdown renderer, opened 3 PRs (copy links as anchors in the HTML clipboard #883, keep list-item paragraphs on separate lines #881, reuse completed items in streaming lists #880) and an issue about copied table links pasting as buttons (#882); vercel-py filed a replay bug — a sleep woken slightly early loses its timer and the run stays running forever (#622); vercel-plugin documented its working doctor command (#577); speed-insights fixed a sample-rate-of-zero passthrough (#129). chat, flags and board pushed before the window opened: quiet.",
+     "links": []
     }
    ]
   },
@@ -1618,14 +1390,14 @@
      "kind": "numbers",
      "lines": [
       {
-       "text": "176 public repos scanned · 25 pushed in the window · 0 new",
+       "text": "176 public repos scanned · 33 pushed in the window · 0 new",
        "figures": [
         {
          "value": "176",
          "label": "public repos scanned"
         },
         {
-         "value": "25",
+         "value": "33",
          "label": "pushed in the window"
         },
         {
@@ -1635,36 +1407,36 @@
        ]
       },
       {
-       "text": "57 commits on default branches",
+       "text": "199 commits on default branches",
        "figures": [
         {
-         "value": "57",
+         "value": "199",
          "label": "commits on default branches"
         }
        ]
       },
       {
-       "text": "34 PRs opened · 35 merged",
+       "text": "168 pull requests opened · 171 merged",
        "figures": [
         {
-         "value": "34",
-         "label": "PRs opened"
+         "value": "168",
+         "label": "pull requests opened"
         },
         {
-         "value": "35",
+         "value": "171",
          "label": "merged"
         }
        ]
       },
       {
-       "text": "18 issues opened · 0 releases published",
+       "text": "47 issues opened · 4 releases published",
        "figures": [
         {
-         "value": "18",
+         "value": "47",
          "label": "issues opened"
         },
         {
-         "value": "0",
+         "value": "4",
          "label": "releases published"
         }
        ]
@@ -1689,19 +1461,19 @@
         "href": "https://github.com/laravel/go-framework"
        },
        {
-        "text": "22",
+        "text": "65",
         "href": ""
        },
        {
-        "text": "1",
+        "text": "66",
         "href": ""
        },
        {
-        "text": "21",
+        "text": "63",
         "href": ""
        },
        {
-        "text": "5",
+        "text": "13",
         "href": ""
        },
        {
@@ -1713,6 +1485,192 @@
        {
         "text": "rust-framework",
         "href": "https://github.com/laravel/rust-framework"
+       },
+       {
+        "text": "51",
+        "href": ""
+       },
+       {
+        "text": "47",
+        "href": ""
+       },
+       {
+        "text": "46",
+        "href": ""
+       },
+       {
+        "text": "30",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "framework",
+        "href": "https://github.com/laravel/framework"
+       },
+       {
+        "text": "35",
+        "href": ""
+       },
+       {
+        "text": "15",
+        "href": ""
+       },
+       {
+        "text": "37",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "cloud-starter-kits",
+        "href": "https://github.com/laravel/cloud-starter-kits"
+       },
+       {
+        "text": "12",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "go",
+        "href": "https://github.com/laravel/go"
+       },
+       {
+        "text": "4",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "rust",
+        "href": "https://github.com/laravel/rust"
+       },
+       {
+        "text": "4",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "3",
+        "href": ""
+       },
+       {
+        "text": "2",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "horizon",
+        "href": "https://github.com/laravel/horizon"
+       },
+       {
+        "text": "4",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "4",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "nova-devtool · README",
+        "href": "https://github.com/laravel/nova-devtool"
+       },
+       {
+        "text": "2",
+        "href": ""
+       },
+       {
+        "text": "9",
+        "href": ""
+       },
+       {
+        "text": "9",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "vapor-js",
+        "href": "https://github.com/laravel/vapor-js"
+       },
+       {
+        "text": "2",
+        "href": ""
        },
        {
         "text": "1",
@@ -1727,70 +1685,14 @@
         "href": ""
        },
        {
-        "text": "11",
-        "href": ""
-       },
-       {
         "text": "0",
         "href": ""
        }
       ],
       [
        {
-        "text": "cloud-starter-kits",
-        "href": "https://github.com/laravel/cloud-starter-kits"
-       },
-       {
-        "text": "13",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "nova-devtool",
-        "href": "https://github.com/laravel/nova-devtool"
-       },
-       {
-        "text": "0",
-        "href": ""
-       },
-       {
-        "text": "3",
-        "href": ""
-       },
-       {
-        "text": "6",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "vonage-notification-channel",
-        "href": "https://github.com/laravel/vonage-notification-channel"
+        "text": "jetstream",
+        "href": "https://github.com/laravel/jetstream"
        },
        {
         "text": "1",
@@ -1815,8 +1717,8 @@
       ],
       [
        {
-        "text": "envoy",
-        "href": "https://github.com/laravel/envoy"
+        "text": "pao",
+        "href": "https://github.com/laravel/pao"
        },
        {
         "text": "1",
@@ -1841,8 +1743,8 @@
       ],
       [
        {
-        "text": "slack-notification-channel",
-        "href": "https://github.com/laravel/slack-notification-channel"
+        "text": "telescope",
+        "href": "https://github.com/laravel/telescope"
        },
        {
         "text": "1",
@@ -1867,8 +1769,8 @@
       ],
       [
        {
-        "text": "ui",
-        "href": "https://github.com/laravel/ui"
+        "text": "vat-calculator",
+        "href": "https://github.com/laravel/vat-calculator"
        },
        {
         "text": "1",
@@ -1893,8 +1795,8 @@
       ],
       [
        {
-        "text": "forge-sdk",
-        "href": "https://github.com/laravel/forge-sdk"
+        "text": "vite-rust",
+        "href": "https://github.com/laravel/vite-rust"
        },
        {
         "text": "1",
@@ -1919,60 +1821,8 @@
       ],
       [
        {
-        "text": "dusk",
-        "href": "https://github.com/laravel/dusk"
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "ai",
-        "href": "https://github.com/laravel/ai"
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "boost",
-        "href": "https://github.com/laravel/boost"
+        "text": "octane",
+        "href": "https://github.com/laravel/octane"
        },
        {
         "text": "1",
@@ -1997,8 +1847,112 @@
       ],
       [
        {
-        "text": "cloud-starter-laravel-rust",
-        "href": "https://github.com/laravel/cloud-starter-laravel-rust"
+        "text": "passport",
+        "href": "https://github.com/laravel/passport"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "reverb",
+        "href": "https://github.com/laravel/reverb"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "cloud-starter-astro",
+        "href": "https://github.com/laravel/cloud-starter-astro"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "cloud-starter-express",
+        "href": "https://github.com/laravel/cloud-starter-express"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "cloud-starter-laravel",
+        "href": "https://github.com/laravel/cloud-starter-laravel"
        },
        {
         "text": "1",
@@ -2025,58 +1979,6 @@
        {
         "text": "cloud-starter-laravel-go",
         "href": "https://github.com/laravel/cloud-starter-laravel-go"
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "cloud-starter-laravel-svelte",
-        "href": "https://github.com/laravel/cloud-starter-laravel-svelte"
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "cloud-starter-laravel-vue",
-        "href": "https://github.com/laravel/cloud-starter-laravel-vue"
        },
        {
         "text": "1",
@@ -2153,8 +2055,60 @@
       ],
       [
        {
-        "text": "cloud-starter-laravel",
-        "href": "https://github.com/laravel/cloud-starter-laravel"
+        "text": "cloud-starter-laravel-rust",
+        "href": "https://github.com/laravel/cloud-starter-laravel-rust"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "cloud-starter-laravel-svelte",
+        "href": "https://github.com/laravel/cloud-starter-laravel-svelte"
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "cloud-starter-laravel-vue",
+        "href": "https://github.com/laravel/cloud-starter-laravel-vue"
        },
        {
         "text": "1",
@@ -2181,32 +2135,6 @@
        {
         "text": "cloud-starter-nextjs",
         "href": "https://github.com/laravel/cloud-starter-nextjs"
-       },
-       {
-        "text": "1",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "cloud-starter-astro",
-        "href": "https://github.com/laravel/cloud-starter-astro"
        },
        {
         "text": "1",
@@ -2283,15 +2211,15 @@
       ],
       [
        {
-        "text": "cloud-starter-express",
-        "href": "https://github.com/laravel/cloud-starter-express"
-       },
-       {
-        "text": "1",
-        "href": ""
+        "text": "terraform-provider-laravel",
+        "href": "https://github.com/laravel/terraform-provider-laravel"
        },
        {
         "text": "0",
+        "href": ""
+       },
+       {
+        "text": "6",
         "href": ""
        },
        {
@@ -2309,8 +2237,12 @@
       ],
       [
        {
-        "text": "cloud-starter-fastapi",
-        "href": "https://github.com/laravel/cloud-starter-fastapi"
+        "text": "spark-legacy",
+        "href": "https://github.com/laravel/spark-legacy"
+       },
+       {
+        "text": "0",
+        "href": ""
        },
        {
         "text": "1",
@@ -2318,6 +2250,54 @@
        },
        {
         "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "vs-code-extension",
+        "href": "https://github.com/laravel/vs-code-extension"
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "1",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "websockets-grid-demo",
+        "href": "https://github.com/laravel/websockets-grid-demo"
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "1",
         "href": ""
        },
        {
@@ -2341,32 +2321,59 @@
      "text": "Laravel Watch — Framework & Core Packages"
     },
     {
-     "type": "paragraph",
-     "text": "The framework repository itself was not pushed in the window, but thirteen pull requests were opened against it — from forks, so the repo's push time does not move. The standouts, all open at the window's close: \"[14.x] Skip session writes when nothing changed\" (#63178), \"Add a command to generate an OPcache preload file\" (#63170), \"Fix slow Cache::many() on the database store\" (#63173), and \"Stream Cartesian products in LazyCollection::crossJoin\" (#63169). boost merged \"Preserve columns in EXTRACT, TRIM, and IS DISTINCT FROM when applying table prefixes\" (#1131), and laravel/ai merged \"Fail when a stored attachment is missing from its disk\" (#1323).",
-     "links": [
+     "type": "list",
+     "ordered": false,
+     "items": [
       {
-       "text": "#63178",
-       "href": "https://github.com/laravel/framework/pull/63178"
+       "text": "framework: a perf day on 13.x — 35 commits, 15 PRs opened, 37 merged, and not one new issue. Merged: Eloquent caches whether each model class has get and set mutator methods (#63118), fill() returns early when there are no attributes (#63121), uniqueStrict speeds up for collections of nullable IDs (#63190). Opened: [14.x] inject Artisan command dependencies on handle methods and a bootConsole() hook (#63191, merged 02:12 UTC). — framework · #63193 merged — Why it matters: our Laravel app runs on this stream; mutator caching and fill() short-circuits are hot-path wins.",
+       "links": [
+        {
+         "text": "#63118",
+         "href": "https://github.com/laravel/framework/pulls/63118"
+        },
+        {
+         "text": "[14.x] inject Artisan command dependencies on handle methods",
+         "href": "https://github.com/laravel/framework/pulls/63192"
+        },
+        {
+         "text": "#63193 merged",
+         "href": "https://github.com/laravel/framework/pulls/63193"
+        }
+       ]
       },
       {
-       "text": "#63170",
-       "href": "https://github.com/laravel/framework/pull/63170"
+       "text": "The Go and Rust ports race on — go-framework: 65 commits, 66 PRs opened, 63 merged, 13 issues. rust-framework: 51 commits, 47 PRs, 46 merged, 30 issues — including an issue asking whether the AI SDK's providers can be used without the agent loop. Argon2i/Argon2id password hashing landed in go-framework (#1011). — go-framework · PR · rust-framework · issue",
+       "links": [
+        {
+         "text": "issue asking whether the AI SDK's providers can be used without the agent loop",
+         "href": "https://github.com/laravel/rust-framework/issues/1611"
+        },
+        {
+         "text": "#1011",
+         "href": "https://github.com/laravel/go-framework/pulls/1011"
+        },
+        {
+         "text": "PR",
+         "href": "https://github.com/laravel/go-framework/pulls/1011"
+        },
+        {
+         "text": "issue",
+         "href": "https://github.com/laravel/rust-framework/issues/1611"
+        }
+       ]
       },
       {
-       "text": "#63173",
-       "href": "https://github.com/laravel/framework/pull/63173"
-      },
-      {
-       "text": "#63169",
-       "href": "https://github.com/laravel/framework/pull/63169"
-      },
-      {
-       "text": "#1131",
-       "href": "https://github.com/laravel/boost/pull/1131"
-      },
-      {
-       "text": "#1323",
-       "href": "https://github.com/laravel/ai/pull/1323"
+       "text": "Horizon, Telescope, Reverb, Passport, Octane — A steady package day: horizon merged 4 PRs; telescope, reverb, passport and octane one each. Nova-devtool pointed Nova 6 users to Devtool 2.x in its README. — horizon · repo · nova-devtool · README",
+       "links": [
+        {
+         "text": "repo",
+         "href": "https://github.com/laravel/horizon"
+        },
+        {
+         "text": "README",
+         "href": "https://github.com/laravel/nova-devtool/commit/85dbea2551308e7b09dac7056c7122bb0efbc3da"
+        }
+       ]
       }
      ]
     },
@@ -2376,9 +2383,40 @@
      "text": "Laravel Watch — Releases & PRs"
     },
     {
-     "type": "paragraph",
-     "text": "No releases in the window. Thirty-five pull requests merged across the org, led by go-framework's 21 and nova-devtool's 6; six repositories (dusk, forge-sdk, ui, envoy, slack-notification-channel, vonage-notification-channel) each merged a CI bump of shivammathur/setup-php.",
-     "links": []
+     "type": "list",
+     "ordered": false,
+     "items": [
+      {
+       "text": "go v0.6.0 → v0.7.0, rust v0.6.0 → v0.7.0 — Two releases each, inside one window. v0.7.0's notes, in full: \"Requires go.laravel.com v0.7.0\" / \"Requires laravel-rust 0.7\", with an upgrade guide that \"also covers how to update your agent skills.\" The ports ship release trains the way the PHP framework does. — go · v0.7.0 · rust · v0.7.0 — Why it matters: \"update your agent skills\" in a framework upgrade guide is Laravel building its agent surface in public.",
+       "links": [
+        {
+         "text": "v0.7.0",
+         "href": "https://github.com/laravel/go/releases/tags/v0.7.0"
+        },
+        {
+         "text": "v0.7.0",
+         "href": "https://github.com/laravel/rust/releases/tags/v0.7.0"
+        }
+       ]
+      },
+      {
+       "text": "framework PRs to read — Refresh Eloquent attributes after inserts using only database defaults (merged 11:11 UTC), speed up uniqueStrict for collections of nullable IDs, and the 14.x Artisan DI PR (#63192) marking where the next major is heading. — framework · PR",
+       "links": [
+        {
+         "text": "Refresh Eloquent attributes after inserts using only database defaults",
+         "href": "https://github.com/laravel/framework/pulls/63193"
+        },
+        {
+         "text": "speed up uniqueStrict for collections of nullable IDs",
+         "href": "https://github.com/laravel/framework/pulls/63190"
+        },
+        {
+         "text": "PR",
+         "href": "https://github.com/laravel/framework/pulls/63193"
+        }
+       ]
+      }
+     ]
     },
     {
      "type": "heading",
@@ -2386,72 +2424,24 @@
      "text": "Laravel Watch — Tools & Libraries"
     },
     {
-     "type": "list",
-     "ordered": false,
-     "items": [
+     "type": "paragraph",
+     "text": "The window's package fixes came from repositories with no push, so they sit outside the table but inside the counts: cashier-stripe uses the invoice currency for zero unit amounts (#1906), keeps price options when calling quantity() (#1905), and fixes division by zero on zero-quantity invoice lines (#1904); scout supports backed enums in all Meilisearch filters (#1038) and fixes a soft-delete filter leaking across indexes (#1037); pulse keeps resolving lazy entries when one throws (#558) and fixes similar numeric-string keys being lost (#559); sanctum makes cant() work with Sanctum::actingAs (#628); pennant fixes numeric string scopes (#200); lsp fixes a crash on static access inside binary expressions (#130); ai opens configuration for automatic Retry-After retries (#1325); laravel changes last_activity from integer to bigInteger for the 2038 problem (#6909); docs documents diffUsing and diffKeysUsing (#11558). Thirteen PRs, nine repositories, all counted in the box.",
+     "links": [
       {
-       "text": "go-framework taught its AI agents manners — Twenty-one merges on Laravel Go: \"Apply the timeout of AI prompts and agents\" (#933), \"Send Anthropic's web searches back with Claude's turn\" (#923), \"Don't run AI tool calls cut off by the token limit\" (#922), and \"Explain that tool approval is confirmation, not authorization\" (#919). — go-framework · PR",
-       "links": [
-        {
-         "text": "#933",
-         "href": "https://github.com/laravel/go-framework/pull/933"
-        },
-        {
-         "text": "#923",
-         "href": "https://github.com/laravel/go-framework/pull/923"
-        },
-        {
-         "text": "#922",
-         "href": "https://github.com/laravel/go-framework/pull/922"
-        },
-        {
-         "text": "#919",
-         "href": "https://github.com/laravel/go-framework/pull/919"
-        },
-        {
-         "text": "PR",
-         "href": "https://github.com/laravel/go-framework/pull/933"
-        }
-       ]
+       "text": "cashier-stripe uses the invoice currency for zero unit amounts",
+       "href": "https://github.com/laravel/cashier-stripe/pulls/1906"
       },
       {
-       "text": "rust-framework collected eleven issues — No merges, but eleven new issues: \"Read values encrypted by Laravel PHP's encrypt()\" (#1528, open), a workflow's unique key not held across retries (#1534, open), and a MySQL cache lock that never releases past 255 characters. Two PRs remain open. — rust-framework · issue",
-       "links": [
-        {
-         "text": "#1528",
-         "href": "https://github.com/laravel/rust-framework/issues/1528"
-        },
-        {
-         "text": "#1534",
-         "href": "https://github.com/laravel/rust-framework/issues/1534"
-        },
-        {
-         "text": "issue",
-         "href": "https://github.com/laravel/rust-framework/issues/1528"
-        }
-       ]
+       "text": "#1038",
+       "href": "https://github.com/laravel/scout/pulls/1038"
       },
       {
-       "text": "nova-devtool aligned with Nova 6 — Six merges: \"Require Laravel Nova 6 and match the component stubs to its design\" (#129) plus 2.x pins for Nova 5, and README commands that name the version. — nova-devtool · PR",
-       "links": [
-        {
-         "text": "#129",
-         "href": "https://github.com/laravel/nova-devtool/pull/129"
-        },
-        {
-         "text": "PR",
-         "href": "https://github.com/laravel/nova-devtool/pull/129"
-        }
-       ]
+       "text": "#628",
+       "href": "https://github.com/laravel/sanctum/pulls/628"
       },
       {
-       "text": "cloud-starter-kits synced thirteen starters — Thirteen commits: each starter \"sync with upstream\" — the Laravel ones now carry the rust and go framework starters — and dependency bumps for the nextjs, nuxt, rails, express, fastapi and astro starters. — cloud-starter-kits · commits",
-       "links": [
-        {
-         "text": "commits",
-         "href": "https://github.com/laravel/cloud-starter-kits/commits/main"
-        }
-       ]
+       "text": "#1325",
+       "href": "https://github.com/laravel/ai/pulls/1325"
       }
      ]
     },
@@ -2462,21 +2452,8 @@
     },
     {
      "type": "paragraph",
-     "text": "Three of the open framework PRs read like our wish list, as our inference from the PR bodies: skipping session writes when nothing changed (#63178) would cut session-table chatter in any app with frequent requests; an OPcache preload generator (#63170) targets the boot cost every deploy pays; and the Cache::many() database-store fix (#63173) lands where batched reads hurt. boost's EXTRACT/TRIM prefix fix is worth a diff before our next query pass. None of these are merged yet — we read the PR texts, not a changelog — so the test, when we try one, is a worktree against 13.x/14.x branches, not a composer bump.",
-     "links": [
-      {
-       "text": "#63178",
-       "href": "https://github.com/laravel/framework/pull/63178"
-      },
-      {
-       "text": "#63170",
-       "href": "https://github.com/laravel/framework/pull/63170"
-      },
-      {
-       "text": "#63173",
-       "href": "https://github.com/laravel/framework/pull/63173"
-      }
-     ]
+     "text": "As our inference, checked against the project's own PRs and notes: the 13.x perf stream — mutator caching, fill() early return, uniqueStrict — is the next upgrade's free speed for our work app, worth a note in its upgrade backlog. The cashier-stripe zero-quantity trio is the one to read before any billing change that touches free lines. The agent-skills line in the go/rust upgrade guides tells us Laravel's own tooling now expects agents in the upgrade path — our app's update runbooks could say the same. None of it is a same-day action: every item is a PR opened or a release note, and the app's dependency pins decide when.",
+     "links": []
     },
     {
      "type": "heading",
@@ -2484,31 +2461,9 @@
      "text": "Laravel Watch — What to Watch"
     },
     {
-     "type": "list",
-     "ordered": false,
-     "items": [
-      {
-       "text": "The framework PRs above are open; watch for the 14.x merges — the branch split (13.x and 14.x PRs in the same window) says a release line is being cut.",
-       "links": []
-      },
-      {
-       "text": "rust-framework's eleven fresh issues without merges: re-check when the first of them closes.",
-       "links": []
-      },
-      {
-       "text": "Outside the table, laravel/rust's \"Add prunable models\" issue (#238, closed) and laravel/go's \"when will the official version be released?\" (#120, open) mark where the ports stand.",
-       "links": [
-        {
-         "text": "#238",
-         "href": "https://github.com/laravel/rust/issues/238"
-        },
-        {
-         "text": "#120",
-         "href": "https://github.com/laravel/go/issues/120"
-        }
-       ]
-      }
-     ]
+     "type": "paragraph",
+     "text": "Quiet in the window, by push and by search: mcp, boost, nightwatch, cloud-cli and baton show nothing on their default branches and nothing in the org-wide searches. The two-releases-per-window cadence on the Go and Rust ports is the cadence to watch — if it holds, the first stable is close. terraform-provider-laravel opened 6 PRs with no commits: the Cloud IaC provider is being driven through review.",
+     "links": []
     }
    ]
   },
@@ -2527,10 +2482,10 @@
      "kind": "numbers",
      "lines": [
       {
-       "text": "118 public repositories in the listing; 20 forks, left out of every count",
+       "text": "122 public repositories in the listing; 20 forks, left out of every count",
        "figures": [
         {
-         "value": "118",
+         "value": "122",
          "label": "public repositories in the listing"
         },
         {
@@ -2540,28 +2495,37 @@
        ]
       },
       {
-       "text": "5 public repositories active in the window · 3 new (blood-gateway, opencode-free-models, opencode-model-failover)",
+       "text": "8 public repositories active in the window",
        "figures": [
         {
-         "value": "5",
+         "value": "8",
          "label": "public repositories active in the window"
-        },
-        {
-         "value": "3",
-         "label": "new (blood-gateway, opencode-free-models, opencode-model-failover)"
         }
        ]
       },
       {
-       "text": "14 commits on default branches · 2 pull requests opened and merged · 0 releases",
+       "text": "64 commits on default branches · 4 new public repositories",
        "figures": [
         {
-         "value": "14",
+         "value": "64",
          "label": "commits on default branches"
         },
         {
+         "value": "4",
+         "label": "new public repositories"
+        }
+       ]
+      },
+      {
+       "text": "2 pull requests opened and merged · 0 issues opened · 0 releases",
+       "figures": [
+        {
          "value": "2",
          "label": "pull requests opened and merged"
+        },
+        {
+         "value": "0",
+         "label": "issues opened"
         },
         {
          "value": "0",
@@ -2583,6 +2547,136 @@
       "Releases"
      ],
      "rows": [
+      [
+       {
+        "text": "opencode-session-handoff",
+        "href": "https://github.com/wink-/opencode-session-handoff"
+       },
+       {
+        "text": "13",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "opencode-lab-guard",
+        "href": "https://github.com/wink-/opencode-lab-guard"
+       },
+       {
+        "text": "12",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "blood-forge",
+        "href": "https://github.com/wink-/blood-forge"
+       },
+       {
+        "text": "11",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "opencode-automation-sentinel",
+        "href": "https://github.com/wink-/opencode-automation-sentinel"
+       },
+       {
+        "text": "10",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "opencode-free-models",
+        "href": "https://github.com/wink-/opencode-free-models"
+       },
+       {
+        "text": "9",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       },
+       {
+        "text": "0",
+        "href": ""
+       }
+      ],
       [
        {
         "text": "daily-paper",
@@ -2611,60 +2705,8 @@
       ],
       [
        {
-        "text": "opencode-free-models · README",
-        "href": "https://github.com/wink-/opencode-free-models"
-       },
-       {
-        "text": "3",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "blood-gateway · README",
+        "text": "blood-gateway",
         "href": "https://github.com/wink-/blood-gateway"
-       },
-       {
-        "text": "2",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       },
-       {
-        "text": "0",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "opencode-model-failover · README",
-        "href": "https://github.com/wink-/opencode-model-failover"
        },
        {
         "text": "2",
@@ -2725,28 +2767,29 @@
      "ordered": false,
      "items": [
       {
-       "text": "blood-gateway: v4 to v5 before breakfast — A new public repository created at 04:32 UTC: \"Zero-import Blood wasm32 + WebGPU/WebGL2 hot-swappable cartridge engine\". Two commits under Rob's own name, \"Blood Gateway v4\" at 03:30 and \"Blood Gateway v5: ABI v4 indexed meshes & custom compute, Marble Arena, live Cloudflare DO relay\" at 05:09. — blood-gateway · v5 commit",
+       "text": "blood-forge: v0.1 → v0.7.0 in one window — A new public repository, 11 commits all authored by Rob Winkky: Earcut + Manifold + Pynite compiled to Blood WASM, Z-buffered blueprints, 2D sheet nesting, 3D BVH interference checks, and v0.7.0's \"3D solid boolean CSG kernel in blood_poly.wasm (Item #2)\". A ROADMAP and a five-test dogfood suite landed with it. — blood-forge · v0.7.0 commit — Why it matters: this is Rob's own answer to the agent-3D wave — the same window that carried Baku's benchmark and Forma's viral post.",
        "links": [
         {
-         "text": "v5 commit",
-         "href": "https://github.com/wink-/blood-gateway/commit/b0505420355d8803f4a19a7ac53569e7964abfc2"
+         "text": "v0.7.0 commit",
+         "href": "https://github.com/wink-/blood-forge/commit/aec89e11f7d65b6cc23f880aca07d80096b3e2e1"
         }
        ]
       },
       {
-       "text": "Two OpenCode plugins, born in one hour — opencode-free-models (\"rotates across free OpenCode models until one works\") and opencode-model-failover (\"per-agent ordered model fallback chains for strong provider failures\"), both committed by Oracle Lab between 04:13 and 04:39, the free-models agent made \"subagent-capable (mode all)\". — opencode-free-models · commit",
+       "text": "blood-gateway v5.1 hardening — Two commits: v5.1 hardening across shaders, perspective projection, CAD STL, draw-call batching and live rooms, then a WebGPU fix renaming a WGSL reserved keyword and smoothing the field ramp. — blood-gateway · repo",
        "links": [
         {
-         "text": "opencode-free-models",
-         "href": "https://github.com/wink-/opencode-free-models"
-        },
-        {
-         "text": "opencode-model-failover",
-         "href": "https://github.com/wink-/opencode-model-failover"
-        },
+         "text": "repo",
+         "href": "https://github.com/wink-/blood-gateway"
+        }
+       ]
+      },
+      {
+       "text": "Twitter-bookmarks: the day's archive — One commit by wink-: \"Bookmarks for 2026-12-26 (7 posts)\" — the archive this edition's bookmarks half reads. — Twitter-bookmarks · commit",
+       "links": [
         {
          "text": "commit",
-         "href": "https://github.com/wink-/opencode-free-models/commit/808bb57a62c4c6ab4f3c851bffaaae655e29bda3"
+         "href": "https://github.com/wink-/Twitter-bookmarks/commit/e95aa901de"
         }
        ]
       }
@@ -2758,34 +2801,16 @@
      "text": "Rob's GitHub — Shipped & merged"
     },
     {
-     "type": "list",
-     "ordered": false,
-     "items": [
+     "type": "paragraph",
+     "text": "daily-paper merged both of its pull requests in the window: #26, four corrections to the 2026-12-26 edition, and #27, the editor-prompt docs change — opened by wink- at 13:04–13:05 UTC and merged 13:19, carrying Oracle Lab's commits. The four OpenCode plugin repositories — session-handoff, lab-guard, automation-sentinel and free-models — recorded PASS eval results (\"stage evaluated\"), public-release polish, and recheck follow-ups: 44 Oracle Lab commits across the four, three of them created inside the window.",
+     "links": [
       {
-       "text": "#24, \"fix: five corrections to the 2026-12-25 edition\", merged by Rob at 13:16 UTC on December 25; #25, the editor-prompt docs, merged at 13:19. Both branches authored by Oracle Lab.",
-       "links": [
-        {
-         "text": "#24",
-         "href": "https://github.com/wink-/daily-paper/pull/24"
-        },
-        {
-         "text": "#25",
-         "href": "https://github.com/wink-/daily-paper/pull/25"
-        }
-       ]
+       "text": "#26, four corrections to the 2026-12-26 edition",
+       "href": "https://github.com/wink-/daily-paper/pulls/26"
       },
       {
-       "text": "One commit archived the bookmarks: \"Bookmarks for 2026-12-25 (43 posts)\" — the 43 cards this edition reads.",
-       "links": [
-        {
-         "text": "One commit",
-         "href": "https://github.com/wink-/Twitter-bookmarks/commit/1898802f4a08051ae24a74dc8e13cd1683772bd3"
-        }
-       ]
-      },
-      {
-       "text": "github-actions[bot] rebuilt feed.xml and the files for agents after yesterday's push.",
-       "links": []
+       "text": "#27, the editor-prompt docs change",
+       "href": "https://github.com/wink-/daily-paper/pulls/27"
       }
      ]
     },
@@ -2796,7 +2821,7 @@
     },
     {
      "type": "paragraph",
-     "text": "Nothing he authored is open: the only two pull requests he opened in the window, both in daily-paper, are merged; no issue was opened in his five active repositories; and the search for his pull requests and issues in other people's public repositories returned nothing. The next moves are visible in the commits: the failover plugin's chains and the free-models agent's new subagent capability have not yet been exercised in public.",
+     "text": "No issues were opened on any of the account's public repositories in the window, and no pull request or issue was opened in anyone else's public repositories — the account's two PRs were its own. Attribution across the 64 commits: Oracle Lab 46, Rob Winkky 15, wink- 1, Oracle Newsroom 1, github-actions[bot] 1. The plugins' eval logs say PASS; the lab's own gates, not this paper, decide what a promotion looks like next.",
      "links": []
     }
    ]
@@ -2815,62 +2840,53 @@
      "ordered": true,
      "items": [
       {
-       "text": "Three browsers, one week, no Chromium. Hemoglobin, blood-browser and dormer rebuild the agent-browser layer from scratch in Blood — screenshots, Playwright and MCP included. (11, 13, 16)",
+       "text": "Agent tools compile small and native — Forma in Rust, two FTLC builds and Unpipe make the same pitch from unrelated corners: strip the runtime, keep the tool. (3, 4, 5)",
        "links": [
         {
-         "text": "11",
-         "href": "https://wink-.github.io/daily-paper/2026-12-26.html#bm-11"
-        },
-        {
-         "text": "13",
-         "href": "https://wink-.github.io/daily-paper/2026-12-26.html#bm-13"
-        },
-        {
-         "text": "16",
-         "href": "https://wink-.github.io/daily-paper/2026-12-26.html#bm-16"
-        }
-       ]
-      },
-      {
-       "text": "Adoption outruns the gatekeepers. nixpkgs merged Blood in a day and reverted it in twelve hours, while upstream shipped Windows builds and three more releases. (39, 41)",
-       "links": [
-        {
-         "text": "39",
-         "href": "https://wink-.github.io/daily-paper/2026-12-26.html#bm-39"
-        },
-        {
-         "text": "41",
-         "href": "https://wink-.github.io/daily-paper/2026-12-26.html#bm-41"
-        }
-       ]
-      },
-      {
-       "text": "Rewrites are learning to prove themselves. blood-anything records original behavior and verifies every ported function; FTLC publishes its benchmark method next to its 405× headline. (17, 4, 34)",
-       "links": [
-        {
-         "text": "17",
-         "href": "https://wink-.github.io/daily-paper/2026-12-26.html#bm-17"
+         "text": "3",
+         "href": "https://wink-.github.io/daily-paper/2026-12-27.html#bm-03"
         },
         {
          "text": "4",
-         "href": "https://wink-.github.io/daily-paper/2026-12-26.html#bm-04"
+         "href": "https://wink-.github.io/daily-paper/2026-12-27.html#bm-04"
         },
         {
-         "text": "34",
-         "href": "https://wink-.github.io/daily-paper/2026-12-26.html#bm-34"
+         "text": "5",
+         "href": "https://wink-.github.io/daily-paper/2026-12-27.html#bm-05"
         }
        ]
       },
       {
-       "text": "Agents are being graded on interfaces and bugs. A Rune-based runner validates ten thousand UI states for agent-built frontends; a planted-bug swarm run asks whether many agents beat one. (2, 25)",
+       "text": "Blood reaches past the lab — the language's author teases Rune, a stranger rebuilds Forma in Blood, a third ships Blood UI components: three outside signals in two days. (1, 3, 6)",
        "links": [
         {
-         "text": "2",
-         "href": "https://wink-.github.io/daily-paper/2026-12-26.html#bm-02"
+         "text": "1",
+         "href": "https://wink-.github.io/daily-paper/2026-12-27.html#bm-01"
         },
         {
-         "text": "25",
-         "href": "https://wink-.github.io/daily-paper/2026-12-26.html#bm-25"
+         "text": "3",
+         "href": "https://wink-.github.io/daily-paper/2026-12-27.html#bm-03"
+        },
+        {
+         "text": "6",
+         "href": "https://wink-.github.io/daily-paper/2026-12-27.html#bm-06"
+        }
+       ]
+      },
+      {
+       "text": "Claims arrive as tables — megabytes, RAM and milliseconds are the new demo; a number we can re-measure beats a number we must trust. (3, 4, 5)",
+       "links": [
+        {
+         "text": "3",
+         "href": "https://wink-.github.io/daily-paper/2026-12-27.html#bm-03"
+        },
+        {
+         "text": "4",
+         "href": "https://wink-.github.io/daily-paper/2026-12-27.html#bm-04"
+        },
+        {
+         "text": "5",
+         "href": "https://wink-.github.io/daily-paper/2026-12-27.html#bm-05"
         }
        ]
       }
@@ -2883,12 +2899,12 @@
     },
     {
      "type": "paragraph",
-     "text": "Verdicts: 2 Test · 18 Watch · 0 Adopt · 23 Park",
+     "text": "Verdicts: 2 Test · 3 Watch · 0 Adopt · 2 Park",
      "links": []
     },
     {
      "type": "paragraph",
-     "text": "Tags: blood web agents models 3d computer-use worktrees baku mobile rattle rune vercel",
+     "text": "Tags: blood agents 3d rune web models",
      "links": []
     },
     {
@@ -2906,53 +2922,23 @@
      "rows": [
       [
        {
-        "text": "#04",
+        "text": "#06",
         "href": ""
        },
        {
-        "text": "@Rysana",
-        "href": "https://x.com/Rysana/status/2136552385015349402"
+        "text": "@withden_",
+        "href": "https://x.com/withden_/status/2136803867409207534"
        },
        {
-        "text": "FTLC compiles C/C++ with lower latency than GCC and Clang, smaller binaries.",
+        "text": "Open-sourcing a UI component built with Blood: surprisingly handy for AI agents",
         "href": ""
        },
        {
-        "text": "release",
+        "text": "tool blood web",
         "href": ""
        },
        {
-        "text": "🖼1 ▶",
-        "href": ""
-       },
-       {
-        "text": "Test",
-        "href": ""
-       },
-       {
-        "text": "[claim] 405× faster builds, 1.21× faster runs. [ours] smoke FTLC in scratch.",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "#16",
-        "href": ""
-       },
-       {
-        "text": "@mynameisyahia",
-        "href": "https://x.com/mynameisyahia/status/2136600291478798415"
-       },
-       {
-        "text": "A 26 MB browser from scratch in Blood; Playwright, Puppeteer, Selenium support; 3.8× faster.",
-        "href": ""
-       },
-       {
-        "text": "tool blood web computer-use",
-        "href": ""
-       },
-       {
-        "text": "🖼1 ▶",
+        "text": "—",
         "href": ""
        },
        {
@@ -2960,37 +2946,7 @@
         "href": ""
        },
        {
-        "text": "[claim] 3.8× faster, 34× less memory than headless Chromium. [ours] measure in scratch.",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "#02",
-        "href": ""
-       },
-       {
-        "text": "@webmaster",
-        "href": "https://x.com/webmaster/status/2136560077821677705"
-       },
-       {
-        "text": "A Rust/Rune Playwright-style runner validates 800 flows and 10k UI states in 15s.",
-        "href": ""
-       },
-       {
-        "text": "tool agents rune web",
-        "href": ""
-       },
-       {
-        "text": "🖼1 ▶",
-        "href": ""
-       },
-       {
-        "text": "Watch",
-        "href": ""
-       },
-       {
-        "text": "[claim] Rune-based runner guards agent-built UIs. [ours] re-check when the repo opens.",
+        "text": "[claim] BloodUI hands components to coding agents [ours] steal the registry pattern for rune-factory",
         "href": ""
        }
       ],
@@ -3000,45 +2956,15 @@
         "href": ""
        },
        {
-        "text": "@julionavrr",
-        "href": "https://x.com/julionavrr/status/2136545249807729071"
+        "text": "@Villageliar2",
+        "href": "https://x.com/Villageliar2/status/2136575869296546151"
        },
        {
-        "text": "bloodjs passes 91.2% of the test262 features it supports.",
+        "text": "I built the same thing but in BLOOD — <1 MB, 10x faster",
         "href": ""
        },
        {
-        "text": "benchmark blood web",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "Watch",
-        "href": ""
-       },
-       {
-        "text": "[claim] bloodjs: 91.2% of its test262 slice. [ours] re-check when the slice passes whole.",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "#06",
-        "href": ""
-       },
-       {
-        "text": "@rtzll",
-        "href": "https://x.com/rtzll/status/2136149521793216744"
-       },
-       {
-        "text": "sap: Blood git extension, worktrees on macOS: 1.29 GB to 2.15 MB.",
-        "href": ""
-       },
-       {
-        "text": "tool worktrees blood",
+        "text": "showcase 3d agents blood",
         "href": ""
        },
        {
@@ -3046,221 +2972,11 @@
         "href": ""
        },
        {
-        "text": "Watch",
+        "text": "Test",
         "href": ""
        },
        {
-        "text": "[claim] 2.15 MB worktrees in 1.38s on APFS. [ours] re-check when sap ships Linux.",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "#09",
-        "href": ""
-       },
-       {
-        "text": "@baronunread",
-        "href": "https://x.com/baronunread/status/2136420709869990100"
-       },
-       {
-        "text": "Blood Oath: Better Auth in Blood; 18× faster on SQLite, 7× on Postgres.",
-        "href": ""
-       },
-       {
-        "text": "release blood web",
-        "href": ""
-       },
-       {
-        "text": "🖼1 ▶",
-        "href": ""
-       },
-       {
-        "text": "Watch",
-        "href": ""
-       },
-       {
-        "text": "[claim] auth in Blood, 18× faster on SQLite. [ours] re-check when crypto is audited.",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "#13",
-        "href": ""
-       },
-       {
-        "text": "@dwhitedesign",
-        "href": "https://x.com/dwhitedesign/status/2136059940510777375"
-       },
-       {
-        "text": "452 KB background browser tabs for Mac apps and agents; 11.4× faster warm screenshots.",
-        "href": ""
-       },
-       {
-        "text": "tool blood computer-use",
-        "href": ""
-       },
-       {
-        "text": "🖼1 ▶",
-        "href": ""
-       },
-       {
-        "text": "Watch",
-        "href": ""
-       },
-       {
-        "text": "[claim] 452 KB browser tabs, faster warm screenshots. [ours] re-check when dormer ships Linux.",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "#17",
-        "href": ""
-       },
-       {
-        "text": "@Ldataengineer",
-        "href": "https://x.com/Ldataengineer/status/2136645027400962504"
-       },
-       {
-        "text": "Blood Anything: scan, migrate, verify — records original behavior so rewrites stay honest.",
-        "href": ""
-       },
-       {
-        "text": "tool blood agents",
-        "href": ""
-       },
-       {
-        "text": "🖼1 ▶",
-        "href": ""
-       },
-       {
-        "text": "Watch",
-        "href": ""
-       },
-       {
-        "text": "[claim] records originals, verifies each Blood port. [ours] proofkit's pattern; re-check when docs ship.",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "#25",
-        "href": ""
-       },
-       {
-        "text": "@PovilasKorop",
-        "href": "https://x.com/PovilasKorop/status/2136389262740210151"
-       },
-       {
-        "text": "/swarm vs no-swarm on 21 planted bugs: 20 found; swarms went deeper.",
-        "href": ""
-       },
-       {
-        "text": "benchmark agents models",
-        "href": ""
-       },
-       {
-        "text": "🖼1 ▶",
-        "href": ""
-       },
-       {
-        "text": "Watch",
-        "href": ""
-       },
-       {
-        "text": "[claim] swarms dug deeper on planted bugs. [ours] re-check when someone reruns it.",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "#34",
-        "href": ""
-       },
-       {
-        "text": "@waynesutton",
-        "href": "https://x.com/waynesutton/status/2135927462148427938"
-       },
-       {
-        "text": "Blood, Ultra, zerolang, Mk, Truss — which is fastest on Convex?",
-        "href": ""
-       },
-       {
-        "text": "benchmark blood models",
-        "href": ""
-       },
-       {
-        "text": "🖼1 ▶",
-        "href": ""
-       },
-       {
-        "text": "Watch",
-        "href": ""
-       },
-       {
-        "text": "[claim] five new languages raced on Convex. [ours] re-check when its method is published.",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "#38",
-        "href": ""
-       },
-       {
-        "text": "@thdxr",
-        "href": "https://x.com/thdxr/status/2136237191781064844"
-       },
-       {
-        "text": "another immature project: thorn",
-        "href": ""
-       },
-       {
-        "text": "tool blood",
-        "href": ""
-       },
-       {
-        "text": "▶",
-        "href": ""
-       },
-       {
-        "text": "Watch",
-        "href": ""
-       },
-       {
-        "text": "[claim] thorn: another public Anomaly project. [ours] re-check when thorn tags its next release.",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "#42",
-        "href": ""
-       },
-       {
-        "text": "@kitlangton",
-        "href": "https://x.com/kitlangton/status/2136585468942893119"
-       },
-       {
-        "text": "BLOODSHOT.",
-        "href": ""
-       },
-       {
-        "text": "release blood",
-        "href": ""
-       },
-       {
-        "text": "🖼1 ▶",
-        "href": ""
-       },
-       {
-        "text": "Watch",
-        "href": ""
-       },
-       {
-        "text": "[claim] bloodshot announced. [ours] re-check when its next release lands.",
+        "text": "[claim] Forma rebuilt in Blood, faster they say [ours] calibrate forma-3d against baku today",
         "href": ""
        }
       ],
@@ -3270,15 +2986,75 @@
         "href": ""
        },
        {
-        "text": "@rtzll",
-        "href": "https://x.com/rtzll/status/2136149524720521356"
+        "text": "@Rysana",
+        "href": "https://x.com/Rysana/status/2136630198481092769"
        },
        {
-        "text": "tell your agent to branch out: sap",
+        "text": "Unpipe: same Unix pipelines, fused to native code in real time, >100x faster",
         "href": ""
        },
        {
-        "text": "how-to worktrees blood",
+        "text": "tool",
+        "href": ""
+       },
+       {
+        "text": "🖼1 ▶",
+        "href": ""
+       },
+       {
+        "text": "Watch",
+        "href": ""
+       },
+       {
+        "text": "[claim] pipelines fuse to native code, 100x claim [ours] re-check when Unpipe's source lands",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#04",
+        "href": ""
+       },
+       {
+        "text": "@jrysana",
+        "href": "https://x.com/jrysana/status/2136629456894615718"
+       },
+       {
+        "text": "Python at the speed of C++/Rust, near-instantly — substance in the images",
+        "href": ""
+       },
+       {
+        "text": "showcase",
+        "href": ""
+       },
+       {
+        "text": "🖼1 ▶",
+        "href": ""
+       },
+       {
+        "text": "Watch",
+        "href": ""
+       },
+       {
+        "text": "[claim] Python at native speed via FTLC [ours] re-check when FTLC publishes a repo",
+        "href": ""
+       }
+      ],
+      [
+       {
+        "text": "#01",
+        "href": ""
+       },
+       {
+        "text": "@kitlangton",
+        "href": "https://x.com/kitlangton/status/2136579365379183008"
+       },
+       {
+        "text": "blood rune cometh — substance in the video",
+        "href": ""
+       },
+       {
+        "text": "news blood rune",
         "href": ""
        },
        {
@@ -3290,325 +3066,25 @@
         "href": ""
        },
        {
-        "text": "[claim] tell your agent to branch out. [ours] re-check when sap ships Linux.",
+        "text": "[claim] blood rune cometh [ours] re-check when Blood ships a rune target",
         "href": ""
        }
       ],
       [
        {
-        "text": "#11",
+        "text": "#02",
         "href": ""
        },
        {
-        "text": "@promptsson",
-        "href": "https://x.com/promptsson/status/2136504620117578214"
+        "text": "@NewsFromGoogle",
+        "href": "https://x.com/NewsFromGoogle/status/2135763894199050439"
        },
        {
-        "text": "Hemoglobin: a ~15 MB browser from scratch in Blood, MCP automation, Linux.",
+        "text": "Our most helpful Gemini tips and prompts from 2026, all in one place",
         "href": ""
        },
        {
-        "text": "showcase blood web computer-use",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "Watch",
-        "href": ""
-       },
-       {
-        "text": "[claim] 15 MB Linux browser with MCP automation. [ours] re-check when TLS is audited.",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "#21",
-        "href": ""
-       },
-       {
-        "text": "@Gsimone",
-        "href": "https://x.com/Gsimone/status/2136440427679011302"
-       },
-       {
-        "text": "New Blender short: Baku + bloodshot, ElevenLabs sounds.",
-        "href": ""
-       },
-       {
-        "text": "showcase baku blood 3d",
-        "href": ""
-       },
-       {
-        "text": "🖼1 ▶",
-        "href": ""
-       },
-       {
-        "text": "Watch",
-        "href": ""
-       },
-       {
-        "text": "[claim] Blender short made with Baku and bloodshot. [ours] re-check when a film ships.",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "#31",
-        "href": ""
-       },
-       {
-        "text": "@kitlangton",
-        "href": "https://x.com/kitlangton/status/2136585473699258802"
-       },
-       {
-        "text": "🔗 github.com/anomalyco/bloodshot",
-        "href": ""
-       },
-       {
-        "text": "news blood",
-        "href": ""
-       },
-       {
-        "text": "🖼1 ▶",
-        "href": ""
-       },
-       {
-        "text": "Watch",
-        "href": ""
-       },
-       {
-        "text": "[claim] bloodshot's repo, linked whole. [ours] re-check when its next release lands.",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "#33",
-        "href": ""
-       },
-       {
-        "text": "@LH",
-        "href": "https://x.com/LH/status/2136360744627401103"
-       },
-       {
-        "text": "Zed bootstrapped in Zed: 35× faster builds, 28× smaller binaries, Rust exorcized.",
-        "href": ""
-       },
-       {
-        "text": "news",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "Watch",
-        "href": ""
-       },
-       {
-        "text": "[claim] Zed builds 35× faster in Zed. [ours] re-check when ZedLang ships its release.",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "#39",
-        "href": ""
-       },
-       {
-        "text": "@grisetio",
-        "href": "https://x.com/grisetio/status/2136152427468636315"
-       },
-       {
-        "text": "blood hit nixpkgs in a day; reverted in 12 hours as immature.",
-        "href": ""
-       },
-       {
-        "text": "news blood",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "Watch",
-        "href": ""
-       },
-       {
-        "text": "[claim] nixpkgs reverted blood as immature. [ours] re-check when nixpkgs re-merges it.",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "#43",
-        "href": ""
-       },
-       {
-        "text": "@excalidraw",
-        "href": "https://x.com/excalidraw/status/2136152338976891243"
-       },
-       {
-        "text": "We're cooking something up with Blood.",
-        "href": ""
-       },
-       {
-        "text": "news blood",
-        "href": ""
-       },
-       {
-        "text": "🖼1 ▶",
-        "href": ""
-       },
-       {
-        "text": "Watch",
-        "href": ""
-       },
-       {
-        "text": "[claim] Excalidraw is building on Blood. [ours] re-check when it ships.",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "#36",
-        "href": ""
-       },
-       {
-        "text": "@garrytan",
-        "href": "https://x.com/garrytan/status/2136209675297366298"
-       },
-       {
-        "text": "Code for free with particle-1 at Capy; no ads, no restrictions.",
-        "href": ""
-       },
-       {
-        "text": "pricing models",
-        "href": ""
-       },
-       {
-        "text": "🖼1 ▶",
-        "href": ""
-       },
-       {
-        "text": "Watch",
-        "href": ""
-       },
-       {
-        "text": "[claim] particle-1 coding is free at Capy. [ours] re-check when caps appear.",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "#14",
-        "href": ""
-       },
-       {
-        "text": "@erkamyaman_ng",
-        "href": "https://x.com/erkamyaman_ng/status/2135994546345374146"
-       },
-       {
-        "text": "Blood Native: truly native mobile apps with Blood, built with Expo.",
-        "href": ""
-       },
-       {
-        "text": "tool blood mobile",
-        "href": ""
-       },
-       {
-        "text": "🖼1 ▶",
-        "href": ""
-       },
-       {
-        "text": "Park",
-        "href": ""
-       },
-       {
-        "text": "— mobile is not ours",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "#37",
-        "href": ""
-       },
-       {
-        "text": "@galfrevn",
-        "href": "https://x.com/galfrevn/status/2136077429651468421"
-       },
-       {
-        "text": "typ0 (blood type 0): fx rewritten; the numbers are wild.",
-        "href": ""
-       },
-       {
-        "text": "tool blood",
-        "href": ""
-       },
-       {
-        "text": "🖼1 ▶",
-        "href": ""
-       },
-       {
-        "text": "Park",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "#41",
-        "href": ""
-       },
-       {
-        "text": "@kitlangton",
-        "href": "https://x.com/kitlangton/status/2136254084927906127"
-       },
-       {
-        "text": "we fixed our CI; blood Windows builds are available now.",
-        "href": ""
-       },
-       {
-        "text": "release blood",
-        "href": ""
-       },
-       {
-        "text": "🖼1 ▶",
-        "href": ""
-       },
-       {
-        "text": "Park",
-        "href": ""
-       },
-       {
-        "text": "— our fleet is Linux",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "#01",
-        "href": ""
-       },
-       {
-        "text": "@ctatedev",
-        "href": "https://x.com/ctatedev/status/2136636164924912125"
-       },
-       {
-        "text": "A 211 KiB zero-compiler 3D engine in raw AArch64 machine code, CPU-only.",
-        "href": ""
-       },
-       {
-        "text": "showcase 3d vercel",
+        "text": "list",
         "href": ""
        },
        {
@@ -3630,555 +3106,15 @@
         "href": ""
        },
        {
-        "text": "@jrysana",
-        "href": "https://x.com/jrysana/status/2136659044505116839"
+        "text": "@shmidtqq",
+        "href": "https://x.com/shmidtqq/status/2136557388689817610"
        },
        {
-        "text": "Thirteen release-day FTLC films, all real results.",
+        "text": "claude ultra, chatgpt pro: 6 months free; google ai pro: 12; 27 more offers",
         "href": ""
        },
        {
-        "text": "showcase",
-        "href": ""
-       },
-       {
-        "text": "🖼1",
-        "href": ""
-       },
-       {
-        "text": "Park",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "#12",
-        "href": ""
-       },
-       {
-        "text": "@0x_tino",
-        "href": "https://x.com/0x_tino/status/2135621672841433426"
-       },
-       {
-        "text": "A browser mini-game written entirely in Blood.",
-        "href": ""
-       },
-       {
-        "text": "showcase blood",
-        "href": ""
-       },
-       {
-        "text": "🖼1 ▶",
-        "href": ""
-       },
-       {
-        "text": "Park",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "#18",
-        "href": ""
-       },
-       {
-        "text": "@i2cjak",
-        "href": "https://x.com/i2cjak/status/2136608231178821972"
-       },
-       {
-        "text": "KiCad ported to Blood: same file format, way faster.",
-        "href": ""
-       },
-       {
-        "text": "showcase blood",
-        "href": ""
-       },
-       {
-        "text": "🖼2 ▶",
-        "href": ""
-       },
-       {
-        "text": "Park",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "#22",
-        "href": ""
-       },
-       {
-        "text": "@kevinrose",
-        "href": "https://x.com/kevinrose/status/2136199711463977022"
-       },
-       {
-        "text": "Obsidian engine rewrite in Blood: 9–12× became 50×+.",
-        "href": ""
-       },
-       {
-        "text": "showcase blood",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "Park",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "#23",
-        "href": ""
-       },
-       {
-        "text": "@max_kelly",
-        "href": "https://x.com/max_kelly/status/2135881534389510453"
-       },
-       {
-        "text": "Firecrawl Local, rebuilt in Blood.",
-        "href": ""
-       },
-       {
-        "text": "showcase blood",
-        "href": ""
-       },
-       {
-        "text": "🖼1 ▶",
-        "href": ""
-       },
-       {
-        "text": "Park",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "#26",
-        "href": ""
-       },
-       {
-        "text": "@ryanvogel",
-        "href": "https://x.com/ryanvogel/status/2136228852661633161"
-       },
-       {
-        "text": "Gemini Neon designed, fabricated and ordered new hats via JLCPCB.",
-        "href": ""
-       },
-       {
-        "text": "showcase agents models",
-        "href": ""
-       },
-       {
-        "text": "🖼1 ▶",
-        "href": ""
-       },
-       {
-        "text": "Park",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "#27",
-        "href": ""
-       },
-       {
-        "text": "@theo",
-        "href": "https://x.com/theo/status/2136193752117252340"
-       },
-       {
-        "text": "Claude reset expires in 12 hours; use it; prompts below.",
-        "href": ""
-       },
-       {
-        "text": "how-to agents",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "Park",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "#28",
-        "href": ""
-       },
-       {
-        "text": "@0xfflock",
-        "href": "https://x.com/0xfflock/status/2136620558204997741"
-       },
-       {
-        "text": "iMac-intro-style 3D remodeling holiday video from fframes.",
-        "href": ""
-       },
-       {
-        "text": "showcase 3d",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "Park",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "#30",
-        "href": ""
-       },
-       {
-        "text": "@AaronCQL",
-        "href": "https://x.com/AaronCQL/status/2136367719591346535"
-       },
-       {
-        "text": "bjq design stolen and rewritten: 3.5× faster, 112× faster compiles.",
-        "href": ""
-       },
-       {
-        "text": "showcase blood",
-        "href": ""
-       },
-       {
-        "text": "🖼1 ▶",
-        "href": ""
-       },
-       {
-        "text": "Park",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "#08",
-        "href": ""
-       },
-       {
-        "text": "@mvanhorn",
-        "href": "https://x.com/mvanhorn/status/2136657236105826697"
-       },
-       {
-        "text": "We are so early; ask your agent to rewrite your app in Blood.",
-        "href": ""
-       },
-       {
-        "text": "opinion blood",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "Park",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "#10",
-        "href": ""
-       },
-       {
-        "text": "@prasad_pilla",
-        "href": "https://x.com/prasad_pilla/status/2135804702155759880"
-       },
-       {
-        "text": "Day-one Blood builds: editors, compilers, games, bpip, computer-use — sizes and speeds.",
-        "href": ""
-       },
-       {
-        "text": "list blood",
-        "href": ""
-       },
-       {
-        "text": "🖼4",
-        "href": ""
-       },
-       {
-        "text": "Park",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "#15",
-        "href": ""
-       },
-       {
-        "text": "@mynameisyahia",
-        "href": "https://x.com/mynameisyahia/status/2136600493916889221"
-       },
-       {
-        "text": "it's open source too: star blood-browser.",
-        "href": ""
-       },
-       {
-        "text": "news blood web",
-        "href": ""
-       },
-       {
-        "text": "▶",
-        "href": ""
-       },
-       {
-        "text": "Park",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "#19",
-        "href": ""
-       },
-       {
-        "text": "@LukeParkerDev",
-        "href": "https://x.com/LukeParkerDev/status/2136594408296661197"
-       },
-       {
-        "text": "Beating Rust at runtime is cool; compile time is the real bottleneck.",
-        "href": ""
-       },
-       {
-        "text": "opinion",
-        "href": ""
-       },
-       {
-        "text": "🖼1",
-        "href": ""
-       },
-       {
-        "text": "Park",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "#20",
-        "href": ""
-       },
-       {
-        "text": "@LukeParkerDev",
-        "href": "https://x.com/LukeParkerDev/status/2136598045534093412"
-       },
-       {
-        "text": "A compile-cost table; signal for agent concurrency on the same hardware.",
-        "href": ""
-       },
-       {
-        "text": "opinion",
-        "href": ""
-       },
-       {
-        "text": "🖼1",
-        "href": ""
-       },
-       {
-        "text": "Park",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "#24",
-        "href": ""
-       },
-       {
-        "text": "@RattleClient",
-        "href": "https://x.com/RattleClient/status/2136217791439245810"
-       },
-       {
-        "text": "Rattle-coded: agents rewriting all software needs new languages, testing, verification.",
-        "href": ""
-       },
-       {
-        "text": "opinion rattle",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "Park",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "#29",
-        "href": ""
-       },
-       {
-        "text": "@elonmusk",
-        "href": "https://x.com/elonmusk/status/2136508265571721228"
-       },
-       {
-        "text": "SpaceX trains a 3.6T model in ~20 days on 220k GB300s, custom C/C++ stack.",
-        "href": ""
-       },
-       {
-        "text": "news",
-        "href": ""
-       },
-       {
-        "text": "▶",
-        "href": ""
-       },
-       {
-        "text": "Park",
-        "href": ""
-       },
-       {
-        "text": "— their stack, their numbers",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "#40",
-        "href": ""
-       },
-       {
-        "text": "@kitlangton",
-        "href": "https://x.com/kitlangton/status/2136252948208619898"
-       },
-       {
-        "text": "Kit talks Blood with friends; video.",
-        "href": ""
-       },
-       {
-        "text": "news blood",
-        "href": ""
-       },
-       {
-        "text": "🖼1",
-        "href": ""
-       },
-       {
-        "text": "Park",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "#32",
-        "href": ""
-       },
-       {
-        "text": "@Mike_kim714",
-        "href": "https://x.com/Mike_kim714/status/2136154067449581757"
-       },
-       {
-        "text": "Putting-gate drills at three levels; the pelz travels well.",
-        "href": ""
-       },
-       {
-        "text": "off-topic",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       },
-       {
-        "text": "Park",
-        "href": ""
-       },
-       {
-        "text": "—",
-        "href": ""
-       }
-      ],
-      [
-       {
-        "text": "#35",
-        "href": ""
-       },
-       {
-        "text": "@Makera_Inc",
-        "href": "https://x.com/Makera_Inc/status/2135367090148413556"
-       },
-       {
-        "text": "Makera Z1: compact desktop CNC, quick tool changes, wide materials.",
-        "href": ""
-       },
-       {
-        "text": "hardware",
+        "text": "pricing models",
         "href": ""
        },
        {
@@ -4206,51 +3142,33 @@
      "ordered": false,
      "items": [
       {
-       "text": "Blood Browser and Hemoglobin both ship pre-audit — each author says don't trust the crypto yet; re-check when either posts an audit (card 16, card 11).",
+       "text": "Blood × Rune (card 01): when Blood's repository ships a rune target, rune-factory gains a native sibling — re-check at each Blood release.",
        "links": [
         {
-         "text": "card 16",
-         "href": "https://wink-.github.io/daily-paper/2026-12-26.html#bm-16"
+         "text": "01",
+         "href": "https://wink-.github.io/daily-paper/2026-12-27.html#bm-01"
+        }
+       ]
+      },
+      {
+       "text": "FTLC (cards 04, 05): two showcases in two days name it, and neither links a source — re-check when an FTLC repository or paper lands.",
+       "links": [
+        {
+         "text": "04",
+         "href": "https://wink-.github.io/daily-paper/2026-12-27.html#bm-04"
         },
         {
-         "text": "card 11",
-         "href": "https://wink-.github.io/daily-paper/2026-12-26.html#bm-11"
+         "text": "05",
+         "href": "https://wink-.github.io/daily-paper/2026-12-27.html#bm-05"
         }
        ]
       },
       {
-       "text": "sap wants our worktrees but speaks Apple Silicon only; re-check when its README leaves macOS-only (card 6).",
+       "text": "Forma, renamed sculta-3d (card 03): the npm package we ran warns it renamed — re-check when the renamed package publishes benchmarks we can rerun.",
        "links": [
         {
-         "text": "card 6",
-         "href": "https://wink-.github.io/daily-paper/2026-12-26.html#bm-06"
-        }
-       ]
-      },
-      {
-       "text": "bloodjs claims 91.2% of its test262 slice; re-check when the slice passes whole (card 3).",
-       "links": [
-        {
-         "text": "card 3",
-         "href": "https://wink-.github.io/daily-paper/2026-12-26.html#bm-03"
-        }
-       ]
-      },
-      {
-       "text": "FTLC's 405× is its own RocksDB replay against GCC 16 at -O3; our test calibrates it this week, and re-check when a third party reproduces it (card 4).",
-       "links": [
-        {
-         "text": "card 4",
-         "href": "https://wink-.github.io/daily-paper/2026-12-26.html#bm-04"
-        }
-       ]
-      },
-      {
-       "text": "The native-kit card said \"we killed Chromium\"; the repository is now dormer, \"a deterministic rendering engine in Rust, with WebKit views\" — re-check when dormer's README explains the rename (card 13).",
-       "links": [
-        {
-         "text": "card 13",
-         "href": "https://wink-.github.io/daily-paper/2026-12-26.html#bm-13"
+         "text": "03",
+         "href": "https://wink-.github.io/daily-paper/2026-12-27.html#bm-03"
         }
        ]
       }
@@ -4267,20 +3185,20 @@
      "ordered": true,
      "items": [
       {
-       "text": "Smoke FTLC (Rysana) on our worker and time one C probe — Hypothesis FTLC, the compiler Rysana released on Christmas Day (card 4), installs on our Linux arm64 worker from its installer and compiles a small C probe into a binary that runs and prints what it should. Its 405× headline is a geometric mean over its own corpus — a RocksDB build replayed against GCC 16 at -O3 on one thread — and our box has no GCC installed, so this test cannot decide that claim; it is a calibration of install-and-run here, with one absolute wall-clock datapoint recorded. — Passes when the installer completes in scratch, the probe compiles, the binary runs with the expected output, and the compile-plus-run wall-clock is recorded in the result log. Fails when the installer refuses, the probe fails to build, the binary misbehaves — or the probe passes before any edit, which voids the test (checked first: ftlc is absent on this machine today). — From card 4 — S · about one hour Test",
+       "text": "forma-3d vs baku: one small part, three numbers — Hypothesis forma-3d 0.4.6 — a zero-dependency, ~0.8 MB WASM-backed CLI the npm registry describes as built for AI agents — runs on this Linux arm64 worker (checked today: bunx forma-3d --version prints \"forma 0.4.6\"; the package warns it renamed to sculta-3d). We expect it to model and export one small parametric part next to baku, with startup and RSS in the same league as its viral numbers. This is a calibration: it cannot decide the quoted 30K stars or \"10x faster\" claims, only whether the tool works here and what it costs us. — Passes when a calibration row exists in the lab's eval results recording download size, peak RSS, wall time and a valid export for both forma-3d and baku on the same part — a row that does not exist today (checked: no forma-vs-baku measurement in the lab's eval results). Fails when either tool cannot complete the part, its export fails validation, or forma's startup lands more than 2× baku's on the same box. — From card 03 (Forma / forma-3d on npm) — S · about two hours Test",
        "links": [
         {
-         "text": "card 4",
-         "href": "https://wink-.github.io/daily-paper/2026-12-26.html#bm-04"
+         "text": "card 03",
+         "href": "https://wink-.github.io/daily-paper/2026-12-27.html#bm-03"
         }
        ]
       },
       {
-       "text": "Drive Blood Browser (Context.dev) on our worker: HTML, screenshot, one MCP call — Hypothesis blood-browser, the 26 MB headless browser Context.dev wrote in Blood and released in our window (card 16), installs on Linux arm64 from its install script, which covers x64 and Arm64, and returns the post-JavaScript HTML and a screenshot of a local test page, and its built-in MCP server answers one tool call — the capability a computer-use plugin of ours would ride. Its published multipliers (3.8× faster crawl, 34× less memory versus chrome-headless-shell 151) are not re-measured here: no Chromium baseline is installed on this box, so the test is a calibration of install-and-drive, not of the numbers. — Passes when blood-browser html returns the rendered HTML of a local page, blood-browser screenshot writes a PNG, and blood-browser mcp answers one tool call, all within the box. Fails when the installer fails, any step errors, or the MCP server does not respond — or any step succeeds before the tool is installed, which voids the test (checked first: blood-browser is absent on this machine today). — From card 16 — M · about two hours Test",
+       "text": "BloodUI: copy one component into a scratch page — Hypothesis BloodUI's site — blood-ui.vercel.app, fetched today — says its components are \"agent-first: copy a component into your project or hand the registry to a coding agent\", MIT licensed. If the registry is fetchable, one component should render in a scratch page without a build step, and its markup pattern is what rune-factory would borrow. — Passes when one BloodUI component renders in a scratch page from its registry source and a note on the agent-readable markup pattern lands in rune-factory's docs — both absent today (checked: the site is live; rune-factory holds no BloodUI component or pattern note). Fails when the registry is not fetchable or the component needs tooling the lab does not run. — From card 06 (BloodUI, blood-ui.vercel.app) — S · about one hour Test",
        "links": [
         {
-         "text": "card 16",
-         "href": "https://wink-.github.io/daily-paper/2026-12-26.html#bm-16"
+         "text": "card 06",
+         "href": "https://wink-.github.io/daily-paper/2026-12-27.html#bm-06"
         }
        ]
       }
@@ -4294,396 +3212,171 @@
    "blocks": [
     {
      "type": "paragraph",
-     "text": "The meter caught its quarry: bloodshot went from repository creation to a signed Linux release in one hour and forty-five minutes, and the corpus around it grew a browser layer in the same window. We proposed two cheap calibrations — a compiler and a browser — because both now install with one command and both publish their numbers.",
+     "text": "No half was quiet today. The through-line is size: a language shipping two patch releases in a day, a benchmark that fits in one issue, an MCP server with zero dependencies, a CAD kernel that lives in one WASM file. Small is what agents can carry, and everyone this paper watches spent the window getting smaller and faster. Believe none of it until it is measured — baku's own issue shows the honest way: median of twenty runs, scripts published, caveats stated.",
      "links": []
     },
     {
      "type": "paragraph",
-     "text": "Method: gathered from the GitHub API with read-only GET requests in the window Dec 25, 12:00:04 → Dec 26, 12:00:04 UTC. Every count came from per-repository listings; commits are those on each default branch with committer dates inside the window. The organization totals for pull requests opened (Anomaly 1726, Vercel 148, Laravel 34) and issues opened (1146, 9, 18) are the search API's counts for the window; the search exceeds its 1,000-item cap only for Anomaly, where blood was set aside with -repo: and counted separately (1203 PRs, 651 issues). What the search counts beyond the tables: Anomaly — 6 PRs (opentui 2, blood-benchmarks 2, astro-sst 1, terminal-control 1) and 2 issues (crypt 1, deadbolt 1); Vercel — 8 PRs (vercel 4, streamdown 3, ncc 1) and 0 issues; Laravel — 21 PRs (framework 13, docs 2, passkeys-server 2, passkeys 1, horizon 1, surveyor 1, vs-code-extension 1) and 2 issues (laravel/rust 1, laravel/go 1). Commit, merge and release figures are sums of the tables' per-repository counts, added twice; blood's PR and issue cells come from its own repo-scoped searches, whose totals its 24-hour listing cannot carry. radiant and wrath (Anomaly), vercel-rs and vercel-py (Vercel) were pushed since the window began but idle inside it, so they have no rows. Rob's half covers public repositories only — 118 counted to the window's end, 20 forks excluded; every named repository was checked private=false; the search for his pull requests and issues elsewhere returned only his own daily-paper pull requests, so nothing outside his repositories carries his name this window. Bookmarks were read with scripts/parse_cards.py from the 2026-12-25 archive, the latest available at press time: 43 cards, one ledger row each, its own link and media mark on every row. Every issue and pull request named open, closed or merged was asked of the API again before this commit, as were blood-watch's three pull requests, two of which merged minutes after the window closed and are counted as opened inside it. FTLC's 405×, bloodjs's 91.2% and blood-browser's multipliers are the authors' own figures; the repositories behind them were read today. The page was checked with scripts/check_edition.py --check --skip-feed.",
+     "text": "Method: counts from the GitHub API with the window's ends applied to listings and searches — commits, pull requests, issues and releases per repository, commits counted once per repository and summed; pull requests opened and issues opened cross-checked against the org-wide search API (anomalyco 1,609/986, vercel 142/13, laravel 168/47). The search surplus beyond the tables sits in repositories without a row: anomalyco — bpack 5 PRs, opencode-mobile 1 PR and 7 issues, opentui 1 PR and 1 issue, blood-benchmarks 1 PR; vercel — vercel 2, streamdown 3 PRs and 1 issue, vercel-py 1 PR and 1 issue, speed-insights 1, vercel-plugin 1; laravel — 13 PRs across ai, lsp, cashier-stripe, sanctum, pulse, scout, pennant, laravel and docs. Rob's half covers his public repositories only: 122 in the listing, 20 forks excluded, and no pull request or issue opened outside his own repositories in the window. Bookmarks read with scripts/parse_cards.py from the 2026-12-26 archive — today's archive was not yet posted — 7 cards, every card read, none of the media loaded or described beyond what the archive says. Every issue and pull request called open above was re-read at commit time. No figure is a partial count; vercel/ai's 102 releases is the complete window count.",
      "links": []
     }
    ]
   }
  ],
- "editor_note": "The meter caught its quarry: bloodshot went from repository creation to a signed Linux release in one hour and forty-five minutes, and the corpus around it grew a browser layer in the same window. We proposed two cheap calibrations — a compiler and a browser — because both now install with one command and both publish their numbers. Method: gathered from the GitHub API with read-only GET requests in the window Dec 25, 12:00:04 → Dec 26, 12:00:04 UTC. Every count came from per-repository listings; commits are those on each default branch with committer dates inside the window. The organization totals for pull requests opened (Anomaly 1726, Vercel 148, Laravel 34) and issues opened (1146, 9, 18) are the search API's counts for the window; the search exceeds its 1,000-item cap only for Anomaly, where blood was set aside with -repo: and counted separately (1203 PRs, 651 issues). What the search counts beyond the tables: Anomaly — 6 PRs (opentui 2, blood-benchmarks 2, astro-sst 1, terminal-control 1) and 2 issues (crypt 1, deadbolt 1); Vercel — 8 PRs (vercel 4, streamdown 3, ncc 1) and 0 issues; Laravel — 21 PRs (framework 13, docs 2, passkeys-server 2, passkeys 1, horizon 1, surveyor 1, vs-code-extension 1) and 2 issues (laravel/rust 1, laravel/go 1). Commit, merge and release figures are sums of the tables' per-repository counts, added twice; blood's PR and issue cells come from its own repo-scoped searches, whose totals its 24-hour listing cannot carry. radiant and wrath (Anomaly), vercel-rs and vercel-py (Vercel) were pushed since the window began but idle inside it, so they have no rows. Rob's half covers public repositories only — 118 counted to the window's end, 20 forks excluded; every named repository was checked private=false; the search for his pull requests and issues elsewhere returned only his own daily-paper pull requests, so nothing outside his repositories carries his name this window. Bookmarks were read with scripts/parse_cards.py from the 2026-12-25 archive, the latest available at press time: 43 cards, one ledger row each, its own link and media mark on every row. Every issue and pull request named open, closed or merged was asked of the API again before this commit, as were blood-watch's three pull requests, two of which merged minutes after the window closed and are counted as opened inside it. FTLC's 405×, bloodjs's 91.2% and blood-browser's multipliers are the authors' own figures; the repositories behind them were read today. The page was checked with scripts/check_edition.py --check --skip-feed.",
+ "editor_note": "No half was quiet today. The through-line is size: a language shipping two patch releases in a day, a benchmark that fits in one issue, an MCP server with zero dependencies, a CAD kernel that lives in one WASM file. Small is what agents can carry, and everyone this paper watches spent the window getting smaller and faster. Believe none of it until it is measured — baku's own issue shows the honest way: median of twenty runs, scripts published, caveats stated. Method: counts from the GitHub API with the window's ends applied to listings and searches — commits, pull requests, issues and releases per repository, commits counted once per repository and summed; pull requests opened and issues opened cross-checked against the org-wide search API (anomalyco 1,609/986, vercel 142/13, laravel 168/47). The search surplus beyond the tables sits in repositories without a row: anomalyco — bpack 5 PRs, opencode-mobile 1 PR and 7 issues, opentui 1 PR and 1 issue, blood-benchmarks 1 PR; vercel — vercel 2, streamdown 3 PRs and 1 issue, vercel-py 1 PR and 1 issue, speed-insights 1, vercel-plugin 1; laravel — 13 PRs across ai, lsp, cashier-stripe, sanctum, pulse, scout, pennant, laravel and docs. Rob's half covers his public repositories only: 122 in the listing, 20 forks excluded, and no pull request or issue opened outside his own repositories in the window. Bookmarks read with scripts/parse_cards.py from the 2026-12-26 archive — today's archive was not yet posted — 7 cards, every card read, none of the media loaded or described beyond what the archive says. Every issue and pull request called open above was re-read at commit time. No figure is a partial count; vercel/ai's 102 releases is the complete window count.",
  "links": {
-  "html": "https://wink-.github.io/daily-paper/2026-12-26.html",
-  "json": "https://wink-.github.io/daily-paper/data/2026-12-26.json",
-  "markdown": "https://wink-.github.io/daily-paper/2026-12-26.md",
+  "html": "https://wink-.github.io/daily-paper/2026-12-27.html",
+  "json": "https://wink-.github.io/daily-paper/data/2026-12-27.json",
+  "markdown": "https://wink-.github.io/daily-paper/2026-12-27.md",
   "feed": "https://wink-.github.io/daily-paper/feed.xml",
   "index": "https://wink-.github.io/daily-paper/index.html"
  },
  "kpis": [
   {
-   "value": "1423",
+   "value": "1692",
    "label": "Anomaly commits"
   },
   {
-   "value": "1726",
+   "value": "1609",
    "label": "Anomaly PRs opened"
   },
   {
-   "value": "1408",
-   "label": "Anomaly PRs merged"
+   "value": "142",
+   "label": "Vercel PRs opened"
   },
   {
-   "value": "108",
-   "label": "Vercel PRs merged"
+   "value": "103",
+   "label": "Vercel releases"
   },
   {
-   "value": "57",
-   "label": "Laravel commits"
+   "value": "168",
+   "label": "Laravel PRs opened"
   },
   {
-   "value": "5",
+   "value": "64",
+   "label": "Rob commits"
+  },
+  {
+   "value": "8",
    "label": "Rob repos active"
   },
   {
-   "value": "43",
+   "value": "7",
    "label": "Bookmark cards"
   }
  ],
  "bookmarks": {
-  "archive_date": "2026-12-25",
-  "cards": 43,
+  "archive_date": "2026-12-26",
+  "cards": 7,
   "verdict_counts": {
    "test": 2,
-   "watch": 18,
+   "watch": 3,
    "adopt": 0,
-   "park": 23
+   "park": 2
   },
   "themes": [
    {
-    "title": "Three browsers, one week, no Chromium.",
-    "text": "Three browsers, one week, no Chromium. Hemoglobin, blood-browser and dormer rebuild the agent-browser layer from scratch in Blood — screenshots, Playwright and MCP included. (11, 13, 16)",
+    "title": "Agent tools compile small and native",
+    "text": "Agent tools compile small and native — Forma in Rust, two FTLC builds and Unpipe make the same pitch from unrelated corners: strip the runtime, keep the tool. (3, 4, 5)",
     "cards": [
-     11,
-     13,
-     16
-    ],
-    "links": [
-     {
-      "text": "11",
-      "href": "https://wink-.github.io/daily-paper/2026-12-26.html#bm-11"
-     },
-     {
-      "text": "13",
-      "href": "https://wink-.github.io/daily-paper/2026-12-26.html#bm-13"
-     },
-     {
-      "text": "16",
-      "href": "https://wink-.github.io/daily-paper/2026-12-26.html#bm-16"
-     }
-    ]
-   },
-   {
-    "title": "Adoption outruns the gatekeepers.",
-    "text": "Adoption outruns the gatekeepers. nixpkgs merged Blood in a day and reverted it in twelve hours, while upstream shipped Windows builds and three more releases. (39, 41)",
-    "cards": [
-     39,
-     41
-    ],
-    "links": [
-     {
-      "text": "39",
-      "href": "https://wink-.github.io/daily-paper/2026-12-26.html#bm-39"
-     },
-     {
-      "text": "41",
-      "href": "https://wink-.github.io/daily-paper/2026-12-26.html#bm-41"
-     }
-    ]
-   },
-   {
-    "title": "Rewrites are learning to prove themselves.",
-    "text": "Rewrites are learning to prove themselves. blood-anything records original behavior and verifies every ported function; FTLC publishes its benchmark method next to its 405× headline. (17, 4, 34)",
-    "cards": [
+     3,
      4,
-     17,
-     34
+     5
     ],
     "links": [
      {
-      "text": "17",
-      "href": "https://wink-.github.io/daily-paper/2026-12-26.html#bm-17"
+      "text": "3",
+      "href": "https://wink-.github.io/daily-paper/2026-12-27.html#bm-03"
      },
      {
       "text": "4",
-      "href": "https://wink-.github.io/daily-paper/2026-12-26.html#bm-04"
+      "href": "https://wink-.github.io/daily-paper/2026-12-27.html#bm-04"
      },
      {
-      "text": "34",
-      "href": "https://wink-.github.io/daily-paper/2026-12-26.html#bm-34"
+      "text": "5",
+      "href": "https://wink-.github.io/daily-paper/2026-12-27.html#bm-05"
      }
     ]
    },
    {
-    "title": "Agents are being graded on interfaces and bugs.",
-    "text": "Agents are being graded on interfaces and bugs. A Rune-based runner validates ten thousand UI states for agent-built frontends; a planted-bug swarm run asks whether many agents beat one. (2, 25)",
+    "title": "Blood reaches past the lab",
+    "text": "Blood reaches past the lab — the language's author teases Rune, a stranger rebuilds Forma in Blood, a third ships Blood UI components: three outside signals in two days. (1, 3, 6)",
     "cards": [
-     2,
-     25
+     1,
+     3,
+     6
     ],
     "links": [
      {
-      "text": "2",
-      "href": "https://wink-.github.io/daily-paper/2026-12-26.html#bm-02"
+      "text": "1",
+      "href": "https://wink-.github.io/daily-paper/2026-12-27.html#bm-01"
      },
      {
-      "text": "25",
-      "href": "https://wink-.github.io/daily-paper/2026-12-26.html#bm-25"
+      "text": "3",
+      "href": "https://wink-.github.io/daily-paper/2026-12-27.html#bm-03"
+     },
+     {
+      "text": "6",
+      "href": "https://wink-.github.io/daily-paper/2026-12-27.html#bm-06"
+     }
+    ]
+   },
+   {
+    "title": "Claims arrive as tables",
+    "text": "Claims arrive as tables — megabytes, RAM and milliseconds are the new demo; a number we can re-measure beats a number we must trust. (3, 4, 5)",
+    "cards": [
+     3,
+     4,
+     5
+    ],
+    "links": [
+     {
+      "text": "3",
+      "href": "https://wink-.github.io/daily-paper/2026-12-27.html#bm-03"
+     },
+     {
+      "text": "4",
+      "href": "https://wink-.github.io/daily-paper/2026-12-27.html#bm-04"
+     },
+     {
+      "text": "5",
+      "href": "https://wink-.github.io/daily-paper/2026-12-27.html#bm-05"
      }
     ]
    }
   ],
   "ledger": [
    {
-    "n": 4,
-    "handle": "@Rysana",
-    "url": "https://x.com/Rysana/status/2136552385015349402",
-    "gist": "FTLC compiles C/C++ with lower latency than GCC and Clang, smaller binaries.",
-    "kind": "release",
-    "tags": [],
-    "media": {
-     "text": "🖼1 ▶",
-     "images": 1,
-     "video": true
-    },
-    "for_us": "test",
-    "angle": {
-     "claim": "405× faster builds, 1.21× faster runs.",
-     "ours": "smoke FTLC in scratch.",
-     "text": "[claim] 405× faster builds, 1.21× faster runs. [ours] smoke FTLC in scratch."
-    }
-   },
-   {
-    "n": 16,
-    "handle": "@mynameisyahia",
-    "url": "https://x.com/mynameisyahia/status/2136600291478798415",
-    "gist": "A 26 MB browser from scratch in Blood; Playwright, Puppeteer, Selenium support; 3.8× faster.",
+    "n": 6,
+    "handle": "@withden_",
+    "url": "https://x.com/withden_/status/2136803867409207534",
+    "gist": "Open-sourcing a UI component built with Blood: surprisingly handy for AI agents",
     "kind": "tool",
     "tags": [
      "blood",
-     "web",
-     "computer-use"
-    ],
-    "media": {
-     "text": "🖼1 ▶",
-     "images": 1,
-     "video": true
-    },
-    "for_us": "test",
-    "angle": {
-     "claim": "3.8× faster, 34× less memory than headless Chromium.",
-     "ours": "measure in scratch.",
-     "text": "[claim] 3.8× faster, 34× less memory than headless Chromium. [ours] measure in scratch."
-    }
-   },
-   {
-    "n": 2,
-    "handle": "@webmaster",
-    "url": "https://x.com/webmaster/status/2136560077821677705",
-    "gist": "A Rust/Rune Playwright-style runner validates 800 flows and 10k UI states in 15s.",
-    "kind": "tool",
-    "tags": [
-     "agents",
-     "rune",
      "web"
     ],
     "media": {
-     "text": "🖼1 ▶",
-     "images": 1,
-     "video": true
+     "text": "—",
+     "images": 0,
+     "video": false
     },
-    "for_us": "watch",
+    "for_us": "test",
     "angle": {
-     "claim": "Rune-based runner guards agent-built UIs.",
-     "ours": "re-check when the repo opens.",
-     "text": "[claim] Rune-based runner guards agent-built UIs. [ours] re-check when the repo opens."
+     "claim": "BloodUI hands components to coding agents",
+     "ours": "steal the registry pattern for rune-factory",
+     "text": "[claim] BloodUI hands components to coding agents [ours] steal the registry pattern for rune-factory"
     }
    },
    {
     "n": 3,
-    "handle": "@julionavrr",
-    "url": "https://x.com/julionavrr/status/2136545249807729071",
-    "gist": "bloodjs passes 91.2% of the test262 features it supports.",
-    "kind": "benchmark",
+    "handle": "@Villageliar2",
+    "url": "https://x.com/Villageliar2/status/2136575869296546151",
+    "gist": "I built the same thing but in BLOOD — <1 MB, 10x faster",
+    "kind": "showcase",
     "tags": [
-     "blood",
-     "web"
-    ],
-    "media": {
-     "text": "—",
-     "images": 0,
-     "video": false
-    },
-    "for_us": "watch",
-    "angle": {
-     "claim": "bloodjs: 91.2% of its test262 slice.",
-     "ours": "re-check when the slice passes whole.",
-     "text": "[claim] bloodjs: 91.2% of its test262 slice. [ours] re-check when the slice passes whole."
-    }
-   },
-   {
-    "n": 6,
-    "handle": "@rtzll",
-    "url": "https://x.com/rtzll/status/2136149521793216744",
-    "gist": "sap: Blood git extension, worktrees on macOS: 1.29 GB to 2.15 MB.",
-    "kind": "tool",
-    "tags": [
-     "worktrees",
-     "blood"
-    ],
-    "media": {
-     "text": "🖼1 ▶",
-     "images": 1,
-     "video": true
-    },
-    "for_us": "watch",
-    "angle": {
-     "claim": "2.15 MB worktrees in 1.38s on APFS.",
-     "ours": "re-check when sap ships Linux.",
-     "text": "[claim] 2.15 MB worktrees in 1.38s on APFS. [ours] re-check when sap ships Linux."
-    }
-   },
-   {
-    "n": 9,
-    "handle": "@baronunread",
-    "url": "https://x.com/baronunread/status/2136420709869990100",
-    "gist": "Blood Oath: Better Auth in Blood; 18× faster on SQLite, 7× on Postgres.",
-    "kind": "release",
-    "tags": [
-     "blood",
-     "web"
-    ],
-    "media": {
-     "text": "🖼1 ▶",
-     "images": 1,
-     "video": true
-    },
-    "for_us": "watch",
-    "angle": {
-     "claim": "auth in Blood, 18× faster on SQLite.",
-     "ours": "re-check when crypto is audited.",
-     "text": "[claim] auth in Blood, 18× faster on SQLite. [ours] re-check when crypto is audited."
-    }
-   },
-   {
-    "n": 13,
-    "handle": "@dwhitedesign",
-    "url": "https://x.com/dwhitedesign/status/2136059940510777375",
-    "gist": "452 KB background browser tabs for Mac apps and agents; 11.4× faster warm screenshots.",
-    "kind": "tool",
-    "tags": [
-     "blood",
-     "computer-use"
-    ],
-    "media": {
-     "text": "🖼1 ▶",
-     "images": 1,
-     "video": true
-    },
-    "for_us": "watch",
-    "angle": {
-     "claim": "452 KB browser tabs, faster warm screenshots.",
-     "ours": "re-check when dormer ships Linux.",
-     "text": "[claim] 452 KB browser tabs, faster warm screenshots. [ours] re-check when dormer ships Linux."
-    }
-   },
-   {
-    "n": 17,
-    "handle": "@Ldataengineer",
-    "url": "https://x.com/Ldataengineer/status/2136645027400962504",
-    "gist": "Blood Anything: scan, migrate, verify — records original behavior so rewrites stay honest.",
-    "kind": "tool",
-    "tags": [
-     "blood",
-     "agents"
-    ],
-    "media": {
-     "text": "🖼1 ▶",
-     "images": 1,
-     "video": true
-    },
-    "for_us": "watch",
-    "angle": {
-     "claim": "records originals, verifies each Blood port.",
-     "ours": "proofkit's pattern; re-check when docs ship.",
-     "text": "[claim] records originals, verifies each Blood port. [ours] proofkit's pattern; re-check when docs ship."
-    }
-   },
-   {
-    "n": 25,
-    "handle": "@PovilasKorop",
-    "url": "https://x.com/PovilasKorop/status/2136389262740210151",
-    "gist": "/swarm vs no-swarm on 21 planted bugs: 20 found; swarms went deeper.",
-    "kind": "benchmark",
-    "tags": [
+     "3d",
      "agents",
-     "models"
-    ],
-    "media": {
-     "text": "🖼1 ▶",
-     "images": 1,
-     "video": true
-    },
-    "for_us": "watch",
-    "angle": {
-     "claim": "swarms dug deeper on planted bugs.",
-     "ours": "re-check when someone reruns it.",
-     "text": "[claim] swarms dug deeper on planted bugs. [ours] re-check when someone reruns it."
-    }
-   },
-   {
-    "n": 34,
-    "handle": "@waynesutton",
-    "url": "https://x.com/waynesutton/status/2135927462148427938",
-    "gist": "Blood, Ultra, zerolang, Mk, Truss — which is fastest on Convex?",
-    "kind": "benchmark",
-    "tags": [
-     "blood",
-     "models"
-    ],
-    "media": {
-     "text": "🖼1 ▶",
-     "images": 1,
-     "video": true
-    },
-    "for_us": "watch",
-    "angle": {
-     "claim": "five new languages raced on Convex.",
-     "ours": "re-check when its method is published.",
-     "text": "[claim] five new languages raced on Convex. [ours] re-check when its method is published."
-    }
-   },
-   {
-    "n": 38,
-    "handle": "@thdxr",
-    "url": "https://x.com/thdxr/status/2136237191781064844",
-    "gist": "another immature project: thorn",
-    "kind": "tool",
-    "tags": [
-     "blood"
-    ],
-    "media": {
-     "text": "▶",
-     "images": 0,
-     "video": true
-    },
-    "for_us": "watch",
-    "angle": {
-     "claim": "thorn: another public Anomaly project.",
-     "ours": "re-check when thorn tags its next release.",
-     "text": "[claim] thorn: another public Anomaly project. [ours] re-check when thorn tags its next release."
-    }
-   },
-   {
-    "n": 42,
-    "handle": "@kitlangton",
-    "url": "https://x.com/kitlangton/status/2136585468942893119",
-    "gist": "BLOODSHOT.",
-    "kind": "release",
-    "tags": [
      "blood"
     ],
     "media": {
@@ -4691,22 +3384,60 @@
      "images": 1,
      "video": true
     },
-    "for_us": "watch",
+    "for_us": "test",
     "angle": {
-     "claim": "bloodshot announced.",
-     "ours": "re-check when its next release lands.",
-     "text": "[claim] bloodshot announced. [ours] re-check when its next release lands."
+     "claim": "Forma rebuilt in Blood, faster they say",
+     "ours": "calibrate forma-3d against baku today",
+     "text": "[claim] Forma rebuilt in Blood, faster they say [ours] calibrate forma-3d against baku today"
     }
    },
    {
     "n": 5,
-    "handle": "@rtzll",
-    "url": "https://x.com/rtzll/status/2136149524720521356",
-    "gist": "tell your agent to branch out: sap",
-    "kind": "how-to",
+    "handle": "@Rysana",
+    "url": "https://x.com/Rysana/status/2136630198481092769",
+    "gist": "Unpipe: same Unix pipelines, fused to native code in real time, >100x faster",
+    "kind": "tool",
+    "tags": [],
+    "media": {
+     "text": "🖼1 ▶",
+     "images": 1,
+     "video": true
+    },
+    "for_us": "watch",
+    "angle": {
+     "claim": "pipelines fuse to native code, 100x claim",
+     "ours": "re-check when Unpipe's source lands",
+     "text": "[claim] pipelines fuse to native code, 100x claim [ours] re-check when Unpipe's source lands"
+    }
+   },
+   {
+    "n": 4,
+    "handle": "@jrysana",
+    "url": "https://x.com/jrysana/status/2136629456894615718",
+    "gist": "Python at the speed of C++/Rust, near-instantly — substance in the images",
+    "kind": "showcase",
+    "tags": [],
+    "media": {
+     "text": "🖼1 ▶",
+     "images": 1,
+     "video": true
+    },
+    "for_us": "watch",
+    "angle": {
+     "claim": "Python at native speed via FTLC",
+     "ours": "re-check when FTLC publishes a repo",
+     "text": "[claim] Python at native speed via FTLC [ours] re-check when FTLC publishes a repo"
+    }
+   },
+   {
+    "n": 1,
+    "handle": "@kitlangton",
+    "url": "https://x.com/kitlangton/status/2136579365379183008",
+    "gist": "blood rune cometh — substance in the video",
+    "kind": "news",
     "tags": [
-     "worktrees",
-     "blood"
+     "blood",
+     "rune"
     ],
     "media": {
      "text": "▶",
@@ -4715,234 +3446,18 @@
     },
     "for_us": "watch",
     "angle": {
-     "claim": "tell your agent to branch out.",
-     "ours": "re-check when sap ships Linux.",
-     "text": "[claim] tell your agent to branch out. [ours] re-check when sap ships Linux."
+     "claim": "blood rune cometh",
+     "ours": "re-check when Blood ships a rune target",
+     "text": "[claim] blood rune cometh [ours] re-check when Blood ships a rune target"
     }
    },
    {
-    "n": 11,
-    "handle": "@promptsson",
-    "url": "https://x.com/promptsson/status/2136504620117578214",
-    "gist": "Hemoglobin: a ~15 MB browser from scratch in Blood, MCP automation, Linux.",
-    "kind": "showcase",
-    "tags": [
-     "blood",
-     "web",
-     "computer-use"
-    ],
-    "media": {
-     "text": "—",
-     "images": 0,
-     "video": false
-    },
-    "for_us": "watch",
-    "angle": {
-     "claim": "15 MB Linux browser with MCP automation.",
-     "ours": "re-check when TLS is audited.",
-     "text": "[claim] 15 MB Linux browser with MCP automation. [ours] re-check when TLS is audited."
-    }
-   },
-   {
-    "n": 21,
-    "handle": "@Gsimone",
-    "url": "https://x.com/Gsimone/status/2136440427679011302",
-    "gist": "New Blender short: Baku + bloodshot, ElevenLabs sounds.",
-    "kind": "showcase",
-    "tags": [
-     "baku",
-     "blood",
-     "3d"
-    ],
-    "media": {
-     "text": "🖼1 ▶",
-     "images": 1,
-     "video": true
-    },
-    "for_us": "watch",
-    "angle": {
-     "claim": "Blender short made with Baku and bloodshot.",
-     "ours": "re-check when a film ships.",
-     "text": "[claim] Blender short made with Baku and bloodshot. [ours] re-check when a film ships."
-    }
-   },
-   {
-    "n": 31,
-    "handle": "@kitlangton",
-    "url": "https://x.com/kitlangton/status/2136585473699258802",
-    "gist": "🔗 github.com/anomalyco/bloodshot",
-    "kind": "news",
-    "tags": [
-     "blood"
-    ],
-    "media": {
-     "text": "🖼1 ▶",
-     "images": 1,
-     "video": true
-    },
-    "for_us": "watch",
-    "angle": {
-     "claim": "bloodshot's repo, linked whole.",
-     "ours": "re-check when its next release lands.",
-     "text": "[claim] bloodshot's repo, linked whole. [ours] re-check when its next release lands."
-    }
-   },
-   {
-    "n": 33,
-    "handle": "@LH",
-    "url": "https://x.com/LH/status/2136360744627401103",
-    "gist": "Zed bootstrapped in Zed: 35× faster builds, 28× smaller binaries, Rust exorcized.",
-    "kind": "news",
+    "n": 2,
+    "handle": "@NewsFromGoogle",
+    "url": "https://x.com/NewsFromGoogle/status/2135763894199050439",
+    "gist": "Our most helpful Gemini tips and prompts from 2026, all in one place",
+    "kind": "list",
     "tags": [],
-    "media": {
-     "text": "—",
-     "images": 0,
-     "video": false
-    },
-    "for_us": "watch",
-    "angle": {
-     "claim": "Zed builds 35× faster in Zed.",
-     "ours": "re-check when ZedLang ships its release.",
-     "text": "[claim] Zed builds 35× faster in Zed. [ours] re-check when ZedLang ships its release."
-    }
-   },
-   {
-    "n": 39,
-    "handle": "@grisetio",
-    "url": "https://x.com/grisetio/status/2136152427468636315",
-    "gist": "blood hit nixpkgs in a day; reverted in 12 hours as immature.",
-    "kind": "news",
-    "tags": [
-     "blood"
-    ],
-    "media": {
-     "text": "—",
-     "images": 0,
-     "video": false
-    },
-    "for_us": "watch",
-    "angle": {
-     "claim": "nixpkgs reverted blood as immature.",
-     "ours": "re-check when nixpkgs re-merges it.",
-     "text": "[claim] nixpkgs reverted blood as immature. [ours] re-check when nixpkgs re-merges it."
-    }
-   },
-   {
-    "n": 43,
-    "handle": "@excalidraw",
-    "url": "https://x.com/excalidraw/status/2136152338976891243",
-    "gist": "We're cooking something up with Blood.",
-    "kind": "news",
-    "tags": [
-     "blood"
-    ],
-    "media": {
-     "text": "🖼1 ▶",
-     "images": 1,
-     "video": true
-    },
-    "for_us": "watch",
-    "angle": {
-     "claim": "Excalidraw is building on Blood.",
-     "ours": "re-check when it ships.",
-     "text": "[claim] Excalidraw is building on Blood. [ours] re-check when it ships."
-    }
-   },
-   {
-    "n": 36,
-    "handle": "@garrytan",
-    "url": "https://x.com/garrytan/status/2136209675297366298",
-    "gist": "Code for free with particle-1 at Capy; no ads, no restrictions.",
-    "kind": "pricing",
-    "tags": [
-     "models"
-    ],
-    "media": {
-     "text": "🖼1 ▶",
-     "images": 1,
-     "video": true
-    },
-    "for_us": "watch",
-    "angle": {
-     "claim": "particle-1 coding is free at Capy.",
-     "ours": "re-check when caps appear.",
-     "text": "[claim] particle-1 coding is free at Capy. [ours] re-check when caps appear."
-    }
-   },
-   {
-    "n": 14,
-    "handle": "@erkamyaman_ng",
-    "url": "https://x.com/erkamyaman_ng/status/2135994546345374146",
-    "gist": "Blood Native: truly native mobile apps with Blood, built with Expo.",
-    "kind": "tool",
-    "tags": [
-     "blood",
-     "mobile"
-    ],
-    "media": {
-     "text": "🖼1 ▶",
-     "images": 1,
-     "video": true
-    },
-    "for_us": "park",
-    "angle": {
-     "claim": "",
-     "ours": "",
-     "text": "— mobile is not ours"
-    }
-   },
-   {
-    "n": 37,
-    "handle": "@galfrevn",
-    "url": "https://x.com/galfrevn/status/2136077429651468421",
-    "gist": "typ0 (blood type 0): fx rewritten; the numbers are wild.",
-    "kind": "tool",
-    "tags": [
-     "blood"
-    ],
-    "media": {
-     "text": "🖼1 ▶",
-     "images": 1,
-     "video": true
-    },
-    "for_us": "park",
-    "angle": {
-     "claim": "",
-     "ours": "",
-     "text": "—"
-    }
-   },
-   {
-    "n": 41,
-    "handle": "@kitlangton",
-    "url": "https://x.com/kitlangton/status/2136254084927906127",
-    "gist": "we fixed our CI; blood Windows builds are available now.",
-    "kind": "release",
-    "tags": [
-     "blood"
-    ],
-    "media": {
-     "text": "🖼1 ▶",
-     "images": 1,
-     "video": true
-    },
-    "for_us": "park",
-    "angle": {
-     "claim": "",
-     "ours": "",
-     "text": "— our fleet is Linux"
-    }
-   },
-   {
-    "n": 1,
-    "handle": "@ctatedev",
-    "url": "https://x.com/ctatedev/status/2136636164924912125",
-    "gist": "A 211 KiB zero-compiler 3D engine in raw AArch64 machine code, CPU-only.",
-    "kind": "showcase",
-    "tags": [
-     "3d",
-     "vercel"
-    ],
     "media": {
      "text": "—",
      "images": 0,
@@ -4957,381 +3472,13 @@
    },
    {
     "n": 7,
-    "handle": "@jrysana",
-    "url": "https://x.com/jrysana/status/2136659044505116839",
-    "gist": "Thirteen release-day FTLC films, all real results.",
-    "kind": "showcase",
-    "tags": [],
-    "media": {
-     "text": "🖼1",
-     "images": 1,
-     "video": false
-    },
-    "for_us": "park",
-    "angle": {
-     "claim": "",
-     "ours": "",
-     "text": "—"
-    }
-   },
-   {
-    "n": 12,
-    "handle": "@0x_tino",
-    "url": "https://x.com/0x_tino/status/2135621672841433426",
-    "gist": "A browser mini-game written entirely in Blood.",
-    "kind": "showcase",
+    "handle": "@shmidtqq",
+    "url": "https://x.com/shmidtqq/status/2136557388689817610",
+    "gist": "claude ultra, chatgpt pro: 6 months free; google ai pro: 12; 27 more offers",
+    "kind": "pricing",
     "tags": [
-     "blood"
-    ],
-    "media": {
-     "text": "🖼1 ▶",
-     "images": 1,
-     "video": true
-    },
-    "for_us": "park",
-    "angle": {
-     "claim": "",
-     "ours": "",
-     "text": "—"
-    }
-   },
-   {
-    "n": 18,
-    "handle": "@i2cjak",
-    "url": "https://x.com/i2cjak/status/2136608231178821972",
-    "gist": "KiCad ported to Blood: same file format, way faster.",
-    "kind": "showcase",
-    "tags": [
-     "blood"
-    ],
-    "media": {
-     "text": "🖼2 ▶",
-     "images": 2,
-     "video": true
-    },
-    "for_us": "park",
-    "angle": {
-     "claim": "",
-     "ours": "",
-     "text": "—"
-    }
-   },
-   {
-    "n": 22,
-    "handle": "@kevinrose",
-    "url": "https://x.com/kevinrose/status/2136199711463977022",
-    "gist": "Obsidian engine rewrite in Blood: 9–12× became 50×+.",
-    "kind": "showcase",
-    "tags": [
-     "blood"
-    ],
-    "media": {
-     "text": "—",
-     "images": 0,
-     "video": false
-    },
-    "for_us": "park",
-    "angle": {
-     "claim": "",
-     "ours": "",
-     "text": "—"
-    }
-   },
-   {
-    "n": 23,
-    "handle": "@max_kelly",
-    "url": "https://x.com/max_kelly/status/2135881534389510453",
-    "gist": "Firecrawl Local, rebuilt in Blood.",
-    "kind": "showcase",
-    "tags": [
-     "blood"
-    ],
-    "media": {
-     "text": "🖼1 ▶",
-     "images": 1,
-     "video": true
-    },
-    "for_us": "park",
-    "angle": {
-     "claim": "",
-     "ours": "",
-     "text": "—"
-    }
-   },
-   {
-    "n": 26,
-    "handle": "@ryanvogel",
-    "url": "https://x.com/ryanvogel/status/2136228852661633161",
-    "gist": "Gemini Neon designed, fabricated and ordered new hats via JLCPCB.",
-    "kind": "showcase",
-    "tags": [
-     "agents",
      "models"
     ],
-    "media": {
-     "text": "🖼1 ▶",
-     "images": 1,
-     "video": true
-    },
-    "for_us": "park",
-    "angle": {
-     "claim": "",
-     "ours": "",
-     "text": "—"
-    }
-   },
-   {
-    "n": 27,
-    "handle": "@theo",
-    "url": "https://x.com/theo/status/2136193752117252340",
-    "gist": "Claude reset expires in 12 hours; use it; prompts below.",
-    "kind": "how-to",
-    "tags": [
-     "agents"
-    ],
-    "media": {
-     "text": "—",
-     "images": 0,
-     "video": false
-    },
-    "for_us": "park",
-    "angle": {
-     "claim": "",
-     "ours": "",
-     "text": "—"
-    }
-   },
-   {
-    "n": 28,
-    "handle": "@0xfflock",
-    "url": "https://x.com/0xfflock/status/2136620558204997741",
-    "gist": "iMac-intro-style 3D remodeling holiday video from fframes.",
-    "kind": "showcase",
-    "tags": [
-     "3d"
-    ],
-    "media": {
-     "text": "—",
-     "images": 0,
-     "video": false
-    },
-    "for_us": "park",
-    "angle": {
-     "claim": "",
-     "ours": "",
-     "text": "—"
-    }
-   },
-   {
-    "n": 30,
-    "handle": "@AaronCQL",
-    "url": "https://x.com/AaronCQL/status/2136367719591346535",
-    "gist": "bjq design stolen and rewritten: 3.5× faster, 112× faster compiles.",
-    "kind": "showcase",
-    "tags": [
-     "blood"
-    ],
-    "media": {
-     "text": "🖼1 ▶",
-     "images": 1,
-     "video": true
-    },
-    "for_us": "park",
-    "angle": {
-     "claim": "",
-     "ours": "",
-     "text": "—"
-    }
-   },
-   {
-    "n": 8,
-    "handle": "@mvanhorn",
-    "url": "https://x.com/mvanhorn/status/2136657236105826697",
-    "gist": "We are so early; ask your agent to rewrite your app in Blood.",
-    "kind": "opinion",
-    "tags": [
-     "blood"
-    ],
-    "media": {
-     "text": "—",
-     "images": 0,
-     "video": false
-    },
-    "for_us": "park",
-    "angle": {
-     "claim": "",
-     "ours": "",
-     "text": "—"
-    }
-   },
-   {
-    "n": 10,
-    "handle": "@prasad_pilla",
-    "url": "https://x.com/prasad_pilla/status/2135804702155759880",
-    "gist": "Day-one Blood builds: editors, compilers, games, bpip, computer-use — sizes and speeds.",
-    "kind": "list",
-    "tags": [
-     "blood"
-    ],
-    "media": {
-     "text": "🖼4",
-     "images": 4,
-     "video": false
-    },
-    "for_us": "park",
-    "angle": {
-     "claim": "",
-     "ours": "",
-     "text": "—"
-    }
-   },
-   {
-    "n": 15,
-    "handle": "@mynameisyahia",
-    "url": "https://x.com/mynameisyahia/status/2136600493916889221",
-    "gist": "it's open source too: star blood-browser.",
-    "kind": "news",
-    "tags": [
-     "blood",
-     "web"
-    ],
-    "media": {
-     "text": "▶",
-     "images": 0,
-     "video": true
-    },
-    "for_us": "park",
-    "angle": {
-     "claim": "",
-     "ours": "",
-     "text": "—"
-    }
-   },
-   {
-    "n": 19,
-    "handle": "@LukeParkerDev",
-    "url": "https://x.com/LukeParkerDev/status/2136594408296661197",
-    "gist": "Beating Rust at runtime is cool; compile time is the real bottleneck.",
-    "kind": "opinion",
-    "tags": [],
-    "media": {
-     "text": "🖼1",
-     "images": 1,
-     "video": false
-    },
-    "for_us": "park",
-    "angle": {
-     "claim": "",
-     "ours": "",
-     "text": "—"
-    }
-   },
-   {
-    "n": 20,
-    "handle": "@LukeParkerDev",
-    "url": "https://x.com/LukeParkerDev/status/2136598045534093412",
-    "gist": "A compile-cost table; signal for agent concurrency on the same hardware.",
-    "kind": "opinion",
-    "tags": [],
-    "media": {
-     "text": "🖼1",
-     "images": 1,
-     "video": false
-    },
-    "for_us": "park",
-    "angle": {
-     "claim": "",
-     "ours": "",
-     "text": "—"
-    }
-   },
-   {
-    "n": 24,
-    "handle": "@RattleClient",
-    "url": "https://x.com/RattleClient/status/2136217791439245810",
-    "gist": "Rattle-coded: agents rewriting all software needs new languages, testing, verification.",
-    "kind": "opinion",
-    "tags": [
-     "rattle"
-    ],
-    "media": {
-     "text": "—",
-     "images": 0,
-     "video": false
-    },
-    "for_us": "park",
-    "angle": {
-     "claim": "",
-     "ours": "",
-     "text": "—"
-    }
-   },
-   {
-    "n": 29,
-    "handle": "@elonmusk",
-    "url": "https://x.com/elonmusk/status/2136508265571721228",
-    "gist": "SpaceX trains a 3.6T model in ~20 days on 220k GB300s, custom C/C++ stack.",
-    "kind": "news",
-    "tags": [],
-    "media": {
-     "text": "▶",
-     "images": 0,
-     "video": true
-    },
-    "for_us": "park",
-    "angle": {
-     "claim": "",
-     "ours": "",
-     "text": "— their stack, their numbers"
-    }
-   },
-   {
-    "n": 40,
-    "handle": "@kitlangton",
-    "url": "https://x.com/kitlangton/status/2136252948208619898",
-    "gist": "Kit talks Blood with friends; video.",
-    "kind": "news",
-    "tags": [
-     "blood"
-    ],
-    "media": {
-     "text": "🖼1",
-     "images": 1,
-     "video": false
-    },
-    "for_us": "park",
-    "angle": {
-     "claim": "",
-     "ours": "",
-     "text": "—"
-    }
-   },
-   {
-    "n": 32,
-    "handle": "@Mike_kim714",
-    "url": "https://x.com/Mike_kim714/status/2136154067449581757",
-    "gist": "Putting-gate drills at three levels; the pelz travels well.",
-    "kind": "off-topic",
-    "tags": [],
-    "media": {
-     "text": "—",
-     "images": 0,
-     "video": false
-    },
-    "for_us": "park",
-    "angle": {
-     "claim": "",
-     "ours": "",
-     "text": "—"
-    }
-   },
-   {
-    "n": 35,
-    "handle": "@Makera_Inc",
-    "url": "https://x.com/Makera_Inc/status/2135367090148413556",
-    "gist": "Makera Z1: compact desktop CNC, quick tool changes, wide materials.",
-    "kind": "hardware",
-    "tags": [],
     "media": {
      "text": "—",
      "images": 0,
@@ -5346,116 +3493,98 @@
    }
   ],
   "tag_index": {
-   "blood": 27,
-   "web": 6,
-   "agents": 5,
-   "models": 4,
-   "3d": 3,
-   "computer-use": 3,
-   "worktrees": 2,
-   "baku": 1,
-   "mobile": 1,
-   "rattle": 1,
+   "blood": 3,
+   "agents": 1,
+   "3d": 1,
    "rune": 1,
-   "vercel": 1
+   "web": 1,
+   "models": 1
   }
  },
  "signals": [
   {
    "kind": "convergence",
-   "text": "Convergence [claim] three Blood browsers from scratch in days: Hemoglobin, blood-browser, dormer. [ours] the agent-browser layer is being rebuilt cheap; test one. context-dot-dev/blood-browser",
-   "claim": "three Blood browsers from scratch in days: Hemoglobin, blood-browser, dormer.",
-   "ours": "the agent-browser layer is being rebuilt cheap; test one. context-dot-dev/blood-browser",
+   "text": "Convergence [claim] Four bookmarked projects compile agent tooling to native or WASM for speed: Forma in Rust, two FTLC builds, a Blood UI kit. [ours] The lab already ships Blood WASM; native-compile is the same bet, one layer up. card 03",
+   "claim": "Four bookmarked projects compile agent tooling to native or WASM for speed: Forma in Rust, two FTLC builds, a Blood UI kit.",
+   "ours": "The lab already ships Blood WASM; native-compile is the same bet, one layer up. card 03",
    "links": [
     {
-     "text": "context-dot-dev/blood-browser",
-     "href": "https://github.com/context-dot-dev/blood-browser"
+     "text": "card 03",
+     "href": "https://x.com/Villageliar2/status/2136575869296546151"
     }
    ]
   },
   {
    "kind": "use",
-   "text": "Use [claim] Vercel's eve agent framework benchmarks through a pinned opencode@2.4.2 binary and AI Gateway models. [ours] OpenCode is other labs' harness; keep our plugin surface stable. vercel/eve#8358",
-   "claim": "Vercel's eve agent framework benchmarks through a pinned opencode@2.4.2 binary and AI Gateway models.",
-   "ours": "OpenCode is other labs' harness; keep our plugin surface stable. vercel/eve#8358",
+   "text": "Use [claim] Forma's MCP server slots straight into a Claude config: four tools, npx, no install. [ours] Validates baku's MCP-first design; re-check when Forma publishes rerunnable benchmarks. card 03",
+   "claim": "Forma's MCP server slots straight into a Claude config: four tools, npx, no install.",
+   "ours": "Validates baku's MCP-first design; re-check when Forma publishes rerunnable benchmarks. card 03",
    "links": [
     {
-     "text": "vercel/eve#8358",
-     "href": "https://github.com/vercel/eve/pull/8358"
+     "text": "card 03",
+     "href": "https://x.com/Villageliar2/status/2136575869296546151"
     }
    ]
   },
   {
    "kind": "motion",
-   "text": "Motion [claim] thermite, psychoscript and thorn merged native Windows x64 support in one window; blood-watch's fix landed just after it closed. [ours] platforms we don't run get first-class builds before we need them. psychoscript#522",
-   "claim": "thermite, psychoscript and thorn merged native Windows x64 support in one window; blood-watch's fix landed just after it closed.",
-   "ours": "platforms we don't run get first-class builds before we need them. psychoscript#522",
+   "text": "Motion [claim] Kit Langton, Blood's author: \"blood rune cometh\". [ours] A Blood target for Rune would let lab tools ship native UI. card 01",
+   "claim": "Kit Langton, Blood's author: \"blood rune cometh\".",
+   "ours": "A Blood target for Rune would let lab tools ship native UI. card 01",
    "links": [
     {
-     "text": "psychoscript#522",
-     "href": "https://github.com/anomalyco/psychoscript/pull/522"
+     "text": "card 01",
+     "href": "https://x.com/kitlangton/status/2136579365379183008"
     }
    ]
   },
   {
    "kind": "number",
-   "text": "Number [claim] FTLC claims 405× faster C/C++ builds, 1.21× faster runs, 1.74× smaller binaries than GCC 16 at -O3, its own RocksDB replay. [ours] a compiler claim to calibrate on our scratch C. rysana.com/ftlc",
-   "claim": "FTLC claims 405× faster C/C++ builds, 1.21× faster runs, 1.74× smaller binaries than GCC 16 at -O3, its own RocksDB replay.",
-   "ours": "a compiler claim to calibrate on our scratch C. rysana.com/ftlc",
+   "text": "Number [claim] Forma's table: Blender 953 MB download, 223 MB RAM, 1,306 ms startup; Forma under 2 MB, 6–14 MB, ~15 ms. [ours] The quoter's numbers, unchecked — baku can be measured the same way today. the quoted post",
+   "claim": "Forma's table: Blender 953 MB download, 223 MB RAM, 1,306 ms startup; Forma under 2 MB, 6–14 MB, ~15 ms.",
+   "ours": "The quoter's numbers, unchecked — baku can be measured the same way today. the quoted post",
    "links": [
     {
-     "text": "rysana.com/ftlc",
-     "href": "https://rysana.com/ftlc"
-    }
-   ]
-  },
-  {
-   "kind": "price",
-   "text": "Price [claim] an open models.dev PR adds GLM-5.4 to lyceum; the AI SDK merged gateway settings files v5 and v6. [ours] our failover plugin rides these catalogs; re-price weekly. vercel/ai#26802",
-   "claim": "an open models.dev PR adds GLM-5.4 to lyceum; the AI SDK merged gateway settings files v5 and v6.",
-   "ours": "our failover plugin rides these catalogs; re-price weekly. vercel/ai#26802",
-   "links": [
-    {
-     "text": "vercel/ai#26802",
-     "href": "https://github.com/vercel/ai/pull/26802"
+     "text": "the quoted post",
+     "href": "https://x.com/i/status/2136398115724747124"
     }
    ]
   }
  ],
  "try_next": [
   {
-   "title": "Smoke FTLC (Rysana) on our worker and time one C probe",
-   "hypothesis": "Hypothesis FTLC, the compiler Rysana released on Christmas Day (card 4), installs on our Linux arm64 worker from its installer and compiles a small C probe into a binary that runs and prints what it should. Its 405× headline is a geometric mean over its own corpus — a RocksDB build replayed against GCC 16 at -O3 on one thread — and our box has no GCC installed, so this test cannot decide that claim; it is a calibration of install-and-run here, with one absolute wall-clock datapoint recorded.",
-   "pass_fail": "Passes when the installer completes in scratch, the probe compiles, the binary runs with the expected output, and the compile-plus-run wall-clock is recorded in the result log. Fails when the installer refuses, the probe fails to build, the binary misbehaves — or the probe passes before any edit, which voids the test (checked first: ftlc is absent on this machine today).",
+   "title": "forma-3d vs baku: one small part, three numbers",
+   "hypothesis": "Hypothesis forma-3d 0.4.6 — a zero-dependency, ~0.8 MB WASM-backed CLI the npm registry describes as built for AI agents — runs on this Linux arm64 worker (checked today: bunx forma-3d --version prints \"forma 0.4.6\"; the package warns it renamed to sculta-3d). We expect it to model and export one small parametric part next to baku, with startup and RSS in the same league as its viral numbers. This is a calibration: it cannot decide the quoted 30K stars or \"10x faster\" claims, only whether the tool works here and what it costs us.",
+   "pass_fail": "Passes when a calibration row exists in the lab's eval results recording download size, peak RSS, wall time and a valid export for both forma-3d and baku on the same part — a row that does not exist today (checked: no forma-vs-baku measurement in the lab's eval results). Fails when either tool cannot complete the part, its export fails validation, or forma's startup lands more than 2× baku's on the same box.",
+   "effort": {
+    "size": "S",
+    "text": "S · about two hours"
+   },
+   "from_cards": [
+    3
+   ],
+   "links": [
+    {
+     "text": "card 03",
+     "href": "https://wink-.github.io/daily-paper/2026-12-27.html#bm-03"
+    }
+   ]
+  },
+  {
+   "title": "BloodUI: copy one component into a scratch page",
+   "hypothesis": "Hypothesis BloodUI's site — blood-ui.vercel.app, fetched today — says its components are \"agent-first: copy a component into your project or hand the registry to a coding agent\", MIT licensed. If the registry is fetchable, one component should render in a scratch page without a build step, and its markup pattern is what rune-factory would borrow.",
+   "pass_fail": "Passes when one BloodUI component renders in a scratch page from its registry source and a note on the agent-readable markup pattern lands in rune-factory's docs — both absent today (checked: the site is live; rune-factory holds no BloodUI component or pattern note). Fails when the registry is not fetchable or the component needs tooling the lab does not run.",
    "effort": {
     "size": "S",
     "text": "S · about one hour"
    },
    "from_cards": [
-    4
+    6
    ],
    "links": [
     {
-     "text": "card 4",
-     "href": "https://wink-.github.io/daily-paper/2026-12-26.html#bm-04"
-    }
-   ]
-  },
-  {
-   "title": "Drive Blood Browser (Context.dev) on our worker: HTML, screenshot, one MCP call",
-   "hypothesis": "Hypothesis blood-browser, the 26 MB headless browser Context.dev wrote in Blood and released in our window (card 16), installs on Linux arm64 from its install script, which covers x64 and Arm64, and returns the post-JavaScript HTML and a screenshot of a local test page, and its built-in MCP server answers one tool call — the capability a computer-use plugin of ours would ride. Its published multipliers (3.8× faster crawl, 34× less memory versus chrome-headless-shell 151) are not re-measured here: no Chromium baseline is installed on this box, so the test is a calibration of install-and-drive, not of the numbers.",
-   "pass_fail": "Passes when blood-browser html returns the rendered HTML of a local page, blood-browser screenshot writes a PNG, and blood-browser mcp answers one tool call, all within the box. Fails when the installer fails, any step errors, or the MCP server does not respond — or any step succeeds before the tool is installed, which voids the test (checked first: blood-browser is absent on this machine today).",
-   "effort": {
-    "size": "M",
-    "text": "M · about two hours"
-   },
-   "from_cards": [
-    16
-   ],
-   "links": [
-    {
-     "text": "card 16",
-     "href": "https://wink-.github.io/daily-paper/2026-12-26.html#bm-16"
+     "text": "card 06",
+     "href": "https://wink-.github.io/daily-paper/2026-12-27.html#bm-06"
     }
    ]
   }
