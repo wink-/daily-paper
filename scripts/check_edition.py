@@ -390,6 +390,9 @@ class Lead:
     dek: str
 
 
+RELEASE_ADDRESS = re.compile(r"https://github\.com/[\w.-]+/[\w.-]+/releases(/.*)?")
+
+
 def outside(value: str) -> bool:
     """Whether a reference points away from the repository: a URL scheme, or a scheme-relative `//`."""
     return value.startswith("//") or bool(SCHEME.match(value))
@@ -482,6 +485,22 @@ def check_style(report: Report, file: str, css: str, line: int, root: Path, ids:
         problem = resolves(root, url, ids)
         if problem:
             report.add(file, "style", f"the style sheet's url({url}): {problem}", line)
+
+
+def release_address_problem(href: str) -> str | None:
+    """Why a link to a release is not a web address: the API path (`/releases/tags/`) or a path that is not a
+    tag's page. None for `/releases/tag/TAG`, with a slash in the tag bare or as `%2F`, and for `/releases`."""
+    if not RELEASE_ADDRESS.fullmatch(href):
+        return None
+    rest = href.partition("/releases")[2]
+    if not rest:
+        return None
+    if rest.startswith("/tags/"):
+        return "it names a release by the API path (/releases/tags/)"
+    if not rest.startswith("/tag/") or rest == "/tag/":
+        return "it is not a release's web address"
+    # A tag may hold a slash, bare or as %2F: the web answers both, and the earlier editions wrote it bare.
+    return None
 
 
 def is_index_link(href: str) -> bool:
@@ -1230,7 +1249,10 @@ def check_edition(path: Path, day: dt.date, root: Path, report: Report, pending:
                     report.add(file, "links", f'<{node.tag} {name}="{value.strip()}"> does not resolve: {problem}', line)
         if node.tag == "a" and href:
             scheme = SCHEME.match(norm(href))
-            if scheme and scheme.group(0)[:-1].lower() not in ANCHOR_SCHEMES:
+            release = release_address_problem(norm(href))
+            if release:
+                report.add(file, "links", f'<a href="{norm(href)}"> is not a web address for a release: {release}; write /releases/tag/TAG, a slash in the tag as %2F', line)
+            elif scheme and scheme.group(0)[:-1].lower() not in ANCHOR_SCHEMES:
                 report.add(file, "links", f'<a href="{norm(href)}"> is a link the page cannot follow', line)
             elif not scheme and not outside(href):
                 problem = resolves(root, href, ids)

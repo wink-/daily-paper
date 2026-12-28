@@ -482,6 +482,27 @@ class SelfContainedTest(Sandbox):
         line = self.rewrite(D1, SOURCE, '<a href="https://github.com/anomalyco" ping="https://x.example">A source</a>')
         self.only("a ping attribute reports back where a link was followed", line)
 
+    def test_release_links_are_web_addresses(self):
+        # 2026-12-27 and 2026-12-28 linked their releases by the API path, /releases/tags/TAG, which answers 404 on the
+        # web; the web address has `tag` singular, and a slash inside a tag is written %2F.
+        tail = "; write /releases/tag/TAG, a slash in the tag as %2F"
+        for wrong, why in (
+            ("https://github.com/anomalyco/opencode/releases/tags/v1.0.0", "it names a release by the API path (/releases/tags/)"),
+            ("https://github.com/anomalyco/opencode/releases/latest", "it is not a release's web address"),
+        ):
+            with self.subTest(href=wrong):
+                self.whole_again(D1)
+                line = self.rewrite(D1, SOURCE, f'<a href="{wrong}">A release</a>')
+                self.only(f'<a href="{wrong}"> is not a web address for a release: {why}{tail}', line)
+        for right in ("https://github.com/anomalyco/opencode/releases/tag/v1.0.0",
+                      "https://github.com/anomalyco/opencode-mobile/releases/tag/ios%2Fv0.576.0",
+                      "https://github.com/anomalyco/opencode-mobile/releases/tag/ios/v0.576.0",
+                      "https://github.com/vercel/ai/releases"):
+            with self.subTest(href=right):
+                self.whole_again(D1)
+                self.rewrite(D1, SOURCE, f'<a href="{right}">A release</a>')
+                self.assertEqual(self.problems(), [])
+
     def test_no_style_sheet_font_or_image_from_outside(self):
         line = self.rewrite(D1, "</footer>", '<link rel="stylesheet" href="https://x.example/a.css"></footer>')
         self.only("<link rel=\"stylesheet\"> loads https://x.example/a.css; the paper's style is inline", line)
@@ -913,6 +934,18 @@ class RepositoryTest(unittest.TestCase):
                      "read in the README at the commit linked",
                      "a README and a release's notes are their author's claims",
                      "or measured from the published artifact on the day and said so"):
+            self.assertIn(must, prompt, must)
+
+    def test_the_prompt_writes_release_links_as_web_addresses_and_matches_nouns_to_them(self):
+        # Three defects of the 2026-12-28 edition: release links written with the API path, an issue listed among open
+        # pull requests, and "zero" written for activity elsewhere after one search had not answered.
+        prompt = (REPOSITORY / "editor-prompt.md").read_text(encoding="utf-8")
+        for must in ("the link written in the page is the web address, `https://github.com/OWNER/REPO/releases/tag/TAG`",
+                     "with `tag` singular and never the API path", "a `/` inside a tag written `%2F`",
+                     "The noun matches the address", "is never counted or listed under the other noun",
+                     "Both searches carry the window's two full timestamps",
+                     "zero elsewhere is written only when both searches answered",
+                     "every hit outside the account's own repositories is named with its repository, number and state"):
             self.assertIn(must, prompt, must)
 
     def test_the_prompt_s_sections_are_numbered_and_cross_referenced(self):
