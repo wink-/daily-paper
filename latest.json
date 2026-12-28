@@ -776,11 +776,11 @@
        "links": [
         {
          "text": "v1.7.8",
-         "href": "https://github.com/anomalyco/darkline/releases/tags/v1.7.8"
+         "href": "https://github.com/anomalyco/darkline/releases/tag/v1.7.8"
         },
         {
          "text": "v1.7.9",
-         "href": "https://github.com/anomalyco/darkline/releases/tags/v1.7.9"
+         "href": "https://github.com/anomalyco/darkline/releases/tag/v1.7.9"
         }
        ]
       },
@@ -801,7 +801,7 @@
         },
         {
          "text": "release",
-         "href": "https://github.com/anomalyco/opencode-mobile/releases/tags/ios/v0.576.0"
+         "href": "https://github.com/anomalyco/opencode-mobile/releases/tag/ios%2Fv0.576.0"
         }
        ]
       },
@@ -810,7 +810,7 @@
        "links": [
         {
          "text": "release",
-         "href": "https://github.com/anomalyco/psychoscript/releases/tags/v0.22.0"
+         "href": "https://github.com/anomalyco/psychoscript/releases/tag/v0.22.0"
         }
        ]
       },
@@ -819,7 +819,7 @@
        "links": [
         {
          "text": "release",
-         "href": "https://github.com/anomalyco/crypt/releases/tags/v0.3.3"
+         "href": "https://github.com/anomalyco/crypt/releases/tag/v0.3.3"
         }
        ]
       }
@@ -980,14 +980,14 @@
        ]
       },
       {
-       "text": "blood-web grows up in public — Dax Raad pushed 11 commits: templates, opaque hooks and ports, a trap decoder, UTF-16 offsets with an LIS diff, View.memo. The README — changed four times — gained a warning by commit subject: \"docs: add early experimental warning to README\" (commit). Seven open PRs wait, including a reported drop of CMD_PORT messages before a hook module mounts. — blood-web · README",
+       "text": "blood-web grows up in public — Dax Raad pushed 11 commits: templates, opaque hooks and ports, a trap decoder, UTF-16 offsets with an LIS diff, View.memo. The README — changed four times — gained a warning by commit subject: \"docs: add early experimental warning to README\" (commit). Seven open PRs wait; so does an open issue reporting that CMD_PORT drops messages sent before a hook module finishes loading. — blood-web · README",
        "links": [
         {
          "text": "commit",
          "href": "https://github.com/anomalyco/blood-web/commit/47e0104b56"
         },
         {
-         "text": "a reported drop of CMD_PORT messages before a hook module mounts",
+         "text": "an open issue reporting that CMD_PORT drops messages sent before a hook module finishes loading",
          "href": "https://github.com/anomalyco/blood-web/issues/13"
         },
         {
@@ -1410,7 +1410,7 @@
         },
         {
          "text": "release",
-         "href": "https://github.com/vercel/next.js/releases/tags/v16.6.0-canary.38"
+         "href": "https://github.com/vercel/next.js/releases/tag/v16.6.0-canary.38"
         }
        ]
       },
@@ -1484,11 +1484,11 @@
        "links": [
         {
          "text": "canary.11",
-         "href": "https://github.com/vercel/turborepo/releases/tags/v2.11.18-canary.11"
+         "href": "https://github.com/vercel/turborepo/releases/tag/v2.11.18-canary.11"
         },
         {
          "text": "canary.10",
-         "href": "https://github.com/vercel/turborepo/releases/tags/v2.11.18-canary.10"
+         "href": "https://github.com/vercel/turborepo/releases/tag/v2.11.18-canary.10"
         }
        ]
       },
@@ -1497,7 +1497,7 @@
        "links": [
         {
          "text": "release",
-         "href": "https://github.com/vercel/sdk/releases/tags/v1.28.82"
+         "href": "https://github.com/vercel/sdk/releases/tag/v1.28.82"
         }
        ]
       }
@@ -1533,7 +1533,7 @@
         },
         {
          "text": "release",
-         "href": "https://github.com/vercel/eve/releases/tags/eve@1.29.0"
+         "href": "https://github.com/vercel/eve/releases/tag/eve@1.29.0"
         }
        ]
       },
@@ -2625,11 +2625,11 @@
        "links": [
         {
          "text": "v13.15.0",
-         "href": "https://github.com/laravel/passport/releases/tags/v13.15.0"
+         "href": "https://github.com/laravel/passport/releases/tag/v13.15.0"
         },
         {
          "text": "release",
-         "href": "https://github.com/laravel/passport/releases/tags/v13.15.0"
+         "href": "https://github.com/laravel/passport/releases/tag/v13.15.0"
         }
        ]
       },
@@ -2980,11 +2980,11 @@
         },
         {
          "text": "v0.11.2",
-         "href": "https://github.com/wink-/blood-forge/releases/tags/v0.11.2"
+         "href": "https://github.com/wink-/blood-forge/releases/tag/v0.11.2"
         },
         {
          "text": "release",
-         "href": "https://github.com/wink-/blood-forge/releases/tags/v0.11.2"
+         "href": "https://github.com/wink-/blood-forge/releases/tag/v0.11.2"
         }
        ]
       },
@@ -3062,8 +3062,12 @@
     },
     {
      "type": "paragraph",
-     "text": "No issues were opened on any of the account's public repositories in the window, and no pull request or issue was opened in anyone else's public repositories — both elsewhere searches returned zero. Attribution across the 39 commits: Rob Winkky 24, Oracle Lab 10, Oracle Newsroom 3, wink- 1, github-actions[bot] 1. One archive commit by wink-: \"Bookmarks for 2026-12-27 (5 posts)\" (0382061e7a) — the archive this edition's bookmarks half reads. The plugins' eval logs say PASS; the lab's own gates, not this paper, decide what promotion looks like next.",
+     "text": "No issues were opened on any of the account's public repositories in the window. Elsewhere, the account opened one issue in another organization's public repository: a feature request to expose the installed GUI plugin inventory to plugins (anomalyco/opencode #76665, opened 2026-12-27 at 17:30 UTC, open); no pull request was opened outside the account's own repositories. Attribution across the 39 commits: Rob Winkky 24, Oracle Lab 10, Oracle Newsroom 3, wink- 1, github-actions[bot] 1. One archive commit by wink-: \"Bookmarks for 2026-12-27 (5 posts)\" (0382061e7a) — the archive this edition's bookmarks half reads. The plugins' eval logs say PASS; the lab's own gates, not this paper, decide what promotion looks like next.",
      "links": [
+      {
+       "text": "a feature request to expose the installed GUI plugin inventory to plugins",
+       "href": "https://github.com/anomalyco/opencode/issues/76665"
+      },
       {
        "text": "0382061e7a",
        "href": "https://github.com/wink-/Twitter-bookmarks/commit/0382061e7a"
@@ -3397,13 +3401,13 @@
     },
     {
      "type": "paragraph",
-     "text": "Method: one window, 2026-12-27T12:00:03Z to 2026-12-28T12:00:03Z UTC. Every organization listing paginated to exhaustion (anomalyco 117, vercel 248, laravel 176, wink- 123 public repositories); every candidate repository scanned per endpoint with the window's ends applied — commits on the default branch, pull requests by created_at and merged_at, issues by created_at, releases by published_at; commits, merged and releases are sums of the table columns, counted once. Pull-requests-opened and issues-opened lines are the search API's org totals: the org-qualified search with a full-timestamp range returned broken totals today (org:anomalyco is:pr gave 1), so the totals come from user:-qualified searches cross-checked against repo-scoped searches that matched the per-repository counts exactly (tear 29, darkline 56, blood 646). What those totals count beyond the tables: anomalyco — blood-benchmarks 1 PR, bpack 2 PRs and 2 issues, deadbolt 3 PRs, opentui 1 PR and 2 issues, strobe 1 PR, terminal-control 1 PR, thorn 3 issues; vercel — academy-starters 1 PR and 1 issue, acp-handler 1, examples 1, nft 5, serve-handler 1 PR and 1 issue, streamdown 3, swr 2 PRs and 1 issue, vercel 1; laravel — none, the search totals equal the table sums. Laravel's and Vercel's pushed-in-the-window figures count repositories with in-window activity: mcp and vercel-rs were pushed in the window but idle on their default branches, so they take no row and are named in What to Watch. Rob's half covers his public repositories only: 123 in the listing, 20 forks excluded, no elsewhere activity in the window. Bookmarks read with scripts/parse_cards.py from the 2026-12-27 archive — the edition date's archive was not yet posted — 5 cards, every card read including quotes, no media loaded or described beyond what the archive says. Every issue and pull request called open, closed or merged above was re-read for its state at publication time. No figure is a partial count.",
+     "text": "Method: one window, 2026-12-27T12:00:03Z to 2026-12-28T12:00:03Z UTC. Every organization listing paginated to exhaustion (anomalyco 117, vercel 248, laravel 176, wink- 123 public repositories); every candidate repository scanned per endpoint with the window's ends applied — commits on the default branch, pull requests by created_at and merged_at, issues by created_at, releases by published_at; commits, merged and releases are sums of the table columns, counted once. Pull-requests-opened and issues-opened lines are the search API's org totals: the org-qualified search with a full-timestamp range returned broken totals today (org:anomalyco is:pr gave 1), so the totals come from user:-qualified searches cross-checked against repo-scoped searches that matched the per-repository counts exactly (tear 29, darkline 56, blood 646). What those totals count beyond the tables: anomalyco — blood-benchmarks 1 PR, bpack 2 PRs and 2 issues, deadbolt 3 PRs, opentui 1 PR and 2 issues, strobe 1 PR, terminal-control 1 PR, thorn 3 issues; vercel — academy-starters 1 PR and 1 issue, acp-handler 1, examples 1, nft 5, serve-handler 1 PR and 1 issue, streamdown 3, swr 2 PRs and 1 issue, vercel 1; laravel — none, the search totals equal the table sums. Laravel's and Vercel's pushed-in-the-window figures count repositories with in-window activity: mcp and vercel-rs were pushed in the window but idle on their default branches, so they take no row and are named in What to Watch. Rob's half covers his public repositories only: 123 in the listing, 20 forks excluded, and one issue opened elsewhere, named under open threads. Bookmarks read with scripts/parse_cards.py from the 2026-12-27 archive — the edition date's archive was not yet posted — 5 cards, every card read including quotes, no media loaded or described beyond what the archive says. Every issue and pull request called open, closed or merged above was re-read for its state at publication time. No figure is a partial count.",
      "links": []
     }
    ]
   }
  ],
- "editor_note": "The day's lesson is reversibility. OpenCode merged five model-switch fixes and undid them within three minutes rather than letting them ride overnight — that is what treating a rolling dependency with respect looks like, and the lab's failover plugin lives downstream of exactly that seam. Laravel's maintainer landed the same features in two language ports inside one window so neither drifts. And the bookmark feed spent another morning shipping speed claims as screenshots; believe none of them until a worktree can run one. Method: one window, 2026-12-27T12:00:03Z to 2026-12-28T12:00:03Z UTC. Every organization listing paginated to exhaustion (anomalyco 117, vercel 248, laravel 176, wink- 123 public repositories); every candidate repository scanned per endpoint with the window's ends applied — commits on the default branch, pull requests by created_at and merged_at, issues by created_at, releases by published_at; commits, merged and releases are sums of the table columns, counted once. Pull-requests-opened and issues-opened lines are the search API's org totals: the org-qualified search with a full-timestamp range returned broken totals today (org:anomalyco is:pr gave 1), so the totals come from user:-qualified searches cross-checked against repo-scoped searches that matched the per-repository counts exactly (tear 29, darkline 56, blood 646). What those totals count beyond the tables: anomalyco — blood-benchmarks 1 PR, bpack 2 PRs and 2 issues, deadbolt 3 PRs, opentui 1 PR and 2 issues, strobe 1 PR, terminal-control 1 PR, thorn 3 issues; vercel — academy-starters 1 PR and 1 issue, acp-handler 1, examples 1, nft 5, serve-handler 1 PR and 1 issue, streamdown 3, swr 2 PRs and 1 issue, vercel 1; laravel — none, the search totals equal the table sums. Laravel's and Vercel's pushed-in-the-window figures count repositories with in-window activity: mcp and vercel-rs were pushed in the window but idle on their default branches, so they take no row and are named in What to Watch. Rob's half covers his public repositories only: 123 in the listing, 20 forks excluded, no elsewhere activity in the window. Bookmarks read with scripts/parse_cards.py from the 2026-12-27 archive — the edition date's archive was not yet posted — 5 cards, every card read including quotes, no media loaded or described beyond what the archive says. Every issue and pull request called open, closed or merged above was re-read for its state at publication time. No figure is a partial count.",
+ "editor_note": "The day's lesson is reversibility. OpenCode merged five model-switch fixes and undid them within three minutes rather than letting them ride overnight — that is what treating a rolling dependency with respect looks like, and the lab's failover plugin lives downstream of exactly that seam. Laravel's maintainer landed the same features in two language ports inside one window so neither drifts. And the bookmark feed spent another morning shipping speed claims as screenshots; believe none of them until a worktree can run one. Method: one window, 2026-12-27T12:00:03Z to 2026-12-28T12:00:03Z UTC. Every organization listing paginated to exhaustion (anomalyco 117, vercel 248, laravel 176, wink- 123 public repositories); every candidate repository scanned per endpoint with the window's ends applied — commits on the default branch, pull requests by created_at and merged_at, issues by created_at, releases by published_at; commits, merged and releases are sums of the table columns, counted once. Pull-requests-opened and issues-opened lines are the search API's org totals: the org-qualified search with a full-timestamp range returned broken totals today (org:anomalyco is:pr gave 1), so the totals come from user:-qualified searches cross-checked against repo-scoped searches that matched the per-repository counts exactly (tear 29, darkline 56, blood 646). What those totals count beyond the tables: anomalyco — blood-benchmarks 1 PR, bpack 2 PRs and 2 issues, deadbolt 3 PRs, opentui 1 PR and 2 issues, strobe 1 PR, terminal-control 1 PR, thorn 3 issues; vercel — academy-starters 1 PR and 1 issue, acp-handler 1, examples 1, nft 5, serve-handler 1 PR and 1 issue, streamdown 3, swr 2 PRs and 1 issue, vercel 1; laravel — none, the search totals equal the table sums. Laravel's and Vercel's pushed-in-the-window figures count repositories with in-window activity: mcp and vercel-rs were pushed in the window but idle on their default branches, so they take no row and are named in What to Watch. Rob's half covers his public repositories only: 123 in the listing, 20 forks excluded, and one issue opened elsewhere, named under open threads. Bookmarks read with scripts/parse_cards.py from the 2026-12-27 archive — the edition date's archive was not yet posted — 5 cards, every card read including quotes, no media loaded or described beyond what the archive says. Every issue and pull request called open, closed or merged above was re-read for its state at publication time. No figure is a partial count.",
  "links": {
   "html": "https://wink-.github.io/daily-paper/2026-12-28.html",
   "json": "https://wink-.github.io/daily-paper/data/2026-12-28.json",
