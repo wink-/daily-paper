@@ -706,7 +706,7 @@
        "links": [
         {
          "text": "release",
-         "href": "https://github.com/anomalyco/opencode/releases/tags/cli-rs-v0.1.0-preview.10"
+         "href": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.10"
         }
        ]
       },
@@ -752,11 +752,11 @@
        "links": [
         {
          "text": "v0.0.24",
-         "href": "https://github.com/anomalyco/blood/releases/tags/v0.0.24"
+         "href": "https://github.com/anomalyco/blood/releases/tag/v0.0.24"
         },
         {
          "text": "v0.0.25",
-         "href": "https://github.com/anomalyco/blood/releases/tags/v0.0.25"
+         "href": "https://github.com/anomalyco/blood/releases/tag/v0.0.25"
         }
        ]
       },
@@ -765,7 +765,7 @@
        "links": [
         {
          "text": "v1.7.0",
-         "href": "https://github.com/anomalyco/darkline/releases/tags/v1.7.0"
+         "href": "https://github.com/anomalyco/darkline/releases/tag/v1.7.0"
         }
        ]
       },
@@ -774,7 +774,7 @@
        "links": [
         {
          "text": "release",
-         "href": "https://github.com/anomalyco/transcribe.cpp/releases/tags/hex-prebuilt-20261226"
+         "href": "https://github.com/anomalyco/transcribe.cpp/releases/tag/hex-prebuilt-20261226"
         }
        ]
       },
@@ -783,7 +783,7 @@
        "links": [
         {
          "text": "release",
-         "href": "https://github.com/anomalyco/isocast/releases/tags/v0.0.17"
+         "href": "https://github.com/anomalyco/isocast/releases/tag/v0.0.17"
         }
        ]
       }
@@ -1222,7 +1222,7 @@
         },
         {
          "text": "release",
-         "href": "https://github.com/vercel/next.js/releases/tags/v16.6.0-canary.37"
+         "href": "https://github.com/vercel/next.js/releases/tag/v16.6.0-canary.37"
         }
        ]
       },
@@ -1285,7 +1285,7 @@
        "links": [
         {
          "text": "release",
-         "href": "https://github.com/vercel/next.js/releases/tags/v16.6.0-canary.37"
+         "href": "https://github.com/vercel/next.js/releases/tag/v16.6.0-canary.37"
         }
        ]
       },
@@ -2391,11 +2391,11 @@
        "links": [
         {
          "text": "v0.7.0",
-         "href": "https://github.com/laravel/go/releases/tags/v0.7.0"
+         "href": "https://github.com/laravel/go/releases/tag/v0.7.0"
         },
         {
          "text": "v0.7.0",
-         "href": "https://github.com/laravel/rust/releases/tags/v0.7.0"
+         "href": "https://github.com/laravel/rust/releases/tag/v0.7.0"
         }
        ]
       },
