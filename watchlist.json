@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "track_new_since": "2026-12-29",
+  "organizations": {
+    "vercel": ["ai", "board", "chat", "eve", "flags", "next.js", "sandbox", "sdk", "turborepo", "vercel-plugin", "vercel-rs", "workflow"],
+    "laravel": ["ai", "baton", "boost", "cashier-stripe", "cloud-cli", "docs", "framework", "go-framework", "horizon", "mcp", "nightwatch", "octane", "passport", "pulse", "reverb", "rust-framework", "sanctum", "telescope"]
+  }
+}

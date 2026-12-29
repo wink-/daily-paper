@@ -39,6 +39,8 @@ after Vercel Watch and with the same numbers box, table of active repositories a
 one showcase card — a title, what it is, its use case and a pitch for taking it further, why it's
 wild, and the experiment, its date and the Blood version in its source line — or, when nothing
 landed, one quiet line and no card; the brief of 2026-12-21 is held to the shape it was written in.
+From 2026-12-30 on, the Vercel and Laravel halves count a curated watchlist (`watchlist.json`), and
+their numbers boxes and headings say so; the editions before keep the full-organization wording.
 The two editions before the brief keep the earlier layout, and are still held to it.
 
 Whether the feed on disk is what the builder would write is the builder's own `--check`; this script
@@ -106,6 +108,13 @@ NIGHTLY_SINCE = dt.date(2026, 12, 29)
 NIGHTLY_BRIEF_IDS = {"Signals for us": "signals", "Anomaly Watch": "anomaly", "Vercel Watch": "vercel", "Laravel Watch": "laravel",
                      "Rob's GitHub": "rob", "Nightly Blood": "nightly", "From the Bookmarks": "bookmarks",
                      "Lab angles: try next": "try-next"}
+# The curated watchlist: from WATCHLIST_SINCE on, a brief's Vercel and Laravel halves count the repositories
+# `watchlist.json` tracks — the organization's names there plus every public repository of the organization created
+# on or after its `track_new_since` — and their boxes and headings say so: the box's first line counts curated
+# repositories, new since and pushed, the heading counts tracked repositories. Anomaly stays organization-wide, and
+# the editions before that date keep the full-organization wording they were written with.
+WATCHLIST_SINCE = dt.date(2026, 12, 30)
+WATCHLIST_ORGS = ("vercel", "laravel")  # the halves read from watchlist.json; Anomaly is read organization-wide
 ORGANIZATIONS = (  # the section title, the GitHub organization it covers, what its numbers box names, its groups
     ("Anomaly Watch", "anomalyco", "Anomaly", tuple(f"Anomaly Watch — {name}" for name in ANOMALY)),
     ("Vercel Watch", "vercel", "Vercel", tuple(f"Vercel Watch — {name}" for name in VERCEL)),
@@ -945,6 +954,32 @@ def check_brief(report: Report, file: str, doc: Node, paper: Node, root: Path, d
                            'for an organization, "<strong>N</strong> public repositories active" for Rob\'s GitHub', box.line)
             elif int(match.group(1)) != len(rows):
                 report.add(file, "activity", f"the numbers box counts {match.group(1)} repositories and the table lists {len(rows)} rows", table.line)
+        # The curated watchlist, from WATCHLIST_SINCE on: the Vercel and Laravel boxes count the tracked set of
+        # `watchlist.json` — not every public repository — and say so. The box's first line is N curated repositories
+        # in the watchlist · M new since DATE · K pushed, K the table's rows; the heading's <small> counts tracked
+        # repositories, K again. N and M are the edition's own counts: the file may be edited, and this holds no view
+        # of what it names. The editions before keep the full-organization wording they were written with.
+        if box is not None and owner in WATCHLIST_ORGS and day >= WATCHLIST_SINCE:
+            text = fold(box.text())
+            curated = re.search(r"(\d+)\s+curated repositories in the watchlist · (\d+)\s+new since \d{4}-\d{2}-\d{2} · (\d+)\s+pushed", text)
+            if curated is None:
+                report.add(file, "numbers", 'the numbers box counts the curated watchlist: its first line is "<strong>N</strong> curated '
+                           'repositories in the watchlist · <strong>M</strong> new since YYYY-MM-DD · <strong>K</strong> pushed in the window"',
+                           box.line)
+            elif int(curated.group(3)) != len(rows):
+                report.add(file, "activity", f"the numbers box counts {curated.group(3)} repositories and the table lists {len(rows)} rows", table.line)
+            if "public repos scanned" in text:
+                report.add(file, "numbers", f'the numbers box still says "public repos scanned"; from {WATCHLIST_SINCE.isoformat()} on the half '
+                           "counts its curated watchlist, not every public repository", box.line)
+            heading = next((node for node in holder.find_all("h2")
+                            if fold(node.text(without=tuple(node.find_all("small")))) == title_text), None)
+            smalls = heading.find_all("small") if heading is not None else []
+            tracked = re.search(r"(\d+)\s+tracked repositories · (\d+)\s+pushed", fold(smalls[0].text())) if len(smalls) == 1 else None
+            if tracked is None:
+                report.add(file, "numbers", f'"{title_text}"\'s <small> counts the tracked set: "N tracked repositories · K pushed in the window"',
+                           heading.line if heading is not None else holder.line)
+            elif int(tracked.group(2)) != len(rows):
+                report.add(file, "activity", f"the heading counts {tracked.group(2)} repositories and the table lists {len(rows)} rows", table.line)
 
     # The ribbon's figures are the boxes' figures, or the bookmark count.
     for value, line in kpi_values.items():

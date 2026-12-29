@@ -222,7 +222,8 @@ class LaravelWatchFilesTest(Built):
         for wanted in ("five parts", "Anomaly, Vercel and Laravel on GitHub",
                        f"Vercel joined on {agent.BRIEF_SINCE} and Laravel on {agent.LARAVEL_SINCE}",
                        f"the edition of {agent.BRIEF_SINCE} has four parts, and the editions before it three",
-                       f"`laravel` from {agent.LARAVEL_SINCE}", "`vercel` and `laravel` among it"):
+                       f"`laravel` from {agent.LARAVEL_SINCE}", "`vercel` and `laravel` among it",
+                       "curated watchlist", "track_new_since"):
             self.assertIn(wanted, guide, wanted)
         self.assertLessEqual(guide.count("\n"), 40)
         self.assertEqual(agent.check(self.root), [])
@@ -472,7 +473,8 @@ class RepositoryTest(unittest.TestCase):
         # The guide is built from the editions alone, so the template and the checker changing does not change it:
         # the guide's wording is the builder's, and the committed file is what the builder writes.
         guide = (REPOSITORY / "llms.txt").read_text(encoding="utf-8")
-        for wanted in ("five parts", f"Vercel joined on {agent.BRIEF_SINCE} and Laravel on {agent.LARAVEL_SINCE}", "`laravel` from"):
+        for wanted in ("five parts", f"Vercel joined on {agent.BRIEF_SINCE} and Laravel on {agent.LARAVEL_SINCE}", "`laravel` from",
+                       "curated watchlist", "watchlist.json", "`track_new_since`"):
             self.assertIn(wanted, guide, wanted)
         self.assertNotIn("Laravel", "\n".join((REPOSITORY / name).read_text(encoding="utf-8") for name in
                                              ("2026-12-21.md", "index.json", "feed.xml")), "the editions before Laravel Watch joined do not change")

@@ -1035,16 +1035,17 @@ footer :focus-visible { outline-color: var(--focus-dark); }
   </section>
 
   <section id="vercel">
-    <h2>Vercel Watch <small>{{248 public repositories · 11 pushed in the window}}</small></h2>
+    <h2>Vercel Watch <small>{{12}} tracked repositories · {{6}} pushed in the window</small></h2>
     <div class="numbers">
       <h3>The Vercel window in numbers (verified via the GitHub API)</h3>
       <ul>
-        <li><strong>{{248}}</strong> public repos scanned · <strong>{{11}}</strong> pushed in the window · <strong>{{0}}</strong> new</li>
+        <li><strong>{{12}}</strong> curated repositories in the watchlist · <strong>{{2}}</strong> new since 2026-12-29 · <strong>{{6}}</strong> pushed in the window</li>
       </ul>
     </div>
     <table class="grid activity">
       <thead><tr><th>Repository</th><th class="num">Commits</th><th class="num">PRs opened</th><th class="num">PRs merged</th><th class="num">Issues opened</th><th class="num">Releases</th></tr></thead>
       <tbody>
+        <!-- One row for each tracked repository pushed in the window, busiest first. When its README changed, link that commit in its cell. -->
         <tr><td><a href="https://github.com/vercel/{{repo}}">{{repo}}</a></td><td class="num">{{35}}</td><td class="num">{{15}}</td><td class="num">{{37}}</td><td class="num">{{3}}</td><td class="num">{{0}}</td></tr>
       </tbody>
     </table>
@@ -1059,17 +1060,17 @@ footer :focus-visible { outline-color: var(--focus-dark); }
        inference. The app is never named in the edition: write "our Laravel app" or "our work app", and never name,
        read or link a private repository. -->
   <section id="laravel">
-    <h2>Laravel Watch <small>{{175 public repositories · 9 pushed in the window}}</small></h2>
+    <h2>Laravel Watch <small>{{12}} tracked repositories · {{6}} pushed in the window</small></h2>
     <div class="numbers">
       <h3>The Laravel window in numbers (verified via the GitHub API)</h3>
       <ul>
-        <li><strong>{{175}}</strong> public repos scanned · <strong>{{9}}</strong> pushed in the window · <strong>{{0}}</strong> new</li>
+        <li><strong>{{12}}</strong> curated repositories in the watchlist · <strong>{{2}}</strong> new since 2026-12-29 · <strong>{{6}}</strong> pushed in the window</li>
       </ul>
     </div>
     <table class="grid activity">
       <thead><tr><th>Repository</th><th class="num">Commits</th><th class="num">PRs opened</th><th class="num">PRs merged</th><th class="num">Issues opened</th><th class="num">Releases</th></tr></thead>
       <tbody>
-        <!-- One row for each repository pushed in the window, busiest first, every one under https://github.com/laravel/. When its README changed, link that commit in its cell. -->
+        <!-- One row for each tracked repository pushed in the window, busiest first, every one under https://github.com/laravel/. When its README changed, link that commit in its cell. -->
         <tr><td><a href="https://github.com/laravel/{{repo}}">{{repo}}</a></td><td class="num">{{12}}</td><td class="num">{{8}}</td><td class="num">{{9}}</td><td class="num">{{2}}</td><td class="num">{{0}}</td></tr>
       </tbody>
     </table>

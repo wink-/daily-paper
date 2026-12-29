@@ -19,8 +19,8 @@ experiment, vision included.
 | Part | Window | Source |
 |---|---|---|
 | Anomaly Watch | The 24 hours ending when the edition is compiled, in UTC; the edition names both ends | `anomalyco` on GitHub, read through its API: commits, releases, pull requests, issues, new repositories |
-| Vercel Watch | The same 24 hours | `vercel` on GitHub, read the same way: Next.js, Turborepo, the AI SDK and the rest |
-| Laravel Watch | The same 24 hours | `laravel` on GitHub, read the same way: the framework and the packages around it, which our Laravel app is built on |
+| Vercel Watch | The same 24 hours | `vercel` on GitHub through the curated watchlist (`watchlist.json`): Next.js, Turborepo, the AI SDK and the rest of the watchlist, plus every new public organization repository since `track_new_since`, read the same way |
+| Laravel Watch | The same 24 hours | `laravel` on GitHub through the curated watchlist (`watchlist.json`): the framework and the packages around it, which our Laravel app is built on, plus every new public organization repository since `track_new_since`, read the same way |
 | Rob's GitHub | The same 24 hours | The public repositories of the [`wink-`](https://github.com/wink-) account, read through its API |
 | Nightly Blood | The night before the edition | The lab's nightly free-agent experiment dated that night, read only from its own docs — its README, its project charter and the results its evaluation recorded — never run and never changed |
 | From the Bookmarks | The latest bookmark archive on or before the edition date | The `YYYY-MM-DD.html` archive pages of [`wink-/Twitter-bookmarks`](https://github.com/wink-/Twitter-bookmarks) |
@@ -46,6 +46,26 @@ A quiet day is reported as a quiet day. Every claim links to its source, on GitH
 invented: a number inside a bookmark is its author's. The Rob's GitHub part covers public repositories only: a
 private repository is never read, named or linked. The two editions before 2026-12-21 keep the paper's earlier
 layout and are still held to it.
+
+## The watchlist
+
+[`watchlist.json`](watchlist.json) curates which repositories of Vercel and Laravel the paper tracks. Anomaly
+stays read organization-wide, and Rob's GitHub reads Rob's public repositories. Effective with the 2026-12-30
+edition, the Vercel and Laravel halves cover the tracked set and nothing else: their activity tables hold one row
+for each tracked repository pushed in the window, busiest first, and their numbers boxes sum the table's rows.
+
+| Field | What it is |
+|---|---|
+| `schema_version` | `1` |
+| `track_new_since` | The date from which every public repository the organization creates is tracked automatically |
+| `organizations.vercel` | The Vercel repositories tracked: lowercase slugs, unique, sorted |
+| `organizations.laravel` | The Laravel repositories tracked: lowercase slugs, unique, sorted |
+
+A tracked repository is a name under the organization in the file, plus every public organization repository
+created on or after `track_new_since` — a new repository joins the watch on its own, no edit needed. To curate by
+hand, add a slug to the organization's list or remove one (lower case, keeping the list sorted); the next edition
+follows the file. Anomaly's half is never curated: it scans the whole organization, with its own organization-wide
+totals.
 
 ## Files for agents
 
@@ -92,7 +112,7 @@ everything to the paper's shape. Four commands check that all of it holds:
 - `python3 -m unittest discover -s scripts -p "test_*.py"` runs the tests: the feed builder, the edition checker
   in both layouts and in the brief's shapes, with and without Laravel Watch and with and without the Nightly Blood
   card, the files for agents, the bookmark parser, the agreement between the editor's prompt, the index and the
-  workflow, and the prompt's rule that Rob's GitHub covers public repositories only.
+  workflow, the curated watchlist, and the prompt's rule that Rob's GitHub covers public repositories only.
 
 ## Before The Daily Paper
 
