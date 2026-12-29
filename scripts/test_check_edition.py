@@ -1097,6 +1097,56 @@ class RepositoryTest(unittest.TestCase):
         ):
             self.assertIn(must, prompt, must)
 
+    def test_the_prompt_enumerates_releases_before_totals_and_none_or_all_sentences(self):
+        # Two corrections of the 2026-12-29 edition: the Vercel Watch table showed 0 releases for three repositories
+        # although four releases were published inside the window, and a total with a "no standalone product release
+        # shipped" sentence was written from one repository's listing.
+        prompt = (REPOSITORY / "editor-prompt.md").read_text(encoding="utf-8")
+        for must in (
+            "Releases are enumerated before they are written about",
+            "list `repos/ORG/REPO/releases` and keep those with `published_at` inside the window",
+            "the table's release cell is that repository's in-window count",
+            "the box's releases are the sum of the release cells",
+            'a "no releases outside X" or "all releases from X" sentence, are written only after every active repository\'s releases are enumerated',
+            "never from one repository's listing",
+            "A release total or a none or all sentence about releases is written only after every active repository's releases are enumerated that way",
+            "a zero or a none is never inferred from one repository's listing",
+        ):
+            self.assertIn(must, prompt, must)
+
+    def test_the_prompt_writes_one_count_from_one_source_and_titles_in_digits(self):
+        # Two corrections of the 2026-12-29 edition: a card title said 16 merges and the Editor's Note "sixteen
+        # pulls" where the table cell and the API said 15, and a card said thirteen merged pulls from a changelog
+        # total where the window's merged count was 4.
+        prompt = (REPOSITORY / "editor-prompt.md").read_text(encoding="utf-8")
+        for must in (
+            "One count comes from one source",
+            "equals the table cell it belongs to, and the table cell is the count the API response gives",
+            "A count in a card's title is written in digits",
+            "a number word stands in a title only when it equals the table cell",
+            "The merged-pull count that goes with a named release is the API's in-window count for that repository",
+            "never the changelog's total",
+        ):
+            self.assertIn(must, prompt, must)
+
+    def test_the_prompt_counts_named_items_asks_for_reviews_quotes_messages_and_times_spans(self):
+        # Five smaller corrections of the 2026-12-29 edition: "Four pull requests opened" naming three; a pull
+        # request called reviewed with zero reviews; a commit-message quote attributed to twelve commits when six
+        # carried it; "seven releases in half a day" for a 14.7-hour span; and a backport named to two branches
+        # where only one exists.
+        prompt = (REPOSITORY / "editor-prompt.md").read_text(encoding="utf-8")
+        for must in (
+            "A count whose sentence names its items equals the number of names written",
+            "A pull request is called reviewed only when reviews exist on it in the API",
+            "with none, it is opened or proposed",
+            "a span is written in hours or minutes computed from the two timestamps",
+            "never as a rounded-down phrase like half a day",
+            "A phrase quoted from commit messages and given a count is counted on those messages",
+            "the count is the commits in the window that carry the words, each message read",
+            "a never or a backport is written only after looking at what came before",
+        ):
+            self.assertIn(must, prompt, must)
+
     def test_the_repository_passes_before_a_push_too(self):
         out, err = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
