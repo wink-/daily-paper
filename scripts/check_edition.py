@@ -34,9 +34,12 @@ GitHub with its numbers box, its table and its four groups; From the Bookmarks, 
 themes and one digest entry for every card of the archive, the source's claim apart from our read;
   a theme cites two distinct cards of the ledger, or the one card when the archive holds one;
 Lab angles: try next; and the Editor's Note. From 2026-12-22 on a brief also holds Laravel Watch,
-after Vercel Watch and with the same numbers box, table of active repositories and five groups; the
-brief of 2026-12-21 is held to the shape it was written in. The two editions before the brief keep the
-earlier layout, and are still held to it.
+after Vercel Watch and with the same numbers box, table of active repositories and five groups; from
+2026-12-29 on it also holds Nightly Blood, after Rob's GitHub: the night's free-agent experiment as
+one showcase card — a title, what it is, its use case and a pitch for taking it further, why it's
+wild, and the experiment, its date and the Blood version in its source line — or, when nothing
+landed, one quiet line and no card; the brief of 2026-12-21 is held to the shape it was written in.
+The two editions before the brief keep the earlier layout, and are still held to it.
 
 Whether the feed on disk is what the builder would write is the builder's own `--check`; this script
 does not repeat it. It does reuse the builder for what both read the same way: which files are
@@ -96,6 +99,13 @@ BRIEF_IDS = {"Signals for us": "signals", "Anomaly Watch": "anomaly", "Vercel Wa
              "From the Bookmarks": "bookmarks", "Lab angles: try next": "try-next"}
 LARAVEL_BRIEF_IDS = {"Signals for us": "signals", "Anomaly Watch": "anomaly", "Vercel Watch": "vercel", "Laravel Watch": "laravel",
                      "Rob's GitHub": "rob", "From the Bookmarks": "bookmarks", "Lab angles: try next": "try-next"}
+# Nightly Blood, the nightly free-agent experiment's showcase card, joined the brief on NIGHTLY_SINCE: a brief dated
+# that day or after holds its section after Rob's GitHub, and the briefs before it are still held to the shape they
+# were written in. The section holds one card, or the quiet line a night without an experiment says.
+NIGHTLY_SINCE = dt.date(2026, 12, 29)
+NIGHTLY_BRIEF_IDS = {"Signals for us": "signals", "Anomaly Watch": "anomaly", "Vercel Watch": "vercel", "Laravel Watch": "laravel",
+                     "Rob's GitHub": "rob", "Nightly Blood": "nightly", "From the Bookmarks": "bookmarks",
+                     "Lab angles: try next": "try-next"}
 ORGANIZATIONS = (  # the section title, the GitHub organization it covers, what its numbers box names, its groups
     ("Anomaly Watch", "anomalyco", "Anomaly", tuple(f"Anomaly Watch — {name}" for name in ANOMALY)),
     ("Vercel Watch", "vercel", "Vercel", tuple(f"Vercel Watch — {name}" for name in VERCEL)),
@@ -181,6 +191,8 @@ def full_date(day: dt.date) -> str:
 
 def brief_ids(day: dt.date) -> dict[str, str]:
     """The sections a brief dated `day` holds, in order, each with the id of its element."""
+    if day >= NIGHTLY_SINCE:
+        return NIGHTLY_BRIEF_IDS
     return LARAVEL_BRIEF_IDS if day >= LARAVEL_SINCE else BRIEF_IDS
 
 
@@ -643,10 +655,94 @@ def check_angle(report: Report, file: str, item: Node, what: str) -> str | None:
     return angle if angle in VERDICTS else None
 
 
+def check_nightly(report: Report, file: str, section: Node) -> None:
+    """The Nightly Blood section: the night's free-agent experiment as one showcase card, or the quiet line a
+    night without one says — never both, never neither. The card's parts are held to their own counts: the spec
+    change of 2026-12-29 asks what it is, the use case and the pitch for taking it further, each its own part."""
+    lists, quiets = section.find_all("ul", "cards"), section.find_all("p", "quiet")
+    if len(lists) > 1:
+        report.add(file, "nightly", f'"Nightly Blood" holds at most one <ul class="cards">; it holds {len(lists)}', section.line)
+        return
+    if not lists:
+        if not quiets:
+            report.add(file, "nightly", '"Nightly Blood" holds neither a card nor the line a night with no experiment says: one '
+                       '<ul class="cards"> of one card, or one <p class="quiet">', section.line)
+        elif len(quiets) > 1:
+            report.add(file, "nightly", f'"Nightly Blood" holds {len(quiets)} <p class="quiet">; a night with no experiment says so in one',
+                       quiets[1].line)
+        elif not quiets[0].text():
+            report.add(file, "nightly", 'the quiet line of "Nightly Blood" is empty: it says that no experiment landed, in words',
+                       quiets[0].line)
+        return
+    if quiets:
+        report.add(file, "nightly", '"Nightly Blood" holds a card and a quiet line together; a night holds one or the other', quiets[0].line)
+        return
+    items = items_of(lists[0])
+    cards = [item for item in items if item.has_class("card")]
+    if len(items) != 1 or len(cards) != 1:
+        report.add(file, "nightly", f'"Nightly Blood" holds exactly one direct <li class="card">; it holds {len(items)} items, '
+                   f"{len(cards)} of them cards", lists[0].line)
+        return
+    check_nightly_card(report, file, cards[0])
+
+
+def check_nightly_card(report: Report, file: str, card: Node) -> None:
+    """One Nightly Blood card against its parts: a title; at least one plain paragraph of what it is; the optional
+    seed; the use case and the pitch for taking it further, one each; why it's wild; and the source line, one each
+    and none of them empty."""
+    titles = card.find_all("h4")
+    if not titles:
+        report.add(file, "nightly", "the Nightly Blood card has no <h4> to title it", card.line)
+    elif len(titles) > 1:
+        report.add(file, "nightly", f"the Nightly Blood card holds {len(titles)} <h4>; it is titled once", titles[1].line)
+    elif not titles[0].text():
+        report.add(file, "nightly", "the Nightly Blood card's <h4> is empty", titles[0].line)
+    plain = [child for child in card.children if isinstance(child, Node) and child.tag == "p"
+             and not any(child.has_class(part) for part in ("seed", "use-case", "pitch", "why", "src"))]
+    if not any(p.text() for p in plain):
+        report.add(file, "nightly", "the Nightly Blood card says what it is in a non-empty <p>; it holds none", card.line)
+    seeds = card.find_all("p", "seed")
+    if len(seeds) > 1:
+        report.add(file, "nightly", f'the Nightly Blood card holds {len(seeds)} <p class="seed">; the seed is told once', seeds[1].line)
+    elif seeds and not seeds[0].text():
+        report.add(file, "nightly", 'the <p class="seed"> of the Nightly Blood card is empty', seeds[0].line)
+    for cls, what in (("use-case", "the use case, who it is for and why"), ("pitch", "the pitch for taking it further")):
+        parts = card.find_all("p", cls)
+        if not parts:
+            report.add(file, "nightly", f'the Nightly Blood card has no <p class="{cls}"> saying {what}', card.line)
+        elif len(parts) > 1:
+            report.add(file, "nightly", f'the Nightly Blood card holds {len(parts)} <p class="{cls}">; it holds it once', parts[1].line)
+        elif not parts[0].text():
+            report.add(file, "nightly", f'the <p class="{cls}"> of the Nightly Blood card is empty', parts[0].line)
+    whys = card.find_all("p", "why")
+    if not whys:
+        report.add(file, "nightly", 'the Nightly Blood card has no <p class="why"> saying why it is wild', card.line)
+    elif len(whys) > 1:
+        report.add(file, "nightly", f'the Nightly Blood card holds {len(whys)} <p class="why">; it says why once', whys[1].line)
+    else:
+        strongs = whys[0].find_all("strong")
+        if not strongs:
+            report.add(file, "nightly", 'the <p class="why"> of the Nightly Blood card says why it is wild after a <strong>, '
+                       "as <strong>Why it's wild</strong> what makes it stand out", whys[0].line)
+        elif not whys[0].text(without=tuple(strongs)):
+            report.add(file, "nightly", 'the <p class="why"> of the Nightly Blood card holds a <strong> and nothing after it; '
+                       "the text follows it", whys[0].line)
+    sources = card.find_all("p", "src")
+    if not sources:
+        report.add(file, "nightly", 'the Nightly Blood card has no <p class="src"> naming the experiment, its date and the Blood version',
+                   card.line)
+    elif len(sources) > 1:
+        report.add(file, "nightly", f'the Nightly Blood card holds {len(sources)} <p class="src">; it names the experiment once',
+                   sources[1].line)
+    elif not sources[0].text():
+        report.add(file, "nightly", 'the <p class="src"> of the Nightly Blood card is empty', sources[0].line)
+
+
 def check_brief(report: Report, file: str, doc: Node, paper: Node, root: Path, day: dt.date, leads: list[Node]) -> None:
     """A brief against its shape: its style sheet, its header, its sections and their groups, its numbers,
     its ledger of every bookmark, its signals and its tests. The shape is the one of the brief's date: from
-    LARAVEL_SINCE it holds Laravel Watch, after Vercel Watch."""
+    LARAVEL_SINCE it holds Laravel Watch, after Vercel Watch, and from NIGHTLY_SINCE Nightly Blood, after
+    Rob's GitHub."""
     ids, orgs = brief_ids(day), organizations(day)
     # The style sheet, inlined whole.
     sheets = [node for node in doc.walk() if node.tag == "style"]
@@ -1097,6 +1193,11 @@ def check_brief(report: Report, file: str, doc: Node, paper: Node, root: Path, d
                 if not any(row_verdict.get(number) == "test" for number in from_cards):
                     report.add(file, "try next", f"try {index} comes from a Test row of the ledger, and links it: at most two tests in an edition, "
                                "each from the Test rows", try_item.line)
+
+    # Nightly Blood: the night's experiment as one showcase card, or the line a night without one says.
+    holder = holders.get("Nightly Blood")
+    if holder is not None:
+        check_nightly(report, file, holder)
 
 
 def check_edition(path: Path, day: dt.date, root: Path, report: Report, pending: frozenset[str] = frozenset()) -> Lead | None:

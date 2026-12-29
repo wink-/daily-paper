@@ -2879,6 +2879,27 @@
    ]
   },
   {
+   "id": "nightly",
+   "title": "Nightly Blood",
+   "blocks": [
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      {
+       "text": "Palimpsest — a versioned page store with its own tiny language — Palimpsest is a page-addressed, copy-on-write, branchable key/value store written in pure Blood 0.0.22 and scripted through Ink, a tiny language with its own lexer, recursive-descent parser and tree-walking interpreter, also written in Blood. Every write appends CRC32-checksummed 512-byte pages to an append-only file; a persistent treap with deterministic priorities indexes the keys, a second treap maps branch names to commit pages, and each commit ends in an atomic whole-file snapshot. Branches, commit chains, checkout, rollback, log, diff, status, gc and a strict verify are all there, together with recovery from a torn tail or a corrupted latest snapshot, and about thirty store builtins are wired into Ink. — The recorded evaluation: bash eval/evaluate.sh passes with 0 lint findings, 6 VM unit tests, 2 Tape property tests and 13 native tests; the release binary is 326,584 bytes; identical scripts from fresh databases produce identical bytes; an independent Python reference implementation agreed on 80 entries and 28 diff lines before and after gc; and the median CLI wall time over 7 spawns is 0.80 ms for --version, 0.96 ms for a warmed get and 4.86 ms for the fresh tour script. The limits are stated just as plainly: recovery is tested by corrupting and truncating files between runs, not by power loss or syscall-level crash injection; there is no concurrency control, file locking or multi-writer safety; and Ink has no lists, maps or closures. — Seed: storage engines, indexes and version control internals — must be a tiny language or DSL with its own interpreter — Use case: safe mutation of local-first state or an agent's working state — branch before a risky change, diff the result, roll it back when it goes wrong — plus batch jobs a script drives end to end, as its catalog and ledger examples do. — Take it further: a pocket versioned database for local-first apps and agents — branches, history, rollback and scripts in one crash-recoverable file. The road there runs through an embeddable API, a real merge, concurrency, durability tests that pull the plug for real, and an honest comparison with SQLite. That is vision, not tonight's build: today it is single-writer and its recovery is simulated. — Why it's wild: a whole storage engine and the language to script it, both from scratch in one night, in one pure-Blood package that replays byte for byte. — Nightly free-agent experiment · 2026-12-29 · Blood 0.0.22",
+       "links": [
+        {
+         "text": "Blood 0.0.22",
+         "href": "https://github.com/anomalyco/blood"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "bookmarks",
    "title": "From the Bookmarks",
    "blocks": [

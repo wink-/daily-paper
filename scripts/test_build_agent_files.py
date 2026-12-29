@@ -30,6 +30,7 @@ REPOSITORY = Path(__file__).resolve().parent.parent
 DAY = briefs.DAY
 EARLIER = dt.date(2026, 12, 20)
 LARAVEL_DAY = briefs.LARAVEL_DAY  # the first brief with Laravel Watch
+NIGHTLY_DAY = briefs.NIGHTLY_DAY  # the first brief with the Nightly Blood card
 SITE = build_feed.SITE_URL.rstrip("/")  # the feed's base ends in a slash; a file is joined to it with one
 
 
@@ -54,7 +55,8 @@ class Built(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.root, ignore_errors=True)
 
     def publish(self, *days: dt.date) -> None:
-        pages = {day: briefs.brief(day) for day in (DAY, EARLIER, LARAVEL_DAY)}
+        pages = {day: (briefs.nightly_brief(day) if day >= NIGHTLY_DAY else briefs.brief(day))
+                 for day in (DAY, EARLIER, LARAVEL_DAY, NIGHTLY_DAY)}
         leads = {}
         for day in days:
             (self.root / f"{day.isoformat()}.html").write_text(pages[day], encoding="utf-8")
@@ -237,6 +239,48 @@ class LaravelWatchFilesTest(Built):
         self.assertEqual(tested["tags"], ["laravel"])
         self.assertEqual(data["bookmarks"]["tag_index"], {"laravel": 1})
         self.assertIn("pricing laravel", self.read(f"{LARAVEL_DAY.isoformat()}.md"))
+
+
+class NightlyBloodFilesTest(Built):
+    """A brief with the Nightly Blood card: the section comes through in the JSON and the Markdown as the other
+    sections do, with nothing in the builder naming it."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.publish(NIGHTLY_DAY)
+
+    def test_the_json_holds_the_section_between_rob_and_the_bookmarks(self):
+        data = self.read(f"data/{NIGHTLY_DAY.isoformat()}.json")
+        self.assertEqual([section["id"] for section in data["sections"]],
+                         ["signals", "anomaly", "vercel", "laravel", "rob", "nightly", "bookmarks", "try-next", "editors-note"])
+        nightly = next(section for section in data["sections"] if section["id"] == "nightly")
+        self.assertEqual(nightly["title"], "Nightly Blood")
+        (item,) = next(block["items"] for block in nightly["blocks"] if block["type"] == "list")
+        for part in ("What tonight's experiment is", "The seed it ran on tonight", "Who it is for and why",
+                     "Take it further", "Why it's wild: ", "Nightly free-agent experiment · 2026-12-29"):
+            self.assertIn(part, item["text"], part)
+        self.assertEqual([link["href"] for link in item["links"]], ["https://github.com/anomalyco/blood"])
+
+    def test_the_markdown_holds_the_section_between_rob_and_the_bookmarks(self):
+        markdown = self.read(f"{NIGHTLY_DAY.isoformat()}.md")
+        self.assertIn("## Nightly Blood", markdown)
+        self.assertLess(markdown.index("## Rob's GitHub"), markdown.index("## Nightly Blood"))
+        self.assertLess(markdown.index("## Nightly Blood"), markdown.index("## From the Bookmarks"))
+        self.assertIn("## Nightly Blood", self.read("llms-full.txt"))
+
+    def test_the_quiet_night_is_a_paragraph(self):
+        (self.root / f"{NIGHTLY_DAY.isoformat()}.html").write_text(briefs.nightly_brief(NIGHTLY_DAY, nightly=None), encoding="utf-8")
+        agent.write(self.root)
+        nightly = next(section for section in self.read(f"data/{NIGHTLY_DAY.isoformat()}.json")["sections"]
+                       if section["id"] == "nightly")
+        self.assertEqual([block["type"] for block in nightly["blocks"]], ["paragraph"])
+        self.assertIn("No nightly Blood experiment landed", nightly["blocks"][0]["text"])
+
+    def test_the_guide_names_the_card_and_when_it_joined(self):
+        guide = self.read("llms.txt")
+        for wanted in ("Nightly Blood", f"`nightly` from {agent.NIGHTLY_SINCE}", f"From {agent.NIGHTLY_SINCE} on"):
+            self.assertIn(wanted, guide, wanted)
+        self.assertEqual(agent.check(self.root), [])
 
 
 class WindowTest(Built):
