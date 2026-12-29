@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Daily Paper — December 29, 2026</title>
+<link rel="alternate" type="application/json" href="data/2026-12-29.json">
+<link rel="alternate" type="text/markdown" href="2026-12-29.md">
+<style>
+/* The Daily Paper: the brief.
+   The editor inlines this file verbatim into every edition's <style>, and scripts/check_edition.py
+   holds each new edition to it, byte for byte. Change the look here, nowhere else.
+   No font, image or other resource is loaded: the page carries everything it shows.
+   Common Ledger: cool paper, near-black ink, one cobalt accent, amber highlights, heavy bars and hairlines. */
+
+:root {
+  color-scheme: light dark;
+
+  --font-display: system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --weight-display: 800;
+  --tracking-display: -0.03em;
+  --tracking-label: 0.06em;
+  --dur-1: 120ms;
+  --dur-2: 180ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --bg: #edf0f4;
+  --bg-2: #dde2e7;
+  --paper: #fcfeff;
+  --well: #e4e9ef;
+  --chip: #e4e9ef;
+  --ink: #0a0d13;
+  --ink-2: #282b32;
+  --muted: #565b64;
+  --rule: #b9bec5;
+  --rule-strong: #34383f;
+  --rule-heavy: #0a0d13;
+  --link: #2055e1;
+  --accent: #2055e1;
+  --accent-hover: #1746c4;
+  --highlight: #f4b522;
+  --on-highlight: #0a0d13;
+  --on-accent: #fcfeff;
+  --focus: #2055e1;
+  --focus-dark: #f4b522;
+  --success: #1d6b3a;
+  --danger: #b6322b;
+
+  --anomaly: #b45309;
+  --vercel: #1d4ed8;
+  --laravel: #b6322b;
+  --rob: #047857;
+  --bookmarks: #6d28d9;
+  --try: #0e7490;
+  --adopt: #15803d;
+  --test: #1d4ed8;
+  --watch: #b45309;
+  --park: #6b7280;
+  --on-badge: #fcfeff;
+
+  --bar-bg: #0a0d13;
+  --bar-fg: #fcfeff;
+  --bar-rule: #0a0d13;
+  --band-bg: #0a0d13;
+  --band-fg: #fcfeff;
+  --band-muted: #acb2b9;
+  --band-link: #9bb8ff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c1016;
+    --bg-2: #18202b;
+    --paper: #111822;
+    --well: #1a2330;
+    --chip: #1a2330;
+    --ink: #e9eef6;
+    --ink-2: #c8d1dd;
+    --muted: #a3afbe;
+    --rule: #3c4756;
+    --rule-strong: #8b98a8;
+    --rule-heavy: #8b98a8;
+    --link: #7aa7ff;
+    --accent: #7aa7ff;
+    --accent-hover: #a3c2ff;
+    --highlight: #f4b522;
+    --on-highlight: #0a0d13;
+    --on-accent: #0a0d13;
+    --focus: #f4b522;
+    --success: #58d68d;
+    --danger: #ff9b95;
+    --anomaly: #f6b25c;
+    --vercel: #8ab4ff;
+    --laravel: #f28b82;
+    --rob: #5ee0a0;
+    --bookmarks: #c4b5fd;
+    --try: #6fd7e8;
+    --adopt: #58d68d;
+    --test: #8ab4ff;
+    --watch: #f4b522;
+    --park: #b6bec9;
+    --on-badge: #0a0d13;
+    --bar-bg: #1c2634;
+    --bar-fg: #e9eef6;
+    --bar-rule: #e9eef6;
+    --band-bg: #070a0f;
+    --band-fg: #e9eef6;
+    --band-muted: #a3afbe;
+    --band-link: #9bb8ff;
+  }
+}
+
+html { box-sizing: border-box; }
+
+*, *::before, *::after { box-sizing: inherit; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.55 var(--font-body);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+::selection { background: var(--highlight); color: var(--on-highlight); }
+
+article.paper {
+  --pad: clamp(16px, 3vw, 32px);
+  --pad-bottom: 36px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--pad) var(--pad-bottom);
+  background: var(--paper);
+  border-inline: 1px solid var(--rule);
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  transition: color var(--dur-1) var(--ease-out), background-color var(--dur-1) var(--ease-out), border-color var(--dur-2) var(--ease-out);
+}
+
+a:hover { color: var(--accent-hover); text-decoration-thickness: 2px; }
+
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* ---------------------------------------------------------------------------------------------
+   The header: wordmark, dateline, links, section navigation, the day in numbers.
+   ------------------------------------------------------------------------------------------ */
+
+header.masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 24px;
+  align-items: baseline;
+  padding: 14px 0 16px;
+  border-top: 6px solid var(--rule-heavy);
+  border-bottom: 2px solid var(--rule-heavy);
+}
+
+header.masthead h1 {
+  grid-column: 1;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 5.2vw, 3.75rem);
+  font-weight: var(--weight-display);
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+  color: var(--ink);
+}
+
+header.masthead h1::after {
+  content: "Daily intelligence brief";
+  display: inline-block;
+  margin-left: 12px;
+  padding: 3px 8px 4px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--on-highlight);
+  background: var(--highlight);
+  vertical-align: 0.35em;
+}
+
+header.masthead p.tagline {
+  grid-column: 1;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+header.masthead p.paper-links {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  text-align: right;
+  white-space: nowrap;
+}
+
+header.masthead p.paper-links a {
+  color: var(--ink);
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 3px;
+}
+
+header.masthead p.paper-links a:hover { color: var(--accent-hover); text-decoration-color: currentColor; }
+
+header.masthead p.dateline {
+  grid-column: 1 / -1;
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+header.masthead p.dateline b { color: var(--ink); font-weight: 700; }
+
+header.masthead .bookmark-count {
+  display: inline-block;
+  padding: 0 5px;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  color: var(--on-highlight);
+  background: var(--highlight);
+}
+
+header.masthead nav.toc {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 10px;
+}
+
+header.masthead nav.toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--well);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
+  border-radius: 0;
+}
+
+header.masthead nav.toc a:hover {
+  color: var(--paper);
+  background: var(--ink);
+  border-top-color: var(--ink);
+  border-right-color: var(--ink);
+  border-bottom-color: var(--ink);
+  text-decoration: none;
+}
+
+header.masthead nav.toc a[href="#signals"] { border-left-color: var(--accent); }
+header.masthead nav.toc a[href="#anomaly"] { border-left-color: var(--anomaly); }
+header.masthead nav.toc a[href="#vercel"] { border-left-color: var(--vercel); }
+header.masthead nav.toc a[href="#laravel"] { border-left-color: var(--laravel); }
+header.masthead nav.toc a[href="#rob"] { border-left-color: var(--rob); }
+header.masthead nav.toc a[href="#bookmarks"] { border-left-color: var(--bookmarks); }
+header.masthead nav.toc a[href="#try-next"] { border-left-color: var(--try); }
+header.masthead nav.toc a[href="#editors-note"] { border-left-color: var(--rule-strong); }
+
+ul.kpis {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--rule-heavy);
+}
+
+ul.kpis li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px 12px 9px;
+  border: 0;
+  border-radius: 0;
+  background: var(--paper);
+}
+
+.kpi-value {
+  font-family: var(--font-mono);
+  font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.kpi-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Sections and their groups.
+   ------------------------------------------------------------------------------------------ */
+
+section, aside.editor-note { margin-top: 32px; }
+
+section {
+  padding-top: 0;
+  border-top: 3px solid var(--rule-heavy);
+}
+
+section > h2, aside.editor-note > h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 10px;
+  padding: 10px 0 8px;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: var(--weight-display);
+  letter-spacing: 0.055em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-bottom: 1px solid var(--rule);
+}
+
+section > h2::before, aside.editor-note > h2::before {
+  content: "";
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 0;
+  background: var(--accent);
+}
+
+section#anomaly > h2::before { background: var(--anomaly); }
+section#vercel > h2::before { background: var(--vercel); }
+section#laravel > h2::before { background: var(--laravel); }
+section#rob > h2::before { background: var(--rob); }
+section#bookmarks > h2::before { background: var(--bookmarks); }
+section#try-next > h2::before { background: var(--try); }
+
+section > h2 small, aside.editor-note > h2 small {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-align: right;
+  text-transform: none;
+  color: var(--muted);
+}
+
+h3 {
+  margin: 18px 0 8px;
+  padding-bottom: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: var(--tracking-label);
+  line-height: 1.35;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--rule);
+}
+
+h4 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+section p, aside.editor-note p, footer p { margin: 0 0 8px; }
+section ul:not(.kpis):not(.cards):not(.signals), section ol:not(.themes):not(.try-next) { margin: 8px 0; padding-left: 20px; }
+section li { margin-bottom: 3px; }
+
+.quiet { color: var(--muted); font-style: italic; }
+
+/* ---------------------------------------------------------------------------------------------
+   The lead.
+   ------------------------------------------------------------------------------------------ */
+
+article.lead {
+  margin-top: 32px;
+  padding: 2px 0 4px 20px;
+  border-left: 6px solid var(--accent);
+}
+
+article.lead p.kicker {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+article.lead h2 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 3.4vw, 2.45rem);
+  font-weight: var(--weight-display);
+  line-height: 1.07;
+  letter-spacing: var(--tracking-display);
+  color: var(--ink);
+}
+
+p.dek {
+  margin: 0 0 10px;
+  max-width: 72ch;
+  font-size: clamp(1.02rem, 1.5vw, 1.18rem);
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+p.byline {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+article.lead .body {
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.95rem;
+  line-height: 1.62;
+  columns: 2;
+  column-gap: 32px;
+  column-rule: 1px solid var(--rule);
+}
+
+article.lead .body p { margin: 0 0 10px; }
+
+/* ---------------------------------------------------------------------------------------------
+   Numbers boxes, tables and cards.
+   ------------------------------------------------------------------------------------------ */
+
+div.numbers {
+  margin: 12px 0 16px;
+  padding: 10px 14px 12px;
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--rule-heavy);
+  border-radius: 0;
+  background: var(--well);
+}
+
+div.numbers h3 {
+  margin: 0 0 6px;
+  padding-bottom: 0;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 0;
+}
+
+div.numbers ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  columns: 2;
+  column-gap: 32px;
+}
+
+div.numbers li { margin: 0 0 3px; break-inside: avoid; }
+
+div.numbers strong {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+table.grid {
+  width: 100%;
+  margin: 12px 0 16px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  border-collapse: collapse;
+  border: 1px solid var(--rule);
+}
+
+table.grid th, table.grid td {
+  padding: 7px 9px;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+table.grid th {
+  background: var(--bar-bg);
+  color: var(--bar-fg);
+  border-bottom: 2px solid var(--bar-rule);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+table.grid tbody tr:last-child td { border-bottom: 0; }
+table.grid td.num, table.grid th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+table.grid td.num { font-family: var(--font-mono); font-size: 0.78rem; }
+table.grid tbody tr:nth-child(even) { background: var(--bg); }
+table.grid tbody tr:hover { background: var(--well); }
+
+ul.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+  margin: 10px 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  padding: 11px 13px 10px;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  border: 1px solid var(--rule);
+  border-top: 2px solid var(--rule-strong);
+  border-radius: 0;
+  background: var(--paper);
+  break-inside: avoid;
+}
+
+.card h4 { margin: 0 0 4px; font-size: 0.96rem; }
+.card p { margin: 0 0 4px; }
+
+.card p.src {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.card p.why {
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px solid var(--rule);
+}
+
+.why { font-size: 0.8rem; color: var(--muted); }
+.why strong { color: var(--ink); }
+
+/* ---------------------------------------------------------------------------------------------
+   Signals, angles and the bookmarks ledger.
+   ------------------------------------------------------------------------------------------ */
+
+ul.signals {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0 14px;
+  padding: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  list-style: none;
+}
+
+ul.signals li {
+  padding: 10px 13px;
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--accent);
+  background: var(--paper);
+  break-inside: avoid;
+}
+
+ul.signals .kind, ul.signals li > span:first-child {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 1px 6px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: var(--tracking-label);
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--well);
+  border: 1px solid var(--rule-strong);
+}
+
+.angle {
+  display: inline-block;
+  padding: 1px 7px 2px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  line-height: 1.5;
+  color: var(--on-badge);
+  border-radius: 0;
+  background: var(--park);
+  white-space: nowrap;
+}
+
+.angle.adopt, [data-angle="adopt"] > .angle { background: var(--adopt); }
+.angle.test, [data-angle="test"] > .angle { background: var(--test); }
+.angle.watch, [data-angle="watch"] > .angle { background: var(--watch); }
+.angle.park, [data-angle="park"] > .angle { background: var(--park); }
+
+/* The ledger: one row for every card of the bookmarks archive, most useful first. */
+table.ledger { margin: 10px 0 12px; font-size: 0.78rem; }
+table.ledger th, table.ledger td { padding: 6px 7px; }
+table.ledger td.n { font-family: var(--font-mono); color: var(--muted); font-weight: 800; white-space: nowrap; }
+table.ledger td.who { white-space: nowrap; }
+table.ledger td.who .handle { font-weight: 600; }
+table.ledger td.kind, table.ledger td.media {
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+table.ledger td.verdict { white-space: nowrap; }
+table.ledger td.angle-text { min-width: 24ch; color: var(--ink-2); }
+table.ledger tr[data-verdict="park"] td { color: var(--muted); }
+table.ledger tr[data-verdict="park"] td.who a { color: var(--muted); }
+table.ledger tr[data-verdict="park"] .angle { opacity: 0.8; }
+
+p.verdicts { margin: 10px 0 8px; font-size: 0.8rem; line-height: 1.9; color: var(--muted); }
+p.verdicts b { color: var(--ink); }
+
+span.verdict-count {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 4px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--ink);
+  background: var(--well);
+  border: 1px solid var(--rule);
+  border-bottom: 2px solid var(--rule-strong);
+}
+
+span.verdict-count[data-verdict="adopt"] { border-bottom-color: var(--adopt); }
+span.verdict-count[data-verdict="test"] { border-bottom-color: var(--test); }
+span.verdict-count[data-verdict="watch"] { border-bottom-color: var(--watch); }
+span.verdict-count[data-verdict="park"] { border-bottom-color: var(--park); }
+
+.tag {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  margin: 0 4px 3px 0;
+  padding: 1px 6px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  background: var(--well);
+}
+
+.tag::after { content: attr(data-count); color: var(--muted); font-size: 0.6rem; font-weight: 700; }
+
+p.tag-index { margin: 8px 0 10px; font-size: 0.78rem; color: var(--muted); }
+p.tag-index b { color: var(--ink); }
+
+ol.themes {
+  margin: 10px 0 16px;
+  padding-left: 0;
+  list-style: none;
+  counter-reset: theme;
+  font-size: 0.92rem;
+}
+
+ol.themes li {
+  position: relative;
+  margin: 0;
+  padding: 7px 0 7px 32px;
+  border-bottom: 1px solid var(--rule);
+  counter-increment: theme;
+  break-inside: avoid;
+}
+
+ol.themes li:last-child { border-bottom: 0; }
+
+ol.themes li::before {
+  content: counter(theme, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+}
+
+ol.themes li b { font-weight: 800; color: var(--ink); }
+
+/* ---------------------------------------------------------------------------------------------
+   Lab angles: what to try next.
+   ------------------------------------------------------------------------------------------ */
+
+ol.try-next {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+  margin: 10px 0;
+  padding: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  list-style: none;
+  counter-reset: try;
+}
+
+ol.try-next > li {
+  padding: 13px 15px 12px;
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--park);
+  border-radius: 0;
+  background: var(--paper);
+  break-inside: avoid;
+  counter-increment: try;
+}
+
+ol.try-next > li[data-angle="adopt"] { border-left-color: var(--adopt); }
+ol.try-next > li[data-angle="test"] { border-left-color: var(--test); }
+ol.try-next > li[data-angle="watch"] { border-left-color: var(--watch); }
+ol.try-next > li[data-angle="park"] { border-left-color: var(--park); }
+
+ol.try-next > li h4 { margin: 0 0 6px; font-size: 1.05rem; line-height: 1.25; }
+ol.try-next > li h4::before {
+  content: counter(try) ". ";
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  font-weight: 800;
+  color: var(--accent);
+}
+ol.try-next > li p { margin: 0 0 6px; }
+ol.try-next > li p:last-child { margin-bottom: 0; }
+
+.hypothesis strong, .pass-fail strong {
+  margin-right: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pass-fail {
+  padding: 6px 8px;
+  background: var(--well);
+  border-left: 2px solid var(--rule-strong);
+  font-size: 0.8rem;
+}
+
+.from { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.02em; color: var(--muted); }
+
+.effort-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+.effort {
+  display: inline-block;
+  padding: 1px 7px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  line-height: 1.65;
+  text-transform: uppercase;
+  color: var(--ink);
+  border: 1px solid var(--rule-strong);
+  border-radius: 0;
+  background: var(--well);
+}
+
+/* ---------------------------------------------------------------------------------------------
+   The bottom line and the footer.
+   ------------------------------------------------------------------------------------------ */
+
+aside.editor-note {
+  padding: 14px 18px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  background: var(--well);
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--rule-heavy);
+}
+
+aside.editor-note > h2 { margin: 0 0 8px; padding: 0 0 8px; }
+aside.editor-note p { margin: 0 0 8px; }
+aside.editor-note p:last-child { margin-bottom: 0; }
+
+aside.editor-note .method {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+}
+
+footer {
+  margin: 32px calc(-1 * var(--pad)) calc(-1 * var(--pad-bottom));
+  padding: 16px var(--pad) 18px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  color: var(--band-muted);
+  background: var(--band-bg);
+  border-top: 4px solid var(--highlight);
+}
+
+footer p { margin: 0 0 4px; }
+footer p:last-child { margin-bottom: 0; }
+
+footer a {
+  color: var(--band-link);
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-underline-offset: 2px;
+}
+
+footer a:hover { color: var(--band-fg); }
+footer :focus-visible { outline-color: var(--focus-dark); }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Narrow screens, reduced motion, and paper.
+   ------------------------------------------------------------------------------------------ */
+
+@media (max-width: 760px) {
+  article.paper { --pad: 14px; --pad-bottom: 28px; padding: 0 var(--pad) var(--pad-bottom); border-inline: 0; }
+  header.masthead { grid-template-columns: 1fr; gap: 6px; padding: 12px 0 14px; }
+  header.masthead h1 { font-size: clamp(2.05rem, 11vw, 2.75rem); }
+  header.masthead h1::after { display: block; width: fit-content; margin: 10px 0 0; font-size: 0.62rem; vertical-align: baseline; }
+  header.masthead p.paper-links { grid-column: 1; grid-row: auto; text-align: left; white-space: normal; }
+  header.masthead nav.toc a { min-height: 44px; padding: 8px 12px; }
+  ul.kpis { grid-template-columns: repeat(2, 1fr); }
+  article.lead { margin-top: 24px; padding-left: 14px; border-left-width: 4px; }
+  article.lead .body, div.numbers ul { columns: 1; column-rule: 0; }
+  ol.try-next, ul.cards { grid-template-columns: 1fr; }
+  ol.try-next { gap: 10px; }
+  table.grid:not(.ledger) { display: block; overflow-x: auto; overscroll-behavior-x: contain; }
+  table.grid { font-size: 0.76rem; }
+  table.grid th, table.grid td { padding: 5px 6px; }
+  table.grid th { font-size: 0.58rem; }
+  table.ledger { display: block; width: 100%; border: 0; font-size: 0.8rem; }
+  table.ledger thead { display: none; }
+  table.ledger tbody { display: block; }
+  table.ledger tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  table.ledger tr:nth-child(even), table.ledger tr:hover { background: transparent; }
+  table.ledger td { display: inline; padding: 0 10px 0 0; border: 0; }
+  table.ledger td.what, table.ledger td.angle-text { display: block; padding: 3px 0 0; }
+  table.ledger td.what { font-weight: 600; }
+  table.ledger td.angle-text { min-width: 0; }
+  table.ledger td.verdict { padding-right: 10px; }
+  section, aside.editor-note { margin-top: 24px; }
+  section > h2, aside.editor-note > h2 { flex-wrap: wrap; gap: 6px 8px; }
+  section > h2 small, aside.editor-note > h2 small { flex-basis: 100%; margin-left: 0; text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body { background: #ffffff; color: #000000; font-size: 10pt; line-height: 1.45; }
+  article.paper { max-width: none; padding: 0; background: #ffffff; border: 0; }
+  a { color: #000000; text-decoration: none; }
+  header.masthead { padding: 8pt 0; border-top: 4pt solid #000000; border-bottom: 2pt solid #000000; }
+  header.masthead h1 { font-size: 24pt; }
+  header.masthead h1::after { color: #000000; background: transparent; border: 1pt solid #000000; }
+  header.masthead nav.toc, header.masthead p.paper-links { display: none; }
+  header.masthead .bookmark-count { color: #000000; background: transparent; padding: 0; }
+  ul.kpis { background: #ffffff; border-color: #000000; }
+  ul.kpis li { background: #ffffff; }
+  article.lead h2 { font-size: 18pt; }
+  p.dek { font-size: 11pt; color: #000000; }
+  article.lead .body, div.numbers ul { columns: 1; }
+  table.grid th { background: #ffffff; color: #000000; border-bottom: 2pt solid #000000; }
+  table.grid tbody tr:nth-child(even), table.grid tbody tr:hover { background: transparent; }
+  section, aside.editor-note { margin-top: 14pt; }
+  section { border-top-color: #000000; }
+  aside.editor-note { background: transparent; border-color: #000000; border-top: 2pt solid #000000; }
+  div.numbers { background: transparent; border-color: #000000; border-left-color: #000000; }
+  ul.signals li { background: transparent; border-color: #000000; }
+  .angle { color: #000000 !important; background: #ffffff !important; border: 1pt solid #000000; }
+  .tag, .effort, span.verdict-count, ul.signals .kind, ul.signals li > span:first-child { color: #000000; background: #ffffff; border-color: #000000; }
+  .card, ol.try-next > li { background: transparent; border-color: #000000; }
+  .pass-fail { background: transparent; border-color: #000000; }
+  table.ledger { font-size: 8pt; }
+  table.ledger tr[data-verdict="park"] td, table.ledger td.angle-text { color: #000000; }
+  table.ledger tr[data-verdict="park"] .angle { opacity: 1; }
+  table.grid tbody tr, tr, .card, ol.try-next > li, div.numbers, ul.signals li { break-inside: avoid; }
+  h2, h3, h4 { break-after: avoid; }
+  footer { margin: 16pt 0 0; padding: 8pt 0 0; color: #000000; background: transparent; border-top: 2pt solid #000000; }
+  footer a { color: #000000; }
+  footer :focus-visible { outline-color: #000000; }
+}
+</style>
+</head>
+<body>
+<!--
+  The Daily Paper, the brief: the shape of every edition from 2026-12-21 on. Start each edition
+  from this file. Fill every {{placeholder}}, repeat each marked block once per item, delete the
+  blocks a quiet day leaves empty (a group with nothing to say keeps its heading and says so in
+  one line), and delete these comments. scripts/check_edition.py holds the result to this shape
+  and to the style sheet above, which must stay exactly what templates/edition-brief.css holds.
+-->
+<article class="paper" data-layout="brief">
+  <header class="masthead">
+    <h1>The Daily Paper</h1>
+    <p class="tagline">Anomaly · Vercel · Laravel · Rob's GitHub · Rob's X bookmarks</p>
+    <p class="paper-links"><a href="index.html">Archive</a> · <a href="feed.xml">Feed</a></p>
+    <p class="dateline"><b>Tuesday, December 29, 2026</b> · Anomaly, Vercel and Laravel window: Dec 28, 12:00:11 UTC → Dec 29, 12:00:11 UTC · Rob's GitHub: the same window, 5 of 124 public repositories active · bookmarks: the 2026-12-28 archive, <span class="bookmark-count">22</span> cards</p>
+    <nav class="toc" aria-label="Sections">
+      <a href="#signals">Signals</a><a href="#anomaly">Anomaly</a><a href="#vercel">Vercel</a><a href="#laravel">Laravel</a><a href="#rob">Rob's GitHub</a><a href="#bookmarks">Bookmarks</a><a href="#try-next">Try next</a><a href="#editors-note">Bottom line</a>
+    </nav>
+    <ul class="kpis">
+      <li><b class="kpi-value">1469</b><span class="kpi-label">Anomaly commits</span></li>
+      <li><b class="kpi-value">1735</b><span class="kpi-label">Anomaly PRs opened</span></li>
+      <li><b class="kpi-value">42</b><span class="kpi-label">Vercel releases</span></li>
+      <li><b class="kpi-value">161</b><span class="kpi-label">Vercel PRs opened</span></li>
+      <li><b class="kpi-value">76</b><span class="kpi-label">Laravel PRs opened</span></li>
+      <li><b class="kpi-value">61</b><span class="kpi-label">Laravel commits</span></li>
+      <li><b class="kpi-value">28</b><span class="kpi-label">Rob commits</span></li>
+      <li><b class="kpi-value">22</b><span class="kpi-label">Bookmark cards</span></li>
+    </ul>
+  </header>
+
+  <article class="lead">
+    <p class="kicker">OpenCode 2.7.0 lands inside the window</p>
+    <h2>OpenCode 2.7.0 retires webfetch and moves fetching into Code Mode</h2>
+    <p class="dek">The release replaces the standalone <code>webfetch</code> tool with <code>fetch()</code> in Code Mode, adds an <code>opencode_api</code> permission for <code>opencode://</code> calls, and makes subagents wait for their background work before reporting — the same window Anomaly opened Switchblade, a keyboard launcher written in Blood with OpenCode wired in.</p>
+    <div class="body">
+      <p>Anomaly published <a href="https://github.com/anomalyco/opencode/releases/tag/v2.7.0">OpenCode 2.7.0</a> at 08:51 UTC with the sharpest upgrade notes in weeks. Web fetching now runs through Code Mode's <code>fetch()</code> behind the same <code>webfetch</code> permission; the built-in <code>explore</code> agent is allowed <code>execute</code> by default; and a new <code>opencode_api</code> permission takes over <code>opencode://</code> requests, so locked-down agents need a rule where <code>shell</code> rules used to cover them. Subagents now wait for their background jobs before reporting, <code>persistent: true</code> keeps servers running, and compaction checkpoints retain subagents and active work (<a href="https://github.com/anomalyco/opencode/pull/75741">75741</a>, <a href="https://github.com/anomalyco/opencode/pull/76081">76081</a>, <a href="https://github.com/anomalyco/opencode/pull/75744">75744</a>).</p>
+      <p>Every agent and plugin in the lab touches these surfaces daily: the removal of <code>webfetch</code> is a migration, not a deprecation, and the release says leftover <code>experimental.&lt;flag&gt;</code> entries are ignored, so old opt-outs no longer apply. Session and worktree tools gained their own permission checks, and automations now move with their session across projects.</p>
+      <p>The same window showed what Anomaly builds on top: <a href="https://github.com/anomalyco/switchblade">Switchblade</a>, a native launcher for macOS, Windows and Linux written in Blood, appeared at 21:47 UTC and shipped four releases inside the window with an "Ask OpenCode" widget on its root — while <a href="https://github.com/anomalyco/darkline/releases/tag/v1.9.0">Darkline 1.9.0</a> turned OpenCode setup into a first-use handoff. Anomaly is wiring OpenCode into shipped products as the agent surface, not a demo.</p>
+    </div>
+  </article>
+
+  <section id="signals">
+    <h2>Signals for us</h2>
+    <ul class="signals">
+      <li data-signal="use"><span class="kind">Use</span> [claim] Blood runs in other people's production: 157k lines in Cloudflare Durable Objects, iOS apps on Limrun, GPT training at 2.53M tokens/s. [ours] Rob's Blood experiments have company; the language is crossing from demo to production. <a href="https://x.com/ribelo_/status/2137287081697411493">card 20</a></li>
+      <li data-signal="convergence"><span class="kind">Convergence</span> [claim] Turborepo's own advocate teases Blood in the next release while Anomaly's dax ships a Blood web framework. [ours] The two orgs this paper watches daily are building on each other's rails. <a href="https://x.com/anthonyshew/status/2137615086500053021">card 7</a></li>
+      <li data-signal="motion"><span class="kind">Motion</span> [claim] Agent fleets trend: 100 Antigravity agents share 20 workers with pause/resume; 50-DeepSeek research swarms. [ours] The lab's few-workers-many-agents shape is now a public pattern, cheap to borrow. <a href="https://x.com/Saboo_Shubham_/status/2137447476391199208">card 4</a></li>
+      <li data-signal="number"><span class="kind">Number</span> [claim] Context taxes fall: agent memory at ~170 tokens per session instead of 6,000+; Bloodwright's MCP replies 95% smaller than Playwright's. [ours] The per-call token cost of our agents is being engineered away; re-measure ours. <a href="https://x.com/thimorrowr/status/2136869712935924174">card 19</a></li>
+      <li data-signal="price"><span class="kind">Price</span> [claim] Inputs go free: Treg's 10k free API calls a month across people and company data; Google plans free agent deploys to AI Studio. [ours] Data and deploy prices for agents are collapsing; revisit anything the lab pays for. <a href="https://x.com/tomosman/status/2137504992038879714">card 21</a></li>
+    </ul>
+  </section>
+
+  <section id="anomaly">
+    <h2>Anomaly Watch <small>119 public repositories · 22 pushed in the window</small></h2>
+    <div class="numbers">
+      <h3>The Anomaly window in numbers (verified via the GitHub API)</h3>
+      <ul>
+        <li><strong>119</strong> public repos scanned · <strong>22</strong> pushed in the window · <strong>2</strong> new (switchblade, witness)</li>
+        <li><strong>1469</strong> commits on default branches · <strong>1735</strong> pull requests opened · <strong>1524</strong> merged</li>
+        <li><strong>1170</strong> issues opened · <strong>24</strong> releases</li>
+      </ul>
+    </div>
+    <table class="grid activity">
+      <thead><tr><th>Repository</th><th class="num">Commits</th><th class="num">PRs opened</th><th class="num">PRs merged</th><th class="num">Issues opened</th><th class="num">Releases</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://github.com/anomalyco/blood">blood</a> · <a href="https://github.com/anomalyco/blood/commit/dc8e2783fe6ec008368d43d630b3a4b29917a618">README</a></td><td class="num">604</td><td class="num">628</td><td class="num">605</td><td class="num">408</td><td class="num">1</td></tr>
+        <tr><td><a href="https://github.com/anomalyco/bloodshot">bloodshot</a> · <a href="https://github.com/anomalyco/bloodshot/commit/02b9fdcc40467f7c582173b744bfcf43ddfa7263">README</a></td><td class="num">191</td><td class="num">191</td><td class="num">191</td><td class="num">102</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/anomalyco/rune">rune</a></td><td class="num">166</td><td class="num">198</td><td class="num">166</td><td class="num">164</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/anomalyco/switchblade">switchblade</a> · <a href="https://github.com/anomalyco/switchblade/commit/0a4ae45c58ed19e14578d40ee9913e5b5ac30423">README</a></td><td class="num">137</td><td class="num">145</td><td class="num">143</td><td class="num">239</td><td class="num">4</td></tr>
+        <tr><td><a href="https://github.com/anomalyco/opencode">opencode</a></td><td class="num">84</td><td class="num">169</td><td class="num">84</td><td class="num">112</td><td class="num">1</td></tr>
+        <tr><td><a href="https://github.com/anomalyco/models.dev">models.dev</a></td><td class="num">84</td><td class="num">98</td><td class="num">84</td><td class="num">14</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/anomalyco/darkline">darkline</a></td><td class="num">35</td><td class="num">58</td><td class="num">46</td><td class="num">23</td><td class="num">12</td></tr>
+        <tr><td><a href="https://github.com/anomalyco/opencode-mobile">opencode-mobile</a></td><td class="num">35</td><td class="num">13</td><td class="num">35</td><td class="num">7</td><td class="num">4</td></tr>
+        <tr><td><a href="https://github.com/anomalyco/hex">hex</a></td><td class="num">26</td><td class="num">96</td><td class="num">80</td><td class="num">61</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/anomalyco/tear">tear</a></td><td class="num">23</td><td class="num">29</td><td class="num">23</td><td class="num">5</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/anomalyco/browse">browse</a> · <a href="https://github.com/anomalyco/browse/commit/1c12fcfc3979931f6a9aae89f50515e82fe207bc">README</a></td><td class="num">19</td><td class="num">13</td><td class="num">19</td><td class="num">1</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/anomalyco/baku">baku</a></td><td class="num">18</td><td class="num">19</td><td class="num">18</td><td class="num">3</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/anomalyco/wrath">wrath</a></td><td class="num">14</td><td class="num">12</td><td class="num">14</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/anomalyco/crypt">crypt</a></td><td class="num">9</td><td class="num">3</td><td class="num">9</td><td class="num">8</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/anomalyco/isocast">isocast</a> · <a href="https://github.com/anomalyco/isocast/commit/c5340f84d061089cba5b6d3714cf6917c4f524f2">README</a></td><td class="num">8</td><td class="num">30</td><td class="num">0</td><td class="num">4</td><td class="num">1</td></tr>
+        <tr><td><a href="https://github.com/anomalyco/nightmail">nightmail</a></td><td class="num">4</td><td class="num">4</td><td class="num">4</td><td class="num">0</td><td class="num">1</td></tr>
+        <tr><td><a href="https://github.com/anomalyco/witness">witness</a> · <a href="https://github.com/anomalyco/witness/commit/f2fd7e85c9cc72af1a822c13cfb954bce65c4f77">README</a></td><td class="num">4</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/anomalyco/blood-web">blood-web</a> · <a href="https://github.com/anomalyco/blood-web/commit/49f7dca595840836a4edbdd2894113de9f5e3cd0">README</a></td><td class="num">3</td><td class="num">15</td><td class="num">1</td><td class="num">12</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/anomalyco/spaceman">spaceman</a></td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">3</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/anomalyco/anomaly-rune-ui">anomaly-rune-ui</a></td><td class="num">2</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/anomalyco/homebrew-tap">homebrew-tap</a></td><td class="num">1</td><td class="num">2</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/anomalyco/radiant">radiant</a></td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Anomaly Watch — OpenCode &amp; Rune</h3>
+    <ul class="cards">
+      <li class="card"><h4>OpenCode 2.7.0 removes <code>webfetch</code> — fetching now lives in Code Mode</h4><p>The release folds web fetching into Code Mode's <code>fetch()</code>, still gated by the <code>webfetch</code> permission, and turns on <code>execute</code> for the built-in <code>explore</code> agent. A new <code>opencode_api</code> permission governs <code>opencode://</code> requests; subagents now wait for their background work before reporting, and compaction checkpoints keep subagents and running jobs. <a href="https://github.com/anomalyco/opencode/releases/tag/v2.7.0">Release notes</a>, published 08:51 UTC.</p><p class="src">opencode · <a href="https://github.com/anomalyco/opencode/pull/75741">75741</a> · <a href="https://github.com/anomalyco/opencode/pull/76081">76081</a></p><p class="why"><strong>Why it matters</strong> Every lab plugin and agent that called the old <code>webfetch</code> tool needs the Code Mode path and an <code>opencode_api</code> rule on upgrade.</p></li>
+      <li class="card"><h4>Rune lands 166 merged pull requests, Windows D3D12 zero-copy among them</h4><p>The native UI framework merged <a href="https://github.com/anomalyco/rune/pull/13491">#13491</a>, a public Windows <code>D3d12Frame</code> zero-copy handoff, plus fullscreen-restore fixes on macOS and X11 and a configurable ready-refresh interval for rune-update.</p><p class="src">rune · <a href="https://github.com/anomalyco/rune/pull/13491">#13491</a></p><p class="why"><strong>Why it matters</strong> Rune renders OpenCode's desktop shell; the Windows handoff path is the kind of change that shifts frame-pacing bugs between platforms.</p></li>
+      <li class="card"><h4>Switchblade: a new repo, four releases on day one, written in Blood</h4><p>Anomaly's <a href="https://github.com/anomalyco/switchblade">keyboard launcher</a> for macOS, Windows and Linux appeared at 21:47 UTC and shipped <a href="https://github.com/anomalyco/switchblade/releases/tag/v0.1.0">v0.1.0</a> through <a href="https://github.com/anomalyco/switchblade/releases/tag/v0.1.3">v0.1.3</a> inside the window: unified search, clipboard history with local OCR, widgets, and MCP tools for config, with an "Ask OpenCode" widget on the root.</p><p class="src">switchblade · <a href="https://github.com/anomalyco/switchblade/commit/1e7a24172f62be1c64af7a045a72f112129b5779">initial commit</a></p><p class="why"><strong>Why it matters</strong> The first large desktop app written in Blood, and it ships with OpenCode integration built in — a working template for lab tools that want both.</p></li>
+      <li class="card"><h4>Witness: Anomaly opens an on-set VFX capture camera for iPhone Pro</h4><p>Created 19:32 UTC: synced video, LiDAR, TrueDepth, IMU, spatial audio and HDRI capture. Three README commits in the window document a redesigned iOS 26 Liquid Glass UX and saved script projects.</p><p class="src">witness · <a href="https://github.com/anomalyco/witness/commit/bc08927cd28072594b5f0706c7f0e97828e66600">initial commit</a></p><p class="why"><strong>Why it matters</strong> A second new app in one window; watch which Anomaly stacks it pulls from next.</p></li>
+    </ul>
+    <h3>Anomaly Watch — Releases &amp; PRs</h3>
+    <ul class="cards">
+      <li class="card"><h4>Darkline ships 12 releases, 1.7.10 → 1.9.2</h4><p>The PDF reader reached <a href="https://github.com/anomalyco/darkline/releases/tag/v1.9.0">1.9.0</a> with CSC API v2 cloud signing (only the document hash leaves the device), opt-in EU Trusted List verification with QES badges, and an "Ask OpenCode about this PDF" handoff that appears once a live OpenCode session registers the app's tools.</p><p class="src">darkline · <a href="https://github.com/anomalyco/darkline/releases/tag/v1.9.0">v1.9.0</a></p><p class="why"><strong>Why it matters</strong> Anomaly keeps wiring OpenCode into its shipped products as an agent surface, not a demo.</p></li>
+      <li class="card"><h4>Nightmail 0.7.0: SMTP logins for send-only keys, own inbound MX for new domains</h4><p>The release list runs from screening inbound mail with the hosted content classifier to production MX slot registration — thirteen merged pulls, mostly by one author, ending in <a href="https://github.com/anomalyco/nightmail/releases/tag/v0.7.0">v0.7.0</a> at 20:40 UTC.</p><p class="src">nightmail · <a href="https://github.com/anomalyco/nightmail/releases/tag/v0.7.0">v0.7.0</a></p><p class="why"><strong>Why it matters</strong> Nightmail is the mail leg of agent infrastructure; own-MX onboarding is a real capacity step.</p></li>
+      <li class="card"><h4>OpenCode Mobile: two iOS and two Android releases in the window</h4><p><a href="https://github.com/anomalyco/opencode-mobile/releases/tag/ios%2Fv0.579.0">iOS v0.579.0</a> and <a href="https://github.com/anomalyco/opencode-mobile/releases/tag/android%2Fv0.9.16">Android v0.9.16</a> were followed by <a href="https://github.com/anomalyco/opencode-mobile/releases/tag/ios%2Fv0.586.1">iOS v0.586.1</a> and <a href="https://github.com/anomalyco/opencode-mobile/releases/tag/android%2Fv0.9.17">Android v0.9.17</a> hours later.</p><p class="src">opencode-mobile · releases</p><p class="why"><strong>Why it matters</strong> The relay-and-notification pattern the lab's phones depend on is shipping at a two-release-a-day cadence.</p></li>
+      <li class="card"><h4>Blood 0.0.26 lands with a rewrite tool; Baku adopts it the same night</h4><p>The release is explicit about breakage before 1.0 and ships <code>blood rewrite --to 0.0.26</code> plus <code>to-0.0.26.blood</code>. Baku's <a href="https://github.com/anomalyco/baku/pull/697">#697</a> upgraded its toolchain to 0.0.26 hours later, and Switchblade was born on it.</p><p class="src">blood · <a href="https://github.com/anomalyco/blood/releases/tag/v0.0.26">v0.0.26</a> · baku · <a href="https://github.com/anomalyco/baku/pull/697">#697</a></p><p class="why"><strong>Why it matters</strong> Rob's Blood-based work (the CAD experiments) tracks this toolchain; the rewrite tool is the migration path.</p></li>
+      <li class="card"><h4>Isocast 0.0.18 alpha published</h4><p>The audio publishing tool cut <a href="https://github.com/anomalyco/isocast/releases/tag/v0.0.18">v0.0.18</a> at 23:43 UTC and cleaned the archived scoop-bucket install command out of its README.</p><p class="src">isocast · <a href="https://github.com/anomalyco/isocast/releases/tag/v0.0.18">v0.0.18</a></p><p class="why"><strong>Why it matters</strong> Quiet progress on Anomaly's media side; nothing for the lab to act on.</p></li>
+    </ul>
+    <h3>Anomaly Watch — Tools &amp; Libraries</h3>
+    <ul class="cards">
+      <li class="card"><h4>Hex: 80 merged pulls, meeting bar v2, asynchronous macOS Vision OCR</h4><p>The dictation app hardened cold starts for Vision OCR (<a href="https://github.com/anomalyco/hex/pull/4788">#4788</a>), shipped a floating meeting bar on shared HexGlassRim (<a href="https://github.com/anomalyco/hex/pull/4779">#4779</a>), and refreshed its Blood documentation pages twice.</p><p class="src">hex · <a href="https://github.com/anomalyco/hex/pull/4788">#4788</a></p><p class="why"><strong>Why it matters</strong> Hex is the voice-input reference for agent workstations; the OCR hardening is the part worth copying.</p></li>
+      <li class="card"><h4>Tear: allocation-free protocol encoding, timer fixes in the simulated browser</h4><p><a href="https://github.com/anomalyco/tear/pull/480">#480</a> encodes commands and timers without per-call allocation; fixes keep timers running after <code>mailto:</code> links and send Blob payloads over WebSockets.</p><p class="src">tear · <a href="https://github.com/anomalyco/tear/pull/480">#480</a></p><p class="why"><strong>Why it matters</strong> The lab's model-based tests run on Tear; timer determinism fixes land directly in our flaky-test pile.</p></li>
+      <li class="card"><h4>models.dev: 84 sync commits, Vercel AI Gateway catalog among them</h4><p>The open model database refreshed provider catalogs across the window, including <a href="https://github.com/anomalyco/models.dev/pull/18314">Vercel AI Gateway</a> and OpenRouter, and OpenCode's release notes say its bundled catalogs were refreshed from here.</p><p class="src">models.dev · <a href="https://github.com/anomalyco/models.dev/pull/18314">#18314</a></p><p class="why"><strong>Why it matters</strong> The lab reads model metadata from this database through OpenCode; catalog churn is upstream churn for us.</p></li>
+      <li class="card"><h4>Browse: credential redaction for captures, CDP iframe fixes</h4><p><a href="https://github.com/anomalyco/browse/pull/1004">#1004</a> redacts compound credential names and encoded secrets from captures; iframe hit-testing and paused-child resume got unblocking fixes.</p><p class="src">browse · <a href="https://github.com/anomalyco/browse/pull/1004">#1004</a></p><p class="why"><strong>Why it matters</strong> The lab's browser-agent work rides on capture hygiene; redaction improvements reduce leak surface.</p></li>
+    </ul>
+    <h3>Anomaly Watch — Upstream for Our Lab</h3>
+    <ul class="cards">
+      <li class="card"><h4>Blood: 604 default-branch commits and 605 merged pulls in one window</h4><p>The compiler, stdlib and packages moved at a pace only automation explains, topped by the <a href="https://github.com/anomalyco/blood/releases/tag/v0.0.26">v0.0.26</a> release. Issues opened in the window (408) read like a compiler team's queue: SIMD spills, quadratic match-walking, FFI struct copies.</p><p class="src">blood · <a href="https://github.com/anomalyco/blood/issues/11724">#11724</a></p><p class="why"><strong>Why it matters</strong> Rob's Blood experiments sit on this toolchain; the <code>blood rewrite</code> tool is how to move between versions without hand-editing.</p></li>
+      <li class="card"><h4>Baku keeps its Blender-replacement cadence: GPU point clouds, farm scale-out</h4><p><a href="https://github.com/anomalyco/baku/pull/699">#699</a> added GPU-driven point clouds with velocity motion blur; <a href="https://github.com/anomalyco/baku/pull/701">#701</a> made pod readiness resilient with staged 1→N scale-out and live remote-run telemetry.</p><p class="src">baku · <a href="https://github.com/anomalyco/baku/pull/699">#699</a></p><p class="why"><strong>Why it matters</strong> Baku's farm/supervisor work is the closest public analogue to the lab's own agent-farm problem.</p></li>
+      <li class="card"><h4>Blood-web: VDOM-free slots escape hatch and a single-binding JS fast path</h4><p>The README-recorded commit <a href="https://github.com/anomalyco/blood-web/commit/49f7dca595840836a4edbdd2894113de9f5e3cd0">49f7dca595</a> adds the escape hatch, and a second adds clock, location and canvas2d ops with audio fallback — the web runtime under the framework dax demonstrated.</p><p class="src">blood-web · <a href="https://github.com/anomalyco/blood-web/commit/49f7dca595840836a4edbdd2894113de9f5e3cd0">49f7dca595</a></p><p class="why"><strong>Why it matters</strong> Pairs with the Blood web framework teased in the bookmarks; watch this repo for the framework's runtime.</p></li>
+    </ul>
+    <h3>Anomaly Watch — What to Watch</h3>
+    <p>Two brand-new repositories (switchblade, witness) on their second day — watch whether both keep a release cadence. Ten pull requests and four issues landed in repositories without a push in the window (deadbolt, opentui, bpack, psychoscript, opentunnel, openauth) — deadbolt's five perf pulls are worth a look when it next pushes. Strobe has been quiet since December 11; its performance-benchmark CLI is due a move. Darkline's release train (12 in a day) is the fastest shipping rhythm in the organization; watch whether 1.9.x settles.</p>
+
+  </section>
+
+  <section id="vercel">
+    <h2>Vercel Watch <small>248 public repositories · 13 pushed in the window</small></h2>
+    <div class="numbers">
+      <h3>The Vercel window in numbers (verified via the GitHub API)</h3>
+      <ul>
+        <li><strong>248</strong> public repos scanned · <strong>13</strong> pushed in the window · <strong>0</strong> new</li>
+        <li><strong>72</strong> commits on default branches · <strong>161</strong> pull requests opened · <strong>75</strong> merged</li>
+        <li><strong>35</strong> issues opened · <strong>42</strong> releases, all package publishes from the ai monorepo</li>
+      </ul>
+    </div>
+    <table class="grid activity">
+      <thead><tr><th>Repository</th><th class="num">Commits</th><th class="num">PRs opened</th><th class="num">PRs merged</th><th class="num">Issues opened</th><th class="num">Releases</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://github.com/vercel/turborepo">turborepo</a></td><td class="num">42</td><td class="num">55</td><td class="num">42</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/vercel/next.js">next.js</a></td><td class="num">9</td><td class="num">18</td><td class="num">8</td><td class="num">6</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/vercel/eve">eve</a></td><td class="num">8</td><td class="num">25</td><td class="num">8</td><td class="num">14</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/vercel/ai">ai</a></td><td class="num">3</td><td class="num">24</td><td class="num">7</td><td class="num">8</td><td class="num">42</td></tr>
+        <tr><td><a href="https://github.com/vercel/board">board</a></td><td class="num">3</td><td class="num">8</td><td class="num">3</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/vercel/chat">chat</a></td><td class="num">3</td><td class="num">4</td><td class="num">3</td><td class="num">3</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/vercel/satori">satori</a></td><td class="num">2</td><td class="num">4</td><td class="num">2</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/vercel/workflow">workflow</a></td><td class="num">1</td><td class="num">6</td><td class="num">1</td><td class="num">1</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/vercel/vercel-plugin">vercel-plugin</a> · <a href="https://github.com/vercel/vercel-plugin/commit/8829107cf5242726c31fac9b534603cdb5ff6ddd">README</a></td><td class="num">1</td><td class="num">2</td><td class="num">1</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/vercel/sandbox">sandbox</a></td><td class="num">0</td><td class="num">2</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/vercel/nomad">nomad</a></td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/vercel/vercel-rs">vercel-rs</a></td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/vercel/academy-starters">academy-starters</a></td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+      </tbody>
+    </table>
+    <h3>Vercel Watch — Next.js, Turborepo &amp; AI SDK</h3>
+    <ul class="cards">
+      <li class="card"><h4>Turborepo replaces its query HTTP server and GraphQL executor</h4><p><a href="https://github.com/vercel/turborepo/pull/16013">#16013</a> replaces the query HTTP server and GraphQL executor; dialoguer prompts gave way to a console prompt module, and pnpm lockfile parsing dropped saphyr-parser. The Rust-side work of the window is performance and typed test outcomes.</p><p class="src">turborepo · <a href="https://github.com/vercel/turborepo/pull/16013">#16013</a></p><p class="why"><strong>Why it matters</strong> Turborepo is the lab's build graph; a slimmer query path is faster daemon responses for our monorepos.</p></li>
+      <li class="card"><h4>Next.js: vendored React ESM-split for tree-shaking, use-cache race fix</h4><p>Canary merged <a href="https://github.com/vercel/next.js/pull/103971">polyfill pruning against the modern browser baseline</a> and reviewed <a href="https://github.com/vercel/next.js/pull/103988">ESM-splitting vendored React/Flight so optional features tree-shake</a>; open PRs take on <code>use-cache</code> handler races reviving stale entries (<a href="https://github.com/vercel/next.js/pull/103982">103982</a>) and self-accepted HMR namespaces.</p><p class="src">next.js · <a href="https://github.com/vercel/next.js/pull/103971">#103971</a></p><p class="why"><strong>Why it matters</strong> Our Vercel-deployed surfaces ride Next.js; cache-correctness fixes are the ones that bite quietly.</p></li>
+      <li class="card"><h4>AI SDK indexes tool parts in processUIMessageStream; harness adapters keep publishing</h4><p>Merged fixes index tool parts in <code>processUIMessageStream</code> (<a href="https://github.com/vercel/ai/pull/26886">26886</a>, backported to v5/v6), and gateway model settings files updated. The monorepo's 42 window releases include fresh <code>@ai-sdk/harness-claude-code</code>, <code>harness-codex</code>, <code>harness-cursor</code> and <code>code-mode</code> packages.</p><p class="src">ai · <a href="https://github.com/vercel/ai/pull/26886">#26886</a></p><p class="why"><strong>Why it matters</strong> The AI SDK now ships first-class adapters for other agents' harnesses — the tool boundary our own agents live behind.</p></li>
+    </ul>
+    <h3>Vercel Watch — Releases &amp; PRs</h3>
+    <p>Forty-two releases published in the window, all version publishes from the <a href="https://github.com/vercel/ai">ai</a> monorepo between 02:12 and 02:24 UTC — no standalone product release shipped. Twelve pull requests opened in repositories without a push in the window: <a href="https://github.com/vercel/streamdown/pull/890">streamdown keeps CR and CRLF inside Markdown cells</a>, <a href="https://github.com/vercel/swr/pull/4421">swr skips useSWRInfinite fetch when the fetcher is null</a>, <a href="https://github.com/vercel/nft/pull/670">nft detects module-sync on Node 20.19+</a>, and <a href="https://github.com/vercel/vercel/pull/17944">the platform includes &lt;distDir&gt;/package.json in Node middleware</a>. Board merged <a href="https://github.com/vercel/board/pull/1170">a Range-request answer with the download's part</a>, plus a linear-time refusal for malformed headers; chat merged <a href="https://github.com/vercel/chat/pull/1411">Express bot scaffolds</a> and <a href="https://github.com/vercel/chat/pull/1409">Astro as a framework option</a> for create-chat-sdk.</p>
+    <h3>Vercel Watch — Tools &amp; Libraries</h3>
+    <ul class="cards">
+      <li class="card"><h4>eve: self-improvement triage memory and parallel cold-stack restore</h4><p><a href="https://github.com/vercel/eve/pull/8336">#8336</a> adds Sentry-style top-10 triage, attribution and investigation memory; <a href="https://github.com/vercel/eve/pull/8334">#8334</a> parallelizes cold stack restore, install hooks and read-only harness observers. Open PRs unify hosted and local sessions on WorldActor.</p><p class="src">eve · <a href="https://github.com/vercel/eve/pull/8336">#8336</a></p><p class="why"><strong>Why it matters</strong> eve is Vercel's agent runtime; its compaction and session-unification work mirrors what OpenCode shipped the same night.</p></li>
+      <li class="card"><h4>workflow: direct Postgres LISTEN client; sandbox documents Android</h4><p><a href="https://github.com/vercel/workflow/pull/6265">#6265</a> adds a shared LISTEN client with prepared statements for world-postgres. In sandbox, open PRs document <a href="https://github.com/vercel/sandbox/pull/597">running Android on Vercel Sandboxes</a> and add <a href="https://github.com/vercel/sandbox/pull/598">code and status to APIError</a>.</p><p class="src">workflow · <a href="https://github.com/vercel/workflow/pull/6265">#6265</a></p><p class="why"><strong>Why it matters</strong> Durable execution and a documented Android-on-sandbox path are both shapes the lab's agent infra could borrow.</p></li>
+      <li class="card"><h4>vercel-plugin: a Codex marketplace manifest lands</h4><p><a href="https://github.com/vercel/vercel-plugin/pull/585">#585</a> adds a Codex marketplace manifest to the README-recorded commit; another open PR makes Vercel spend questions start with billing.</p><p class="src">vercel-plugin · <a href="https://github.com/vercel/vercel-plugin/pull/585">#585</a></p><p class="why"><strong>Why it matters</strong> Vercel's own agent plugin now ships manifest metadata for a second agent platform — plugin distribution is going multi-harness.</p></li>
+    </ul>
+    <h3>Vercel Watch — Leading edge for us</h3>
+    <p>The direction in this window is agents-as-first-class-consumers: the AI SDK publishes harness adapters for Claude Code, Codex and Cursor while eve reworks session continuity and compaction. Checked against Vercel's own docs and release tags, these are packages, not proposals. For the lab that reads two ways: OpenCode's new <code>opencode_api</code> permission and Code Mode fetch land in the same week, so the two platforms are converging on "agents calling services" from opposite sides — and the Daily Paper's own agent tooling could point at either. Rune Factory and Blood have no Vercel-side movement yet, but Turborepo's query-engine rebuild (<a href="https://github.com/vercel/turborepo/pull/16013">#16013</a>) is the piece our monorepo feels first.</p>
+    <h3>Vercel Watch — What to Watch</h3>
+    <p>nomad and academy-starters were pushed in the window with nothing countable inside it — idle pushes. The twelve outside-the-table pull requests concentrate in streamdown's Markdown-table handling (four PRs), a sign of active table-rendering churn worth re-checking when streamdown next releases. No releases outside the ai monorepo; watch for next.js canary cutting a release after the ESM-split work lands.</p>
+  </section>
+
+  <section id="laravel">
+    <h2>Laravel Watch <small>176 public repositories · 27 pushed in the window</small></h2>
+    <div class="numbers">
+      <h3>The Laravel window in numbers (verified via the GitHub API)</h3>
+      <ul>
+        <li><strong>176</strong> public repos scanned · <strong>27</strong> pushed in the window · <strong>0</strong> new</li>
+        <li><strong>61</strong> commits on default branches · <strong>76</strong> pull requests opened · <strong>44</strong> merged</li>
+        <li><strong>25</strong> issues opened · <strong>2</strong> releases</li>
+      </ul>
+    </div>
+    <table class="grid activity">
+      <thead><tr><th>Repository</th><th class="num">Commits</th><th class="num">PRs opened</th><th class="num">PRs merged</th><th class="num">Issues opened</th><th class="num">Releases</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://github.com/laravel/framework">framework</a></td><td class="num">13</td><td class="num">26</td><td class="num">15</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/laravel/cloud-starter-kits">cloud-starter-kits</a></td><td class="num">12</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/laravel/nova-devtool">nova-devtool</a></td><td class="num">7</td><td class="num">7</td><td class="num">8</td><td class="num">0</td><td class="num">1</td></tr>
+        <tr><td><a href="https://github.com/laravel/rust-framework">rust-framework</a></td><td class="num">6</td><td class="num">12</td><td class="num">6</td><td class="num">11</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/laravel/terraform-provider-laravel">terraform-provider-laravel</a> · <a href="https://github.com/laravel/terraform-provider-laravel/commit/1d00822c0597dc04930ae84796fa0c290247ae51">README</a></td><td class="num">3</td><td class="num">3</td><td class="num">7</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/laravel/cloud-starter-fastapi">cloud-starter-fastapi</a></td><td class="num">2</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/laravel/go-framework">go-framework</a></td><td class="num">0</td><td class="num">16</td><td class="num">0</td><td class="num">7</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/laravel/cloud-cli">cloud-cli</a></td><td class="num">0</td><td class="num">4</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/laravel/multiplex">multiplex</a></td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/laravel/nova-pennant">nova-pennant</a></td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">1</td></tr>
+        <tr><td><a href="https://github.com/laravel/cashier-paddle">cashier-paddle</a></td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/laravel/vapor-core">vapor-core</a></td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/laravel/echo">echo</a></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/laravel/package-skeleton">package-skeleton</a></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/laravel/later">later</a></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/laravel/pint">pint</a></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/laravel/cloud-starter-laravel-rust">cloud-starter-laravel-rust</a></td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/laravel/cloud-starter-laravel-svelte">cloud-starter-laravel-svelte</a></td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/laravel/cloud-starter-laravel-vue">cloud-starter-laravel-vue</a></td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/laravel/cloud-starter-laravel-react">cloud-starter-laravel-react</a></td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/laravel/cloud-starter-nextjs">cloud-starter-nextjs</a></td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/laravel/cloud-starter-nuxt">cloud-starter-nuxt</a></td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/laravel/cloud-starter-laravel-livewire">cloud-starter-laravel-livewire</a></td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/laravel/cloud-starter-laravel">cloud-starter-laravel</a></td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/laravel/cloud-starter-astro">cloud-starter-astro</a></td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/laravel/cloud-starter-express">cloud-starter-express</a></td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/laravel/mcp">mcp</a></td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+      </tbody>
+    </table>
+    <h3>Laravel Watch — Framework &amp; Core Packages</h3>
+    <ul class="cards">
+      <li class="card"><h4>framework: 16 merges on 13.x, validation strictness and schedule honesty</h4><p>The validator <a href="https://github.com/laravel/framework/pull/63221">compares rule names strictly</a> and <a href="https://github.com/laravel/framework/pull/63198">keeps children of excluded attributes readable</a>; <code>schedule:run</code> now <a href="https://github.com/laravel/framework/pull/63197">reports failures using the task result</a> instead of printing DONE, and a password hash is <a href="https://github.com/laravel/framework/pull/63210">stored in the session when restoring a user from the remember cookie</a> (12.x and 13.x).</p><p class="src">framework · <a href="https://github.com/laravel/framework/pull/63197">#63197</a></p><p class="why"><strong>Why it matters</strong> Our Laravel app runs on the 13.x line; the remember-cookie hash and the scheduler truthfulness are behavior changes, not refactors.</p></li>
+      <li class="card"><h4>The Rust and Go ports work on agent-era behavior</h4><p>rust-framework opened PRs to <a href="https://github.com/laravel/rust-framework/pull/1661">keep completed AI tool results when a prompt or stream drops</a> and to <a href="https://github.com/laravel/rust-framework/pull/1659">pause and resume delegated agent approvals with the parent</a>; go-framework opened <a href="https://github.com/laravel/go-framework/pull/1068">keeping AI tool results on the provider that handled failover</a> and <a href="https://github.com/laravel/go-framework/pull/1067">keeping OpenAI reasoning with tool results</a>. Issue <a href="https://github.com/laravel/rust-framework/issues/1666">1666</a> asks whether Laravel becomes a language-agnostic application definition framework.</p><p class="src">rust-framework · <a href="https://github.com/laravel/rust-framework/pull/1661">#1661</a></p><p class="why"><strong>Why it matters</strong> Agent tool-call durability is moving into the framework layer itself — where our work app's own agent features would inherit it.</p></li>
+    </ul>
+    <h3>Laravel Watch — Releases &amp; PRs</h3>
+    <p>Two releases: <a href="https://github.com/laravel/nova-devtool/releases/tag/v1.13.0">nova-devtool v1.13.0</a> at 16:38 UTC and <a href="https://github.com/laravel/nova-pennant/releases/tag/v1.4.0">nova-pennant v1.4.0</a>. Framework merged fifteen pulls; terraform-provider-laravel merged seven, including subdomain management for organization domains (its README-recorded commit). Four pull requests opened in repositories without a push in the window: <a href="https://github.com/laravel/ai/pull/1327">ai preserves input order for batch embeddings on the remaining providers</a>, and docs documents <code>Sleep::preventStraySleeping</code> (<a href="https://github.com/laravel/docs/pull/11560">11560</a>) plus a Folio typo fix (<a href="https://github.com/laravel/docs/pull/11559">11559</a>).</p>
+    <h3>Laravel Watch — Tools &amp; Libraries</h3>
+    <ul class="cards">
+      <li class="card"><h4>cloud-cli: deploy:rollback and deployment:cancel proposed</h4><p><a href="https://github.com/laravel/cloud-cli/pull/138">PR 138</a> adds <code>deploy:rollback</code> and <code>deployment:cancel</code>; others sync add-on versions, accept failed-job IDs in common formats, and log a mutation audit.</p><p class="src">cloud-cli · <a href="https://github.com/laravel/cloud-cli/pull/138">#138</a></p><p class="why"><strong>Why it matters</strong> A rollback verb in the CLI is exactly the control our deploy runbooks want before we need it.</p></li>
+      <li class="card"><h4>Every cloud starter synced with upstream in one sweep</h4><p>cloud-starter-kits made twelve commits — "sync with upstream" across laravel, livewire, react, vue, svelte, rust, nextjs, nuxt, astro and express starters, ten starter repos each with one synced commit.</p><p class="src">cloud-starter-kits · <a href="https://github.com/laravel/cloud-starter-kits">repo</a></p><p class="why"><strong>Why it matters</strong> Starter templates the lab scaffolds from moved together; any local drift from upstream starters is now visible.</p></li>
+    </ul>
+    <h3>Laravel Watch — For our Laravel app</h3>
+    <p>Checked against Laravel's own docs and the merged PRs, the 13.x changes are upgrade notes our work app should test in a worktree: strict rule-name comparison can surface silently-mismatched rule strings; the remember-cookie session hash is a security-relevant behavior change; and <code>schedule:run</code> failure reporting changes what our cron monitors see. The AI-flavored work in the Rust and Go ports (tool-result durability, delegated approval pause/resume) is our inference from the PR titles alone — nothing merged there yet — but it signals where the framework family is heading: agents and their tool calls as framework-managed state. The mcp repository pushed in the window with nothing on its main branch inside it — worth a look when it moves.</p>
+    <h3>Laravel Watch — What to Watch</h3>
+    <p>horizon pushed 86 minutes before the window opened, and ai, boost, passport and baton all pushed the same day, ahead of the window — the busy family is one notch ahead of it; re-check at the next push. boost, octane, reverb, pulse, telescope, sanctum, cashier-stripe, nightwatch and docs had no push inside the window. Seven of the window's issues went to the Rust and Go ports, concentrated on AI skills and eager-loading — the port work is where the issue volume is moving.</p>
+  </section>
+
+  <section id="rob">
+    <h2>Rob's GitHub <small>5 active public repositories</small></h2>
+    <h3>Rob's GitHub — The window in numbers</h3>
+    <div class="numbers">
+      <h3>Rob's public GitHub in the window (verified via the GitHub API)</h3>
+      <ul>
+        <li><strong>124</strong> public repositories in the listing; <strong>20</strong> forks, left out of every count</li>
+        <li><strong>5</strong> public repositories active in the window · <strong>1</strong> new: opencode-worker-reporting</li>
+        <li><strong>28</strong> commits on default branches · <strong>5</strong> pull requests opened · <strong>5</strong> merged</li>
+        <li><strong>0</strong> issues opened · <strong>10</strong> releases · <strong>0</strong> pulls or issues opened elsewhere</li>
+      </ul>
+    </div>
+    <table class="grid activity">
+      <thead><tr><th>Repository</th><th class="num">Commits</th><th class="num">PRs opened</th><th class="num">PRs merged</th><th class="num">Issues opened</th><th class="num">Releases</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://github.com/wink-/blood-forge">blood-forge</a> · <a href="https://github.com/wink-/blood-forge/commit/79861f761cf4785362885d28b07cb7c1e2b898ef">README</a></td><td class="num">12</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">7</td></tr>
+        <tr><td><a href="https://github.com/wink-/opencode-tasks">opencode-tasks</a> · <a href="https://github.com/wink-/opencode-tasks/commit/e00dc22aed235f2b0afc543a9712c4cb2b707c3f">README</a></td><td class="num">8</td><td class="num">3</td><td class="num">3</td><td class="num">0</td><td class="num">3</td></tr>
+        <tr><td><a href="https://github.com/wink-/daily-paper">daily-paper</a></td><td class="num">6</td><td class="num">2</td><td class="num">2</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/wink-/opencode-worker-reporting">opencode-worker-reporting</a> · <a href="https://github.com/wink-/opencode-worker-reporting/commit/616e4967c60296d2d5feef6cf2044ca10442280a">README</a></td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><a href="https://github.com/wink-/Twitter-bookmarks">Twitter-bookmarks</a></td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+      </tbody>
+    </table>
+    <h3>Rob's GitHub — What Rob is building</h3>
+    <ul class="cards">
+      <li class="card"><h4>blood-forge: seven releases in half a day, v0.11.3 → v0.13.3</h4><p>Rob's Blood WASM + WebGPU CAD builder shipped <a href="https://github.com/wink-/blood-forge/releases/tag/v0.13.0">v0.13.0</a> (1D cut-list SVG, exploded callouts, fastener primitives, remote MCP Worker), then blind-eval P0/P1/P2 fixes in <a href="https://github.com/wink-/blood-forge/releases/tag/v0.13.1">v0.13.1</a>–<a href="https://github.com/wink-/blood-forge/releases/tag/v0.13.3">v0.13.3</a>, keeping the remote MCP Worker on the free tier with cached isolate WASM and disjoint CSG batching.</p><p class="src">blood-forge · <a href="https://github.com/wink-/blood-forge/commit/88352bae9e502fb47bc86c8b4ee5fa93521f6286">v0.13.0 commit</a></p><p class="why"><strong>Why it matters</strong> The CAD-for-agents bet is iterating at release-train speed, and its MCP Worker is the same surface OpenCode's new <code>opencode_api</code> permission governs.</p></li>
+      <li class="card"><h4>opencode-worker-reporting: a new public plugin, v0.1.0</h4><p>Created 22:28 UTC by Oracle Lab: registered worker assignments, the <code>worker_report</code> tool, delivery receipts and shadow/active watchdog for OpenCode V2 servers.</p><p class="src">opencode-worker-reporting · <a href="https://github.com/wink-/opencode-worker-reporting/commit/616e4967c60296d2d5feef6cf2044ca10442280a">initial commit</a></p><p class="why"><strong>Why it matters</strong> The lab's worker-coordination loop is now a public, versioned OpenCode plugin.</p></li>
+    </ul>
+    <h3>Rob's GitHub — Shipped &amp; merged</h3>
+    <p>opencode-tasks merged three pull requests and cut three releases: <a href="https://github.com/wink-/opencode-tasks/pull/7">click a task to open it wide</a> (v0.1.4), <a href="https://github.com/wink-/opencode-tasks/pull/8">expanded task text wraps inside the panel</a> (v0.1.5), and <a href="https://github.com/wink-/opencode-tasks/pull/9">show when each task was added</a> (v0.1.6) — each committed by Oracle Lab and merged by Rob. The Daily Paper merged <a href="https://github.com/wink-/daily-paper/pull/30">release-link and fact fixes for the December 27–28 editions</a> and <a href="https://github.com/wink-/daily-paper/pull/31">editor-prompt rule tightening</a> before yesterday's edition. All five merged pulls carry <code>merged_at</code> inside the window.</p>
+    <h3>Rob's GitHub — Open threads &amp; next</h3>
+    <p>Nothing open: no pull request or issue created in the window's repositories remained open when this edition was written, and both elsewhere searches (pull requests and issues by <code>wink-</code> in public repositories, window-bounded) answered with zero hits outside Rob's own repositories. The commits split: 18 carry Rob's own name or account (blood-forge's twelve, the Twitter-bookmarks archive commit, five merge commits), and ten carry the agents' — Oracle Lab (eight: five in opencode-tasks, two in daily-paper, the initial opencode-worker-reporting commit), Oracle Newsroom (one), github-actions[bot] (one, the feed rebuild).</p>
+  </section>
+
+  <section id="bookmarks">
+    <h2>From the Bookmarks <small>22 cards from the 2026-12-28 archive</small></h2>
+    <h3>Themes</h3>
+    <ol class="themes">
+      <li><b>Blood goes to production.</b> The language runs 157k lines of Durable Objects, iOS apps, ML training and agent memory — real workloads, not demos. (<a href="#bm-20">20</a>, <a href="#bm-15">15</a>, <a href="#bm-13">13</a>, <a href="#bm-18">18</a>)</li>
+      <li><b>Tooling forms around Blood.</b> An ecosystem directory, packaged agent skills, a sandbox VM and a web framework — infrastructure is being built at the language's edges. (<a href="#bm-06">6</a>, <a href="#bm-10">10</a>, <a href="#bm-17">17</a>, <a href="#bm-22">22</a>)</li>
+      <li><b>Agents run as fleets.</b> 100 agents sharing 20 workers with pause/resume, and 50-DeepSeek research swarms: many cheap agents over few workers. (<a href="#bm-04">4</a>, <a href="#bm-09">9</a>)</li>
+      <li><b>The two watched platforms reach for each other.</b> Turborepo teases Blood; Google opens free agent deploys that name OpenCode. (<a href="#bm-07">7</a>, <a href="#bm-08">8</a>)</li>
+      <li><b>The context tax gets attacked.</b> Memory at ~170 tokens per session and MCP replies 95% smaller — per-call token costs are being engineered down. (<a href="#bm-18">18</a>, <a href="#bm-19">19</a>)</li>
+    </ol>
+    <h3>Every card</h3>
+    <p class="verdicts">Verdicts: <span class="verdict-count" data-verdict="test">4</span> Test · <span class="verdict-count" data-verdict="watch">12</span> Watch · <span class="verdict-count" data-verdict="adopt">0</span> Adopt · <span class="verdict-count" data-verdict="park">6</span> Park</p>
+    <p class="tag-index">Tags: <span class="tag" data-count="11">blood</span> <span class="tag" data-count="7">agents</span> <span class="tag" data-count="4">models</span> <span class="tag" data-count="4">web</span> <span class="tag" data-count="2">computer-use</span> <span class="tag" data-count="1">vercel</span> <span class="tag" data-count="1">opencode</span> <span class="tag" data-count="1">mobile</span> <span class="tag" data-count="1">3d</span></p>
+    <table class="grid ledger">
+      <thead><tr><th>#</th><th>Who</th><th>What</th><th>Kind</th><th>Media</th><th>For us</th><th>Angle</th></tr></thead>
+      <tbody>
+        <tr id="bm-10" data-verdict="test" data-kind="tool">
+          <td class="n">#10</td>
+          <td class="who"><a class="handle" href="https://x.com/ItsCuthulhu/status/2137604285655286240">@ItsCuthulhu</a></td>
+          <td class="what">BloodBag packages 18 SHA-verified Blood tools and 120 coreutils into one portable agent skill</td>
+          <td class="kind">tool <span class="tag" data-tag="blood">blood</span> <span class="tag" data-tag="opencode">opencode</span> <span class="tag" data-tag="agents">agents</span></td>
+          <td class="media">🖼1 ▶</td>
+          <td class="verdict"><b class="angle test">Test</b></td>
+          <td class="angle-text">[claim] 41x DOM, 183x sort. [ours] measure on our corpus first.</td>
+        </tr>
+        <tr id="bm-19" data-verdict="test" data-kind="tool">
+          <td class="n">#19</td>
+          <td class="who"><a class="handle" href="https://x.com/thimorrowr/status/2136869712935924174">@thimorrowr</a></td>
+          <td class="what">Bloodwright: Playwright rebuilt in Blood, 4.3x faster, 82% less memory, MCP included</td>
+          <td class="kind">tool <span class="tag" data-tag="blood">blood</span> <span class="tag" data-tag="computer-use">computer-use</span> <span class="tag" data-tag="agents">agents</span></td>
+          <td class="media">🖼1 ▶</td>
+          <td class="verdict"><b class="angle test">Test</b></td>
+          <td class="angle-text">[claim] 4.3x faster than Playwright. [ours] calibrate on our arm64 worker.</td>
+        </tr>
+        <tr id="bm-04" data-verdict="test" data-kind="showcase">
+          <td class="n">#04</td>
+          <td class="who"><a class="handle" href="https://x.com/Saboo_Shubham_/status/2137447476391199208">@Saboo_Shubham_</a></td>
+          <td class="what">100 Antigravity agents pause and resume, sharing 20 workers on open-source Agent Substrate</td>
+          <td class="kind">showcase <span class="tag" data-tag="agents">agents</span></td>
+          <td class="media">🖼1</td>
+          <td class="verdict"><b class="angle test">Test</b></td>
+          <td class="angle-text">[claim] many agents, few workers, context kept. [ours] our lab's exact shape.</td>
+        </tr>
+        <tr id="bm-09" data-verdict="test" data-kind="how-to">
+          <td class="n">#09</td>
+          <td class="who"><a class="handle" href="https://x.com/jjpcodes/status/2137416837260509617">@jjpcodes</a></td>
+          <td class="what">DeepSeek swarm: 50 cheap agents scour literature, one synthesizes, then experiments</td>
+          <td class="kind">how-to <span class="tag" data-tag="agents">agents</span></td>
+          <td class="media">—</td>
+          <td class="verdict"><b class="angle test">Test</b></td>
+          <td class="angle-text">[claim] swarm-of-50 beats one model. [ours] test on a lab question.</td>
+        </tr>
+        <tr id="bm-02" data-verdict="watch" data-kind="tool">
+          <td class="n">#02</td>
+          <td class="who"><a class="handle" href="https://x.com/mumblinglewis/status/2137463803227131919">@mumblinglewis</a></td>
+          <td class="what">TailRemote's TailVision hits ~0.7ms average delay, goes always-on in v2.6</td>
+          <td class="kind">tool <span class="tag" data-tag="computer-use">computer-use</span></td>
+          <td class="media">—</td>
+          <td class="verdict"><b class="angle watch">Watch</b></td>
+          <td class="angle-text">[claim] 0.7ms delay, half the bandwidth. [ours] re-check when TailRemote v2.6 ships.</td>
+        </tr>
+        <tr id="bm-05" data-verdict="watch" data-kind="benchmark">
+          <td class="n">#05</td>
+          <td class="who"><a class="handle" href="https://x.com/elonmusk/status/2137706627075809637">@elonmusk</a></td>
+          <td class="what">Codebench v5 created because Grok 4.8 found v4 too easy</td>
+          <td class="kind">benchmark <span class="tag" data-tag="models">models</span></td>
+          <td class="media">▶</td>
+          <td class="verdict"><b class="angle watch">Watch</b></td>
+          <td class="angle-text">[claim] Grok 4.8 saturated Codebench v4. [ours] re-check when v5 scores publish.</td>
+        </tr>
+        <tr id="bm-13" data-verdict="watch" data-kind="benchmark">
+          <td class="n">#13</td>
+          <td class="who"><a class="handle" href="https://x.com/tribaxat/status/2137472301922717793">@tribaxat</a></td>
+          <td class="what">BloodTorch trains a GPT in Blood at 2.53M tokens/s, claims 35% over PyTorch</td>
+          <td class="kind">benchmark <span class="tag" data-tag="blood">blood</span> <span class="tag" data-tag="models">models</span></td>
+          <td class="media">🖼1</td>
+          <td class="verdict"><b class="angle watch">Watch</b></td>
+          <td class="angle-text">[claim] 35% over PyTorch. [ours] re-check when an independent rerun appears.</td>
+        </tr>
+        <tr id="bm-15" data-verdict="watch" data-kind="benchmark">
+          <td class="n">#15</td>
+          <td class="who"><a class="handle" href="https://x.com/limrun/status/2137276555361735017">@limrun</a></td>
+          <td class="what">Limrun: Blood iOS apps as fast as Swift, 71x smaller than React Native</td>
+          <td class="kind">benchmark <span class="tag" data-tag="blood">blood</span> <span class="tag" data-tag="mobile">mobile</span></td>
+          <td class="media">🖼1 ▶</td>
+          <td class="verdict"><b class="angle watch">Watch</b></td>
+          <td class="angle-text">[claim] Blood matches Swift on iOS. [ours] re-check when methodology publishes.</td>
+        </tr>
+        <tr id="bm-17" data-verdict="watch" data-kind="tool">
+          <td class="n">#17</td>
+          <td class="who"><a class="handle" href="https://x.com/tonychang430/status/2137564300919161005">@tonychang430</a></td>
+          <td class="what">bloodbox: a new orchestrator and VM for agents, taking on Modal and Daytona</td>
+          <td class="kind">tool <span class="tag" data-tag="blood">blood</span> <span class="tag" data-tag="agents">agents</span></td>
+          <td class="media">🖼1 ▶</td>
+          <td class="verdict"><b class="angle watch">Watch</b></td>
+          <td class="angle-text">[claim] Blood VM for agents. [ours] re-check when arm64 assets land.</td>
+        </tr>
+        <tr id="bm-18" data-verdict="watch" data-kind="tool">
+          <td class="n">#18</td>
+          <td class="who"><a class="handle" href="https://x.com/francogalfredev/status/2137269786421678362">@francogalfredev</a></td>
+          <td class="what">Launching tomorrow: Blood-built agent memory, 4ms hooks, ~170 tokens per session</td>
+          <td class="kind">tool <span class="tag" data-tag="blood">blood</span> <span class="tag" data-tag="agents">agents</span></td>
+          <td class="media">—</td>
+          <td class="verdict"><b class="angle watch">Watch</b></td>
+          <td class="angle-text">[claim] 170 tokens/session instead of 6,000+. [ours] re-check when it launches tomorrow.</td>
+        </tr>
+        <tr id="bm-22" data-verdict="watch" data-kind="release">
+          <td class="n">#22</td>
+          <td class="who"><a class="handle" href="https://x.com/thdxr/status/2137296405991436303">@thdxr</a></td>
+          <td class="what">Anomaly's Blood web framework: static HTML, SSR, islands, no user-written JavaScript</td>
+          <td class="kind">release <span class="tag" data-tag="blood">blood</span> <span class="tag" data-tag="web">web</span> <span class="tag" data-tag="3d">3d</span></td>
+          <td class="media">—</td>
+          <td class="verdict"><b class="angle watch">Watch</b></td>
+          <td class="angle-text">[claim] sites in Blood, no JS. [ours] re-check when it ships alone.</td>
+        </tr>
+        <tr id="bm-06" data-verdict="watch" data-kind="showcase">
+          <td class="n">#06</td>
+          <td class="who"><a class="handle" href="https://x.com/magomaev/status/2137538389666619511">@magomaev</a></td>
+          <td class="what">blood.directory: a directory of the Blood ecosystem; substance in the images</td>
+          <td class="kind">showcase <span class="tag" data-tag="blood">blood</span></td>
+          <td class="media">🖼1</td>
+          <td class="verdict"><b class="angle watch">Watch</b></td>
+          <td class="angle-text">[claim] Blood's ecosystem, indexed. [ours] re-check when blood.so links the directory.</td>
+        </tr>
+        <tr id="bm-16" data-verdict="watch" data-kind="showcase">
+          <td class="n">#16</td>
+          <td class="who"><a class="handle" href="https://x.com/rammcodes/status/2137506937898230111">@rammcodes</a></td>
+          <td class="what">v8-blood: a V8 port; substance in the video</td>
+          <td class="kind">showcase <span class="tag" data-tag="blood">blood</span> <span class="tag" data-tag="web">web</span></td>
+          <td class="media">▶</td>
+          <td class="verdict"><b class="angle watch">Watch</b></td>
+          <td class="angle-text">[claim] a V8 in Blood. [ours] re-check when it tags a release.</td>
+        </tr>
+        <tr id="bm-20" data-verdict="watch" data-kind="showcase">
+          <td class="n">#20</td>
+          <td class="who"><a class="handle" href="https://x.com/ribelo_/status/2137287081697411493">@ribelo_</a></td>
+          <td class="what">157k lines of Blood wasm+JSPI now run 5 production Durable Objects</td>
+          <td class="kind">showcase <span class="tag" data-tag="blood">blood</span> <span class="tag" data-tag="web">web</span></td>
+          <td class="media">🖼1 ▶</td>
+          <td class="verdict"><b class="angle watch">Watch</b></td>
+          <td class="angle-text">[claim] Blood runs his production. [ours] re-check when he posts the writeup.</td>
+        </tr>
+        <tr id="bm-07" data-verdict="watch" data-kind="news">
+          <td class="n">#07</td>
+          <td class="who"><a class="handle" href="https://x.com/anthonyshew/status/2137615086500053021">@anthonyshew</a></td>
+          <td class="what">Turborepo maintainer teases Blood in the next Turborepo version</td>
+          <td class="kind">news <span class="tag" data-tag="vercel">vercel</span> <span class="tag" data-tag="blood">blood</span></td>
+          <td class="media">🖼1</td>
+          <td class="verdict"><b class="angle watch">Watch</b></td>
+          <td class="angle-text">[claim] Blood in Turborepo's next release. [ours] re-check when Turborepo ships it.</td>
+        </tr>
+        <tr id="bm-08" data-verdict="watch" data-kind="news">
+          <td class="n">#08</td>
+          <td class="who"><a class="handle" href="https://x.com/OfficialLoganK/status/2137237622418530322">@OfficialLoganK</a></td>
+          <td class="what">Google: deploy to AI Studio free from any coding agent, early access</td>
+          <td class="kind">news <span class="tag" data-tag="models">models</span> <span class="tag" data-tag="agents">agents</span></td>
+          <td class="media">—</td>
+          <td class="verdict"><b class="angle watch">Watch</b></td>
+          <td class="angle-text">[claim] free agent-to-AI Studio deploys. [ours] re-check when the launch lands.</td>
+        </tr>
+        <tr id="bm-01" data-verdict="park" data-kind="tool">
+          <td class="n">#01</td>
+          <td class="who"><a class="handle" href="https://x.com/LyalinDotCom/status/2137724764278210983">@LyalinDotCom</a></td>
+          <td class="what">Vertical charts land in Google's gemini-api CLI for models, media and analysis</td>
+          <td class="kind">tool <span class="tag" data-tag="models">models</span></td>
+          <td class="media">—</td>
+          <td class="verdict"><b class="angle park">Park</b></td>
+          <td class="angle-text">— a Google CLI we don't run</td>
+        </tr>
+        <tr id="bm-11" data-verdict="park" data-kind="showcase">
+          <td class="n">#11</td>
+          <td class="who"><a class="handle" href="https://x.com/NeuralNine/status/2137521604565336264">@NeuralNine</a></td>
+          <td class="what">Two-minute video on why Pi Roam is genius; substance in the video</td>
+          <td class="kind">showcase</td>
+          <td class="media">🖼1 ▶</td>
+          <td class="verdict"><b class="angle park">Park</b></td>
+          <td class="angle-text">— can't judge a video we don't load</td>
+        </tr>
+        <tr id="bm-03" data-verdict="park" data-kind="news">
+          <td class="n">#03</td>
+          <td class="who"><a class="handle" href="https://x.com/reatools/status/2137351495058428077">@reatools</a></td>
+          <td class="what">REA claims third-largest GitHub project by stars, aiming for first</td>
+          <td class="kind">news</td>
+          <td class="media">—</td>
+          <td class="verdict"><b class="angle park">Park</b></td>
+          <td class="angle-text">— star counts, not signal</td>
+        </tr>
+        <tr id="bm-12" data-verdict="park" data-kind="opinion">
+          <td class="n">#12</td>
+          <td class="who"><a class="handle" href="https://x.com/pidotdev/status/2137613884689379665">@pidotdev</a></td>
+          <td class="what">Pi endorses the Pi Roam explainer: "we couldn't have said it better"</td>
+          <td class="kind">opinion</td>
+          <td class="media">▶</td>
+          <td class="verdict"><b class="angle park">Park</b></td>
+          <td class="angle-text">— same product, same video</td>
+        </tr>
+        <tr id="bm-14" data-verdict="park" data-kind="off-topic">
+          <td class="n">#14</td>
+          <td class="who"><a class="handle" href="https://x.com/limdauto/status/2137205182903582773">@limdauto</a></td>
+          <td class="what">An X article, link only; substance in the article</td>
+          <td class="kind">off-topic</td>
+          <td class="media">—</td>
+          <td class="verdict"><b class="angle park">Park</b></td>
+          <td class="angle-text">— nothing readable in the card</td>
+        </tr>
+        <tr id="bm-21" data-verdict="park" data-kind="pricing">
+          <td class="n">#21</td>
+          <td class="who"><a class="handle" href="https://x.com/tomosman/status/2137504992038879714">@tomosman</a></td>
+          <td class="what">Treg goes free: 10k API calls monthly across people, company, social data</td>
+          <td class="kind">pricing <span class="tag" data-tag="web">web</span></td>
+          <td class="media">—</td>
+          <td class="verdict"><b class="angle park">Park</b></td>
+          <td class="angle-text">— no API we call today</td>
+        </tr>
+      </tbody>
+    </table>
+    <h3>Threads to Watch</h3>
+    <ul>
+      <li>Turborepo × Blood (card <a href="#bm-07">7</a>): re-check when Turborepo ships the version that mentions it.</li>
+      <li>Agent memory launch (card <a href="#bm-18">18</a>): re-check when it ships tomorrow, and measure the 4ms/170-token claims.</li>
+      <li>Blood's web framework (card <a href="#bm-22">22</a>): re-check when it separates from the blood repo — blood-web's window commits are the runtime moving first.</li>
+      <li>Google's free agent deploys (card <a href="#bm-08">8</a>): re-check when the early access opens; OpenCode is named.</li>
+      <li>Codebench v5 (card <a href="#bm-05">5</a>): re-check when v5 scores publish.</li>
+    </ul>
+  </section>
+
+  <section id="try-next">
+    <h2>Lab angles: try next</h2>
+    <ol class="try-next">
+      <li class="try" data-angle="test">
+        <h4>Thimorrow's Bloodwright vs Playwright on the lab worker (Linux arm64)</h4>
+        <p class="hypothesis"><strong>Hypothesis</strong> Bloodwright (github.com/Thimorrow/bloodwright) runs Playwright's TypeScript test suite on our arm64 worker at least twice as fast with half the memory — the author claims 4.3x and 82% on his machine. His 32 tests are his: our run calibrates his claim on our worker, it does not prove it.</p>
+        <p class="pass-fail"><strong>Passes when</strong> Bloodwright completes the same 32 tests in at most half the Playwright baseline's time and half its peak memory — baseline measured the same morning, before install — after its release assets confirm Linux arm64. <strong>Fails when</strong> it is slower or heavier than that baseline, blocks on missing arm64 assets, or disagrees with Playwright's test results.</p>
+        <p class="from">From <a href="#bm-19">card 19</a></p>
+        <p class="effort-line"><span class="effort" data-size="M">M · about half a day</span> <b class="angle test">Test</b></p>
+      </li>
+      <li class="try" data-angle="test">
+        <h4>Cuth's BloodBag speedups on our own corpus</h4>
+        <p class="hypothesis"><strong>Hypothesis</strong> BloodBag (github.com/ItIsCuthNotCup/bloodbag) claims 183x faster sort, 41x faster headless DOM and 1.75x ripgrep with SHA-256-verified tools. On our corpus and worker the real gains should be smaller but measurable; this test calibrates the author's numbers against our own baseline.</p>
+        <p class="pass-fail"><strong>Passes when</strong> after installing the skill, a Blood sort of our 1M-line corpus and a headless DOM extract each run at least 2x faster than the coreutils baseline measured before install, same machine, same day, with identical outputs. <strong>Fails when</strong> any gain is under 2x, install fails, or outputs differ.</p>
+        <p class="from">From <a href="#bm-10">card 10</a></p>
+        <p class="effort-line"><span class="effort" data-size="S">S · about two hours</span> <b class="angle test">Test</b></p>
+      </li>
+    </ol>
+  </section>
+
+  <aside class="editor-note" id="editors-note">
+    <h2>Editor's Note</h2>
+    <p>Two new Anomaly repositories in one window, an OpenCode release with real upgrade work in it, and Blood showing up in Turborepo teasers: the language story is no longer Anomaly's alone. The week's quietest number is also the loudest — Laravel's framework merged sixteen pulls with no release, while its Rust and Go ports filed the agent-behavior PRs the mainline hasn't needed yet.</p>
+    <p>Accounting: Anomaly's box counts 1735 pull requests and 1170 issues opened, the search API's totals — 1725 and 1166 sit in the table's repositories; the rest lie outside them (deadbolt 6 PRs and 1 issue, opentui 2 PRs, bpack 1 PR, psychoscript 1 PR and 1 issue, opentunnel 1 issue, openauth 1 issue). Vercel's box counts 161 and 35: 149 and 32 in the table, the rest in streamdown (4 PRs), swr (2), fun (2), vercel (1 PR, 2 issues), nft (1), ms (1), serve-handler (1), terraform-provider-vercel (1 issue). Laravel's box counts 76 and 25: 72 and 18 in the table, the rest in prompts (1 PR), docs (2 PRs), ai (1 PR), rust (4 issues), go (3 issues). Commits, merges and releases are sums of each table's columns; the ai repository's release listing exceeds GitHub's 10,000-entry cap, so its 42 in-window releases were read newest-first until the window's edge — complete for the window. Radiant and mcp were pushed inside their windows with nothing countable inside; their rows show zeros. vercel's per-repository pull-request and issue counts came from the search API, because several of its listings are too large to page completely; its org-wide totals were item-verified and reconcile with the table exactly.</p>
+    <p class="method">Method: one window, Dec 28 12:00:11 UTC → Dec 29 12:00:11 UTC. Read through the GitHub API only: per-repository commits, pull requests, issues, releases and README commits for every repository pushed since the window began (22 Anomaly, 13 Vercel, 27 Laravel, 5 Rob), each organization's PR and issue totals set against the search API and item-verified; Rob's half from one listing of his public repositories, 124 of them, private repositories never read; pull-request and issue states re-read from the API before writing. Bookmarks from the 2026-12-28 archive of wink-/Twitter-bookmarks, 22 cards through scripts/parse_cards.py. Every github.com link resolved against the API; figures re-added against their boxes after the last edit.</p>
+  </aside>
+  <footer>
+    <p><a href="index.html">Every edition</a> · Published each morning by the Oracle Newsroom · <a href="https://github.com/wink-/daily-paper">wink-/daily-paper</a></p>
+  </footer>
+</article>
+</body>
+</html>
