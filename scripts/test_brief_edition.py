@@ -153,6 +153,27 @@ def nightly_brief(day: dt.date = NIGHTLY_DAY, headline: str = HEADLINE, dek: str
                                                       "[ours] re-check when the device ships")
 
 
+WATCHLIST_DAY = dt.date(2026, 12, 30)  # the first brief that counts the curated watchlist
+
+
+def watchlist_brief(day: dt.date = WATCHLIST_DAY) -> str:
+    """A brief of a day from 2026-12-30 on: `nightly_brief` with the Vercel and Laravel numbers counted from the
+    curated watchlist (`watchlist.json`), as the checker holds them from that day. The editions before keep the
+    full-organization wording they were written with."""
+    page = nightly_brief(day)
+    page = changed(page, "<h2>Vercel Watch <small>248 public repositories · 1 pushed in the window</small></h2>",
+                   "<h2>Vercel Watch <small>12 tracked repositories · 1 pushed in the window</small></h2>")
+    page = changed(page, "<strong>248</strong> public repos scanned · <strong>1</strong> pushed in the window · <strong>0</strong> new",
+                   "<strong>12</strong> curated repositories in the watchlist · <strong>2</strong> new since 2026-12-29 · "
+                   "<strong>1</strong> pushed in the window")
+    page = changed(page, "<h2>Laravel Watch <small>175 public repositories · 2 pushed in the window</small></h2>",
+                   "<h2>Laravel Watch <small>18 tracked repositories · 2 pushed in the window</small></h2>")
+    page = changed(page, "<strong>175</strong> public repos scanned · <strong>2</strong> pushed in the window · <strong>1</strong> new",
+                   "<strong>18</strong> curated repositories in the watchlist · <strong>3</strong> new since 2026-12-29 · "
+                   "<strong>2</strong> pushed in the window")
+    return page
+
+
 def brief(day: dt.date = DAY, headline: str = HEADLINE, dek: str = DEK, nightly: str | None = NIGHTLY_CARD) -> str:
     """An edition in the brief's shape, every part the prompt asks for, in order: with Laravel Watch from the
     day it joined the brief, with Nightly Blood from the day it joined, and without either before, as each edition
@@ -623,10 +644,70 @@ class NightlyBloodTest(Sandbox):
                       "Laravel Watch; Rob's GitHub; From the Bookmarks;", problem[0])
 
 
+class WatchlistBriefTest(Sandbox):
+    """The curated watchlist, which the checker holds the Vercel and Laravel halves to from 2026-12-30 on: the
+    box's first line counts curated repositories, new since and pushed, the heading's <small> counts tracked
+    repositories, and both pushed counts are the table's rows. The editions before keep the shape they were
+    written with; Anomaly's box is not held to it."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.assertEqual(checker.WATCHLIST_SINCE, WATCHLIST_DAY)
+        self.publish(WATCHLIST_DAY)
+        self.edition(WATCHLIST_DAY, page=watchlist_brief(WATCHLIST_DAY))
+
+    def test_a_brief_that_counts_the_watchlist_passes(self):
+        self.assertEqual(self.problems(), [])
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = checker.main(["--check", "--root", str(self.root)])
+        self.assertEqual((code, err.getvalue()), (0, ""))
+        self.assertIn(f"OK: 1 edition ({WATCHLIST_DAY.isoformat()})", out.getvalue())
+
+    def test_editions_before_the_change_are_not_held_to_it(self):
+        # 2026-12-29 keeps the shape it was written in: the full-organization wording passes there.
+        self.edition(NIGHTLY_DAY, page=nightly_brief(NIGHTLY_DAY))
+        self.assertEqual(self.problems(), [])
+
+    def test_the_old_box_wording_is_named_on_the_day_of_the_change(self):
+        self.edition(WATCHLIST_DAY, page=nightly_brief(WATCHLIST_DAY))
+        self.assertProblem("curated repositories in the watchlist")
+        self.assertProblem("tracked repositories")
+        self.assertProblem('still says "public repos scanned"')
+
+    def test_the_box_s_pushed_count_is_the_table_s_rows(self):
+        page = changed(watchlist_brief(WATCHLIST_DAY),
+                       "new since 2026-12-29 · <strong>1</strong> pushed in the window",
+                       "new since 2026-12-29 · <strong>4</strong> pushed in the window")
+        self.edition(WATCHLIST_DAY, page=page)
+        self.assertProblem("the numbers box counts 4 repositories and the table lists 1 rows")
+
+    def test_the_heading_counts_the_tracked_set_and_its_pushed_count_is_the_table_s_rows(self):
+        page = changed(watchlist_brief(WATCHLIST_DAY),
+                       "<h2>Vercel Watch <small>12 tracked repositories · 1 pushed in the window</small></h2>",
+                       "<h2>Vercel Watch <small>the repositories we track</small></h2>")
+        self.edition(WATCHLIST_DAY, page=page)
+        self.assertProblem('counts the tracked set: "N tracked repositories · K pushed in the window"')
+        page = changed(watchlist_brief(WATCHLIST_DAY),
+                       "<h2>Laravel Watch <small>18 tracked repositories · 2 pushed in the window</small></h2>",
+                       "<h2>Laravel Watch <small>18 tracked repositories · 7 pushed in the window</small></h2>")
+        self.edition(WATCHLIST_DAY, page=page)
+        self.assertProblem("the heading counts 7 repositories and the table lists 2 rows")
+
+    def test_anomaly_s_box_is_not_held_to_the_watchlist_wording(self):
+        page = changed(watchlist_brief(WATCHLIST_DAY),
+                       "<strong>110</strong> public repos scanned · <strong>2</strong> pushed in the window · <strong>0</strong> new",
+                       "<strong>110</strong> public repos scanned · <strong>2</strong> pushed in the window · <strong>0</strong> new, "
+                       "the whole organization")
+        self.edition(WATCHLIST_DAY, page=page)
+        self.assertEqual(self.problems(), [])
+
+
 class ShapeByDateTest(unittest.TestCase):
     def test_the_shape_of_a_brief_is_the_one_of_its_date(self):
         self.assertLess(checker.BRIEF_SINCE, checker.LARAVEL_SINCE)
         self.assertLess(checker.LARAVEL_SINCE, checker.NIGHTLY_SINCE)
+        self.assertLess(checker.NIGHTLY_SINCE, checker.WATCHLIST_SINCE)
         self.assertEqual(list(checker.BRIEF_IDS), list(checker.BRIEF_SECTIONS))
         self.assertEqual(checker.brief_ids(DAY), checker.BRIEF_IDS)
         self.assertEqual(checker.brief_ids(LARAVEL_DAY - dt.timedelta(days=1)), checker.BRIEF_IDS)
@@ -984,6 +1065,22 @@ class RepositoryTest(unittest.TestCase):
         self.assertLess(template.index('<section id="rob">'), template.index('<section id="nightly">'))
         self.assertLess(template.index('<section id="nightly">'), template.index('<section id="bookmarks">'))
         self.assertIn('<a href="#rob">Rob\'s GitHub</a><a href="#nightly">Blood</a><a href="#bookmarks">', template)
+
+    def test_the_template_counts_the_curated_watchlist_for_vercel_and_laravel(self):
+        # From 2026-12-30 the Vercel and Laravel boxes count the curated watchlist: the heading's <small> says the
+        # tracked repositories, the box's first line says curated, new since and pushed, and the table comment asks
+        # for a row per tracked repository. Anomaly's section is not curated and keeps its wording.
+        template = (REPOSITORY / "templates" / "edition-brief.html").read_text(encoding="utf-8")
+        for part in ("<small>{{12}} tracked repositories · {{6}} pushed in the window</small>",
+                     "<strong>{{12}}</strong> curated repositories in the watchlist · <strong>{{2}}</strong> new since 2026-12-29 · "
+                     "<strong>{{6}}</strong> pushed in the window",
+                     "One row for each tracked repository pushed in the window"):
+            self.assertEqual(template.count(part), 2, part)  # once for Vercel, once for Laravel
+        anomaly = template[template.index('<section id="anomaly">'):template.index('<section id="vercel">')]
+        self.assertIn("public repos scanned", anomaly)
+        self.assertIn("One row for each repository pushed in the window", anomaly)
+        self.assertNotIn("curated", anomaly)
+        self.assertNotIn("tracked repositories", anomaly)
 
     def test_the_repository_s_two_earlier_editions_still_pass(self):
         self.assertEqual(len(checker.check(REPOSITORY)), 0)

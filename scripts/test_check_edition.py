@@ -14,6 +14,7 @@ from __future__ import annotations
 import contextlib
 import datetime as dt
 import io
+import json
 import re
 import shutil
 import sys
@@ -901,13 +902,13 @@ class RepositoryTest(unittest.TestCase):
         self.assertEqual(section10.count("\n- **"), 6, "section 11 holds the six checks it announces")
 
     def test_the_prompt_gathers_laravel_as_it_gathers_anomaly_and_vercel(self):
-        # Laravel Watch is the third organization, read the same way: the prompt must carry its listing, read to the
-        # last page, its window and its checks, and keep the paper public: the app it is watched for is never named.
+        # Laravel Watch is the third organization, read the same way: the prompt must carry its watchlist, its
+        # window and its checks, and keep the paper public: the app it is watched for is never named.
         prompt = (REPOSITORY / "editor-prompt.md").read_text(encoding="utf-8")
         for must in ("## 5. Gather the Laravel half: the same window, the same treatment",
-                     'gh api "orgs/laravel/repos?type=public&sort=pushed&direction=desc&per_page=100" --paginate',
-                     'gh api "orgs/laravel/repos?sort=created&direction=desc&per_page=30"', "about 175 public repositories",
-                     "the window of section 3", "Count once, cache what you counted", "Laravel's own docs before any test is proposed",
+                     'gh api "orgs/laravel/repos?sort=created&direction=desc&per_page=100"', "the window of section 3",
+                     'gh api "orgs/laravel/repos?sort=created&direction=desc&per_page=30"', "Count once, cache what you counted",
+                     "Laravel's own docs before any test is proposed",
                      "the app stays unnamed", "our Laravel app", "never its name, and never name, read or link one of its repositories",
                      "any private repository of the lab's, here or anywhere in the edition",
                      "Anomaly, Vercel, Laravel or Rob",
@@ -916,6 +917,57 @@ class RepositoryTest(unittest.TestCase):
                      "from any of the five parts", "Anomaly's repositories, commits, pull requests and releases; Vercel's; Laravel's;",
                      "`vercel`, `laravel`, `models`"):
             self.assertIn(must, prompt, must)
+        for gone in ("orgs/laravel/repos?type=public&sort=pushed", "about 175 public repositories"):
+            self.assertNotIn(gone, prompt, gone)
+
+    def test_the_prompt_gathers_vercel_and_laravel_through_the_watchlist(self):
+        # The Vercel and Laravel halves are curated from 2026-12-30: watchlist.json at the repository root names the
+        # repositories each organization tracks, and every public organization repository created on or after
+        # `track_new_since` joins on its own, so a new repository is never missed. The boxes count the tracked set
+        # only, with every column the sum of the table's rows. Anomaly stays organization-wide, with its search
+        # reconciliation and its outside-table names, and Rob's GitHub is untouched.
+        prompt = (REPOSITORY / "editor-prompt.md").read_text(encoding="utf-8")
+        for must in ("watchlist.json", "`track_new_since`",
+                     "every public organization repository created on or after the file's `track_new_since`",
+                     "tracked automatically, with no edit to the file",
+                     'gh api "orgs/vercel/repos?sort=created&direction=desc&per_page=100"',
+                     'gh api "orgs/laravel/repos?sort=created&direction=desc&per_page=100"',
+                     "paginating until a page's oldest `created_at` falls before `track_new_since`",
+                     "rows only for active tracked repositories, busiest first",
+                     "name it as new even when it has no row",
+                     "<strong>N</strong> curated repositories in the watchlist · <strong>M</strong> new since YYYY-MM-DD · "
+                     "<strong>K</strong> pushed in the window",
+                     "The numbers box counts the tracked set only",
+                     "is the sum of the activity table's rows",
+                     "no organization-wide search totals and no outside-table accounting",
+                     "Vercel and Laravel boxes equal their table sums in every column",
+                     "Anomaly's box stays organization-wide",
+                     'gh api "orgs/anomalyco/repos?sort=pushed&direction=desc&per_page=100" --paginate',
+                     "set against the search API's totals for the window",
+                     "What the search counts beyond the table lies in repositories without a row"):
+            self.assertIn(must, prompt, must)
+        for gone in ("orgs/vercel/repos?type=public&sort=pushed", "orgs/laravel/repos?type=public&sort=pushed",
+                     "about 175 public repositories"):
+            self.assertNotIn(gone, prompt, gone)
+
+    def test_the_watchlist_file_holds_the_curated_repositories(self):
+        # The file the prompt sends the editor to read: valid JSON, its schema, its date, and the two organizations'
+        # repositories, unique, sorted and lower case.
+        data = json.loads((REPOSITORY / "watchlist.json").read_text(encoding="utf-8"))
+        self.assertEqual(data["schema_version"], 1)
+        self.assertEqual(dt.date.fromisoformat(data["track_new_since"]), dt.date(2026, 12, 29))
+        self.assertEqual(set(data["organizations"]), {"vercel", "laravel"})
+        for org, names in data["organizations"].items():
+            self.assertEqual(names, sorted(set(names)), org)
+            for name in names:
+                self.assertEqual(name, name.lower(), (org, name))
+        self.assertEqual(data["organizations"]["vercel"],
+                         ["ai", "board", "chat", "eve", "flags", "next.js", "sandbox", "sdk", "turborepo",
+                          "vercel-plugin", "vercel-rs", "workflow"])
+        self.assertEqual(data["organizations"]["laravel"],
+                         ["ai", "baton", "boost", "cashier-stripe", "cloud-cli", "docs", "framework", "go-framework",
+                          "horizon", "mcp", "nightwatch", "octane", "passport", "pulse", "reverb", "rust-framework",
+                          "sanctum", "telescope"])
 
     def test_the_prompt_pairs_each_number_with_its_item_and_each_figure_with_its_source(self):
         # Seven defects of the 2026-12-27 edition: two release cells left at zero; nine open pull requests written as
@@ -1051,7 +1103,7 @@ class RepositoryTest(unittest.TestCase):
             "written as a calibration and says so",
         ):
             self.assertIn(must, prompt, must)
-        self.assertEqual(prompt.count("`pushed_at` at or after the window's start"), 3, "each of the three organizations keeps repositories pushed since the window began")
+        self.assertEqual(prompt.count("`pushed_at` at or after the window's start"), 4, "each of the three organizations keeps repositories pushed since the window began, and section 11 holds the rule for the tracked repositories")
         self.assertNotIn("`pushed_at` inside the window", prompt, "a repository pushed again after the window closed was active inside it")
 
     def test_the_editor_prompt_names_no_path_of_the_machine_and_still_says_where_to_work_and_how_to_clean_up(self):

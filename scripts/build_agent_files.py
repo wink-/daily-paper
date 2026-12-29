@@ -45,6 +45,7 @@ SITE_FILES = ("index.json", "latest.json", "latest.md", "llms.txt", "llms-full.t
 BRIEF_SINCE = checker.BRIEF_SINCE.isoformat()
 LARAVEL_SINCE = checker.LARAVEL_SINCE.isoformat()
 NIGHTLY_SINCE = checker.NIGHTLY_SINCE.isoformat()
+WATCHLIST_SINCE = checker.WATCHLIST_SINCE.isoformat()
 WINDOW = checker.re.compile(r"([A-Z][a-z]{2} \d{1,2}, \d{2}:\d{2}:\d{2} UTC)\s*(?:→|->)\s*([A-Z][a-z]{2} \d{1,2}, \d{2}:\d{2}:\d{2} UTC)")
 ARCHIVE_DATE = checker.re.compile(r"\b(\d{4}-\d{2}-\d{2})\b")
 
@@ -470,7 +471,7 @@ def guide(days: list[dt.date]) -> str:
     latest = f"- Latest edition, {days[0].isoformat()}: {url('latest.json')} (JSON) · {url('latest.md')} (Markdown)\n" if days else ""
     return f"""# {feed.FEED_TITLE}
 
-> A daily intelligence brief in five parts: Anomaly, Vercel and Laravel on GitHub, Rob's public GitHub, and Rob's X bookmarks, in one edition each morning. Written by an automation as the night editor. Vercel joined on {BRIEF_SINCE} and Laravel on {LARAVEL_SINCE}; the edition of {BRIEF_SINCE} has four parts, and the editions before it three. From {NIGHTLY_SINCE} on each edition also carries Nightly Blood, one card on the lab's nightly free-agent experiment.
+> A daily intelligence brief in five parts: Anomaly, Vercel and Laravel on GitHub, Rob's public GitHub, and Rob's X bookmarks, in one edition each morning. Written by an automation as the night editor. Vercel joined on {BRIEF_SINCE} and Laravel on {LARAVEL_SINCE}; the edition of {BRIEF_SINCE} has four parts, and the editions before it three. From {NIGHTLY_SINCE} on each edition also carries Nightly Blood, one card on the lab's nightly free-agent experiment. From {WATCHLIST_SINCE} on, the Vercel and Laravel halves cover a curated watchlist, `watchlist.json` in the repository: the repositories named there for each organization plus every public organization repository created on or after its `track_new_since`; Anomaly stays organization-wide.
 
 ## Start here
 - Human page: {url('')}
