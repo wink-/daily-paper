@@ -980,11 +980,11 @@ footer :focus-visible { outline-color: var(--focus-dark); }
 <article class="paper" data-layout="brief">
   <header class="masthead">
     <h1>The Daily Paper</h1>
-    <p class="tagline">{{Anomaly · Vercel · Laravel · Rob's GitHub · Rob's X bookmarks}}</p>
+    <p class="tagline">{{Anomaly · Vercel · Laravel · Rob's GitHub · Rob's X bookmarks · Nightly Blood}}</p>
     <p class="paper-links"><a href="index.html">Archive</a> · <a href="feed.xml">Feed</a></p>
     <p class="dateline"><b>{{Weekday, Month D, YYYY}}</b> · Anomaly, Vercel and Laravel window: {{Mon D, HH:MM:SS UTC → Mon D, HH:MM:SS UTC}} · Rob's GitHub: {{the same window, N of M public repositories active}} · bookmarks: the {{YYYY-MM-DD}} archive, <span class="bookmark-count">{{N}}</span> cards</p>
     <nav class="toc" aria-label="Sections">
-      <a href="#signals">Signals</a><a href="#anomaly">Anomaly</a><a href="#vercel">Vercel</a><a href="#laravel">Laravel</a><a href="#rob">Rob's GitHub</a><a href="#bookmarks">Bookmarks</a><a href="#try-next">Try next</a><a href="#editors-note">Bottom line</a>
+      <a href="#signals">Signals</a><a href="#anomaly">Anomaly</a><a href="#vercel">Vercel</a><a href="#laravel">Laravel</a><a href="#rob">Rob's GitHub</a><a href="#nightly">Blood</a><a href="#bookmarks">Bookmarks</a><a href="#try-next">Try next</a><a href="#editors-note">Bottom line</a>
     </nav>
     <ul class="kpis">
       <!-- Four to eight figures, each one copied from a numbers box below or from the bookmark count. -->
@@ -1105,6 +1105,20 @@ footer :focus-visible { outline-color: var(--focus-dark); }
     <ul class="cards"><li class="card"><h4>{{Project}}</h4><p>{{What moved.}}</p><p class="src">{{repo · <a href="{{link}}">PR</a>}}</p></li></ul>
     <h3>Rob's GitHub — Shipped &amp; merged</h3>
     <h3>Rob's GitHub — Open threads &amp; next</h3>
+  </section>
+
+  <!-- Nightly Blood, from 2026-12-29: the night's free-agent experiment as one showcase card, after Rob's GitHub
+       and before From the Bookmarks, gathered as the editor's prompt tells, from the experiment's own docs only.
+       What it is holds facts and evidence; the use case and the pitch are our inference, the pitch honest about
+       the limits the docs record. The seed paragraph is optional: keep it only when the docs record the seed, and
+       delete it otherwise. A night with no experiment lands no card and no list: delete the cards and leave the
+       fallback line.
+       <p class="quiet">No nightly Blood experiment landed last night.</p> -->
+  <section id="nightly">
+    <h2>Nightly Blood <small>last night's free-agent experiment</small></h2>
+    <ul class="cards">
+      <li class="card"><h4>{{Project — short tagline}}</h4><p>{{What it is, in two or three sentences: facts and evidence from the experiment's docs and eval results, numbers as they record them.}}</p><p class="seed">{{Tonight's seed, when the docs record it.}}</p><p class="use-case">{{Use case: who it is for and why — our inference.}}</p><p class="pitch">{{Take it further: the vision and the next steps, honest about limits — our inference.}}</p><p class="why"><strong>Why it's wild</strong> {{what makes it stand out.}}</p><p class="src">Nightly free-agent experiment · {{YYYY-MM-DD}} · <a href="https://github.com/anomalyco/blood">Blood 0.0.22</a></p></li>
+    </ul>
   </section>
 
   <section id="bookmarks">

@@ -3,6 +3,8 @@
 A daily intelligence brief in five parts: what changed across [Anomaly](https://github.com/anomalyco),
 [Vercel](https://github.com/vercel) and [Laravel](https://github.com/laravel) on GitHub in the last 24 hours, what happened
 on Rob's own GitHub in that time, and what Rob bookmarked on X — one edition each morning, dense and written for use.
+From 2026-12-29 on, every edition also carries **Nightly Blood**: one showcase card of the lab's nightly free-agent
+experiment, vision included.
 
 - **Read it:** https://wink-.github.io/daily-paper/
 - **Subscribe:** [Atom feed](https://wink-.github.io/daily-paper/feed.xml), one entry per edition.
@@ -20,15 +22,20 @@ on Rob's own GitHub in that time, and what Rob bookmarked on X — one edition e
 | Vercel Watch | The same 24 hours | `vercel` on GitHub, read the same way: Next.js, Turborepo, the AI SDK and the rest |
 | Laravel Watch | The same 24 hours | `laravel` on GitHub, read the same way: the framework and the packages around it, which our Laravel app is built on |
 | Rob's GitHub | The same 24 hours | The public repositories of the [`wink-`](https://github.com/wink-) account, read through its API |
+| Nightly Blood | The night before the edition | The lab's nightly free-agent experiment dated that night, read only from its own docs — its README, its project charter and the results its evaluation recorded — never run and never changed |
 | From the Bookmarks | The latest bookmark archive on or before the edition date | The `YYYY-MM-DD.html` archive pages of [`wink-/Twitter-bookmarks`](https://github.com/wink-/Twitter-bookmarks) |
 
-Every edition is a brief, from 2026-12-21 on, with Laravel Watch from 2026-12-22:
+Every edition is a brief, from 2026-12-21 on, with Laravel Watch from 2026-12-22 and Nightly Blood from 2026-12-29:
 
 - a header with the date, the window, the section links, and a ribbon of figures;
 - the **lead**, then **Signals for us**: three to five worth tracking, each labelled `[claim]` (what a source
   says) and `[ours]` (what we read into it);
 - **Anomaly Watch**, **Vercel Watch** and **Laravel Watch**, each with its numbers box, a table of its active repositories
   and five groups of items; **Rob's GitHub** with the same and four groups;
+- **Nightly Blood** (from 2026-12-29): one showcase card of the night's free-agent experiment — what it is, from the
+  experiment's own docs and eval results; who it is for and why, and a pitch for taking it further, both our
+  inference, the pitch honest about limits; why it's wild; and the experiment, its date and the Blood version in
+  its source line. A night with no experiment leaves a quiet line instead;
 - **From the Bookmarks**: the themes, then a ledger with one row for every card of the day's archive — its
   handle and link, a gist in the author's terms, a kind, its media as text, and a verdict (**Test**, **Watch**,
   **Adopt**, **Park**) with an angle that keeps the claim apart from our read. Park is a fine answer;
@@ -83,9 +90,9 @@ everything to the paper's shape. Four commands check that all of it holds:
   `index.html` still links the feed.
 - `python3 scripts/build_agent_files.py --check` exits 0 when the files for agents are what the editions give.
 - `python3 -m unittest discover -s scripts -p "test_*.py"` runs the tests: the feed builder, the edition checker
-  in both layouts and in the brief's two shapes, with and without Laravel Watch, the files for agents, the bookmark
-  parser, the agreement between the editor's prompt, the index and the workflow, and the prompt's rule that Rob's
-  GitHub covers public repositories only.
+  in both layouts and in the brief's shapes, with and without Laravel Watch and with and without the Nightly Blood
+  card, the files for agents, the bookmark parser, the agreement between the editor's prompt, the index and the
+  workflow, and the prompt's rule that Rob's GitHub covers public repositories only.
 
 ## Before The Daily Paper
 

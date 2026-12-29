@@ -876,6 +876,7 @@ class RepositoryTest(unittest.TestCase):
             self.assertIn(name.replace("&", "&amp;"), prompt, name)  # a group's title, as the markup writes it
         for name in (*checker.BRIEF_SECTIONS, *checker.LARAVEL_BRIEF_IDS):
             self.assertIn(name, prompt, name)
+        self.assertIn("Nightly Blood", prompt)  # the section every brief from 2026-12-29 on holds
         for name in checker.BOOKMARK_GROUPS:
             self.assertIn(name, prompt, name)
         for must in ("Rob's GitHub — The window in numbers", "Rob's GitHub — Shipped &amp; merged"):
@@ -896,8 +897,8 @@ class RepositoryTest(unittest.TestCase):
         self.assertEqual(prompt.count("build_feed.py --check"), 1, "named once, to say it is not run before a commit")
         self.assertIn("`build_feed.py --check` is not run before a commit", prompt)
         self.assertIn("six checks on the finished edition", prompt)
-        section10 = prompt.split("## 10. ", 1)[1].split("## 11. ", 1)[0]
-        self.assertEqual(section10.count("\n- **"), 6, "section 10 holds the six checks it announces")
+        section10 = prompt.split("## 11. ", 1)[1].split("## 12. ", 1)[0]
+        self.assertEqual(section10.count("\n- **"), 6, "section 11 holds the six checks it announces")
 
     def test_the_prompt_gathers_laravel_as_it_gathers_anomaly_and_vercel(self):
         # Laravel Watch is the third organization, read the same way: the prompt must carry its listing, read to the
@@ -949,20 +950,40 @@ class RepositoryTest(unittest.TestCase):
             self.assertIn(must, prompt, must)
 
     def test_the_prompt_s_sections_are_numbered_and_cross_referenced(self):
-        # Thirteen sections. Every reference to one by number names the section it means; none is left over from
-        # the twelve the prompt had before Laravel Watch joined.
+        # Fourteen sections. Every reference to one by number names the section it means; none is left over from
+        # the thirteen the prompt had before Nightly Blood joined.
         prompt = (REPOSITORY / "editor-prompt.md").read_text(encoding="utf-8")
         sections = {int(line[3:].split(".", 1)[0]): line.split(". ", 1)[1] for line in prompt.splitlines() if line.startswith("## ")}
-        self.assertEqual(sorted(sections), list(range(1, 14)))
+        self.assertEqual(sorted(sections), list(range(1, 15)))
         self.assertTrue(sections[3].startswith("Gather the Anomaly half"))
         self.assertTrue(sections[7].startswith("Gather the bookmarks half"))
-        self.assertTrue(sections[10].startswith("Check what you wrote"))
-        for stale in ("two organizations", "four parts", "section 6 gives", "section 9 asks for"):
+        self.assertTrue(sections[8].startswith("Gather the Nightly Blood card"))
+        self.assertTrue(sections[11].startswith("Check what you wrote"))
+        for stale in ("two organizations", "four parts", "section 6 gives", "section 9 asks for",
+                      "the link check in section 10 asks for"):
             self.assertNotIn(stale, prompt, stale)
-        self.assertIn("the link check in section 10 asks for", prompt)
+        self.assertIn("the link check in section 11 asks for", prompt)
         self.assertIn("in the order section 7 gives", prompt)
         for number in re.findall(r"section (\d+)", prompt):
-            self.assertLessEqual(int(number), 13, "a reference to a section the prompt does not have")
+            self.assertLessEqual(int(number), 14, "a reference to a section the prompt does not have")
+
+    def test_the_prompt_gathers_the_nightly_blood_card(self):
+        # Nightly Blood joins the brief from 2026-12-29: the card is gathered from the experiment's own docs only,
+        # the card's parts and the quiet fallback are both written down, and the paper stays public. The use case
+        # and the pitch are our inference; what it is holds the experiment's facts, and the pitch is honest.
+        prompt = (REPOSITORY / "editor-prompt.md").read_text(encoding="utf-8")
+        for must in ("## 8. Gather the Nightly Blood card", "../blood-nightly/experiments/",
+                     "README.md", "PROJECT.md", "never run the experiment",
+                     "no experiment directory exists for that date", "Never reuse an older experiment",
+                     "No nightly Blood experiment landed last night.",
+                     "the `<h4>` names the project with a short tagline", '<p class="seed">', '<p class="use-case">', '<p class="pitch">',
+                     "<strong>Why it's wild</strong>", "Nightly free-agent experiment · YYYY-MM-DD · Blood",
+                     "https://github.com/anomalyco/blood", "https://blood-lang.org/",
+                     "our inference", "facts", "honest", "limits",
+                     "after Rob's GitHub", "before From the Bookmarks", "`Blood`",
+                     "no filesystem paths", "no host names", "session identifiers", "no private repository",
+                     "no private commit hashes", "`nightly` (h2 `Nightly Blood`,"):
+            self.assertIn(must, prompt, must)
 
     def test_the_prompt_asks_a_pull_requests_merge_a_first_s_history_and_a_read_back(self):
         # Three corrections of the 2026-12-21 edition: a pull request called merged that was only closed, a library

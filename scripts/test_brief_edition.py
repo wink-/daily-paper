@@ -28,6 +28,7 @@ from test_check_edition import DEK, HEADLINE, LINK, REPOSITORY, changed, entry, 
 
 DAY = dt.date(2026, 12, 21)
 LARAVEL_DAY = dt.date(2026, 12, 22)  # the first brief with Laravel Watch
+NIGHTLY_DAY = dt.date(2026, 12, 29)  # the first brief with the Nightly Blood card
 CSS = (REPOSITORY / "templates" / "edition-brief.css").read_text(encoding="utf-8")
 DASH = "\N{EM DASH}"
 QUIET = '<p class="quiet">Nothing to report in this group today.</p>'
@@ -123,11 +124,43 @@ def laravel_section() -> str:
             + groups("Laravel Watch", checker.LARAVEL, '<ul class="cards">' + CARD + "</ul>\n") + "  </section>\n")
 
 
-def brief(day: dt.date = DAY, headline: str = HEADLINE, dek: str = DEK) -> str:
+NIGHTLY_CARD = ('      <li class="card"><h4>Blood, the free agent that never sleeps</h4>'
+                '<p>What tonight\'s experiment is, in two sentences, as its docs tell it.</p>'
+                '<p class="seed">The seed it ran on tonight, which the docs record.</p>'
+                '<p class="use-case">Who it is for and why, which is our read of it.</p>'
+                '<p class="pitch">Take it further: the vision and the next steps, honest about limits, our read too.</p>'
+                '<p class="why"><strong>Why it\'s wild</strong> what makes it stand out.</p>'
+                '<p class="src">Nightly free-agent experiment · 2026-12-29 · '
+                '<a href="https://github.com/anomalyco/blood">Blood 0.0.22</a></p></li>\n')
+QUIET_NIGHTLY = '    <p class="quiet">No nightly Blood experiment landed last night.</p>\n'
+
+
+def nightly_section(card: str | None = NIGHTLY_CARD) -> str:
+    """Nightly Blood, which every brief from 2026-12-29 holds: the experiment's one showcase card, or the quiet
+    line a night without one says. `card=None` is the fallback."""
+    head = ('  <section id="nightly">\n'
+            "    <h2>Nightly Blood <small>last night's free-agent experiment</small></h2>\n")
+    if card is None:
+        return head + QUIET_NIGHTLY + "  </section>\n"
+    return head + '    <ul class="cards">\n' + card + "    </ul>\n  </section>\n"
+
+
+def nightly_brief(day: dt.date = NIGHTLY_DAY, headline: str = HEADLINE, dek: str = DEK,
+                  nightly: str | None = NIGHTLY_CARD) -> str:
+    """A brief of a day from 2026-12-29 on: `brief` with the Nightly Blood card, and with the "re-check when" the
+    checker has asked of every Watch row since 2026-12-26."""
+    return brief(day, headline, dek, nightly).replace("[ours] nothing to test without the device",
+                                                      "[ours] re-check when the device ships")
+
+
+def brief(day: dt.date = DAY, headline: str = HEADLINE, dek: str = DEK, nightly: str | None = NIGHTLY_CARD) -> str:
     """An edition in the brief's shape, every part the prompt asks for, in order: with Laravel Watch from the
-    day it joined the brief, and without it before, as each edition is held to the shape of its date."""
+    day it joined the brief, with Nightly Blood from the day it joined, and without either before, as each edition
+    is held to the shape of its date. For a Nightly day, `nightly` is the section's card, or None for the quiet
+    fallback a night without an experiment says."""
     rob_names = ("one", "two", "three", "four", "five", "six", "seven")
     laravel = day >= checker.LARAVEL_SINCE
+    has_nightly = day >= checker.NIGHTLY_SINCE
     opened, closed = (f"{date:%b} {date.day}" for date in (day - dt.timedelta(days=1), day))
     archive = (day - dt.timedelta(days=1)).isoformat()
     return f"""<!DOCTYPE html>
@@ -146,11 +179,11 @@ def brief(day: dt.date = DAY, headline: str = HEADLINE, dek: str = DEK) -> str:
 <article class="paper" data-layout="brief">
   <header class="masthead">
     <h1>The Daily Paper</h1>
-    <p class="tagline">Anomaly · Vercel · {'Laravel · ' if laravel else ''}Rob's GitHub · Rob's X bookmarks</p>
+    <p class="tagline">Anomaly · Vercel · {'Laravel · ' if laravel else ''}Rob's GitHub · Rob's X bookmarks{' · Nightly Blood' if has_nightly else ''}</p>
     <p class="paper-links"><a href="index.html">Archive</a> · <a href="feed.xml">Feed</a></p>
     <p class="dateline"><b>{checker.full_date(day)}</b> · {'Anomaly, Vercel and Laravel' if laravel else 'Anomaly and Vercel'} window: {opened}, 12:00:10 UTC → {closed}, 12:00:10 UTC · Rob's GitHub: the same window, 7 of 112 public repositories active · bookmarks: the {archive} archive, <span class="bookmark-count">3</span> cards</p>
     <nav class="toc" aria-label="Sections">
-      <a href="#signals">Signals</a><a href="#anomaly">Anomaly</a><a href="#vercel">Vercel</a>{'<a href="#laravel">Laravel</a>' if laravel else ''}<a href="#rob">Rob's GitHub</a><a href="#bookmarks">Bookmarks</a><a href="#try-next">Try next</a><a href="#editors-note">Bottom line</a>
+      <a href="#signals">Signals</a><a href="#anomaly">Anomaly</a><a href="#vercel">Vercel</a>{'<a href="#laravel">Laravel</a>' if laravel else ''}<a href="#rob">Rob's GitHub</a>{'<a href="#nightly">Blood</a>' if has_nightly else ''}<a href="#bookmarks">Bookmarks</a><a href="#try-next">Try next</a><a href="#editors-note">Bottom line</a>
     </nav>
     <ul class="kpis">
       <li><b class="kpi-value">229</b><span class="kpi-label">Anomaly commits</span></li>
@@ -186,7 +219,7 @@ def brief(day: dt.date = DAY, headline: str = HEADLINE, dek: str = DEK) -> str:
     <h3>Rob's GitHub — Open threads &amp; next</h3>
     <p>One pull request elsewhere, still open.</p>
   </section>
-  <section id="bookmarks">
+{nightly_section(nightly) if has_nightly else ""}  <section id="bookmarks">
     <h2>From the Bookmarks <small>3 cards from the 2026-12-20 archive</small></h2>
     <h3>Themes</h3>
     <ol class="themes">
@@ -462,9 +495,138 @@ class BeforeLaravelWatchTest(Sandbox):
         self.assertProblem("it holds 4")
 
 
+class NightlyBloodTest(Sandbox):
+    """Nightly Blood, which every brief from 2026-12-29 holds, after Rob's GitHub and before From the Bookmarks:
+    the night's free-agent experiment as one showcase card, or the quiet line a night without one says."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.publish(NIGHTLY_DAY)
+        self.edition(NIGHTLY_DAY, page=nightly_brief(NIGHTLY_DAY))
+
+    def test_a_brief_with_the_card_passes(self):
+        self.assertEqual(self.problems(), [])
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = checker.main(["--check", "--root", str(self.root)])
+        self.assertEqual((code, err.getvalue()), (0, ""))
+        self.assertIn(f"OK: 1 edition ({NIGHTLY_DAY.isoformat()})", out.getvalue())
+
+    def test_the_section_must_be_there(self):
+        # The shape of the day before, on the day Nightly Blood joined: the section is gone, and the contents
+        # link to it leads nowhere; each is named.
+        self.edition(NIGHTLY_DAY, page=without(nightly_brief(NIGHTLY_DAY), "nightly"))
+        link = self.line_of(NIGHTLY_DAY, '<a href="#nightly">')
+        self.assertEqual(self.problems(), [
+            f'{NIGHTLY_DAY.isoformat()}.html: no section is headed "Nightly Blood"',
+            f'{NIGHTLY_DAY.isoformat()}.html: line {link}: <a href="#nightly"> does not resolve: no element has the id "nightly"',
+        ])
+
+    def test_the_contents_must_link_the_section(self):
+        self.edition(NIGHTLY_DAY, page=changed(nightly_brief(NIGHTLY_DAY), '<a href="#nightly">Blood</a>', ""))
+        self.assertOne("the table of contents does not link #nightly, Nightly Blood")
+
+    def test_editions_before_the_change_are_not_held_to_it(self):
+        # 2026-12-28 keeps the shape it was written in: no Nightly Blood section, no card.
+        before = dt.date(2026, 12, 28)
+        self.assertNotIn("Nightly Blood", brief(before))
+        self.publish(before)
+        self.edition(before, page=nightly_brief(before))
+        self.assertEqual(self.problems(), [])
+
+    def test_the_quiet_fallback_passes(self):
+        self.edition(NIGHTLY_DAY, page=nightly_brief(NIGHTLY_DAY, nightly=None))
+        self.assertEqual(self.problems(), [])
+
+    def test_a_night_with_no_card_must_say_so_in_one_quiet_line(self):
+        doubled = changed(nightly_brief(NIGHTLY_DAY, nightly=None), QUIET_NIGHTLY, QUIET_NIGHTLY + QUIET_NIGHTLY)
+        self.edition(NIGHTLY_DAY, page=doubled)
+        self.assertOne('holds 2 <p class="quiet">')
+        neither = changed(nightly_brief(NIGHTLY_DAY),
+                          '    <ul class="cards">\n' + NIGHTLY_CARD + "    </ul>\n",
+                          "    <p>Nothing landed last night, but this line is not the quiet one.</p>\n")
+        self.edition(NIGHTLY_DAY, page=neither)
+        self.assertOne("holds neither a card nor the line a night with no experiment says")
+
+    def test_an_empty_quiet_line_is_named(self):
+        # With the line empty the section has nothing in it either: both are named.
+        self.edition(NIGHTLY_DAY, page=changed(nightly_brief(NIGHTLY_DAY, nightly=None),
+                                               "No nightly Blood experiment landed last night.", "   "))
+        self.assertProblem('the quiet line of "Nightly Blood" is empty')
+        self.assertProblem('is empty: a section with nothing to say says so in a line')
+
+    def test_a_quiet_line_beside_a_card_is_named(self):
+        self.edition(NIGHTLY_DAY, page=changed(nightly_brief(NIGHTLY_DAY),
+                                               "experiment</small></h2>\n    <ul class=\"cards\">",
+                                               "experiment</small></h2>\n" + QUIET_NIGHTLY + "    <ul class=\"cards\">"))
+        self.assertOne("holds a card and a quiet line together")
+
+    def test_two_cards_and_an_item_that_is_no_card_are_named(self):
+        self.edition(NIGHTLY_DAY, page=changed(nightly_brief(NIGHTLY_DAY), NIGHTLY_CARD, NIGHTLY_CARD + NIGHTLY_CARD))
+        self.assertOne('holds exactly one direct <li class="card">; it holds 2 items, 2 of them cards')
+        self.edition(NIGHTLY_DAY, page=changed(nightly_brief(NIGHTLY_DAY), NIGHTLY_CARD,
+                                               "      <li>Not a card.</li>\n" + NIGHTLY_CARD))
+        self.assertOne("it holds 2 items, 1 of them cards")
+
+    def test_the_card_must_have_its_parts(self):
+        description = "<p>What tonight's experiment is, in two sentences, as its docs tell it.</p>"
+        seed = '<p class="seed">The seed it ran on tonight, which the docs record.</p>'
+        src = ('<p class="src">Nightly free-agent experiment · 2026-12-29 · '
+               '<a href="https://github.com/anomalyco/blood">Blood 0.0.22</a></p>')
+        for old, new, needle in (
+            ("<h4>Blood, the free agent that never sleeps</h4>", "", "has no <h4> to title it"),
+            ("<h4>Blood, the free agent that never sleeps</h4>", "<h4>  </h4>", "<h4> is empty"),
+            (description + seed, "", "says what it is in a non-empty <p>"),
+            ('<p class="use-case">Who it is for and why, which is our read of it.</p>', "", 'has no <p class="use-case">'),
+            ('<p class="use-case">Who it is for and why, which is our read of it.</p>', '<p class="use-case">  </p>',
+             '<p class="use-case"> of the Nightly Blood card is empty'),
+            ('<p class="pitch">Take it further: the vision and the next steps, honest about limits, our read too.</p>', "",
+             'has no <p class="pitch">'),
+            ('<p class="pitch">Take it further: the vision and the next steps, honest about limits, our read too.</p>',
+             '<p class="pitch">  </p>', '<p class="pitch"> of the Nightly Blood card is empty'),
+            ('<p class="pitch">Take it further: the vision and the next steps, honest about limits, our read too.</p>',
+             2 * '<p class="pitch">A second pitch of the same card.</p>', 'holds 2 <p class="pitch">'),
+            (seed, 2 * seed, 'holds 2 <p class="seed">'),
+        ):
+            with self.subTest(needle=needle):
+                self.edition(NIGHTLY_DAY, page=changed(nightly_brief(NIGHTLY_DAY), old, new))
+                self.assertOne(needle)
+        # A card without the optional seed passes: the checker asks for it only when the docs record one.
+        self.edition(NIGHTLY_DAY, page=changed(nightly_brief(NIGHTLY_DAY), seed, ""))
+        self.assertEqual(self.problems(), [])
+        self.edition(NIGHTLY_DAY, page=changed(nightly_brief(NIGHTLY_DAY),
+                                               "<p class=\"why\"><strong>Why it's wild</strong> what makes it stand out.</p>",
+                                               "<p class=\"why\">Why it's wild, but said plainly.</p>"))
+        self.assertOne("after a <strong>")
+        self.edition(NIGHTLY_DAY, page=changed(nightly_brief(NIGHTLY_DAY),
+                                               "<p class=\"why\"><strong>Why it's wild</strong> what makes it stand out.</p>",
+                                               "<p class=\"why\"><strong>Why it's wild</strong></p>"))
+        self.assertOne("nothing after it")
+        self.edition(NIGHTLY_DAY, page=changed(nightly_brief(NIGHTLY_DAY), src, ""))
+        self.assertOne('has no <p class="src"> naming the experiment')
+        self.edition(NIGHTLY_DAY, page=changed(nightly_brief(NIGHTLY_DAY), src, '<p class="src">  </p>'))
+        self.assertOne('of the Nightly Blood card is empty')
+
+    def test_a_group_heading_in_the_section_is_no_group_of_it(self):
+        self.edition(NIGHTLY_DAY, page=changed(nightly_brief(NIGHTLY_DAY),
+                                               "experiment</small></h2>\n    <ul class=\"cards\">",
+                                               "experiment</small></h2>\n    <h3>Nightly Blood — Tonight</h3>\n    <ul class=\"cards\">"))
+        self.assertOne('"Nightly Blood — Tonight" is not a group of "Nightly Blood"')
+
+    def test_the_section_sits_after_rob_s_github_and_before_the_bookmarks(self):
+        page = without(nightly_brief(NIGHTLY_DAY), "nightly")
+        page = changed(page, '  <section id="try-next">', nightly_section() + '  <section id="try-next">')
+        self.edition(NIGHTLY_DAY, page=page)
+        problem = self.problems()
+        self.assertEqual(len(problem), 1, problem)
+        self.assertIn("the sections are out of order; the brief runs: Signals for us; Anomaly Watch; Vercel Watch; "
+                      "Laravel Watch; Rob's GitHub; From the Bookmarks;", problem[0])
+
+
 class ShapeByDateTest(unittest.TestCase):
     def test_the_shape_of_a_brief_is_the_one_of_its_date(self):
         self.assertLess(checker.BRIEF_SINCE, checker.LARAVEL_SINCE)
+        self.assertLess(checker.LARAVEL_SINCE, checker.NIGHTLY_SINCE)
         self.assertEqual(list(checker.BRIEF_IDS), list(checker.BRIEF_SECTIONS))
         self.assertEqual(checker.brief_ids(DAY), checker.BRIEF_IDS)
         self.assertEqual(checker.brief_ids(LARAVEL_DAY - dt.timedelta(days=1)), checker.BRIEF_IDS)
@@ -473,6 +635,15 @@ class ShapeByDateTest(unittest.TestCase):
         before, after = list(checker.BRIEF_IDS.items()), list(checker.LARAVEL_BRIEF_IDS.items())
         self.assertEqual([item for item in after if item[0] != "Laravel Watch"], before)
         self.assertEqual(after.index(("Laravel Watch", "laravel")), [title for title, _ in before].index("Vercel Watch") + 1)
+
+    def test_nightly_blood_follows_rob_s_github_from_its_day_on(self):
+        self.assertEqual(checker.NIGHTLY_SINCE, dt.date(2026, 12, 29))
+        self.assertEqual(checker.brief_ids(NIGHTLY_DAY - dt.timedelta(days=1)), checker.LARAVEL_BRIEF_IDS)
+        nightly = checker.brief_ids(NIGHTLY_DAY)
+        self.assertEqual(nightly.get("Nightly Blood"), "nightly")
+        # Nightly Blood follows Rob's GitHub; every other section keeps its place and its id.
+        self.assertEqual([item for item in nightly.items() if item[0] != "Nightly Blood"], list(checker.LARAVEL_BRIEF_IDS.items()))
+        self.assertEqual(list(nightly)[list(nightly).index("Rob's GitHub") + 1], "Nightly Blood")
 
     def test_the_third_organization_is_laravel(self):
         self.assertEqual(checker.organizations(DAY), checker.ORGANIZATIONS[:2])
@@ -801,6 +972,18 @@ class RepositoryTest(unittest.TestCase):
         laravel = template[template.index('<section id="laravel">'):template.index('<section id="rob">')]
         self.assertEqual(laravel.count("<h3>"), 6, "a numbers box and five groups")
         self.assertIn('<p class="quiet">', laravel, "a group with nothing to say keeps its heading and says so")
+
+    def test_the_template_holds_the_nightly_blood_section(self):
+        template = (REPOSITORY / "templates" / "edition-brief.html").read_text(encoding="utf-8")
+        for part in ('<section id="nightly">', "<h2>Nightly Blood <small>last night's free-agent experiment</small></h2>",
+                     '<a href="#nightly">Blood</a>', "Rob's X bookmarks · Nightly Blood",
+                     '<p class="why"><strong>Why it\'s wild</strong>', "Nightly free-agent experiment ·",
+                     'class="seed"', 'class="use-case"', 'class="pitch"', "{{Project — short tagline}}",
+                     "No nightly Blood experiment landed last night."):
+            self.assertIn(part, template, part)
+        self.assertLess(template.index('<section id="rob">'), template.index('<section id="nightly">'))
+        self.assertLess(template.index('<section id="nightly">'), template.index('<section id="bookmarks">'))
+        self.assertIn('<a href="#rob">Rob\'s GitHub</a><a href="#nightly">Blood</a><a href="#bookmarks">', template)
 
     def test_the_repository_s_two_earlier_editions_still_pass(self):
         self.assertEqual(len(checker.check(REPOSITORY)), 0)
