@@ -1,8 +1,17 @@
 {
  "schema_version": 1,
  "paper": "The Daily Paper",
- "updated_at": "2026-12-28T00:00:00Z",
+ "updated_at": "2026-12-29T00:00:00Z",
  "editions": [
+  {
+   "date": "2026-12-29",
+   "headline": "OpenCode 2.7.0 retires webfetch and moves fetching into Code Mode",
+   "dek": "The release replaces the standalone webfetch tool with fetch() in Code Mode, adds an opencode_api permission for opencode:// calls, and makes subagents wait for their background work before reporting — the same window Anomaly opened Switchblade, a keyboard launcher written in Blood with OpenCode wired in.",
+   "layout": "brief",
+   "html": "https://wink-.github.io/daily-paper/2026-12-29.html",
+   "json": "https://wink-.github.io/daily-paper/data/2026-12-29.json",
+   "markdown": "https://wink-.github.io/daily-paper/2026-12-29.md"
+  },
   {
    "date": "2026-12-28",
    "headline": "OpenCode merged five model-switch fixes — and reverted them three minutes later",
