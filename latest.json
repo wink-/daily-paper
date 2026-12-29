@@ -851,7 +851,7 @@
        ]
       },
       {
-       "text": "Nightmail 0.7.0: SMTP logins for send-only keys, own inbound MX for new domains — The release list runs from screening inbound mail with the hosted content classifier to production MX slot registration — thirteen merged pulls, mostly by one author, ending in v0.7.0 at 20:40 UTC. — nightmail · v0.7.0 — Why it matters: Nightmail is the mail leg of agent infrastructure; own-MX onboarding is a real capacity step.",
+       "text": "Nightmail 0.7.0: SMTP logins for send-only keys, own inbound MX for new domains — The release list runs from screening inbound mail with the hosted content classifier to production MX slot registration — four merged pulls, all by one author, ending in v0.7.0 at 20:40 UTC. — nightmail · v0.7.0 — Why it matters: Nightmail is the mail leg of agent infrastructure; own-MX onboarding is a real capacity step.",
        "links": [
         {
          "text": "v0.7.0",
@@ -926,7 +926,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "Hex: 80 merged pulls, meeting bar v2, asynchronous macOS Vision OCR — The dictation app hardened cold starts for Vision OCR (#4788), shipped a floating meeting bar on shared HexGlassRim (#4779), and refreshed its Blood documentation pages twice. — hex · #4788 — Why it matters: Hex is the voice-input reference for agent workstations; the OCR hardening is the part worth copying.",
+       "text": "Hex: 80 merged pulls, meeting bar v2, asynchronous macOS Vision OCR — The dictation app hardened cold starts for Vision OCR (#4788), shipped a floating meeting bar on shared HexGlassRim (#4779), and refreshed its Blood documentation pages twelve times. — hex · #4788 — Why it matters: Hex is the voice-input reference for agent workstations; the OCR hardening is the part worth copying.",
        "links": [
         {
          "text": "#4788",
@@ -1093,15 +1093,15 @@
        ]
       },
       {
-       "text": "35 issues opened · 42 releases, all package publishes from the ai monorepo",
+       "text": "35 issues opened · 48 releases: 42 package publishes from the ai monorepo, 6 from five other repositories",
        "figures": [
         {
          "value": "35",
          "label": "issues opened"
         },
         {
-         "value": "42",
-         "label": "releases, all package publishes from the ai monorepo"
+         "value": "48",
+         "label": "releases: 42 package publishes from the ai monorepo, 6 from five other repositories"
         }
        ]
       }
@@ -1141,7 +1141,7 @@
         "href": ""
        },
        {
-        "text": "0",
+        "text": "2",
         "href": ""
        }
       ],
@@ -1167,7 +1167,7 @@
         "href": ""
        },
        {
-        "text": "0",
+        "text": "1",
         "href": ""
        }
       ],
@@ -1193,7 +1193,7 @@
         "href": ""
        },
        {
-        "text": "0",
+        "text": "1",
         "href": ""
        }
       ],
@@ -1245,7 +1245,7 @@
         "href": ""
        },
        {
-        "text": "0",
+        "text": "1",
         "href": ""
        }
       ],
@@ -1297,7 +1297,7 @@
         "href": ""
        },
        {
-        "text": "0",
+        "text": "1",
         "href": ""
        }
       ],
@@ -1482,7 +1482,7 @@
        ]
       },
       {
-       "text": "Next.js: vendored React ESM-split for tree-shaking, use-cache race fix — Canary merged polyfill pruning against the modern browser baseline and reviewed ESM-splitting vendored React/Flight so optional features tree-shake; open PRs take on use-cache handler races reviving stale entries (103982) and self-accepted HMR namespaces. — next.js · #103971 — Why it matters: Our Vercel-deployed surfaces ride Next.js; cache-correctness fixes are the ones that bite quietly.",
+       "text": "Next.js: vendored React ESM-split for tree-shaking, use-cache race fix — Canary merged polyfill pruning against the modern browser baseline and opened ESM-splitting vendored React/Flight so optional features tree-shake; open PRs take on use-cache handler races reviving stale entries (103982) and self-accepted HMR namespaces. — next.js · #103971 — Why it matters: Our Vercel-deployed surfaces ride Next.js; cache-correctness fixes are the ones that bite quietly.",
        "links": [
         {
          "text": "polyfill pruning against the modern browser baseline",
@@ -1503,7 +1503,7 @@
        ]
       },
       {
-       "text": "AI SDK indexes tool parts in processUIMessageStream; harness adapters keep publishing — Merged fixes index tool parts in processUIMessageStream (26886, backported to v5/v6), and gateway model settings files updated. The monorepo's 42 window releases include fresh @ai-sdk/harness-claude-code, harness-codex, harness-cursor and code-mode packages. — ai · #26886 — Why it matters: The AI SDK now ships first-class adapters for other agents' harnesses — the tool boundary our own agents live behind.",
+       "text": "AI SDK indexes tool parts in processUIMessageStream; harness adapters keep publishing — Merged fixes index tool parts in processUIMessageStream (26886, backported to v6), and gateway model settings files updated. The monorepo's 42 window releases include fresh @ai-sdk/harness-claude-code, harness-codex, harness-cursor and code-mode packages. — ai · #26886 — Why it matters: The AI SDK now ships first-class adapters for other agents' harnesses — the tool boundary our own agents live behind.",
        "links": [
         {
          "text": "26886",
@@ -1524,11 +1524,35 @@
     },
     {
      "type": "paragraph",
-     "text": "Forty-two releases published in the window, all version publishes from the ai monorepo between 02:12 and 02:24 UTC — no standalone product release shipped. Twelve pull requests opened in repositories without a push in the window: streamdown keeps CR and CRLF inside Markdown cells, swr skips useSWRInfinite fetch when the fetcher is null, nft detects module-sync on Node 20.19+, and the platform includes <distDir>/package.json in Node middleware. Board merged a Range-request answer with the download's part, plus a linear-time refusal for malformed headers; chat merged Express bot scaffolds and Astro as a framework option for create-chat-sdk.",
+     "text": "Forty-eight releases published in the window: the ai monorepo's forty-two package publishes between 02:12 and 02:24 UTC, and six more — eve@1.30.0 at 15:52 UTC, turborepo's v2.11.18-canary.12 at 19:57 and v2.11.18 at 22:21, board@0.89.0 at 22:29, next.js's v16.6.0-canary.39 at 23:45, and satori's 0.67.2 at 08:02 UTC. Twelve pull requests opened in repositories without a push in the window: streamdown keeps CR and CRLF inside Markdown cells, swr skips useSWRInfinite fetch when the fetcher is null, nft detects module-sync on Node 20.19+, and the platform includes <distDir>/package.json in Node middleware. Board merged a Range-request answer with the download's part, plus a linear-time refusal for malformed headers; chat merged Express bot scaffolds and Astro as a framework option for create-chat-sdk.",
      "links": [
       {
        "text": "ai",
        "href": "https://github.com/vercel/ai"
+      },
+      {
+       "text": "eve@1.30.0",
+       "href": "https://github.com/vercel/eve/releases/tag/eve@1.30.0"
+      },
+      {
+       "text": "v2.11.18-canary.12",
+       "href": "https://github.com/vercel/turborepo/releases/tag/v2.11.18-canary.12"
+      },
+      {
+       "text": "v2.11.18",
+       "href": "https://github.com/vercel/turborepo/releases/tag/v2.11.18"
+      },
+      {
+       "text": "board@0.89.0",
+       "href": "https://github.com/vercel/board/releases/tag/@vercel%2Fboard@0.89.0"
+      },
+      {
+       "text": "v16.6.0-canary.39",
+       "href": "https://github.com/vercel/next.js/releases/tag/v16.6.0-canary.39"
+      },
+      {
+       "text": "0.67.2",
+       "href": "https://github.com/vercel/satori/releases/tag/0.67.2"
       },
       {
        "text": "streamdown keeps CR and CRLF inside Markdown cells",
@@ -1644,7 +1668,7 @@
     },
     {
      "type": "paragraph",
-     "text": "nomad and academy-starters were pushed in the window with nothing countable inside it — idle pushes. The twelve outside-the-table pull requests concentrate in streamdown's Markdown-table handling (four PRs), a sign of active table-rendering churn worth re-checking when streamdown next releases. No releases outside the ai monorepo; watch for next.js canary cutting a release after the ESM-split work lands.",
+     "text": "nomad and academy-starters were pushed in the window with nothing countable inside it — idle pushes. The twelve outside-the-table pull requests concentrate in streamdown's Markdown-table handling (four PRs), a sign of active table-rendering churn worth re-checking when streamdown next releases. Six releases shipped outside the ai monorepo (eve, turborepo twice, board, next.js, satori); watch for the next.js stable cutting after the ESM-split work lands.",
      "links": []
     }
    ]
@@ -2433,7 +2457,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "framework: 16 merges on 13.x, validation strictness and schedule honesty — The validator compares rule names strictly and keeps children of excluded attributes readable; schedule:run now reports failures using the task result instead of printing DONE, and a password hash is stored in the session when restoring a user from the remember cookie (12.x and 13.x). — framework · #63197 — Why it matters: Our Laravel app runs on the 13.x line; the remember-cookie hash and the scheduler truthfulness are behavior changes, not refactors.",
+       "text": "framework: 15 merged pulls, validation strictness and schedule honesty — The validator compares rule names strictly and keeps children of excluded attributes readable; schedule:run now reports failures using the task result instead of printing DONE, and a password hash is stored in the session when restoring a user from the remember cookie (12.x and 13.x). — framework · #63197 — Why it matters: Our Laravel app runs on the 13.x line; the remember-cookie hash and the scheduler truthfulness are behavior changes, not refactors.",
        "links": [
         {
          "text": "compares rule names strictly",
@@ -2495,7 +2519,7 @@
     },
     {
      "type": "paragraph",
-     "text": "Two releases: nova-devtool v1.13.0 at 16:38 UTC and nova-pennant v1.4.0. Framework merged fifteen pulls; terraform-provider-laravel merged seven, including subdomain management for organization domains (its README-recorded commit). Four pull requests opened in repositories without a push in the window: ai preserves input order for batch embeddings on the remaining providers, and docs documents Sleep::preventStraySleeping (11560) plus a Folio typo fix (11559).",
+     "text": "Two releases: nova-devtool v1.13.0 at 16:38 UTC and nova-pennant v1.4.0. Framework merged fifteen pulls; terraform-provider-laravel merged seven, including subdomain management for organization domains (its README-recorded commit). Four pull requests opened in repositories without a push in the window: prompts fixes the NumberPrompt cursor position when stepping changes the value length (291), ai preserves input order for batch embeddings on the remaining providers (1327), and docs documents Sleep::preventStraySleeping (11560) plus a Folio typo fix (11559).",
      "links": [
       {
        "text": "nova-devtool v1.13.0",
@@ -2506,7 +2530,11 @@
        "href": "https://github.com/laravel/nova-pennant/releases/tag/v1.4.0"
       },
       {
-       "text": "ai preserves input order for batch embeddings on the remaining providers",
+       "text": "291",
+       "href": "https://github.com/laravel/prompts/pull/291"
+      },
+      {
+       "text": "1327",
        "href": "https://github.com/laravel/ai/pull/1327"
       },
       {
@@ -2542,7 +2570,7 @@
        ]
       },
       {
-       "text": "Every cloud starter synced with upstream in one sweep — cloud-starter-kits made twelve commits — \"sync with upstream\" across laravel, livewire, react, vue, svelte, rust, nextjs, nuxt, astro and express starters, ten starter repos each with one synced commit. — cloud-starter-kits · repo — Why it matters: Starter templates the lab scaffolds from moved together; any local drift from upstream starters is now visible.",
+       "text": "cloud-starter-kits: twelve commits across eleven starters, six syncing upstream — cloud-starter-kits made twelve commits — six carry \"sync with upstream\" (laravel, livewire, react, vue, svelte, rust); the other six are dependency updates, across nextjs, nuxt, astro, express and fastapi, which took two, one upgrading fastapi itself to 0.170.1. — cloud-starter-kits · repo — Why it matters: Starter templates the lab scaffolds from moved together; any local drift from upstream starters is now visible.",
        "links": [
         {
          "text": "repo",
@@ -2569,7 +2597,7 @@
     },
     {
      "type": "paragraph",
-     "text": "horizon pushed 86 minutes before the window opened, and ai, boost, passport and baton all pushed the same day, ahead of the window — the busy family is one notch ahead of it; re-check at the next push. boost, octane, reverb, pulse, telescope, sanctum, cashier-stripe, nightwatch and docs had no push inside the window. Seven of the window's issues went to the Rust and Go ports, concentrated on AI skills and eager-loading — the port work is where the issue volume is moving.",
+     "text": "horizon pushed 86 minutes before the window opened, and ai, boost, passport and baton all pushed the same day, ahead of the window — the busy family is one notch ahead of it; re-check at the next push. boost, octane, reverb, pulse, telescope, sanctum, cashier-stripe, nightwatch and docs had no push inside the window. Seven of the window's issues went to laravel/rust and laravel/go, concentrated on AI skills and eager-loading — the port work is where the issue volume is moving.",
      "links": []
     }
    ]
@@ -2804,7 +2832,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "blood-forge: seven releases in half a day, v0.11.3 → v0.13.3 — Rob's Blood WASM + WebGPU CAD builder shipped v0.13.0 (1D cut-list SVG, exploded callouts, fastener primitives, remote MCP Worker), then blind-eval P0/P1/P2 fixes in v0.13.1–v0.13.3, keeping the remote MCP Worker on the free tier with cached isolate WASM and disjoint CSG batching. — blood-forge · v0.13.0 commit — Why it matters: The CAD-for-agents bet is iterating at release-train speed, and its MCP Worker is the same surface OpenCode's new opencode_api permission governs.",
+       "text": "blood-forge: seven releases in fifteen hours, v0.11.3 → v0.13.3 — Rob's Blood WASM + WebGPU CAD builder shipped v0.13.0 (1D cut-list SVG, exploded callouts, fastener primitives, remote MCP Worker), then blind-eval P0/P1/P2 fixes in v0.13.1–v0.13.3, keeping the remote MCP Worker on the free tier with cached isolate WASM and disjoint CSG batching. — blood-forge · v0.13.0 commit — Why it matters: The CAD-for-agents bet is iterating at release-train speed, and its MCP Worker is the same surface OpenCode's new opencode_api permission governs.",
        "links": [
         {
          "text": "v0.13.0",
@@ -3779,12 +3807,12 @@
    "blocks": [
     {
      "type": "paragraph",
-     "text": "Two new Anomaly repositories in one window, an OpenCode release with real upgrade work in it, and Blood showing up in Turborepo teasers: the language story is no longer Anomaly's alone. The week's quietest number is also the loudest — Laravel's framework merged sixteen pulls with no release, while its Rust and Go ports filed the agent-behavior PRs the mainline hasn't needed yet.",
+     "text": "Two new Anomaly repositories in one window, an OpenCode release with real upgrade work in it, and Blood showing up in Turborepo teasers: the language story is no longer Anomaly's alone. The week's quietest number is also the loudest — Laravel's framework merged fifteen pulls with no release, while its Rust and Go ports filed the agent-behavior PRs the mainline hasn't needed yet.",
      "links": []
     },
     {
      "type": "paragraph",
-     "text": "Accounting: Anomaly's box counts 1735 pull requests and 1170 issues opened, the search API's totals — 1725 and 1166 sit in the table's repositories; the rest lie outside them (deadbolt 6 PRs and 1 issue, opentui 2 PRs, bpack 1 PR, psychoscript 1 PR and 1 issue, opentunnel 1 issue, openauth 1 issue). Vercel's box counts 161 and 35: 149 and 32 in the table, the rest in streamdown (4 PRs), swr (2), fun (2), vercel (1 PR, 2 issues), nft (1), ms (1), serve-handler (1), terraform-provider-vercel (1 issue). Laravel's box counts 76 and 25: 72 and 18 in the table, the rest in prompts (1 PR), docs (2 PRs), ai (1 PR), rust (4 issues), go (3 issues). Commits, merges and releases are sums of each table's columns; the ai repository's release listing exceeds GitHub's 10,000-entry cap, so its 42 in-window releases were read newest-first until the window's edge — complete for the window. Radiant and mcp were pushed inside their windows with nothing countable inside; their rows show zeros. vercel's per-repository pull-request and issue counts came from the search API, because several of its listings are too large to page completely; its org-wide totals were item-verified and reconcile with the table exactly.",
+     "text": "Accounting: Anomaly's box counts 1735 pull requests and 1170 issues opened, the search API's totals — 1725 and 1166 sit in the table's repositories; the rest lie outside them (deadbolt 6 PRs and 1 issue, opentui 2 PRs, bpack 1 PR, psychoscript 1 PR and 1 issue, opentunnel 1 issue, openauth 1 issue). Vercel's box counts 161 and 35: 149 and 32 in the table, the rest in streamdown (4 PRs), swr (2), fun (2), vercel (1 PR, 2 issues), nft (1), ms (1), serve-handler (1), terraform-provider-vercel (1 issue). Laravel's box counts 76 and 25: 72 and 18 in the table, the rest in prompts (1 PR), docs (2 PRs), ai (1 PR), rust (4 issues), go (3 issues). Commits, merges and releases are sums of each table's columns; the ai repository's release listing exceeds GitHub's 10,000-entry cap, so its 42 in-window releases were read newest-first until the window's edge — complete for the window; the six releases outside ai (turborepo 2, next.js 1, eve 1, board 1, satori 1) came from their per-repository listings. Radiant and mcp were pushed inside their windows with nothing countable inside; their rows show zeros. vercel's per-repository pull-request and issue counts came from the search API, because several of its listings are too large to page completely; its org-wide totals were item-verified and reconcile with the table exactly.",
      "links": []
     },
     {
@@ -3795,7 +3823,7 @@
    ]
   }
  ],
- "editor_note": "Two new Anomaly repositories in one window, an OpenCode release with real upgrade work in it, and Blood showing up in Turborepo teasers: the language story is no longer Anomaly's alone. The week's quietest number is also the loudest — Laravel's framework merged sixteen pulls with no release, while its Rust and Go ports filed the agent-behavior PRs the mainline hasn't needed yet. Accounting: Anomaly's box counts 1735 pull requests and 1170 issues opened, the search API's totals — 1725 and 1166 sit in the table's repositories; the rest lie outside them (deadbolt 6 PRs and 1 issue, opentui 2 PRs, bpack 1 PR, psychoscript 1 PR and 1 issue, opentunnel 1 issue, openauth 1 issue). Vercel's box counts 161 and 35: 149 and 32 in the table, the rest in streamdown (4 PRs), swr (2), fun (2), vercel (1 PR, 2 issues), nft (1), ms (1), serve-handler (1), terraform-provider-vercel (1 issue). Laravel's box counts 76 and 25: 72 and 18 in the table, the rest in prompts (1 PR), docs (2 PRs), ai (1 PR), rust (4 issues), go (3 issues). Commits, merges and releases are sums of each table's columns; the ai repository's release listing exceeds GitHub's 10,000-entry cap, so its 42 in-window releases were read newest-first until the window's edge — complete for the window. Radiant and mcp were pushed inside their windows with nothing countable inside; their rows show zeros. vercel's per-repository pull-request and issue counts came from the search API, because several of its listings are too large to page completely; its org-wide totals were item-verified and reconcile with the table exactly. Method: one window, Dec 28 12:00:11 UTC → Dec 29 12:00:11 UTC. Read through the GitHub API only: per-repository commits, pull requests, issues, releases and README commits for every repository pushed since the window began (22 Anomaly, 13 Vercel, 27 Laravel, 5 Rob), each organization's PR and issue totals set against the search API and item-verified; Rob's half from one listing of his public repositories, 124 of them, private repositories never read; pull-request and issue states re-read from the API before writing. Bookmarks from the 2026-12-28 archive of wink-/Twitter-bookmarks, 22 cards through scripts/parse_cards.py. Every github.com link resolved against the API; figures re-added against their boxes after the last edit.",
+ "editor_note": "Two new Anomaly repositories in one window, an OpenCode release with real upgrade work in it, and Blood showing up in Turborepo teasers: the language story is no longer Anomaly's alone. The week's quietest number is also the loudest — Laravel's framework merged fifteen pulls with no release, while its Rust and Go ports filed the agent-behavior PRs the mainline hasn't needed yet. Accounting: Anomaly's box counts 1735 pull requests and 1170 issues opened, the search API's totals — 1725 and 1166 sit in the table's repositories; the rest lie outside them (deadbolt 6 PRs and 1 issue, opentui 2 PRs, bpack 1 PR, psychoscript 1 PR and 1 issue, opentunnel 1 issue, openauth 1 issue). Vercel's box counts 161 and 35: 149 and 32 in the table, the rest in streamdown (4 PRs), swr (2), fun (2), vercel (1 PR, 2 issues), nft (1), ms (1), serve-handler (1), terraform-provider-vercel (1 issue). Laravel's box counts 76 and 25: 72 and 18 in the table, the rest in prompts (1 PR), docs (2 PRs), ai (1 PR), rust (4 issues), go (3 issues). Commits, merges and releases are sums of each table's columns; the ai repository's release listing exceeds GitHub's 10,000-entry cap, so its 42 in-window releases were read newest-first until the window's edge — complete for the window; the six releases outside ai (turborepo 2, next.js 1, eve 1, board 1, satori 1) came from their per-repository listings. Radiant and mcp were pushed inside their windows with nothing countable inside; their rows show zeros. vercel's per-repository pull-request and issue counts came from the search API, because several of its listings are too large to page completely; its org-wide totals were item-verified and reconcile with the table exactly. Method: one window, Dec 28 12:00:11 UTC → Dec 29 12:00:11 UTC. Read through the GitHub API only: per-repository commits, pull requests, issues, releases and README commits for every repository pushed since the window began (22 Anomaly, 13 Vercel, 27 Laravel, 5 Rob), each organization's PR and issue totals set against the search API and item-verified; Rob's half from one listing of his public repositories, 124 of them, private repositories never read; pull-request and issue states re-read from the API before writing. Bookmarks from the 2026-12-28 archive of wink-/Twitter-bookmarks, 22 cards through scripts/parse_cards.py. Every github.com link resolved against the API; figures re-added against their boxes after the last edit.",
  "links": {
   "html": "https://wink-.github.io/daily-paper/2026-12-29.html",
   "json": "https://wink-.github.io/daily-paper/data/2026-12-29.json",
@@ -3813,7 +3841,7 @@
    "label": "Anomaly PRs opened"
   },
   {
-   "value": "42",
+   "value": "48",
    "label": "Vercel releases"
   },
   {
