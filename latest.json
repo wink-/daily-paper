@@ -67,7 +67,7 @@
   },
   {
    "type": "paragraph",
-   "text": "Meanwhile Vercel's AI SDK published a whole harness family — adapters for OpenCode, Claude Code, Codex, Cursor and more, in one release train of 46 — and Laravel shipped framework v13.50.0 with queue-worker and signed-URL hardening. Details, counts and what to do about each are below.",
+   "text": "Meanwhile Vercel's AI SDK published a whole harness family — adapters for OpenCode, Claude Code, Codex, Cursor and more, in two release trains, 46 releases in all — and Laravel shipped framework v13.50.0 with queue-worker and signed-URL hardening. Details, counts and what to do about each are below.",
    "links": [
     {
      "text": "harness family",
@@ -90,7 +90,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "Motion [claim] the AI SDK published harness adapters for OpenCode, Claude Code, Codex and Cursor in one release train. [ours] agent-harness interop is consolidating where our plugins live. harness-opencode@2.0.17",
+       "text": "Motion [claim] the AI SDK published harness adapters for OpenCode, Claude Code, Codex and Cursor in two release trains. [ours] agent-harness interop is consolidating where our plugins live. harness-opencode@2.0.17",
        "links": [
         {
          "text": "harness-opencode@2.0.17",
@@ -1047,7 +1047,7 @@
        ]
       },
       {
-       "text": "Nightmail doubles its minor, mobile ships both stores — Nightmail published v0.8.0 and v0.9.0 three hours apart. opencode-mobile released iOS v0.587.1 and Android v0.9.18 ten minutes apart; thermite (0.0.8), crypt (0.3.4), browse (v0.5.3) and thorn (0.3.16, 0.3.17) each cut one or two. — nightmail · opencode-mobile · thermite · crypt · browse · thorn — Why it matters: nightmail and thorn arm64 builds (CI now publishes linux-arm64) run where the lab runs.",
+       "text": "Nightmail doubles its minor, mobile ships both stores — Nightmail published v0.8.0 and v0.9.0 just over three hours apart. opencode-mobile released iOS v0.587.1 and Android v0.9.18 ten minutes apart; thermite (0.0.8), crypt (0.3.4), browse (v0.5.3) and thorn (0.3.16, 0.3.17) each cut one or two. — nightmail · opencode-mobile · thermite · crypt · browse · thorn — Why it matters: nightmail and thorn arm64 builds (CI now publishes linux-arm64) run where the lab runs.",
        "links": [
         {
          "text": "v0.8.0",
@@ -1205,7 +1205,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "awslc: the new repo behind the crypto swap — Created 17:04 UTC with one commit — \"reproducible symbol-prefixed AWS-LC and Argon2 static builds\" (c1662ee) — and released v5.19.0-1 eighteen minutes later. Blood 0.0.28's notes name the crypto.awslc and tls.awslc backends it feeds. — awslc · repo — Why it matters: when the lab moves past its pinned 0.0.22 sysroot, these prebuilt statics are what it will link.",
+       "text": "awslc: the new repo behind the crypto swap — Created 17:04 UTC with one commit — \"reproducible symbol-prefixed AWS-LC and Argon2 static builds\" (c1662ee) — and released v5.19.0-1 about nineteen minutes later. Blood 0.0.28's notes name the crypto.awslc and tls.awslc backends it feeds. — awslc · repo — Why it matters: when the lab moves past its pinned 0.0.22 sysroot, these prebuilt statics are what it will link.",
        "links": [
         {
          "text": "c1662ee",
@@ -1243,7 +1243,7 @@
        ]
       },
       {
-       "text": "psychoscript files nine sharp edges in the runtime — Issues opened in a batch: 4 = 1 compiles (#553), spreading a long string into an object uses 1 GB under a 64 MiB heap limit (#552), undeclared++ in a loop stops the process (#547). All open at writing. — psychoscript · issue — Why it matters: these are Blood-runtime edges; the lab's nightly experiments inherit every one of them.",
+       "text": "psychoscript files three of the nine sharp edges in the runtime — Issues opened in a batch: 4 = 1 compiles (#553), spreading a long string into an object uses 1 GB under a 64 MiB heap limit (#552), undeclared++ in a loop stops the process (#547). All open at writing. — psychoscript · issue — Why it matters: these are Blood-runtime edges; the lab's nightly experiments inherit every one of them.",
        "links": [
         {
          "text": "#553",
@@ -2322,8 +2322,12 @@
        ]
       },
       {
-       "text": "baton, nightwatch and telescope show only dependabot bumps this window (#34, #467, #1799, open).",
+       "text": "baton, nightwatch and telescope show only dependabot bumps this window (#33, #34, #467, #1799, open).",
        "links": [
+        {
+         "text": "#33",
+         "href": "https://github.com/laravel/baton/pull/33"
+        },
         {
          "text": "#34",
          "href": "https://github.com/laravel/baton/pull/34"
@@ -2821,7 +2825,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "Seven plugins, one train — All seven OpenCode plugins took a merged fix in one batch: automation-sentinel gained control-room status and tracked follow-ups (PR 1), free-models a fail-closed catalog refresh (PR 1), session-handoff hardened rotation (PR 1), tasks ensured a clear or replace never drops an unsent decision (PR 10, 0.1.7). Merges ran 05:01–05:04 UTC; pushes landed 05:05. — wink-/opencode-* · PR — Why it matters: this is the lab's plugin fleet on a release cadence now, not on demand.",
+       "text": "Seven plugins, one train — All seven OpenCode plugins took a merged fix in one batch: automation-sentinel gained control-room status and tracked follow-ups (PR 1), free-models a fail-closed catalog refresh (PR 1), session-handoff hardened rotation (PR 1), tasks ensured a clear or replace never drops an unsent decision (PR 10, 0.1.7), model-failover gained a status tool and stream and switch hardening (PR 1), worker-reporting alerts the coordinator when a cancellation is buffered before the report receipt (PR 1), and lab-guard fixed a lister exemption at a pipe and pinned its docs policy with tests (PR 1). Merges ran 05:01–05:04 UTC; pushes landed 05:05. — wink-/opencode-* · PR — Why it matters: this is the lab's plugin fleet on a release cadence now, not on demand.",
        "links": [
         {
          "text": "PR 1",
@@ -2838,6 +2842,18 @@
         {
          "text": "PR 10",
          "href": "https://github.com/wink-/opencode-tasks/pull/10"
+        },
+        {
+         "text": "PR 1",
+         "href": "https://github.com/wink-/opencode-model-failover/pull/1"
+        },
+        {
+         "text": "PR 1",
+         "href": "https://github.com/wink-/opencode-worker-reporting/pull/1"
+        },
+        {
+         "text": "PR 1",
+         "href": "https://github.com/wink-/opencode-lab-guard/pull/1"
         },
         {
          "text": "PR",
@@ -2951,7 +2967,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "Talus — the Abelian sandstone press — A pure-Blood 0.0.22 Unix filter: stdin bytes drop as grains onto a finite lattice, a threshold-4 toppling automaton grinds them through avalanches, and the stable tablet prints as ASCII, one-line JSON, or a 128-bit fingerprint. The evaluation logs 166/166 cases byte-identical against an independent Python oracle that topples in a different order, 64 seeded property cases for the Abelian permutation and transposition symmetries, and a 154,424-byte release binary that presses 64 KiB in about 98 ms. — Tonight's seed: TERRITORY — cellular automata and synthetic physics; TWIST — must turn stdin into deterministic output. — For the lab's pipelines: a deterministic fingerprint and display for any bytestream artifact — build logs, model outputs, scraped pages — where the same input must provably yield the same tablet, and a flipped bit must visibly reshape it. — Take it further as a lab utility: expose the drop schedule and grid as flags for diffable artifact fingerprints and a nightly physics demo. Honest limits from the docs: the fingerprint is not cryptographic, input caps at 65,536 bytes, output is batch-only after EOF, and the build is tested only on an arm64 Linux host. — Why it's wild: a statistical-physics theorem is the test suite: the Abelian property makes toppling order irrelevant, so a differently-ordered oracle must agree byte for byte — and did, 166 times. — Nightly free-agent experiment · 2026-12-30 · Blood 0.0.22",
+       "text": "Talus — the Abelian sandstone press — A pure-Blood 0.0.22 Unix filter: stdin bytes drop as grains onto a finite lattice, a threshold-4 toppling automaton grinds them through avalanches, and the stable tablet prints as ASCII, one-line JSON, or a 128-bit fingerprint. The evaluation logs 166/166 cases byte-identical against an independent Python oracle that topples in a different order, 64 seeded property cases across both property tests (the random-stdin invariants and determinism, and the Abelian permutation and transposition symmetries), and a 154,424-byte release binary that presses 64 KiB in about 98 ms. — Tonight's seed: TERRITORY — cellular automata and synthetic physics; TWIST — must turn stdin into deterministic output. — For the lab's pipelines: a deterministic fingerprint and display for any bytestream artifact — build logs, model outputs, scraped pages — where the same input must provably yield the same tablet, and a flipped bit must visibly reshape it. — Take it further as a lab utility: expose the drop schedule and grid as flags for diffable artifact fingerprints and a nightly physics demo. Honest limits from the docs: the fingerprint is not cryptographic, input caps at 65,536 bytes, output is batch-only after EOF, and the build is tested only on an arm64 Linux host. — Why it's wild: a statistical-physics theorem is the test suite: the Abelian property makes toppling order irrelevant, so a differently-ordered oracle must agree byte for byte — and did, 166 times. — Nightly free-agent experiment · 2026-12-30 · Blood 0.0.22",
        "links": [
         {
          "text": "Blood 0.0.22",
@@ -3305,7 +3321,7 @@
        "links": []
       },
       {
-       "text": "Switchblade'sBlood UI (card 7) and the Rune-bots post's unnamed repo (card 2): both point at Blood's UI era the lab just folded rune-factory into.",
+       "text": "Switchblade's Blood UI (card 7) and the Rune-bots post's unnamed repo (card 2): both point at Blood's UI era the lab just folded rune-factory into.",
        "links": []
       },
       {
@@ -3343,7 +3359,7 @@
    "blocks": [
     {
      "type": "paragraph",
-     "text": "Blood rebuilt its own cryptography and its supply chain in a day, the lab retired its Rune watcher to ride Blood's UI kit instead, and Vercel shipped an OpenCode adapter at package cadence. The compiler we pin is moving faster than the weekly brief; the per-release re-check starts now. Quiet halves were quiet for real: Laravel's one release is the whole story, and mcp sat in the watchlist untouched by anything the window's surfaces count.",
+     "text": "Blood rebuilt its own cryptography and its supply chain in a day, the lab retired its Rune watcher to ride Blood's UI kit instead, and Vercel shipped an OpenCode adapter at package cadence. The compiler we pin is moving faster than the weekly brief; the per-release re-check starts now. Quiet halves were quiet for real: Laravel's one release is the whole story.",
      "links": []
     },
     {
@@ -3354,7 +3370,7 @@
    ]
   }
  ],
- "editor_note": "Blood rebuilt its own cryptography and its supply chain in a day, the lab retired its Rune watcher to ride Blood's UI kit instead, and Vercel shipped an OpenCode adapter at package cadence. The compiler we pin is moving faster than the weekly brief; the per-release re-check starts now. Quiet halves were quiet for real: Laravel's one release is the whole story, and mcp sat in the watchlist untouched by anything the window's surfaces count. Method: window 2026-12-29T12:00:03Z→2026-12-30T12:00:03Z UTC. Anomaly read organization-wide through the GitHub API (120 public repos, 29 pushed at or after the window's start, 28 with activity inside it — radiant pushed without landing on any counted surface); pull requests opened (1,709) and issues opened (1,311) are the search API's organization totals, with the three and six items beyond the activity table sitting in anomalyco/deadbolt (two PRs, six issues) and anomalyco/opentui (one PR) — repos with no push in the window, so no row. Commits (1,473), merges (1,462) and releases (41) are sums of the table's columns, releases enumerated per repository by published_at. Vercel and Laravel count the watchlist's tracked set: 12 and 18 curated names, 0 repositories created since track_new_since 2026-12-29 (listings read to before that date), tables summed in every column. Rob's half reads one listing of his 125 public repositories (21 forks excluded); both Elsewhere searches answered with zero hits outside his account. Blood's commit count read 545 then 548 on two API passes hours apart — history moved under us; this edition uses the later read and its linked items. Bookmarks: the 2026-12-30 archive was not posted at writing, so the newest, 2026-12-29 (8 cards), stands in; every card read through the parser, media never loaded. Nightly Blood comes from the Talus experiment's own docs and eval log. Every GitHub link was resolved against the API, and every state — open, closed, merged — re-read at writing time.",
+ "editor_note": "Blood rebuilt its own cryptography and its supply chain in a day, the lab retired its Rune watcher to ride Blood's UI kit instead, and Vercel shipped an OpenCode adapter at package cadence. The compiler we pin is moving faster than the weekly brief; the per-release re-check starts now. Quiet halves were quiet for real: Laravel's one release is the whole story. Method: window 2026-12-29T12:00:03Z→2026-12-30T12:00:03Z UTC. Anomaly read organization-wide through the GitHub API (120 public repos, 29 pushed at or after the window's start, 28 with activity inside it — radiant pushed without landing on any counted surface); pull requests opened (1,709) and issues opened (1,311) are the search API's organization totals, with the three and six items beyond the activity table sitting in anomalyco/deadbolt (two PRs, six issues) and anomalyco/opentui (one PR) — repos with no push in the window, so no row. Commits (1,473), merges (1,462) and releases (41) are sums of the table's columns, releases enumerated per repository by published_at. Vercel and Laravel count the watchlist's tracked set: 12 and 18 curated names, 0 repositories created since track_new_since 2026-12-29 (listings read to before that date), tables summed in every column. Rob's half reads one listing of his 125 public repositories (21 forks excluded); both Elsewhere searches answered with zero hits outside his account. Blood's commit count read 545 then 548 on two API passes hours apart — history moved under us; this edition uses the later read and its linked items. Bookmarks: the 2026-12-30 archive was not posted at writing, so the newest, 2026-12-29 (8 cards), stands in; every card read through the parser, media never loaded. Nightly Blood comes from the Talus experiment's own docs and eval log. Every GitHub link was resolved against the API, and every state — open, closed, merged — re-read at writing time.",
  "links": {
   "html": "https://wink-.github.io/daily-paper/2026-12-30.html",
   "json": "https://wink-.github.io/daily-paper/data/2026-12-30.json",
@@ -3652,8 +3668,8 @@
  "signals": [
   {
    "kind": "motion",
-   "text": "Motion [claim] the AI SDK published harness adapters for OpenCode, Claude Code, Codex and Cursor in one release train. [ours] agent-harness interop is consolidating where our plugins live. harness-opencode@2.0.17",
-   "claim": "the AI SDK published harness adapters for OpenCode, Claude Code, Codex and Cursor in one release train.",
+   "text": "Motion [claim] the AI SDK published harness adapters for OpenCode, Claude Code, Codex and Cursor in two release trains. [ours] agent-harness interop is consolidating where our plugins live. harness-opencode@2.0.17",
+   "claim": "the AI SDK published harness adapters for OpenCode, Claude Code, Codex and Cursor in two release trains.",
    "ours": "agent-harness interop is consolidating where our plugins live. harness-opencode@2.0.17",
    "links": [
     {
