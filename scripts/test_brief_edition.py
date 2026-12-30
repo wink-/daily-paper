@@ -29,11 +29,21 @@ from test_check_edition import DEK, HEADLINE, LINK, REPOSITORY, changed, entry, 
 DAY = dt.date(2026, 12, 21)
 LARAVEL_DAY = dt.date(2026, 12, 22)  # the first brief with Laravel Watch
 NIGHTLY_DAY = dt.date(2026, 12, 29)  # the first brief with the Nightly Blood card
+PROMPT_DAY = dt.date(2026, 12, 30)  # the first brief whose Test badge copies an editor-authored prompt
 CSS = (REPOSITORY / "templates" / "edition-brief.css").read_text(encoding="utf-8")
+JS = (REPOSITORY / "templates" / "edition-brief.js").read_text(encoding="utf-8")
 DASH = "\N{EM DASH}"
 QUIET = '<p class="quiet">Nothing to report in this group today.</p>'
 CARD = ('<li class="card"><h4>An item</h4><p>What changed, in a sentence.</p>'
         '<p class="src">repo · <a href="https://github.com/anomalyco/rune/pull/1">PR</a></p></li>')
+PROMPT = ("You are testing a claim the paper's edition cites. Objective: measure the thing the card says, on the "
+          "project's own public pages, in a fresh scratch directory of your own. First find and verify the official "
+          "project and its docs, then run the smallest check that can decide the claim, and record the versions, "
+          "commands and outputs you saw. Passes when the check says the claim holds inside the time box; fails when "
+          "it does not, or when the artifact you need is missing. Constraints: public sources only, read-only, "
+          "nothing installed on a system, no root, no configuration changed, no deploy or push, no secret. Report a "
+          "verdict (PASS, FAIL or BLOCKED), the commands with their outputs, what worked and what failed, and the "
+          "follow-ups you would run next.")
 
 
 def card(n: int, handle: str, verdict: str, kind: str, gist: str, media: str, angle: str, tags: str = "") -> str:
@@ -95,6 +105,22 @@ TRY = ('      <li class="try" data-angle="test">\n'
        '        <p class="from">From <a href="#bm-02">card 2</a></p>\n'
        '        <p class="effort-line"><span class="effort" data-size="S">S · about thirty minutes</span> <b class="angle test">Test</b></p>\n'
        '      </li>\n')
+
+
+def try_item(day: dt.date) -> str:
+    """A try item as its date holds it: from TEST_PROMPT_SINCE on, the Test badge is the button that copies the
+    item's editor-authored test prompt out of the hidden pre, with the status span beside it; the editions before
+    keep the plain badge."""
+    if day < checker.TEST_PROMPT_SINCE:
+        return TRY
+    return TRY.replace(
+        '        <p class="effort-line"><span class="effort" data-size="S">S · about thirty minutes</span> '
+        '<b class="angle test">Test</b></p>\n',
+        '        <p class="effort-line"><span class="effort" data-size="S">S · about thirty minutes</span> '
+        '<button type="button" class="angle test copy-test" data-copy-target="try-1-prompt" '
+        'aria-label="Copy the test prompt for the token count">Test</button> '
+        '<span class="copy-status" aria-live="polite"></span></p>\n'
+        f'        <pre class="test-prompt" id="try-1-prompt" hidden>{PROMPT}</pre>\n')
 
 
 def table(org: str, names: tuple[str, ...], commits: tuple[int, ...]) -> str:
@@ -182,6 +208,7 @@ def brief(day: dt.date = DAY, headline: str = HEADLINE, dek: str = DEK, nightly:
     rob_names = ("one", "two", "three", "four", "five", "six", "seven")
     laravel = day >= checker.LARAVEL_SINCE
     has_nightly = day >= checker.NIGHTLY_SINCE
+    script = f"<script>{JS}</script>\n" if day >= checker.TEST_PROMPT_SINCE else ""
     opened, closed = (f"{date:%b} {date.day}" for date in (day - dt.timedelta(days=1), day))
     archive = (day - dt.timedelta(days=1)).isoformat()
     return f"""<!DOCTYPE html>
@@ -257,7 +284,7 @@ def brief(day: dt.date = DAY, headline: str = HEADLINE, dek: str = DEK, nightly:
   <section id="try-next">
     <h2>Lab angles: try next</h2>
     <ol class="try-next">
-{TRY}    </ol>
+{try_item(day)}    </ol>
   </section>
   <aside class="editor-note" id="editors-note">
     <h2>Editor's Note</h2>
@@ -267,7 +294,7 @@ def brief(day: dt.date = DAY, headline: str = HEADLINE, dek: str = DEK, nightly:
     <p><a href="index.html">Every edition</a> · Published each morning by the Oracle Newsroom</p>
   </footer>
 </article>
-</body>
+{script}</body>
 </html>
 """
 
@@ -1018,11 +1045,105 @@ class TryNextTest(Sandbox):
         self.assertEqual(self.problems(), [])
 
 
+class TestPromptTest(Sandbox):
+    """The copy-test badge a brief carries from 2026-12-30 on: the Test badge as the button that copies the item's
+    editor-authored test prompt out of the hidden pre it names, the status span the copy announces in, and the
+    page's one script, the repository's, inlined whole. The editions before keep the plain badge, and every other
+    button and script stays forbidden."""
+
+    def page(self) -> str:
+        return watchlist_brief(PROMPT_DAY)
+
+    def test_a_brief_from_the_day_on_passes_with_the_button_the_prompt_and_the_script(self):
+        self.edition(PROMPT_DAY, page=self.page())
+        self.assertEqual(self.problems(), [])
+
+    def test_editions_before_the_day_are_not_held_to_it(self):
+        self.edition(NIGHTLY_DAY, page=nightly_brief(NIGHTLY_DAY))
+        self.assertEqual(self.problems(), [])
+
+    def test_a_brief_from_the_day_on_still_wears_the_plain_badge_is_named(self):
+        self.edition(PROMPT_DAY, page=self.page().replace(try_item(PROMPT_DAY), TRY))
+        self.assertProblem("holds exactly one copy-test button")
+
+    def test_the_script_must_be_there(self):
+        self.edition(PROMPT_DAY, page=self.page().replace(f"<script>{JS}</script>\n", ""))
+        self.assertOne("holds exactly one inline <script>, templates/edition-brief.js inlined whole; it holds 0")
+
+    def test_a_changed_script_is_named(self):
+        self.edition(PROMPT_DAY, page=self.page().replace("var COPIED", "var COPIED_"))
+        self.assertProblem("the <script> is not templates/edition-brief.js as the repository holds it")
+
+    def test_a_second_script_is_named(self):
+        self.edition(PROMPT_DAY, page=self.page().replace("</article>", "</article><script>added</script>", 1))
+        self.assertProblem("it holds 2")
+
+    def test_a_script_with_attributes_is_named(self):
+        self.edition(PROMPT_DAY, page=self.page().replace("<script>", '<script type="text/javascript">', 1))
+        self.assertOne("the <script> carries the attributes")
+
+    def test_the_prompt_must_be_there(self):
+        page = self.page()
+        start = page.index('        <pre class="test-prompt"')
+        end = page.index("</pre>\n", start) + len("</pre>\n")
+        self.edition(PROMPT_DAY, page=page[:start] + page[end:])
+        self.assertProblem('holds exactly one <pre class="test-prompt" id="try-1-prompt" hidden> with its test prompt in it; it holds 0')
+
+    def test_an_unhidden_prompt_is_named(self):
+        self.edition(PROMPT_DAY, page=self.page().replace(' id="try-1-prompt" hidden>', ' id="try-1-prompt">'))
+        self.assertOne("is not hidden")
+
+    def test_a_mismatched_prompt_id_is_named(self):
+        self.edition(PROMPT_DAY, page=self.page().replace('id="try-1-prompt"', 'id="try-9-prompt"'))
+        self.assertOne('the shape names it "try-1-prompt"')
+
+    def test_a_too_short_prompt_is_named(self):
+        self.edition(PROMPT_DAY, page=self.page().replace(PROMPT, PROMPT[:50]))
+        self.assertOne("holds 50 characters; it holds 400 to 6000")
+
+    def test_a_placeholder_in_the_prompt_is_named(self):
+        self.edition(PROMPT_DAY, page=self.page().replace("Objective:", "Objective {{now}}:"))
+        self.assertProblem('holds "{{"')
+
+    def test_a_private_path_in_the_prompt_is_named(self):
+        self.edition(PROMPT_DAY, page=self.page().replace("a fresh scratch directory", "a fresh scratch directory under /home/worker"))
+        self.assertOne('holds "/home/"')
+
+    def test_the_status_span_must_be_there(self):
+        self.edition(PROMPT_DAY, page=self.page().replace(' <span class="copy-status" aria-live="polite"></span>', ""))
+        self.assertOne("holds one <span class=\"copy-status\"")
+
+    def test_a_button_in_another_shape_is_named(self):
+        self.edition(PROMPT_DAY, page=self.page().replace('class="angle test copy-test"', 'class="angle test copy"'))
+        self.assertProblem("a button")
+
+    def test_a_button_with_the_wrong_target_is_named(self):
+        self.edition(PROMPT_DAY, page=self.page().replace('data-copy-target="try-1-prompt"', 'data-copy-target="try-7-prompt"'))
+        self.assertProblem("this item's prompt is try-1-prompt")
+
+    def test_any_other_button_stays_forbidden(self):
+        self.edition(DAY, page=brief().replace("<p>What the day added up to.</p>", "<button>press</button><p>What the day added up to.</p>", 1))
+        self.assertOne("holds <button>, a button")
+
+
 class RepositoryTest(unittest.TestCase):
     def test_the_template_carries_the_style_sheet_whole(self):
         template = (REPOSITORY / "templates" / "edition-brief.html").read_text(encoding="utf-8")
         style = template.split("<style>\n", 1)[1].split("\n</style>", 1)[0]
         self.assertEqual(style.strip(), CSS.strip())
+
+    def test_the_template_carries_the_script_whole(self):
+        template = (REPOSITORY / "templates" / "edition-brief.html").read_text(encoding="utf-8")
+        self.assertEqual(template.count("<script>"), 1)
+        self.assertEqual(template.count("</script>"), 1)
+        self.assertEqual(template.split("<script>", 1)[1].split("</script>", 1)[0], JS)
+        self.assertIn("</script>\n</body>", template)
+
+    def test_the_template_shows_the_copy_test_example(self):
+        template = (REPOSITORY / "templates" / "edition-brief.html").read_text(encoding="utf-8")
+        self.assertEqual(template.count('class="angle test copy-test"'), 1)
+        self.assertEqual(template.count('<pre class="test-prompt" id="try-1-prompt" hidden>'), 1)
+        self.assertEqual(template.count('<span class="copy-status" aria-live="polite"></span>'), 1)
 
     def test_the_style_sheet_uses_the_common_ledger_tokens(self):
         for wanted in ("  --bg: #edf0f4;", "  --ink: #0a0d13;", "  --accent: #2055e1;", "  --highlight: #f4b522;",
@@ -1085,10 +1206,18 @@ class RepositoryTest(unittest.TestCase):
     def test_the_repository_s_two_earlier_editions_still_pass(self):
         self.assertEqual(len(checker.check(REPOSITORY)), 0)
 
-    def test_the_archive_index_wears_the_brief_s_style_sheet(self):
-        # The index inlines the same file the editions do, so the two cannot drift apart unnoticed.
+    def test_the_index_style_is_the_paper_s(self):
+        # The index inlines the same file the editions do, so the two cannot drift apart unnoticed. The index
+        # carries its own rules after the sheet; a sheet an earlier revision of the file gave the editions
+        # (checker.BRIEF_CSS_HISTORY) is still the paper's style.
+        import hashlib
         page = (REPOSITORY / build_feed.INDEX_FILE).read_text(encoding="utf-8")
-        self.assertIn(CSS.strip(), page)
+        style = re.search(r"<style>(.*?)</style>", page, re.S)
+        self.assertIsNotNone(style)
+        sheet = style.group(1).split("/* The archive index:", 1)[0].strip()
+        digest = hashlib.sha256(sheet.encode("utf-8")).hexdigest()
+        self.assertTrue(sheet == CSS.strip() or any(digest == held for _, _, held in checker.BRIEF_CSS_HISTORY),
+                        "the archive index wears no style sheet of the paper")
 
     def test_the_archive_index_shows_agents_their_way_in(self):
         page = (REPOSITORY / build_feed.INDEX_FILE).read_text(encoding="utf-8")
