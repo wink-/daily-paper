@@ -1199,6 +1199,55 @@ class RepositoryTest(unittest.TestCase):
         ):
             self.assertIn(must, prompt, must)
 
+    def test_the_prompt_writes_durations_without_rounding_down(self):
+        # Two corrections of the 2026-12-30 edition: a span of 18 m 46 s was written as "eighteen minutes" and
+        # 3 h 02 m as "three hours", both rounded down.
+        prompt = (REPOSITORY / "editor-prompt.md").read_text(encoding="utf-8")
+        for must in (
+            "A duration under an hour is written in minutes and never rounded down",
+            "18 m 46 s is written about nineteen minutes, never eighteen minutes",
+            "A longer duration is written exact or rounded up",
+            "3 h 02 m is just over three hours, or 3 hours 2 minutes, never three hours",
+        ):
+            self.assertIn(must, prompt, must)
+
+    def test_the_prompt_makes_a_count_over_a_list_equal_the_names_printed(self):
+        # A correction of the 2026-12-30 edition: "nine sharp edges" went on to name three.
+        prompt = (REPOSITORY / "editor-prompt.md").read_text(encoding="utf-8")
+        for must in (
+            "name all nine with their links, or write three of the nine sharp edges",
+            "never a bare nine over three names",
+            "A count that runs ahead of its list equals the names printed",
+            "when only some of them are named, the sentence is written of the whole",
+            "or all nine are named with their links",
+        ):
+            self.assertIn(must, prompt, must)
+
+    def test_the_prompt_counts_release_trains_as_the_card_describes_them(self):
+        # A correction of the 2026-12-30 edition: the lead said "one release train of 46" where the card described
+        # two trains.
+        prompt = (REPOSITORY / "editor-prompt.md").read_text(encoding="utf-8")
+        for must in (
+            "What the lead and the prose say about release trains is what the card itself describes, at the card's own count",
+            "two trains are two trains even when their total is one number",
+            "read back from the card that describes them and counted as that card counts trains",
+        ):
+            self.assertIn(must, prompt, must)
+
+    def test_the_prompt_allows_a_tracked_repositorys_zero_activity_disclosure(self):
+        # A correction of the 2026-12-30 edition: "not named in the Editor's Note" read as forbidding an honest
+        # zero-activity disclosure of a tracked repository that has no row; the ban is on repositories outside
+        # the tracked set, and it is the same for both organizations.
+        prompt = (REPOSITORY / "editor-prompt.md").read_text(encoding="utf-8")
+        for must in (
+            "a repository outside the tracked set is not named in the Editor's Note for either organization",
+            "A tracked repository with no row may be named in the Editor's Note for one thing only",
+            "an honest zero that is allowed for Vercel and for Laravel alike",
+        ):
+            self.assertIn(must, prompt, must)
+        self.assertEqual(prompt.count("a tracked repository with no row may be named there to disclose that it had no activity in the window"),
+                         2, "the gathering rules say it of Vercel and of Laravel, in the same words")
+
     def test_the_repository_passes_before_a_push_too(self):
         out, err = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
