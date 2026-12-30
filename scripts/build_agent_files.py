@@ -23,6 +23,8 @@ as it has not rebuilt the feed; after the push it writes them, and the next `--c
 
 In the JSON, a label keeps two voices apart: "[claim]" is what a source says, "[ours]" is what the paper
 reads into it. The numbers are the paper's own counts; a number inside a bookmark's gist is its author's.
+A brief's `try_next` carries `prompt`, the item's editor-authored test prompt, only when the edition
+holds one: the editions before the copy-test badge keep the key out, and their files stay as they were.
 """
 
 from __future__ import annotations
@@ -183,12 +185,19 @@ def table_of(node: checker.Node, day: dt.date) -> dict:
 CARD_BLOCKS = ("h3", "h4", "p", "div", "blockquote", "table", "pre", "dl")  # a child of an item that is a block of its own
 
 
+def set_aside(node: checker.Node) -> bool:
+    """A part of an item the page keeps from the reader until it is asked for: the try item's hidden test prompt,
+    and the span its copy button announces in. The prompt follows the item in the Markdown, as its own block."""
+    return node.attrs.get("hidden") is not None or node.has_class("test-prompt") or node.has_class("copy-status")
+
+
 def line_of(item: checker.Node) -> checker.Node:
     """The element whose text reads as one item of a list. Its nested lists are left out: they follow as `items`.
     An item written as a card holds several blocks, a heading, a body, its sources and "Why it matters"; read as one
     line, they ran into each other. When an item holds more than one block, its blocks are joined with a dash, and
-    the label gets its colon, as a story's does."""
-    parts = [child for child in item.children if not (isinstance(child, checker.Node) and child.tag in ("ul", "ol"))]
+    the label gets its colon, as a story's does. What the page has set aside is left out too."""
+    parts = [child for child in item.children if not (isinstance(child, checker.Node) and child.tag in ("ul", "ol"))
+             and not (isinstance(child, checker.Node) and set_aside(child))]
     card = sum(1 for child in parts if isinstance(child, checker.Node) and child.tag in CARD_BLOCKS) > 1
     text = checker.Node("li", {}, item.line)
     started = False
@@ -310,6 +319,16 @@ def signals_of(section: checker.Node | None, day: dt.date) -> list[dict]:
     return out
 
 
+def prompt_of(item: checker.Node) -> str | None:
+    """The item's editor-authored test prompt, as its hidden `<pre class="test-prompt">` holds it: the newlines
+    kept, the entities already read. None when the edition carries none — the editions before the copy-test
+    badge do not."""
+    pre = next((node for node in item.find_all("pre") if node.has_class("test-prompt")), None)
+    if pre is None:
+        return None
+    return "".join(data for data, _ in pre.texts()) or None
+
+
 def tries_of(section: checker.Node | None, day: dt.date) -> list[dict]:
     out = []
     lists = section.find_all("ol", "try-next") if section is not None else []
@@ -319,9 +338,14 @@ def tries_of(section: checker.Node | None, day: dt.date) -> list[dict]:
             return checker.norm(found.text()) if found is not None else ""
         effort = try_item.first(cls="effort")
         title = try_item.first("h4")
-        out.append({"title": title.text() if title is not None else "", "hypothesis": part("hypothesis"), "pass_fail": part("pass-fail"),
-                    "effort": {"size": effort.attrs.get("data-size", "") if effort is not None else "", "text": part("effort")},
-                    "from_cards": sorted(checker.cited_cards(try_item)), "links": links_of(try_item, day)})
+        entry = {"title": title.text() if title is not None else "", "hypothesis": part("hypothesis"),
+                 "pass_fail": part("pass-fail"),
+                 "effort": {"size": effort.attrs.get("data-size", "") if effort is not None else "", "text": part("effort")},
+                 "from_cards": sorted(checker.cited_cards(try_item)), "links": links_of(try_item, day)}
+        prompt = prompt_of(try_item)
+        if prompt is not None:  # the key is here only when the edition holds a prompt, so older files keep their shape
+            entry["prompt"] = prompt
+        out.append(entry)
     return out
 
 
@@ -446,6 +470,14 @@ def markdown(edition: dict) -> str:
         out.append(f"## {section['title']}\n")
         for block in section["blocks"]:
             md_block(block, out)
+        if section["id"] == "try-next":  # each test prompt, whole, under the list the page hides it behind
+            for item in edition.get("try_next", []):
+                if item.get("prompt"):
+                    out.append(f"### Test prompt: {item['title']}\n")
+                    out.append("```text")
+                    out.append(item["prompt"])
+                    out.append("```")
+                    out.append("")
     return "\n".join(out).rstrip() + "\n"
 
 
@@ -487,7 +519,7 @@ def guide(days: list[dt.date]) -> str:
 
 ## Field notes (JSON, schema_version {SCHEMA_VERSION})
 - `headline`, `dek`, `date`, `published_at` (the date at 00:00 UTC), `layout` (`brief` from {BRIEF_SINCE}, `legacy` before), `window`, `lead`, `sections` (in page order, each with its `id`: `signals`, `anomaly`, `vercel`, `laravel` from {LARAVEL_SINCE}, `rob`, `nightly` from {NIGHTLY_SINCE}, `bookmarks`, `try-next`, `editors-note`; blocks of `numbers`, `table`, `list`, `paragraph`), `editor_note`, `links`.
-- In a brief: `kpis` (the ribbon), `signals` (worth tracking: `convergence`, `use`, `motion`, `price`, `number`), `try_next` (at most two time-boxed tests), and `bookmarks`: every card of the day's X bookmarks archive as one row of `ledger` (`n`, `handle`, `url`, `gist`, `kind`, `tags` (the paper's vocabulary, `vercel` and `laravel` among it), `media`, `for_us`: `test` | `watch` | `adopt` | `park`, `angle`), with `themes` and `verdict_counts`.
+- In a brief: `kpis` (the ribbon), `signals` (worth tracking: `convergence`, `use`, `motion`, `price`, `number`), `try_next` (at most two time-boxed tests; from 2026-12-30 on each carries `prompt` when the edition holds one: the editor-authored, standalone task brief the page's Test badge copies to the clipboard, the Markdown carrying it under `### Test prompt:`), and `bookmarks`: every card of the day's X bookmarks archive as one row of `ledger` (`n`, `handle`, `url`, `gist`, `kind`, `tags` (the paper's vocabulary, `vercel` and `laravel` among it), `media`, `for_us`: `test` | `watch` | `adopt` | `park`, `angle`), with `themes` and `verdict_counts`.
 - From {NIGHTLY_SINCE} on a brief also holds the Nightly Blood card in its `nightly` section: what the night's free-agent experiment is, its use case and a pitch for taking it further (our inference, the pitch honest about limits), why it's wild, and a source line naming the experiment, its date and the Blood version — or the quiet line a night without one says.
 - `[claim]` is what a source says; `[ours]` is the paper's inference. A number inside a bookmark is its author's.
 - Links in Markdown and JSON data are full addresses.

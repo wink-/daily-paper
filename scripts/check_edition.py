@@ -43,6 +43,15 @@ From 2026-12-30 on, the Vercel and Laravel halves count a curated watchlist (`wa
 their numbers boxes and headings say so; the editions before keep the full-organization wording.
 The two editions before the brief keep the earlier layout, and are still held to it.
 
+From 2026-12-30 on, a try item's Test badge is a button that copies the item's editor-authored test
+prompt to the clipboard: the prompt sits in a hidden `<pre class="test-prompt" id="try-N-prompt">`
+the button names, a status span announces the copy, and the page's one `<script>` is
+`templates/edition-brief.js` inlined whole. The checker holds the script's bytes to the file's,
+admits a button only in that exact copy-test shape, and keeps every other button and script
+forbidden. From that day a brief's `<style>` is the style sheet as the repository holds it; the
+briefs before it may carry the sheet an earlier revision of the file gave them, named in
+`BRIEF_CSS_HISTORY` by the sha256 of its bytes.
+
 Whether the feed on disk is what the builder would write is the builder's own `--check`; this script
 does not repeat it. It does reuse the builder for what both read the same way: which files are
 editions, and each lead's headline and dek.
@@ -60,6 +69,7 @@ import argparse
 from collections import Counter
 import datetime as dt
 from dataclasses import dataclass, field
+import hashlib
 from html.parser import HTMLParser
 from pathlib import Path
 import re
@@ -115,6 +125,22 @@ NIGHTLY_BRIEF_IDS = {"Signals for us": "signals", "Anomaly Watch": "anomaly", "V
 # the editions before that date keep the full-organization wording they were written with.
 WATCHLIST_SINCE = dt.date(2026, 12, 30)
 WATCHLIST_ORGS = ("vercel", "laravel")  # the halves read from watchlist.json; Anomaly is read organization-wide
+# The copy-test badge: from TEST_PROMPT_SINCE on, a try item's Test badge is a button that copies the item's
+# editor-authored test prompt — held in the hidden `<pre class="test-prompt">` the button names, announced in the
+# item's status span — and the page's one `<script>` is TEST_PROMPT_JS inlined whole, byte for byte. Any other
+# button and any other script stay forbidden.
+TEST_PROMPT_SINCE = dt.date(2026, 12, 30)
+TEST_PROMPT_JS = Path("templates") / "edition-brief.js"
+TEST_PROMPT_ID = re.compile(r"^try-\d+-prompt$")
+TEST_PROMPT_LEN = (400, 6000)  # a complete, standalone task brief, in characters
+TEST_PROMPT_MARKERS = ("{{", "}}", "todo", "tbd", "<title>", "lorem ipsum")  # a prompt is finished, not a form
+TEST_PROMPT_PRIVATE = ("/home/", "/tmp/", "~/", "workspaces/", "ses_", "aut_")  # nothing of the machine it was written on
+# The style sheets briefs were built with, by the revision of the style file that gave them: (first day, last day,
+# sha256 of the sheet's bytes). An edition before TEST_PROMPT_SINCE may carry one of these; from TEST_PROMPT_SINCE
+# on, the `<style>` is `templates/edition-brief.css` as the repository holds it, byte for byte.
+BRIEF_CSS_HISTORY = (
+    (dt.date(2026, 12, 21), dt.date(2026, 12, 29), "bba36447430eda2762e90d1ae2ea6e0068f4efa9aa078eff8d69e2a1a9caade7"),
+)
 ORGANIZATIONS = (  # the section title, the GitHub organization it covers, what its numbers box names, its groups
     ("Anomaly Watch", "anomalyco", "Anomaly", tuple(f"Anomaly Watch — {name}" for name in ANOMALY)),
     ("Vercel Watch", "vercel", "Vercel", tuple(f"Vercel Watch — {name}" for name in VERCEL)),
@@ -289,11 +315,12 @@ def holder_of(paper: Node, node: Node) -> Node | None:
 
 
 def visible_text(node: Node):
-    """The text a reader sees under `node`, in order, as (text, line): everything but a style sheet."""
+    """The text a reader sees under `node`, in order, as (text, line): everything but a style sheet or the
+    page's script, whose code is not prose to hold placeholders to."""
     for child in node.children:
         if isinstance(child, Text):
             yield child.data, child.line
-        elif child.tag != "style":
+        elif child.tag not in ("style", "script"):
             yield from visible_text(child)
 
 
@@ -506,6 +533,16 @@ def check_style(report: Report, file: str, css: str, line: int, root: Path, ids:
         problem = resolves(root, url, ids)
         if problem:
             report.add(file, "style", f"the style sheet's url({url}): {problem}", line)
+
+
+def css_of_history(day: dt.date, css: str) -> bool:
+    """Whether a brief of `day` may carry `css` when it is not the style file as the repository holds it: the
+    sheet one of the file's earlier revisions gave its editions, named in BRIEF_CSS_HISTORY by the sha256 of
+    its bytes. From TEST_PROMPT_SINCE on, only the file as it is held will do."""
+    if day >= TEST_PROMPT_SINCE:
+        return False
+    digest = hashlib.sha256(css.encode("utf-8")).hexdigest()
+    return any(first <= day <= last and digest == held for first, last, held in BRIEF_CSS_HISTORY)
 
 
 def release_address_problem(href: str) -> str | None:
@@ -747,11 +784,95 @@ def check_nightly_card(report: Report, file: str, card: Node) -> None:
         report.add(file, "nightly", 'the <p class="src"> of the Nightly Blood card is empty', sources[0].line)
 
 
-def check_brief(report: Report, file: str, doc: Node, paper: Node, root: Path, day: dt.date, leads: list[Node]) -> None:
+def check_try_prompts(report: Report, file: str, doc: Node, root: Path, holders: dict[str, Node]) -> set[Node]:
+    """The copy-test shape a brief carries from TEST_PROMPT_SINCE on: the try item's Test badge as the button that
+    copies the item's editor-authored test prompt out of the hidden pre the button names; the status span the copy
+    announces in; and the page's one `<script>`, TEST_PROMPT_JS inlined whole, byte for byte, with no attributes.
+    A button in any other shape, and a `<script>` in any other number or form, is left to the walk that holds the
+    self-contained page to itself — this returns the elements that walk may skip: the one sound script and the
+    buttons in the exact copy-test shape."""
+    exempt: set[Node] = set()
+    js_file = root / TEST_PROMPT_JS
+    if not js_file.is_file():
+        js_file = Path(__file__).resolve().parent.parent / TEST_PROMPT_JS
+    scripts = [node for node in doc.walk() if node.tag == "script"]
+    if len(scripts) != 1:
+        report.add(file, "script", f"a brief from {TEST_PROMPT_SINCE.isoformat()} on holds exactly one inline <script>, "
+                   f"{TEST_PROMPT_JS} inlined whole; it holds {len(scripts)}", scripts[0].line if scripts else None)
+    else:
+        script = scripts[0]
+        if script.attrs:
+            report.add(file, "script", f'the <script> carries the attributes {", ".join(sorted(script.attrs))}: the helper is '
+                       "inlined bare, with no src and no attributes", script.line)
+        written = "".join(data for data, _ in script.texts())
+        wanted = js_file.read_text(encoding="utf-8") if js_file.is_file() else None
+        if wanted is None:
+            report.add(file, "script", f"{TEST_PROMPT_JS} is missing, so the page's script cannot be held to it", script.line)
+        elif written != wanted:
+            first = next((i for i, (a, b) in enumerate(zip(wanted.splitlines(), written.splitlines())) if a != b), 0)
+            report.add(file, "script", f"the <script> is not {TEST_PROMPT_JS} as the repository holds it: the page inlines the file "
+                       "whole and changes nothing in it", script.line + first)
+        else:
+            exempt.add(script)
+    holder = holders.get("Lab angles: try next")
+    lists = holder.find_all("ol", "try-next") if holder is not None else []
+    tries = items_of(lists[0]) if lists else []
+    for index, item in enumerate(tries, 1):
+        ident = f"try-{index}-prompt"
+        badges = [node for node in item.find_all("button") if node.has_class("copy-test")]
+        pres = [node for node in item.find_all("pre") if node.has_class("test-prompt")]
+        shape = ('<button type="button" class="angle test copy-test" data-copy-target="' + ident + '" '
+                 'aria-label="Copy the test prompt for this test\'s title">Test</button>')
+        if len(badges) != 1:
+            report.add(file, "try next", f"try {index} holds exactly one copy-test button, its Test badge: {shape}; it holds {len(badges)}",
+                       item.line)
+        if len(pres) != 1:
+            report.add(file, "try next", f'try {index} holds exactly one <pre class="test-prompt" id="{ident}" hidden> with its test '
+                       f"prompt in it; it holds {len(pres)}", item.line)
+        if not badges or not pres:
+            continue
+        button, pre = badges[0], pres[0]
+        classes = button.attrs.get("class", "").split()
+        target = button.attrs.get("data-copy-target", "")
+        if (button.attrs.get("type") != "button" or classes != ["angle", "test", "copy-test"]
+                or not TEST_PROMPT_ID.fullmatch(target) or not norm(button.attrs.get("aria-label", ""))):
+            report.add(file, "try next", f"try {index}'s Test badge is {shape}", button.line)
+        elif target != ident:
+            report.add(file, "try next", f"try {index}'s button copies {target}; this item's prompt is {ident}", button.line)
+        else:
+            exempt.add(button)
+        statuses = item.find_all(cls="copy-status")
+        if len(statuses) != 1 or statuses[0].attrs.get("aria-live") != "polite":
+            report.add(file, "try next", f'try {index} holds one <span class="copy-status" aria-live="polite"></span> beside its button, '
+                       f"where the copy announces itself; it holds {len(statuses)}", item.line)
+        if pre.attrs.get("hidden") is None:
+            report.add(file, "try next", f'try {index}\'s test prompt is not hidden: the <pre class="test-prompt"> carries the hidden '
+                       "attribute until a failed copy reveals it", pre.line)
+        if pre.attrs.get("id") != ident:
+            report.add(file, "try next", f'try {index}\'s prompt pre has the id "{pre.attrs.get("id", "")}"; the shape names it "{ident}", '
+                       "the id its button copies", pre.line)
+        text = "".join(data for data, _ in pre.texts())
+        low, high = TEST_PROMPT_LEN
+        if not low <= len(text) <= high:
+            report.add(file, "try next", f"try {index}'s test prompt holds {len(text)} characters; it holds {low} to {high}: a complete, "
+                       "standalone task brief", pre.line)
+        lowered = text.casefold()
+        for marker in TEST_PROMPT_MARKERS:
+            if marker in lowered:
+                report.add(file, "try next", f'try {index}\'s test prompt holds "{marker}": a placeholder, not the finished prompt', pre.line)
+        for private in TEST_PROMPT_PRIVATE:
+            if private in text:
+                report.add(file, "try next", f'try {index}\'s test prompt holds "{private}": the paper is public, and the prompt names '
+                           "nothing of the machine it was written on", pre.line)
+    return exempt
+
+
+def check_brief(report: Report, file: str, doc: Node, paper: Node, root: Path, day: dt.date, leads: list[Node]) -> set[Node]:
     """A brief against its shape: its style sheet, its header, its sections and their groups, its numbers,
     its ledger of every bookmark, its signals and its tests. The shape is the one of the brief's date: from
     LARAVEL_SINCE it holds Laravel Watch, after Vercel Watch, and from NIGHTLY_SINCE Nightly Blood, after
-    Rob's GitHub."""
+    Rob's GitHub. Returns the elements the self-contained-page walk skips: the one sound copy-test script and
+    the sound copy-test buttons, from TEST_PROMPT_SINCE on."""
     ids, orgs = brief_ids(day), organizations(day)
     # The style sheet, inlined whole.
     sheets = [node for node in doc.walk() if node.tag == "style"]
@@ -766,7 +887,7 @@ def check_brief(report: Report, file: str, doc: Node, paper: Node, root: Path, d
     else:
         written = "".join(data for data, _ in sheets[0].texts()).strip()
         wanted = css_file.read_text(encoding="utf-8").strip()
-        if written != wanted:
+        if written != wanted and not css_of_history(day, written):
             first = next((i for i, (a, b) in enumerate(zip(wanted.splitlines(), written.splitlines())) if a != b), 0)
             report.add(file, "style", f"the <style> is not {BRIEF_CSS} as the repository holds it: the editor inlines the file whole "
                        "and changes nothing in it", sheets[0].line + 1 + first)
@@ -1234,6 +1355,11 @@ def check_brief(report: Report, file: str, doc: Node, paper: Node, root: Path, d
     if holder is not None:
         check_nightly(report, file, holder)
 
+    # The copy-test badge: the button, the hidden prompt, the status span, and the page's one script.
+    if day >= TEST_PROMPT_SINCE:
+        return check_try_prompts(report, file, doc, root, holders)
+    return set()
+
 
 def check_edition(path: Path, day: dt.date, root: Path, report: Report, pending: frozenset[str] = frozenset()) -> Lead | None:
     """One edition against the shape; its lead when the lead could be read. A reference in `pending` may name a file that is
@@ -1327,8 +1453,9 @@ def check_edition(path: Path, day: dt.date, root: Path, report: Report, pending:
 
     # The sections: in the layout the edition declares.
     layout = paper.attrs.get("data-layout")
+    exempt: set[Node] = set()
     if layout == BRIEF_LAYOUT:
-        check_brief(report, file, doc, paper, root, day, leads)
+        exempt = check_brief(report, file, doc, paper, root, day, leads)
     elif layout is None and day < BRIEF_SINCE:
         check_legacy_sections(report, file, paper, leads)
     elif layout is None:
@@ -1348,6 +1475,8 @@ def check_edition(path: Path, day: dt.date, root: Path, report: Report, pending:
     # Nothing that runs, frames, takes input or loads from elsewhere; every reference resolves.
     ids = {node.attrs["id"] for node in doc.walk() if node.attrs.get("id")}
     for node in doc.walk():
+        if node in exempt:  # the sound copy-test script and the sound copy-test buttons of a brief from TEST_PROMPT_SINCE on
+            continue
         line = node.line
         if node.tag in FORBIDDEN:
             report.add(file, "forbidden", f"the page holds <{node.tag}>, {FORBIDDEN[node.tag]}: the paper is a self-contained page of text", line)

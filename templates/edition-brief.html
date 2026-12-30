@@ -788,6 +788,41 @@ ol.try-next > li h4::before {
 ol.try-next > li p { margin: 0 0 6px; }
 ol.try-next > li p:last-child { margin-bottom: 0; }
 
+/* The Test badge is a button: clicking it copies the item's editor-authored test prompt, which
+   the page keeps in a hidden pre, and announces itself in the item's status span. The .angle
+   and .angle.test rules above give the button its badge look; these give it the button's part. */
+button.copy-test {
+  appearance: none;
+  margin: 0;
+  border: 0;
+  cursor: pointer;
+}
+
+button.copy-test:hover { filter: brightness(1.15); }
+
+button.copy-test:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.copy-status { font-size: 0.78rem; color: var(--ink-2); }
+
+[hidden] { display: none !important; }
+
+pre.test-prompt {
+  margin: 2px 0 0;
+  padding: 8px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  background: var(--well);
+  border: 1px solid var(--rule);
+  border-left: 2px solid var(--rule-strong);
+}
+
 .hypothesis strong, .pass-fail strong {
   margin-right: 3px;
   font-family: var(--font-mono);
@@ -958,6 +993,10 @@ footer :focus-visible { outline-color: var(--focus-dark); }
   .tag, .effort, span.verdict-count, ul.signals .kind, ul.signals li > span:first-child { color: #000000; background: #ffffff; border-color: #000000; }
   .card, ol.try-next > li { background: transparent; border-color: #000000; }
   .pass-fail { background: transparent; border-color: #000000; }
+  button.copy-test { color: #000000 !important; background: #ffffff !important; border: 1pt solid #000000; }
+  .copy-status { color: #000000; }
+  pre.test-prompt { color: #000000; background: transparent; border-color: #000000; font-size: 7.5pt; }
+  [hidden] { display: none !important; }
   table.ledger { font-size: 8pt; }
   table.ledger tr[data-verdict="park"] td, table.ledger td.angle-text { color: #000000; }
   table.ledger tr[data-verdict="park"] .angle { opacity: 1; }
@@ -1153,13 +1192,14 @@ footer :focus-visible { outline-color: var(--focus-dark); }
   <section id="try-next">
     <h2>Lab angles: try next</h2>
     <ol class="try-next">
-      <!-- At most two in an edition, each from a Test row of the ledger, each time-boxed, its pass or fail written before it starts. A day with no test says so in a line. -->
+      <!-- At most two in an edition, each from a Test row of the ledger, each time-boxed, its pass or fail written before it starts. A day with no test says so in a line. The Test badge is the button that copies the item's editor-authored test prompt out of the hidden pre, and announces itself in the status span beside it. Inline templates/edition-brief.js whole, unchanged, in the page's one script before </body>. -->
       <li class="try" data-angle="test">
         <h4>{{The test}}</h4>
         <p class="hypothesis"><strong>Hypothesis</strong> {{what we expect, and why.}}</p>
         <p class="pass-fail"><strong>Passes when</strong> {{the result we would call a pass.}} <strong>Fails when</strong> {{the result we would call a fail.}}</p>
         <p class="from">From <a href="#bm-22">{{card 22}}</a></p>
-        <p class="effort-line"><span class="effort" data-size="{{S}}">{{S}} · about {{two hours}}</span> <b class="angle test">Test</b></p>
+        <p class="effort-line"><span class="effort" data-size="{{S}}">{{S}} · about {{two hours}}</span> <button type="button" class="angle test copy-test" data-copy-target="try-1-prompt" aria-label="Copy the test prompt for {{the test}}">Test</button> <span class="copy-status" aria-live="polite"></span></p>
+        <pre class="test-prompt" id="try-1-prompt" hidden>{{The test prompt: a complete, standalone, public-safe task brief of 400 to 6000 characters, ready to paste into the composer - the claim and its source, the objective, the first steps, the pass and fail of the card, the time box, the constraints, and the report to bring back.}}</pre>
       </li>
     </ol>
   </section>
@@ -1173,5 +1213,100 @@ footer :focus-visible { outline-color: var(--focus-dark); }
     <p><a href="index.html">Every edition</a> · Published each morning by the Oracle Newsroom · <a href="https://github.com/wink-/daily-paper">wink-/daily-paper</a></p>
   </footer>
 </article>
+<script>/* The Daily Paper: the brief's one script.
+   The Test badge of "Lab angles: try next" is a button: clicking it copies that item's
+   editor-authored test prompt, which the page holds in a hidden pre beside it, to the
+   clipboard. The editor inlines this file verbatim into every edition's one script
+   element, and scripts/check_edition.py holds the page to it, byte for byte. The script
+   reads nothing and sends nothing anywhere: it only copies text the page already holds. */
+(function () {
+  "use strict";
+  var BADGE = "Test";
+  var COPIED = "Copied";
+  var FAILED = "Copy failed";
+  var BACK_IN = 2000; // how long the button keeps its answer, in milliseconds
+
+  function statusOf(button) {
+    var item = button.closest("li");
+    return item ? item.querySelector(".copy-status") : null;
+  }
+
+  function say(button, message) {
+    var status = statusOf(button);
+    if (status) {
+      status.textContent = message;
+    }
+  }
+
+  function mark(button, label, message) {
+    button.textContent = label;
+    say(button, message);
+    if (button.badgeTimer) {
+      clearTimeout(button.badgeTimer);
+    }
+    button.badgeTimer = setTimeout(function () {
+      button.textContent = BADGE;
+    }, BACK_IN);
+  }
+
+  // When the copy will not happen, the prompt is shown, so the reader can copy it by hand.
+  function byHand(button, prompt) {
+    mark(button, FAILED, "Copy failed. The test prompt is shown below: select it and copy it yourself.");
+    if (prompt) {
+      prompt.hidden = false;
+    }
+  }
+
+  function legacyCopy(text) {
+    var box = document.createElement("textarea");
+    box.value = text;
+    box.setAttribute("readonly", "");
+    box.style.position = "fixed";
+    box.style.opacity = "0";
+    document.body.appendChild(box);
+    box.select();
+    var copied = false;
+    try {
+      copied = document.execCommand("copy");
+    } catch (error) {
+      copied = false;
+    }
+    document.body.removeChild(box);
+    return copied;
+  }
+
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () {
+        return true;
+      }, function () {
+        return legacyCopy(text);
+      });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  document.addEventListener("click", function (event) {
+    var origin = event.target;
+    var button = origin && origin.closest ? origin.closest("button.copy-test") : null;
+    if (!button) {
+      return;
+    }
+    var prompt = document.getElementById(button.getAttribute("data-copy-target") || "");
+    var text = prompt ? prompt.textContent : "";
+    if (!text) {
+      byHand(button, prompt);
+      return;
+    }
+    copy(text).then(function (ok) {
+      if (ok) {
+        mark(button, COPIED, "The test prompt is copied. Paste it into the composer.");
+      } else {
+        byHand(button, prompt);
+      }
+    });
+  });
+})();
+</script>
 </body>
 </html>

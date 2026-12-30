@@ -779,6 +779,41 @@ ol.try-next > li h4::before {
 ol.try-next > li p { margin: 0 0 6px; }
 ol.try-next > li p:last-child { margin-bottom: 0; }
 
+/* The Test badge is a button: clicking it copies the item's editor-authored test prompt, which
+   the page keeps in a hidden pre, and announces itself in the item's status span. The .angle
+   and .angle.test rules above give the button its badge look; these give it the button's part. */
+button.copy-test {
+  appearance: none;
+  margin: 0;
+  border: 0;
+  cursor: pointer;
+}
+
+button.copy-test:hover { filter: brightness(1.15); }
+
+button.copy-test:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.copy-status { font-size: 0.78rem; color: var(--ink-2); }
+
+[hidden] { display: none !important; }
+
+pre.test-prompt {
+  margin: 2px 0 0;
+  padding: 8px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  background: var(--well);
+  border: 1px solid var(--rule);
+  border-left: 2px solid var(--rule-strong);
+}
+
 .hypothesis strong, .pass-fail strong {
   margin-right: 3px;
   font-family: var(--font-mono);
@@ -949,6 +984,10 @@ footer :focus-visible { outline-color: var(--focus-dark); }
   .tag, .effort, span.verdict-count, ul.signals .kind, ul.signals li > span:first-child { color: #000000; background: #ffffff; border-color: #000000; }
   .card, ol.try-next > li { background: transparent; border-color: #000000; }
   .pass-fail { background: transparent; border-color: #000000; }
+  button.copy-test { color: #000000 !important; background: #ffffff !important; border: 1pt solid #000000; }
+  .copy-status { color: #000000; }
+  pre.test-prompt { color: #000000; background: transparent; border-color: #000000; font-size: 7.5pt; }
+  [hidden] { display: none !important; }
   table.ledger { font-size: 8pt; }
   table.ledger tr[data-verdict="park"] td, table.ledger td.angle-text { color: #000000; }
   table.ledger tr[data-verdict="park"] .angle { opacity: 1; }

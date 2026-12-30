@@ -31,6 +31,7 @@ DAY = briefs.DAY
 EARLIER = dt.date(2026, 12, 20)
 LARAVEL_DAY = briefs.LARAVEL_DAY  # the first brief with Laravel Watch
 NIGHTLY_DAY = briefs.NIGHTLY_DAY  # the first brief with the Nightly Blood card
+WATCHLIST_DAY = briefs.PROMPT_DAY  # the first brief that counts the watchlist and copies the test prompt
 SITE = build_feed.SITE_URL.rstrip("/")  # the feed's base ends in a slash; a file is joined to it with one
 
 
@@ -55,8 +56,9 @@ class Built(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.root, ignore_errors=True)
 
     def publish(self, *days: dt.date) -> None:
-        pages = {day: (briefs.nightly_brief(day) if day >= NIGHTLY_DAY else briefs.brief(day))
-                 for day in (DAY, EARLIER, LARAVEL_DAY, NIGHTLY_DAY)}
+        pages = {day: (briefs.watchlist_brief(day) if day >= WATCHLIST_DAY else
+                       (briefs.nightly_brief(day) if day >= NIGHTLY_DAY else briefs.brief(day)))
+                 for day in (DAY, EARLIER, LARAVEL_DAY, NIGHTLY_DAY, WATCHLIST_DAY)}
         leads = {}
         for day in days:
             (self.root / f"{day.isoformat()}.html").write_text(pages[day], encoding="utf-8")
@@ -281,6 +283,48 @@ class NightlyBloodFilesTest(Built):
         guide = self.read("llms.txt")
         for wanted in ("Nightly Blood", f"`nightly` from {agent.NIGHTLY_SINCE}", f"From {agent.NIGHTLY_SINCE} on"):
             self.assertIn(wanted, guide, wanted)
+        self.assertEqual(agent.check(self.root), [])
+
+
+class TestPromptFilesTest(Built):
+    """A brief from 2026-12-30 on: the try item's editor-authored test prompt comes through whole — into the JSON
+    as `try_next[].prompt`, a key the editions before do not carry, and into the Markdown under its own heading —
+    with nothing of it leaking into the visible sections, and the guide naming it."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.publish(WATCHLIST_DAY, DAY)
+
+    def test_the_json_holds_the_prompt_whole_and_the_older_editions_hold_none(self):
+        (item,) = self.read(f"data/{WATCHLIST_DAY.isoformat()}.json")["try_next"]
+        self.assertEqual(item["prompt"], briefs.PROMPT)
+        self.assertNotIn("prompt", self.read(f"data/{DAY.isoformat()}.json")["try_next"][0])
+
+    def test_the_prompt_leaks_nowhere_into_the_visible_sections(self):
+        data = self.read(f"data/{WATCHLIST_DAY.isoformat()}.json")
+        (item,) = data["try_next"]
+        sections = json.dumps(data["sections"], ensure_ascii=False)
+        self.assertNotIn(briefs.PROMPT, sections)
+        self.assertNotIn(briefs.PROMPT, item["hypothesis"])
+        self.assertNotIn(briefs.PROMPT, item["pass_fail"])
+
+    def test_the_markdown_carries_the_prompt_under_its_own_heading(self):
+        markdown = self.read(f"{WATCHLIST_DAY.isoformat()}.md")
+        self.assertIn("### Test prompt: Count the night editor's tokens", markdown)
+        self.assertIn(f"```text\n{briefs.PROMPT}\n```", markdown)
+        self.assertLess(markdown.index("## Lab angles: try next"), markdown.index("### Test prompt:"))
+        self.assertIn("### Test prompt:", self.read("llms-full.txt"))
+        self.assertIn(briefs.PROMPT, self.read("llms-full.txt"))
+
+    def test_the_script_and_the_hidden_prompt_are_no_prose(self):
+        markdown = self.read(f"{WATCHLIST_DAY.isoformat()}.md")
+        self.assertNotIn("function", markdown)
+        self.assertNotIn("aria-live", markdown)
+
+    def test_the_guide_names_the_prompt_and_the_copy_button(self):
+        guide = self.read("llms.txt")
+        self.assertIn("`prompt`", guide)
+        self.assertIn("Test badge copies", guide)
         self.assertEqual(agent.check(self.root), [])
 
 

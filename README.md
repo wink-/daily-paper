@@ -40,7 +40,10 @@ Every edition is a brief, from 2026-12-21 on, with Laravel Watch from 2026-12-22
   handle and link, a gist in the author's terms, a kind, its media as text, and a verdict (**Test**, **Watch**,
   **Adopt**, **Park**) with an angle that keeps the claim apart from our read. Park is a fine answer;
 - **Lab angles: try next**: at most two time-boxed tests, each from a Test row, with its pass or fail written
-  first; and the **Editor's Note**.
+  first. From 2026-12-30 on, each test's **Test** badge is a button: clicking it copies that test's
+  editor-authored prompt — a complete, standalone task brief ready to paste into an agent's composer — to the
+  clipboard, with the prompt itself kept in a hidden block on the page and a status line announcing the copy.
+  A failed copy reveals the prompt, so it can be selected and copied by hand; and the **Editor's Note**.
 
 A quiet day is reported as a quiet day. Every claim links to its source, on GitHub or on X, and nothing is
 invented: a number inside a bookmark is its author's. The Rob's GitHub part covers public repositories only: a
@@ -74,8 +77,8 @@ Besides the HTML and the feed, every edition exists as data and as text, built f
 
 | File | What it holds |
 |---|---|
-| `data/YYYY-MM-DD.json` | The edition as data (`schema_version` 1): headline, dek, window, lead, sections as blocks, the ribbon, the signals, the bookmark ledger with `for_us` and `angle.claim` / `angle.ours`, the tests, and full addresses |
-| `YYYY-MM-DD.md` | The edition as Markdown |
+| `data/YYYY-MM-DD.json` | The edition as data (`schema_version` 1): headline, dek, window, lead, sections as blocks, the ribbon, the signals, the bookmark ledger with `for_us` and `angle.claim` / `angle.ours`, the tests (from 2026-12-30 on each with its `prompt` when the edition holds one), and full addresses |
+| `YYYY-MM-DD.md` | The edition as Markdown, each test prompt appended under `### Test prompt:` when the edition holds one |
 | `latest.json`, `latest.md` | The newest edition's two files |
 | `index.json` | Every edition, newest first: date, headline, dek and its addresses |
 | `llms.txt` | A short guide to the site: where to start, the address patterns, the field notes, the schedule |
@@ -91,9 +94,10 @@ An automation plays the night editor: it gathers the five sources read-only, wri
 [this archive](https://wink-.github.io/daily-paper/), then commits those two files. The instructions it follows,
 in full, are [`editor-prompt.md`](editor-prompt.md). It starts each edition from
 [`templates/edition-brief.html`](templates/edition-brief.html) and inlines
-[`templates/edition-brief.css`](templates/edition-brief.css) whole, so every edition looks the same; it reads the
-bookmark archive with [`scripts/parse_cards.py`](scripts/parse_cards.py), so every card's number, handle, link and
-media are the archive's own.
+[`templates/edition-brief.css`](templates/edition-brief.css) and
+[`templates/edition-brief.js`](templates/edition-brief.js) whole, so every edition looks and behaves the same; it
+reads the bookmark archive with [`scripts/parse_cards.py`](scripts/parse_cards.py), so every card's number,
+handle, link and media are the archive's own.
 
 A workflow then rebuilds `feed.xml` (`scripts/build_feed.py`) and the files for agents, commits them, and holds
 everything to the paper's shape. Four commands check that all of it holds:
@@ -101,11 +105,14 @@ everything to the paper's shape. Four commands check that all of it holds:
 - `python3 scripts/check_edition.py --check` exits 0 when every edition has the shape the prompt asks for — the
   brief's header, sections, groups, numbers boxes, activity tables, ledger, signals and tests, and its style sheet
   equal to the template's —, when the index lists each edition once, newest first, with its date, headline and
-  dek, and when the feed carries one entry per edition with the lead's title, summary and link. It exits 1
-  otherwise, naming each problem with its file and line. It reads nothing from the network and holds no view of
-  the facts: whether an edition is true is the editor's own check, step 10 of the prompt. Before a push the
-  workflow has not yet rebuilt the feed or written the new edition's files for agents, so the prompt runs it with
-  `--skip-feed`.
+  dek, and when the feed carries one entry per edition with the lead's title, summary and link. From 2026-12-30 on
+  it also holds a brief's one inline script to `templates/edition-brief.js`, byte for byte, its Test badges to the
+  copy-button shape, and each test's hidden prompt to its length and its public wording; a brief from that day may
+  carry the style sheet of an earlier revision of the file (named by its sha256 in the checker's history), and
+  every other button and script stays forbidden. It exits 1 otherwise, naming each problem with its file and
+  line. It reads nothing from the network and holds no view of the facts: whether an edition is true is the
+  editor's own check, step 10 of the prompt. Before a push the workflow has not yet rebuilt the feed or written
+  the new edition's files for agents, so the prompt runs it with `--skip-feed`.
 - `python3 scripts/build_feed.py --check` exits 0 when the committed feed is what the builder would write and
   `index.html` still links the feed.
 - `python3 scripts/build_agent_files.py --check` exits 0 when the files for agents are what the editions give.
