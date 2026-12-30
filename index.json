@@ -1,8 +1,17 @@
 {
  "schema_version": 1,
  "paper": "The Daily Paper",
- "updated_at": "2026-12-29T00:00:00Z",
+ "updated_at": "2026-12-30T00:00:00Z",
  "editions": [
+  {
+   "date": "2026-12-30",
+   "headline": "Blood rewires its cryptography in a day, and the lab folds Rune Factory into it",
+   "dek": "Two Blood releases in the window replaced OpenSSL with AWS-LC and Argon2, pushed the MCP package catalog to 128, and drew a new prebuilt-libraries repository — while the lab parked rune-factory for Blood's own UI kit.",
+   "layout": "brief",
+   "html": "https://wink-.github.io/daily-paper/2026-12-30.html",
+   "json": "https://wink-.github.io/daily-paper/data/2026-12-30.json",
+   "markdown": "https://wink-.github.io/daily-paper/2026-12-30.md"
+  },
   {
    "date": "2026-12-29",
    "headline": "OpenCode 2.7.0 retires webfetch and moves fetching into Code Mode",
