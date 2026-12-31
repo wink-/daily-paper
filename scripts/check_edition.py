@@ -514,6 +514,40 @@ def check_placeholders(report: Report, file: str, doc: Node) -> None:
             report.add(file, "placeholders", f'the page still holds "{placeholder}": text that was meant to be replaced', line)
 
 
+# A verb of state set directly beside a pull-request link. The checker contacts nothing, so it holds the claim to
+# the one word that says the state was read: "merged" in the sentence around it.
+STATE_BESIDE_PULL = re.compile(
+    r'(?:<a\b[^>]*href="[^"]*/pull/\d+"[^>]*>\s*(?P<in_link>landed|arrived|shipped)\b'          # the verb is the link's own words
+    r'|(?P<before_link>landed|arrived|shipped)\b\s*(?=<a\b[^>]*href="[^"]*/pull/\d+")'           # the verb directly before the link
+    r'|<a\b[^>]*href="[^"]*/pull/\d+"[^>]*>[^<]*</a>\s*(?P<after_link>landed|arrived|shipped)\b)',  # the verb directly after the link
+    re.IGNORECASE)
+SENTENCE_EDGE = re.compile(r'[.!?](?=[\s<]|$)|</?(?:p|div|li|h[1-6]|ul|ol|aside|article|section|table|tr|td|th|blockquote|footer|header)\b',
+                           re.IGNORECASE)
+MERGED_WORD = re.compile(r"\bmerged\b", re.IGNORECASE)
+
+
+def sentence_of(text: str, start: int, end: int) -> str:
+    """The sentence `text[start:end]` sits in, cut at sentence marks and block tags."""
+    left = 0
+    for edge in SENTENCE_EDGE.finditer(text, 0, start):
+        left = edge.end()
+    right = SENTENCE_EDGE.search(text, end)
+    return text[left:right.start() if right else len(text)]
+
+
+def check_state_verbs(report: Report, file: str, text: str) -> None:
+    """A pull request called "landed", "arrived" or "shipped" right beside its /pull/ link: a claim of state the
+    checker can see in the text alone, reported unless the sentence says "merged". A verb with other words, or a
+    parenthesis, between it and the link is beyond a text rule; the prompt's own checks carry those."""
+    for found in STATE_BESIDE_PULL.finditer(text):
+        if MERGED_WORD.search(sentence_of(text, found.start(), found.end())):
+            continue
+        verb = (found.group("in_link") or found.group("before_link") or found.group("after_link")).lower()
+        line = text.count("\n", 0, found.start()) + 1
+        report.add(file, "state", f'a pull request is called "{verb}" right beside its /pull/ link; the state is the API\'s to say: '
+                   '"merged" with `merged_at` inside the window, or the pull request is opened or proposed', line)
+
+
 def check_style(report: Report, file: str, css: str, line: int, root: Path, ids: set[str]) -> None:
     """A style sheet or a style attribute that stays inside the page. What is commented out is not style."""
     css = CSS_COMMENT.sub("", css)
@@ -1365,7 +1399,8 @@ def check_edition(path: Path, day: dt.date, root: Path, report: Report, pending:
     """One edition against the shape; its lead when the lead could be read. A reference in `pending` may name a file that is
     not there yet: before a push, the workflow has not written this edition's files for agents."""
     file = path.name
-    doc, problems = parse_page(path.read_text(encoding="utf-8", errors="replace"))
+    raw = path.read_text(encoding="utf-8", errors="replace")
+    doc, problems = parse_page(raw)
     for line, message in problems:
         report.add(file, "structure", message, line)
 
@@ -1524,6 +1559,7 @@ def check_edition(path: Path, day: dt.date, root: Path, report: Report, pending:
                 if problem:
                     report.add(file, "links", f'<a href="{norm(href)}"> does not resolve: {problem}', line)
 
+    check_state_verbs(report, file, raw)
     check_placeholders(report, file, doc)
     return lead
 

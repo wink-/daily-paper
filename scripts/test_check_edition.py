@@ -619,6 +619,62 @@ class SelfContainedTest(Sandbox):
         ])
 
 
+class StateVerbsTest(Sandbox):
+    """A state verb set right beside a pull-request link: what the checker can hold to without the API.
+
+    The checker contacts nothing, so a claim of state is held to the one word that says it was read:
+    a sentence that sets "landed", "arrived" or "shipped" directly beside a /pull/ link must say "merged".
+    """
+
+    PULL = '<a href="https://github.com/anomalyco/hex/pull/4174">#4174</a>'
+    RELEASE = '<a href="https://github.com/anomalyco/darkline/releases/tag/v1.0.0">v1.0.0</a>'
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.publish(D1)
+
+    def message(self, verb: str) -> str:
+        return (f'a pull request is called "{verb}" right beside its /pull/ link; the state is the API\'s to say: '
+                '"merged" with `merged_at` inside the window, or the pull request is opened or proposed')
+
+    def only(self, prose: str, verb: str | None) -> None:
+        try:
+            line = self.rewrite(D1, SOURCE, prose)
+            self.assertEqual(self.problems(), [self.problem(line, self.message(verb))] if verb else [])
+        finally:
+            self.whole_again(D1)
+
+    def test_a_state_verb_beside_a_pull_request_link_is_reported_unless_the_sentence_says_merged(self):
+        # The audit of 2026-12-31 found open pull requests called "arrived". The checker has no API access; what it
+        # can hold to is the text: a verb of state set directly beside a pull-request link, with no word of merge
+        # in the sentence, is reported.
+        for prose, verb in (
+            (f'The queue fix {self.PULL} landed in the window.', "landed"),            # the link, then the verb
+            (f'The queue fix landed {self.PULL} in the window.', "landed"),            # the verb, then the link
+            (f'The queue fix <a href="https://github.com/anomalyco/hex/pull/4174">landed</a> in the window.',
+             "landed"),                                                                # the verb is the link's own words
+            (f'The routes {self.PULL} arrived for tokendance.', "arrived"),
+            (f'The build {self.PULL} shipped in the window.', "shipped"),
+            (f'The queue fix landed {self.PULL}, merged at 03:54 UTC.', None),         # the sentence says merged
+            (f'The queue fix {self.PULL} landed at 20:13 UTC; the pull request is merged.', None),
+        ):
+            with self.subTest(verb=verb):
+                self.only(prose, verb)
+
+    def test_a_release_link_a_parenthesis_and_loose_prose_are_not_state_claims(self):
+        # The rule holds a verb to a pull-request link set directly beside it. A release link is not a pull
+        # request; a verb with other words, or a parenthesis, between it and the link is beyond a text rule and
+        # stays with the prompt's own rules.
+        for prose in (
+            f'The release {self.RELEASE} landed at 20:13 UTC with the copy fix.',
+            f'A fix landed ({self.PULL}) and more besides.',
+            f'A fix landed for the queue {self.PULL} in the window.',
+            f'{self.PULL} and the queue fix landed there.',
+        ):
+            with self.subTest(prose=prose):
+                self.only(prose, None)
+
+
 class IndexTest(Sandbox):
     def setUp(self) -> None:
         super().setUp()
@@ -1233,6 +1289,30 @@ class RepositoryTest(unittest.TestCase):
             "read back from the card that describes them and counted as that card counts trains",
         ):
             self.assertIn(must, prompt, must)
+
+    def test_the_prompt_verifies_a_state_verb_against_merged_at_and_counts_whole_lists_and_named_suites(self):
+        # Four rules from the 2026-12-31 audit: open pull requests called arrived and added; a pull request merged
+        # hours after a canary was said to have shipped in it; "seventeen merges:" written over seven names; and
+        # a test-count parenthetical that named only some of the suites it covered.
+        prompt = (REPOSITORY / "editor-prompt.md").read_text(encoding="utf-8")
+        for must in (
+            "is read again first, `merged` true with `merged_at` inside the window, before the verb is written",
+            "an open pull request is proposed or opened, whatever its card says",
+            "What a release or a canary holds is read from that release's own notes",
+            "and from nothing that merged after the cut",
+            "a pull request merged after the canary is merged to main, not yet in a canary",
+            "That is the rule for every list the edition makes, in every section and in the Editor's Note alike",
+            "seven of the seventeen merges, never seventeen merges over seven names",
+            "A parenthetical after a count of tests or cases names every suite the count covers",
+            "and the count is read back from each of them",
+            "It also refuses a state verb",
+            "set directly beside a pull-request link",
+        ):
+            self.assertIn(must, prompt, must)
+        # Section 9 keeps the writing rules beside the counts they belong to; section 11 checks them.
+        section9 = prompt.split("## 9. ", 1)[1].split("## 10. ", 1)[0]
+        self.assertIn("in every section and in the Editor's Note", section9)
+        self.assertIn("names every suite the count covers", section9)
 
     def test_the_prompt_allows_a_tracked_repositorys_zero_activity_disclosure(self):
         # A correction of the 2026-12-30 edition: "not named in the Editor's Note" read as forbidding an honest
