@@ -1,8 +1,17 @@
 {
  "schema_version": 1,
  "paper": "The Daily Paper",
- "updated_at": "2026-12-30T00:00:00Z",
+ "updated_at": "2026-12-31T00:00:00Z",
  "editions": [
+  {
+   "date": "2026-12-31",
+   "headline": "OpenCode rebuilt its front end in one window: a Rust client preview, a Desktop browser relay, four mobile trains",
+   "dek": "Anomaly shipped opencode-native 0.1.0-preview.11 with the 2.7.0 server bundled, made browse v0.5.4 the relay peer for Desktop's embedded browser, and published two iOS and two Android builds — while Blood prepared v0.0.29.",
+   "layout": "brief",
+   "html": "https://wink-.github.io/daily-paper/2026-12-31.html",
+   "json": "https://wink-.github.io/daily-paper/data/2026-12-31.json",
+   "markdown": "https://wink-.github.io/daily-paper/2026-12-31.md"
+  },
   {
    "date": "2026-12-30",
    "headline": "Blood rewires its cryptography in a day, and the lab folds Rune Factory into it",
