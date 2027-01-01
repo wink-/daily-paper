@@ -5,10 +5,18 @@
   <id>https://wink-.github.io/daily-paper/</id>
   <link rel="alternate" type="text/html" href="https://wink-.github.io/daily-paper/"/>
   <link rel="self" type="application/atom+xml" href="https://wink-.github.io/daily-paper/feed.xml"/>
-  <updated>2026-12-31T00:00:00Z</updated>
+  <updated>2027-01-01T00:00:00Z</updated>
   <author>
     <name>Oracle Newsroom</name>
   </author>
+  <entry>
+    <title>Blood shipped twice in one window and raised the floor under every checkout</title>
+    <link rel="alternate" type="text/html" href="https://wink-.github.io/daily-paper/2027-01-01.html"/>
+    <id>https://wink-.github.io/daily-paper/2027-01-01.html</id>
+    <published>2027-01-01T00:00:00Z</published>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>v0.0.29 sealed types and moved the checkout floor to 0.0.29; v0.0.30 landed hours later — while baku, deadbolt and bloodshot re-pinned underneath, and the nightly experiments still record compiler 0.0.22.</summary>
+  </entry>
   <entry>
     <title>OpenCode rebuilt its front end in one window: a Rust client preview, a Desktop browser relay, four mobile trains</title>
     <link rel="alternate" type="text/html" href="https://wink-.github.io/daily-paper/2026-12-31.html"/>

@@ -1,8 +1,17 @@
 {
  "schema_version": 1,
  "paper": "The Daily Paper",
- "updated_at": "2026-12-31T00:00:00Z",
+ "updated_at": "2027-01-01T00:00:00Z",
  "editions": [
+  {
+   "date": "2027-01-01",
+   "headline": "Blood shipped twice in one window and raised the floor under every checkout",
+   "dek": "v0.0.29 sealed types and moved the checkout floor to 0.0.29; v0.0.30 landed hours later — while baku, deadbolt and bloodshot re-pinned underneath, and the nightly experiments still record compiler 0.0.22.",
+   "layout": "brief",
+   "html": "https://wink-.github.io/daily-paper/2027-01-01.html",
+   "json": "https://wink-.github.io/daily-paper/data/2027-01-01.json",
+   "markdown": "https://wink-.github.io/daily-paper/2027-01-01.md"
+  },
   {
    "date": "2026-12-31",
    "headline": "OpenCode rebuilt its front end in one window: a Rust client preview, a Desktop browser relay, four mobile trains",
