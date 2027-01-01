@@ -51,7 +51,7 @@
   },
   {
    "type": "paragraph",
-   "text": "For us: the nightly experiments record compiler 0.0.22, now five versions behind the train that raised the floor. The checkout-floor refusal is measurable cheaply — the test below calibrates it before anyone migrates in anger. Watch the pin gap widen or close: it is the single best number for how fast this language is moving under its own users.",
+   "text": "For us: the nightly experiments record compiler 0.0.22, now seven versions behind the train that raised the floor. The checkout-floor refusal is measurable cheaply — the test below calibrates it before anyone migrates in anger. Watch the pin gap widen or close: it is the single best number for how fast this language is moving under its own users.",
    "links": []
   }
  ],
@@ -92,7 +92,7 @@
        ]
       },
       {
-       "text": "Motion [claim] opencode refreshed its models.dev catalogs the morning models.dev merged 86 provider syncs. [ours] model metadata reaches our tools in hours; re-check when the next launch's price row lands. opencode #77697",
+       "text": "Motion [claim] opencode refreshed its models.dev catalogs the morning models.dev merged 86 provider pulls, most of them the automated catalog syncs. [ours] model metadata reaches our tools in hours; re-check when the next launch's price row lands. opencode #77697",
        "links": [
         {
          "text": "opencode #77697",
@@ -949,7 +949,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "OpenCode Desktop opens a bridge to MCP Apps — Merged at 10:26 UTC: Desktop now accepts ui/message and ui/update-model-context from MCP Apps (#77948), and refreshes Claude Agent models when Claude Code is upgraded while running (#77946). Two open pulls extend the surfaces around it: a tool-dedup-guard plugin for within-turn call repetition (#77935) and a TUI command to open the current session in the web interface (#77964). — anomalyco/opencode · PR — Why it matters: MCP Apps reaching Desktop's UI is the agent-UI seam our console glue sits on, and the dedup-guard pull is a plugin pattern we could adopt wholesale.",
+       "text": "OpenCode Desktop opens a bridge to MCP Apps — Merged at 10:26 and 10:21 UTC: Desktop now accepts ui/message and ui/update-model-context from MCP Apps (#77948), and refreshes Claude Agent models when Claude Code is upgraded while running (#77946). Two open pulls extend the surfaces around it: a tool-dedup-guard plugin for within-turn call repetition (#77935) and a TUI command to open the current session in the web interface (#77964). — anomalyco/opencode · PR — Why it matters: MCP Apps reaching Desktop's UI is the agent-UI seam our console glue sits on, and the dedup-guard pull is a plugin pattern we could adopt wholesale.",
        "links": [
         {
          "text": "#77948",
@@ -974,7 +974,7 @@
        ]
       },
       {
-       "text": "Rune feeds its popups, selection and text stacks — 72 commits, 72 merges: popups expose clock, memory clipboard and a11y JSON on PopupHost (#13926), selection gains El::selection_drag_image for OS text drag-out (#13928), and two render fixes land — sliver AAA masks skipped while a fill outline changes (#13935) and unseen-layer cache eviction (#13934). Two web-text issues opened in the window: kerning landing on the wrong glyph (#13936) and macOS System font widths on 2x displays (#13937). — anomalyco/rune · PR — Why it matters: Rune is the UI layer Hex, Desktop and the blood-web siblings ride; the web-text issues are the portability bugs our own Rune experiments would hit first.",
+       "text": "Rune feeds its popups, selection and text stacks — 72 commits, 72 merges: popups expose clock, memory clipboard and a11y JSON on PopupHost (#13926), selection gains El::selection_drag_image for OS text drag-out (#13928), and two render fixes land — sliver AAA masks skipped while a fill outline changes (#13935) and unseen-layer cache eviction (#13934). Two web-text issues opened and since closed in the window: kerning landing on the wrong glyph (#13936) and macOS System font widths on 2x displays (#13937). — anomalyco/rune · PR — Why it matters: Rune is the UI layer Hex, Desktop and the blood-web siblings ride; the web-text issues are the portability bugs our own Rune experiments would hit first.",
        "links": [
         {
          "text": "#13926",
@@ -1015,7 +1015,7 @@
     },
     {
      "type": "paragraph",
-     "text": "The window's 47 releases come from ten repositories: switchblade 15 (v0.1.25 through v0.1.39, a production promote per train-stop), darkline 12 (v1.9.17 through v1.10.7 plus two iOS betas), opencode-mobile 4 (two iOS, two Android), crypt 4 (v0.3.5 through v0.3.8), bleed 3 (desktop alphas through alpha.14), blood-p2p 3 (v0.3.0 through v0.4.1, after a security-audit sweep), blood-sound 2 (v0.1.1 and v0.2.0, within hours of the repository's creation, v0.2.0 targeting Blood 0.0.29), blood 2 (v0.0.29, v0.0.30), bloodshot 1 (v0.1.2) and isocast 1 (0.0.19 Alpha). Merges ran at blood's squash cadence: 1411 pull requests merged organization-wide, 555 of them in blood.",
+     "text": "The window's 47 releases come from ten repositories: switchblade 15 (v0.1.25 through v0.1.39), darkline 12 (v1.9.17 through v1.10.7 plus two iOS betas), opencode-mobile 4 (two iOS, two Android), crypt 4 (v0.3.5 through v0.3.8), bleed 3 (desktop alphas through alpha.14), blood-p2p 3 (v0.3.0 through v0.4.1, after a security-audit sweep), blood-sound 2 (v0.1.1 and v0.2.0, within hours of the repository's creation, v0.2.0 targeting Blood 0.0.29), blood 2 (v0.0.29, v0.0.30), bloodshot 1 (v0.1.2) and isocast 1 (0.0.19 Alpha). Merges ran at blood's squash cadence: 1411 pull requests merged organization-wide, 555 of them in blood.",
      "links": [
       {
        "text": "v0.1.39",
@@ -1134,7 +1134,7 @@
        ]
       },
       {
-       "text": "models.dev: three new providers queue, the catalogs sync themselves — 94 provider pull requests opened, 86 merged — the automated catalog syncs (OpenRouter, NanoGPT, Hugging Face and more) — while three new providers queue: Raconasu AI with a DeepSeek V4.1 Flash route (#18599), Inferway with 29 Chat Completions models (#18600) and abliterated coralbricks families (#18598). Open issues: a missing Agnes 3.1 row (#18601) and corrected reasoning and tool-choice values for six OpenAI, OpenCode and Codex models (#18572). — anomalyco/models.dev · PR — Why it matters: the catalog our model tests read before anything else; a new model's row now lands within hours, and this edition's Grok 5 watch below rides the same lane.",
+       "text": "models.dev: three new providers queue, the catalogs sync themselves — 94 provider pull requests opened, 86 merged, most of them the automated catalog syncs (OpenRouter, NanoGPT, Hugging Face and more) — while three new providers queue: Raconasu AI with a DeepSeek V4.1 Flash route (#18599), Inferway with 29 Chat Completions models (#18600) and abliterated coralbricks families (#18598). Open issues: a missing Agnes 3.1 row (#18601) and corrected reasoning and tool-choice values for six OpenAI, OpenCode and Codex models (#18572). — anomalyco/models.dev · PR — Why it matters: the catalog our model tests read before anything else; a new model's row now lands within hours, and this edition's Grok 5 watch below rides the same lane.",
        "links": [
         {
          "text": "#18599",
@@ -1207,7 +1207,7 @@
        ]
       },
       {
-       "text": "Deadbolt swaps its Rust app for a Blood rewrite — 130 commits and 12 README revisions in one window: \"Replace the Rust app with the Blood rewrite\" (#535) and \"Blood v0.0.28, fold Kit's open work, Windows CI\" (#536) merged, the macOS AutoFill credential provider is Blood with \"no Swift left\", and the README grew self-host docs and crypto backend rules. Open issue: post-quantum SSH keys (#537). — anomalyco/deadbolt · PR — Why it matters: another production app crossing the same Rust-to-Blood line baku crossed; the pattern is now routine, and deadbolt's e2e cores (iOS and Android joining) show the rewrite keeping its surfaces.",
+       "text": "Deadbolt swaps its Rust app for a Blood rewrite — 130 commits and 12 README revisions in one window: \"Replace the Rust app with the Blood rewrite\" (#535) and \"Blood v0.0.28, fold Kit's open work, Windows CI\" (#536) merged, the README lists the macOS side as \"Touch ID helper (macos/enclave) and AutoFill provider (macos/autofill), both Blood\", and grew self-host docs (c31b8724) and crypto backend rules. Open issue: post-quantum SSH keys (#537). — anomalyco/deadbolt · PR — Why it matters: another production app crossing the same Rust-to-Blood line baku crossed; the pattern is now routine, and deadbolt's e2e cores (iOS and Android joining) show the rewrite keeping its surfaces.",
        "links": [
         {
          "text": "#535",
@@ -1216,6 +1216,14 @@
         {
          "text": "#536",
          "href": "https://github.com/anomalyco/deadbolt/pull/536"
+        },
+        {
+         "text": "Touch ID helper (macos/enclave) and AutoFill provider (macos/autofill), both Blood",
+         "href": "https://github.com/anomalyco/deadbolt/blob/b7ada0aa1627a4f2929872bca0194ab9f6ef04de/README.md"
+        },
+        {
+         "text": "c31b8724",
+         "href": "https://github.com/anomalyco/deadbolt/commit/c31b872442d435b1cc42c41bb6fa7305131d25f1"
         },
         {
          "text": "#537",
@@ -3950,8 +3958,8 @@
   },
   {
    "kind": "motion",
-   "text": "Motion [claim] opencode refreshed its models.dev catalogs the morning models.dev merged 86 provider syncs. [ours] model metadata reaches our tools in hours; re-check when the next launch's price row lands. opencode #77697",
-   "claim": "opencode refreshed its models.dev catalogs the morning models.dev merged 86 provider syncs.",
+   "text": "Motion [claim] opencode refreshed its models.dev catalogs the morning models.dev merged 86 provider pulls, most of them the automated catalog syncs. [ours] model metadata reaches our tools in hours; re-check when the next launch's price row lands. opencode #77697",
+   "claim": "opencode refreshed its models.dev catalogs the morning models.dev merged 86 provider pulls, most of them the automated catalog syncs.",
    "ours": "model metadata reaches our tools in hours; re-check when the next launch's price row lands. opencode #77697",
    "links": [
     {
