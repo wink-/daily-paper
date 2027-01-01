@@ -1328,6 +1328,30 @@ class RepositoryTest(unittest.TestCase):
         self.assertEqual(prompt.count("a tracked repository with no row may be named there to disclose that it had no activity in the window"),
                          2, "the gathering rules say it of Vercel and of Laravel, in the same words")
 
+    def test_the_prompt_names_a_versions_reference_and_anchors_each_quotation_to_its_revision(self):
+        # The audit of 2027-01-01: a lead counted five versions behind the train without naming the version the
+        # count was measured against, and a card quoted words the README does not hold at the commit linked and
+        # said the README grew self-host docs it does not hold there.
+        prompt = (REPOSITORY / "editor-prompt.md").read_text(encoding="utf-8")
+        for must in (
+            "names the version it is measured against",
+            "computed from the release list",
+            "right after the comparative",
+            'as in "five versions behind 0.0.29"',
+            "read again after the last edit",
+            "a README's words are in that README at the commit linked",
+            "words from a pull request's description are attributed to the pull request",
+            "never says a document grew, added or now holds",
+            "no text rule can hold a quotation to the bytes at a revision",
+            "it also refuses a count of versions",
+        ):
+            self.assertIn(must, prompt, must)
+        section9 = prompt.split("## 9. ", 1)[1].split("## 10. ", 1)[0]
+        self.assertIn("names the version it is measured against", section9)
+        section11 = prompt.split("## 11. ", 1)[1].split("## 12. ", 1)[0]
+        self.assertIn("it also refuses a count of versions", section11)
+        self.assertEqual(len(re.findall(r"(?m)^- \*\*", section11)), 6, "section 11 holds six checks")
+
     def test_the_repository_passes_before_a_push_too(self):
         out, err = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):

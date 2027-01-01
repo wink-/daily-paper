@@ -135,6 +135,11 @@ TEST_PROMPT_ID = re.compile(r"^try-\d+-prompt$")
 TEST_PROMPT_LEN = (400, 6000)  # a complete, standalone task brief, in characters
 TEST_PROMPT_MARKERS = ("{{", "}}", "todo", "tbd", "<title>", "lorem ipsum")  # a prompt is finished, not a form
 TEST_PROMPT_PRIVATE = ("/home/", "/tmp/", "~/", "workspaces/", "ses_", "aut_")  # nothing of the machine it was written on
+# A count of versions compared with a reference ("five versions behind", "seven releases since"): from
+# VERSION_REFERENCE_SINCE on, the comparative carries the reference version, major.minor.patch, right after it —
+# the shape the checker can hold the count to without the release list. The editions before keep the wording
+# they were written with.
+VERSION_REFERENCE_SINCE = dt.date(2027, 1, 2)
 # The style sheets briefs were built with, by the revision of the style file that gave them: (first day, last day,
 # sha256 of the sheet's bytes). An edition before TEST_PROMPT_SINCE may carry one of these; from TEST_PROMPT_SINCE
 # on, the `<style>` is `templates/edition-brief.css` as the repository holds it, byte for byte.
@@ -546,6 +551,34 @@ def check_state_verbs(report: Report, file: str, text: str) -> None:
         line = text.count("\n", 0, found.start()) + 1
         report.add(file, "state", f'a pull request is called "{verb}" right beside its /pull/ link; the state is the API\'s to say: '
                    '"merged" with `merged_at` inside the window, or the pull request is opened or proposed', line)
+
+
+# A count of versions compared with a reference: "five versions behind", "seven releases since", "two trains
+# ahead". The checker contacts nothing and reads no release list, so it holds the count to the shape the prompt
+# prescribes: the reference version, major.minor.patch, named right after the comparative. A version elsewhere
+# in the sentence — the pin the count starts from — does not name the reference.
+COMPARATIVE_COUNT = re.compile(
+    r"\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|few|several|many)\s+"
+    r"(?:versions?|releases?|trains?|pins?)\s+(behind|ahead|since)\b", re.IGNORECASE)
+REFERENCE_AFTER = re.compile(
+    r"(?:[\s,;:\u2014\u2013-]+|<[^>]+>|\b(?:of|by|the|a|an|at|its|compiler|release|version|pin|train|tag)\b)*"
+    r"\d+\.\d+\.\d+")
+
+
+def check_version_reference(report: Report, file: str, text: str) -> None:
+    """A count of versions — five versions behind, seven releases since — whose comparative carries no reference
+    version after it, in the sentence: a claim about the release list the checker cannot read, reported unless
+    the count names what it is counted against, as "five versions behind 0.0.29" does."""
+    for found in COMPARATIVE_COUNT.finditer(text):
+        right = SENTENCE_EDGE.search(text, found.end())
+        tail = text[found.end(): right.start() if right else len(text)]
+        if REFERENCE_AFTER.match(tail):
+            continue
+        line = text.count("\n", 0, found.start()) + 1
+        report.add(file, "version reference",
+                   f'a count says "{found.group(0)}" without the version it is counted against: the reference '
+                   '(major.minor.patch) is computed from the release list and named right after the comparative, '
+                   'as in "five versions behind 0.0.29"', line)
 
 
 def check_style(report: Report, file: str, css: str, line: int, root: Path, ids: set[str]) -> None:
@@ -1560,6 +1593,8 @@ def check_edition(path: Path, day: dt.date, root: Path, report: Report, pending:
                     report.add(file, "links", f'<a href="{norm(href)}"> does not resolve: {problem}', line)
 
     check_state_verbs(report, file, raw)
+    if day >= VERSION_REFERENCE_SINCE:
+        check_version_reference(report, file, raw)
     check_placeholders(report, file, doc)
     return lead
 
