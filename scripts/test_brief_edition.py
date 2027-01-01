@@ -1126,6 +1126,65 @@ class TestPromptTest(Sandbox):
         self.assertOne("holds <button>, a button")
 
 
+class VersionReferenceTest(Sandbox):
+    """A count of versions compared with a reference: five versions behind, seven releases since.
+
+    The checker contacts nothing and reads no release list, so it holds the count to the shape the prompt
+    prescribes: the reference version, major.minor.patch, named right after the comparative. A version elsewhere
+    in the sentence — the pin the count starts from — does not name the reference.
+    """
+
+    DAY = dt.date(2027, 1, 2)  # the first brief the rule holds
+    NOTE = "<p>What the day added up to.</p>"  # the Editor's Note sentence the sound brief carries
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.edition(self.DAY, page=watchlist_brief(self.DAY))
+
+    def note(self, prose: str) -> None:
+        """The sound brief with its Editor's Note sentence replaced by `prose`."""
+        self.edition(self.DAY, page=watchlist_brief(self.DAY))
+        self.rewrite(self.DAY, self.NOTE, f"<p>{prose}</p>")
+
+    def test_a_comparative_without_its_reference_is_reported(self):
+        # The audit of 2027-01-01 found a lead that counted five versions behind the train without naming the
+        # version the five were counted against: its sentence held the pin, 0.0.22, and that named no reference.
+        for prose in (
+            "For us: the nightly experiments record compiler 0.0.22, now five versions behind the train that raised the floor.",
+            "The pin sits five versions behind, and the release list shows the train.",
+            "Seven releases since the train that raised the floor.",
+        ):
+            with self.subTest(prose=prose):
+                self.note(prose)
+                self.assertOne("without the version it is counted against")
+
+    def test_the_reference_right_after_the_comparative_passes(self):
+        for prose in (
+            "The nightly experiments record compiler 0.0.22, now five versions behind 0.0.29.",
+            "Seven releases since 0.0.22, the pin the experiments record.",
+            "The compiler is five versions behind the 0.0.29 train.",
+        ):
+            with self.subTest(prose=prose):
+                self.note(prose)
+                self.assertEqual(self.problems(), [])
+
+    def test_a_behind_or_an_ahead_that_counts_no_versions_is_not_a_version_count(self):
+        for prose in (
+            "Rolling them behind sample rates is the disciplined version of a scary migration.",
+            "The Rust twin is weeks behind, not years.",
+            "the busy family is one notch ahead of it",
+        ):
+            with self.subTest(prose=prose):
+                self.note(prose)
+                self.assertEqual(self.problems(), [])
+
+    def test_a_brief_before_the_rule_is_not_held(self):
+        before = dt.date(2026, 12, 30)
+        self.edition(before, page=watchlist_brief(before))
+        self.rewrite(before, self.NOTE, "<p>Five versions behind the train that raised the floor.</p>")
+        self.assertEqual(self.problems(), [])
+
+
 class RepositoryTest(unittest.TestCase):
     def test_the_template_carries_the_style_sheet_whole(self):
         template = (REPOSITORY / "templates" / "edition-brief.html").read_text(encoding="utf-8")
