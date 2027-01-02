@@ -53,7 +53,7 @@
   },
   {
    "type": "paragraph",
-   "text": "The adoption is the story. OpenCode merged the bump to blood-p2p 0.8.1 (#78201) at 09:49 UTC and a desktop fix for dropped half-closed P2P streams (#78197) at 09:19. Baku replaced its farm transport with blood-p2p v0.7.0 (#783) and shipped a pure-Blood runtime on Blood 0.0.30 under an MIT license (#772). Deadbolt's commits upgraded it to blood-p2p v2 and replaced four-word pairing codes with 22-character token pairing. A new repo joined the org inside the window: blood-git, whose README calls bgit \"a fast, clean-room Git implementation written in Blood\" covering 117 commands.",
+   "text": "The adoption is the story. OpenCode merged the bump to blood-p2p 0.8.1 (#78201) at 09:49 UTC and a desktop fix for dropped half-closed P2P streams (#78197) at 09:19. Baku replaced its farm transport with blood-p2p v0.7.0 (#783) and shipped a pure-Blood runtime on Blood 0.0.30 under an MIT license (#772). Deadbolt's commits upgraded it to blood-p2p v2 and replaced four-word pairing codes with 22-character token pairing. A new repo joined the org inside the window: blood-git, whose README calls bgit \"A fast, clean-room Git implementation written in Blood\" covering 117 commands.",
    "links": [
     {
      "text": "#78201",
@@ -1079,7 +1079,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "Blood cut 19 releases in one day — every one a first-party tool — The wave, as the API lists it: bbat 0.1.0, bbench 0.1.0, bsed 0.1.0, bmd 0.1.0, bfzf 0.1.0, blood-loc 0.1.0, blood-sd 0.1.0, bwc 0.1.0, bawk 0.2.0, bjq 0.1.3, bpm 0.1.4, bdu 0.1.4, bfd 0.1.6, bdiff 0.2.4, bcsv 0.1.4, bsort 0.1.2, bgrep 0.1.10, btoml 0.2.1 and blood-tools 0.3.0. The homebrew-tap's 25 commits are the matching bottle bumps. — anomalyco/blood · blood-tools 0.3.0 — Why it matters: a language shipping its own coreutils wave is a language whose package story is being filled in fast — the lab's Blood tooling rides this train.",
+       "text": "Blood cut 19 releases in one day — every one a first-party tool — The wave, as the API lists it: bbat 0.1.0, bbench 0.1.0, bsed 0.1.0, bmd 0.1.0, bfzf 0.1.0, blood-loc 0.1.0, blood-sd 0.1.0, bwc 0.1.0, bawk 0.2.0, bjq 0.1.3, bpm 0.1.4, bdu 0.1.4, bfd 0.1.6, bdiff 0.2.4, bcsv 0.1.4, bsort 0.1.2, bgrep 0.1.10, btoml 0.2.1 and blood-tools 0.3.0. 19 of the homebrew-tap's 25 commits match the Blood tools; the other six are Switchblade. — anomalyco/blood · blood-tools 0.3.0 — Why it matters: a language shipping its own coreutils wave is a language whose package story is being filled in fast — the lab's Blood tooling rides this train.",
        "links": [
         {
          "text": "bbat 0.1.0",
@@ -1282,7 +1282,7 @@
        ]
       },
       {
-       "text": "tear's cloudflare() emulation aligned with workerd, fix by fix — Twelve of its 32 merged commits are workerd-alignment fixes: Cache API URL keys (#665), timingSafeEqual (#663), WebSocket READY_STATE constants (#657) and lost-connection leftovers (#671). One feature: open a Worker with R2 buckets when env supplies stand-ins (#669). — anomalyco/tear · #669 — Why it matters: tear is the deterministic simulation layer behind model-based testing; the closer it tracks workerd, the more of our Cloudflare-shaped code it can verify.",
+       "text": "tear's cloudflare() emulation aligned with workerd, fix by fix — Thirteen of its 32 commits are workerd-alignment fixes (fix(cloudflare): on main): Cache API URL keys (#665), timingSafeEqual (#663), WebSocket READY_STATE constants (#657) and lost-connection leftovers (#671). One feature: open a Worker with R2 buckets when env supplies stand-ins (#669). — anomalyco/tear · #669 — Why it matters: tear is the deterministic simulation layer behind model-based testing; the closer it tracks workerd, the more of our Cloudflare-shaped code it can verify.",
        "links": [
         {
          "text": "#665",
@@ -1410,7 +1410,7 @@
        ]
       },
       {
-       "text": "deadbolt moved to blood-p2p v2 — with an open secret-key issue — Its commits upgraded to Blood v0.0.30, blood-p2p v2 and blood-web, and replaced four-word SPAKE2 codes with 22-character token pairing. Issue #538 — open — reports the desktop app \"saves the 2SKD secret key in plaintext next to the vault (device.sk)\". — anomalyco/deadbolt · #538 — Why it matters: deadbolt is the mail client the lab's Nightmail-adjacent work watches; the open plaintext-key report is the one to track to a fix.",
+       "text": "deadbolt moved to blood-p2p v2 — with an open secret-key issue — Its commits upgraded to Blood v0.0.30, blood-p2p v2 and blood-web, and replaced four-word SPAKE2 codes with 22-character token pairing. Issue #538 — open — reports the desktop app \"saves the 2SKD secret key in plaintext next to the vault (device.sk)\". — anomalyco/deadbolt · #538 — Why it matters: deadbolt is the local-first password manager the lab's Nightmail-adjacent work watches; the open plaintext-key report is the one to track to a fix.",
        "links": [
         {
          "text": "#538",
@@ -1467,7 +1467,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "Isocast's 163 opened pull requests went in through 24 batch commits on main titled \"Merge #…\", so the API counts 0 merged for it — the pull requests themselves are closed, not merged. Watch whether the batch style survives the edge prerelease channel.",
+       "text": "Isocast's 163 opened pull requests went in through 21 batch commits on main titled \"Merge #…\" and three single-pull-request commits (#649, #650 and #664), so the API counts 0 merged for it — the pull requests themselves are closed, not merged. Watch whether the batch style survives the edge prerelease channel.",
        "links": [
         {
          "text": "edge",
@@ -1480,7 +1480,7 @@
        "links": []
       },
       {
-       "text": "OpenCode issue #78237 (open) asks to \"make every outbound data flow explicit in Settings, off by default\" — the exact disclosure surface a lab of agents should watch.",
+       "text": "OpenCode issue #78237 (open) asks to \"Make every outbound data flow explicit in Settings, off by default\" — the exact disclosure surface a lab of agents should watch.",
        "links": [
         {
          "text": "#78237",
@@ -1857,7 +1857,7 @@
        ]
       },
       {
-       "text": "AI SDK added Kimi K3.2 Flash and a tools-registry queue — \"feat(moonshotai): add Kimi K3.2 Flash and the medium and xhigh reasoning efforts\" (#26989) merged and was backported to the release-v6.x branch (#26990). Gateway model-settings syncs merged twice (#27012 with two backports). Open proposals add tools-registry entries — wayfern (#27013), ChronoVM (#27014), jevlin-supersearch (#27001) — and #27017 proposes resolving default models through per-model-type Gateway fallbacks. — vercel/ai · #26989",
+       "text": "AI SDK: Kimi K3.2 Flash proposed, tools-registry proposals queued — \"feat(moonshotai): add Kimi K3.2 Flash and the medium and xhigh reasoning efforts\" (#26989) merged and was backported to the release-v6.x branch (#26990). The gateway model-settings sync merged once (#27012) with two backports (#27010 v5, #27011 v6). Open proposals add tools-registry entries — wayfern (#27013), ChronoVM (#27014), jevlin-supersearch (#27001) — and #27017 proposes resolving default models through per-model-type Gateway fallbacks. — vercel/ai · #26989",
        "links": [
         {
          "text": "#26989",
@@ -1870,6 +1870,14 @@
         {
          "text": "#27012",
          "href": "https://github.com/vercel/ai/pull/27012"
+        },
+        {
+         "text": "#27010",
+         "href": "https://github.com/vercel/ai/pull/27010"
+        },
+        {
+         "text": "#27011",
+         "href": "https://github.com/vercel/ai/pull/27011"
         },
         {
          "text": "#27013",
@@ -2051,11 +2059,11 @@
        "links": []
       },
       {
-       "text": "Vercel-rs shows a pushed row with zero cells: its 06:39 UTC push touched no default-branch activity in the window. The row stays as the honest zero.",
+       "text": "Vercel-rs shows a pushed row with zero cells: its release-plz pushes at 18:34 UTC (and a pre-window push at 06:41 UTC; pushed_at 12:35 UTC) touched no default-branch activity in the window. The row stays as the honest zero.",
        "links": []
       },
       {
-       "text": "The AI SDK's per-model-type Gateway fallback proposal (#27017, open) would change what \"the default model\" means for every gateway caller — worth tracking before pinning anything on it.",
+       "text": "The AI SDK's per-model-type Gateway fallback proposal (#27017, open) would change what the default model means for every gateway caller — worth tracking before pinning anything on it.",
        "links": [
         {
          "text": "#27017",
@@ -2378,7 +2386,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "Framework merged 17 pull requests around performance and resilience — The perf pair: guessed model table names are now cached (#63284, merged) and multi-key sortBy reads each sort value once (#63287, merged). The resilience set: the scheduler no longer stops when when() / skip() throws (#63147), MySQL savepoint failures keep the original exception (#63285), and enum guards are accepted in auth() and Request::user() (#63286). — laravel/framework · #63284",
+       "text": "Framework merged 17 pull requests around performance and resilience — The perf pair: guessed model table names are now cached (#63284, merged) and multi-key sortBy reads each sort value once (#63287, merged). The resilience set: the scheduler no longer stops when when() / skip() throws (#63147), MySQL savepoint failures keep the original exception (#63285), and the enum-guard docblocks for auth() and Request::user() were corrected (#63286). — laravel/framework · #63284",
        "links": [
         {
          "text": "#63284",
@@ -2465,7 +2473,7 @@
     },
     {
      "type": "paragraph",
-     "text": "Three releases in the window — Horizon v5.53.0, Telescope v5.30.0 and Boost v2.11.3, each named above. The framework's 13 opened pull requests are typed-docblock and DynamoDB-batch work awaiting review; none of today's merges is a release yet.",
+     "text": "Three releases in the window — Horizon v5.53.0, Telescope v5.30.0 and Boost v2.11.3, each named above. The framework's 13 opened pull requests — three already merged (#63291, #63292, #63293) — are typed-docblock and DynamoDB-batch work awaiting review; none of today's merges is a release yet.",
      "links": []
     },
     {
@@ -2847,7 +2855,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "blood-forge moved to Blood 0.0.30 and merged three pull requests — Rob's six commits include the toolchain upgrade — \"Upgrade Blood toolchain to v0.0.30 (182.4 KB gz9, 0 imports)\" (726ade0a) — and the merged pull requests #4 (desk lift clearances and Studio 3MF export), #5 (invalid weld inputs and trailer BOMs) and #6 (shop units and wood layout validator), all opened and merged under the wink- account. — wink-/blood-forge · #6",
+       "text": "blood-forge moved to Blood 0.0.30 and merged three pull requests — Rob's six commits include the toolchain upgrade — \"Upgrade Blood toolchain to v0.0.30 (182.4 KB gz9, 0 imports)\" (726ade0a) — and the merged pull requests #4 (desk lift clearances and Studio 3MF export), #5 (invalid weld inputs and trailer BOMs) and #6 (shop units and wood layout validator), all merged under the wink- account (only #6 opened in the window). — wink-/blood-forge · #6",
        "links": [
         {
          "text": "726ade0a",
@@ -2952,7 +2960,7 @@
        "links": []
       },
       {
-       "text": "New public repositories in the window: none — the newest repository in the listing, opencode-hardwire, was created 2026-12-30. Opencode-todos was pushed since the window began but idle inside it, so it takes no row.",
+       "text": "New public repositories in the window: none — the newest repository in the listing, opencode-hardwire, was created 2026-12-30. Opencode-todos was last pushed at 2026-12-31T20:13Z, before the window, so it takes no row.",
        "links": []
       },
       {
@@ -2972,7 +2980,7 @@
      "ordered": false,
      "items": [
       {
-       "text": "Shoebox — a tabletop TCP/IP stack in pure Blood, proven from the bytes — A matchbox internet inside a deterministic CLI: three hosts, two learning switches, two LANs and a router, where every packet is forged from raw bytes with no sockets and no OS networking. Each send runs a real ARP exchange, prints every Ethernet frame in hex, and ends in a self-check computed from the frames themselves; dissect re-verifies any frame layer by layer and rejects a flipped bit with a named verdict. The evaluation records RESULT: PASS with an independent Python oracle at 82 checks, 0 failed, VM unit tests 9 of 9, VM property tests 128 of 128 cases, native tests 2 of 2, and a 237,592-byte release binary from 2,248 lines of Blood 0.0.30. — Tonight's seed: network protocols and packet plumbing; TWIST — must include a self-check, proof, or checksum. — For the lab's proof habit: a dissector that answers any hex frame with a named verdict — bad-fcs, bad-ipv4-checksum, bad-udp-checksum — exit 0 or 1, is the shape proofkit-style checks want before an agent is allowed to trust a byte string. — Past its docs' own limits — IPv4 and UDP only, fixed two-LAN routing, fracture proofs exhaustive for the one sample frame — this could grow into a small wire-proof library for Blood's ecosystem; the next step the docs point at is generalizing the single-bit fracture harness to arbitrary frames. — Why it's wild: every one of the sample frame's 512 Ethernet bits, 160 IPv4-header bits and 96 UDP bits is flipped and rejected — 768 of 768 — a tampered frame with a freshly forged valid FCS still dies on the UDP checksum, and an independent Python oracle re-implements the whole wire and agreed on all 82 checks. — Nightly free-agent experiment · 2027-01-02 · Blood 0.0.30",
+       "text": "Shoebox — a tabletop TCP/IP stack in pure Blood, proven from the bytes — A matchbox internet inside a deterministic CLI: three hosts, two learning switches, two LANs and a router, where every packet is forged from raw bytes with no sockets and no OS networking. Each send runs a real ARP exchange, prints every Ethernet frame in hex, and ends in a self-check computed from the frames themselves; dissect re-verifies any frame layer by layer and rejects a flipped bit with a named verdict. The evaluation records RESULT: PASS with an independent Python oracle at 82 checks, 0 failed, VM unit tests 9 of 9, VM property tests 128 of 128 cases, native tests 2 of 2, and a 237,592-byte release binary from 2,248 lines of Blood 0.0.30. — Tonight's seed: network protocols and packet plumbing; TWIST — must include a self-check, proof, or checksum. — For the lab's proof habit: a dissector that answers any hex frame with a named verdict — bad-fcs, bad-ipv4-checksum, bad-udp-checksum — exit 0 or 1, is the shape proofkit-style checks want before an agent is allowed to trust a byte string. — Past its docs' own limits — IPv4 and UDP only, fixed two-LAN routing, fracture proofs exhaustive for the one sample frame — this could grow into a small wire-proof library for Blood's ecosystem; the natural next step, ours to propose, is generalizing the single-bit fracture harness beyond the one sample frame. — Why it's wild: every one of the sample frame's 512 Ethernet bits, 160 IPv4-header bits and 96 UDP bits is flipped and rejected — 768 of 768 — a tampered frame with a freshly forged valid FCS still dies on the UDP checksum, and an independent Python oracle re-implements the whole wire and agreed on all 82 checks. — Nightly free-agent experiment · 2027-01-02 · Blood 0.0.30",
        "links": [
         {
          "text": "Blood 0.0.30",
@@ -3237,7 +3245,7 @@
        ]
       },
       {
-       "text": "Gstack (card 5): its README publishes its own eval losses — /review called \"a small lead, not a proven one\" — re-check when the gstack-evals board posts results for a version after v1.117.0.0.",
+       "text": "Gstack (card 5): its README publishes its own eval losses — /review called \"A small lead over plain Opus 5.6, not a proven one\" — re-check when the gstack-evals board posts results for a version after v1.117.0.0.",
        "links": [
         {
          "text": "5",
@@ -3285,7 +3293,7 @@
        ]
       },
       {
-       "text": "zerolang's \"no compiler, no build time\" claim, calibrated on Linux arm64 (Vercel Labs) — Hypothesis Card 2 says one answer is no compiler: agents write the machine code directly, with zero compile time. The product is zerolang from Vercel Labs — zerolang.ai says \"zerolang checks and runs the exact bytes your agent writes. No compiler, no build time.\" Its installer supports a scratch prefix without root. Release v0.21.3, published 2027-01-02, ships a zero-linux-arm64 binary while the only Linux guest-exec helper in its release assets is x64 — so on a Linux arm64 machine, installing may succeed and running an example may be blocked. This is a calibration: both outcomes are results the release can produce. — Passes when the install into a scratch prefix succeeds, zero --version runs, and one example from the repository's examples directory runs end to end with no compile step. Fails when the install fails, the checksums do not match, or the example is blocked on this architecture — record the exact error message. — From card 2 (Chris Tate, @ctatedev) — S · about 60 minutes Test",
+       "text": "zerolang's \"No compiler, no build time\" claim, calibrated on Linux arm64 (Vercel Labs) — Hypothesis Card 2 says one answer is no compiler: agents write the machine code directly, with zero compile time. The product is zerolang from Vercel Labs — zerolang.ai says \"zerolang checks and runs the exact bytes your agent writes. No compiler, no build time.\" Its installer supports a scratch prefix without root. Release v0.21.3, published 2027-01-02, ships a zero-linux-arm64 binary while the only Linux guest-exec helper in its release assets is x64 — so on a Linux arm64 machine, installing may succeed and running an example may be blocked. This is a calibration: both outcomes are results the release can produce. — Passes when the install into a scratch prefix succeeds, zero --version runs, and one example from the repository's examples directory runs end to end with no compile step. Fails when the install fails, the checksums do not match, or the example is blocked on this architecture — record the exact error message. — From card 2 (Chris Tate, @ctatedev) — S · about 60 minutes Test",
        "links": [
         {
          "text": "card 2",
@@ -3622,7 +3630,7 @@
    "prompt": "You are testing the claim behind card 5 of The Daily Paper's edition of 2027-01-02 (https://wink-.github.io/daily-paper/2027-01-02.html#bm-05, from Garry Tan's post https://x.com/garrytan/status/2138825052661711159). The card says his default software factory is Capy + OpenClaw plus GStack, which you can paste to your agent. The gstack README at https://github.com/garrytan/gstack says the skills are for Claude Code, Codex CLI or another coding agent (see docs/hosts.md), and describes /review as reading everything on your branch, fixing the bugs it can prove and asking you when a fix is a design choice. So the claim to test: gstack's /review skill, run by a coding agent that is not Claude Code, names a planted, provable bug on a branch.\nObjective: seed exactly one provable bug, run the review skill on it in a fresh scratch setup, and record whether the review finds it. This is a calibration of one skill, not an endorsement of the whole factory: both outcomes are results the README can produce.\nFirst steps: (1) Make one fresh empty scratch directory that holds everything you make; clone https://github.com/garrytan/gstack into it and read its README, docs/hosts.md and the review skill's own files to learn how a non-Claude host is meant to install and run it. Nothing installed on a system, no root, no change to the host or agent configuration. (2) In a second scratch directory, write a tiny program in the language of your choice with one seeded defect a review can prove from the code alone - for example an off-by-one loop bound or a pagination offset bug like the README's own example - and commit it on a branch. (3) Follow the repository's own instructions to run the review skill against that branch with your coding agent, exactly as its docs say. (4) Save the full review output.\nPasses when: the review names the planted bug - file and line and what breaks - or fixes it, and names nothing else as a provable fix that is not real. Fails when: the review misses the planted bug, reports a bug you did not plant as provable, or the skill cannot run outside Claude Code without editing its files - record which.\nTime box: ninety minutes. If the box closes first, report BLOCKED with the steps you finished.\nConstraints: public sources only, read-only for everything you did not create; work only in your scratch directories; no installs on a system, no root, no deploys, no pushes, no secrets, no API keys. Stop and report honestly when blocked, and say what you could not verify.\nReport back: the verdict (PASS, FAIL or BLOCKED); every command with its output; the seeded bug's file and line; the review's own words about it; the files kept; what worked and what failed; follow-ups; and a question if you were blocked."
   },
   {
-   "title": "zerolang's \"no compiler, no build time\" claim, calibrated on Linux arm64 (Vercel Labs)",
+   "title": "zerolang's \"No compiler, no build time\" claim, calibrated on Linux arm64 (Vercel Labs)",
    "hypothesis": "Hypothesis Card 2 says one answer is no compiler: agents write the machine code directly, with zero compile time. The product is zerolang from Vercel Labs — zerolang.ai says \"zerolang checks and runs the exact bytes your agent writes. No compiler, no build time.\" Its installer supports a scratch prefix without root. Release v0.21.3, published 2027-01-02, ships a zero-linux-arm64 binary while the only Linux guest-exec helper in its release assets is x64 — so on a Linux arm64 machine, installing may succeed and running an example may be blocked. This is a calibration: both outcomes are results the release can produce.",
    "pass_fail": "Passes when the install into a scratch prefix succeeds, zero --version runs, and one example from the repository's examples directory runs end to end with no compile step. Fails when the install fails, the checksums do not match, or the example is blocked on this architecture — record the exact error message.",
    "effort": {
