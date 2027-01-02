@@ -1352,6 +1352,35 @@ class RepositoryTest(unittest.TestCase):
         self.assertIn("it also refuses a count of versions", section11)
         self.assertEqual(len(re.findall(r"(?m)^- \*\*", section11)), 6, "section 11 holds six checks")
 
+    def test_the_prompt_reads_a_projects_kind_from_itself_and_labels_inference_as_ours(self):
+        # The audit of 2027-01-02: a card called Deadbolt "the mail client" where its README opens "A local-first
+        # password manager", and the Nightly Blood card's pitch attributed a next step to the docs that the docs list
+        # only as a limit.
+        prompt = (REPOSITORY / "editor-prompt.md").read_text(encoding="utf-8")
+        for must in (
+            "A project's kind comes from the project itself",
+            "the first sentence of its README or the repository's description",
+            "read back at writing time",
+            "never a guess from its name or from what it resembles",
+            "inference is marked as ours",
+            "distinct from what the experiment's docs or the sources propose",
+            "never attributed to the docs",
+            "no text rule can verify a project's kind without the API",
+            "From 2027-01-03 on it also refuses wording in the Nightly Blood card's",
+            "unless the same paragraph marks the inference as ours",
+        ):
+            self.assertIn(must, prompt, must)
+        section8 = prompt.split("## 8. ", 1)[1].split("## 9. ", 1)[0]
+        self.assertIn("inference is marked as ours", section8)
+        self.assertIn("distinct from what the experiment's docs propose", section8)
+        section9 = prompt.split("## 9. ", 1)[1].split("## 10. ", 1)[0]
+        self.assertIn("A project's kind comes from the project itself", section9)
+        section11 = prompt.split("## 11. ", 1)[1].split("## 12. ", 1)[0]
+        self.assertIn("A project's kind comes from the project itself", section11)
+        self.assertIn("no text rule can verify a project's kind without the API", section11)
+        self.assertIn("From 2027-01-03 on it also refuses wording in the Nightly Blood card's", section11)
+        self.assertEqual(len(re.findall(r"(?m)^- \*\*", section11)), 6, "section 11 holds six checks")
+
     def test_the_repository_passes_before_a_push_too(self):
         out, err = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):

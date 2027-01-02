@@ -140,6 +140,13 @@ TEST_PROMPT_PRIVATE = ("/home/", "/tmp/", "~/", "workspaces/", "ses_", "aut_")  
 # the shape the checker can hold the count to without the release list. The editions before keep the wording
 # they were written with.
 VERSION_REFERENCE_SINCE = dt.date(2027, 1, 2)
+# Inference in the Nightly Blood card's pitch: from NIGHTLY_INFERENCE_SINCE on, wording inside `<p class="pitch">`
+# that attributes a next step to the experiment's docs ("the docs point at", "the docs propose", "the README
+# suggests", "the experiment proposes") is reported unless the same paragraph carries an explicit "ours" marker.
+# The checker reads only the edition, not the experiment's docs, so it cannot verify whether the docs propose a
+# step; it holds the text to marking our inference as ours. The 2027-01-02 edition is corrected on a separate branch,
+# so the rule applies from 2027-01-03 on and leaves the editions before it as written.
+NIGHTLY_INFERENCE_SINCE = dt.date(2027, 1, 3)
 # The style sheets briefs were built with, by the revision of the style file that gave them: (first day, last day,
 # sha256 of the sheet's bytes). An edition before TEST_PROMPT_SINCE may carry one of these; from TEST_PROMPT_SINCE
 # on, the `<style>` is `templates/edition-brief.css` as the repository holds it, byte for byte.
@@ -579,6 +586,44 @@ def check_version_reference(report: Report, file: str, text: str) -> None:
                    f'a count says "{found.group(0)}" without the version it is counted against: the reference '
                    '(major.minor.patch) is computed from the release list and named right after the comparative, '
                    'as in "five versions behind 0.0.29"', line)
+
+
+# Wording in a Nightly Blood card's pitch that attributes a next step or proposal to the experiment's docs.
+# The checker contacts nothing and reads no experiment docs, so it refuses such wording unless the same paragraph
+# carries an explicit "ours" marker separating our inference from what the docs propose.
+NIGHTLY_DOCS_NOUN = (
+    r"(?:(?:the|its|this|tonight's|the\s+experiment's)\s+)?"
+    r"(?:docs|docs'(?:\s+own)?|documentation|readme|project\.md|charter|experiment|evaluation|eval(?:\s+results?)?)"
+)
+NIGHTLY_DOCS_ATTRIBUTE = re.compile(
+    r"\b" + NIGHTLY_DOCS_NOUN + r"\s+"
+    r"(?:point(?:s|ed)?\s+(?:at|to|toward(?:s)?)|propose(?:s|d)?|suggest(?:s|ed)?|call(?:s|ed)?\s+for|"
+    r"recommend(?:s|ed)?|aim(?:s|ed)?\s+(?:at|for)|plan(?:s|ned)?|outline(?:s|d)?|ask(?:s|ed)?\s+for|"
+    r"direct(?:s|ed)?\s+(?:us\s+)?to|name(?:s|d)?\s+as\s+(?:the\s+)?next|set(?:s)?\s+as\s+(?:the\s+)?next)\b"
+    r"|\b" + NIGHTLY_DOCS_NOUN + r"(?:'s)?\s+(?:next|future|follow-?up)\s+steps?\b",
+    re.IGNORECASE,
+)
+NIGHTLY_OURS_MARKER = re.compile(
+    r"\b(?:our inference|ours to propose|we propose|in our view|our read|our proposal|we suggest)\b|\[ours\]",
+    re.IGNORECASE,
+)
+
+
+def check_nightly_inference(report: Report, file: str, section: Node) -> None:
+    """A Nightly Blood card's `<p class="pitch">` that attributes a next step to the docs ("the docs point at",
+    "the docs propose", "the README suggests", "the experiment proposes") without marking the inference as ours
+    in the same paragraph."""
+    for pitch in section.find_all("p", "pitch"):
+        text = fold(pitch.text())
+        if NIGHTLY_OURS_MARKER.search(text):
+            continue
+        found = NIGHTLY_DOCS_ATTRIBUTE.search(text)
+        if found is None:
+            continue
+        report.add(file, "nightly inference",
+                   f'the Nightly Blood pitch attributes "{found.group(0)}" to the docs without marking our inference '
+                   'as ours in the same paragraph: write the next step as our own inference, or carry an explicit '
+                   '"ours" marker ("our inference", "ours to propose", "we propose", "in our view")', pitch.line)
 
 
 def check_style(report: Report, file: str, css: str, line: int, root: Path, ids: set[str]) -> None:
@@ -1421,6 +1466,8 @@ def check_brief(report: Report, file: str, doc: Node, paper: Node, root: Path, d
     holder = holders.get("Nightly Blood")
     if holder is not None:
         check_nightly(report, file, holder)
+        if day >= NIGHTLY_INFERENCE_SINCE:
+            check_nightly_inference(report, file, holder)
 
     # The copy-test badge: the button, the hidden prompt, the status span, and the page's one script.
     if day >= TEST_PROMPT_SINCE:
