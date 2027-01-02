@@ -1185,6 +1185,67 @@ class VersionReferenceTest(Sandbox):
         self.assertEqual(self.problems(), [])
 
 
+class NightlyInferenceTest(Sandbox):
+    """Inference in the Nightly Blood card's pitch: wording that attributes a next step to the docs without
+    marking the inference as ours. The checker reads only the edition, not the experiment's docs, so it holds
+    the text to an explicit "ours" marker whenever the pitch attributes a proposal to the docs."""
+
+    DAY = dt.date(2027, 1, 3)  # the first brief the rule holds (2027-01-02 is corrected in a separate branch)
+    PITCH = ('<p class="pitch">Take it further: the vision and the next steps, honest about limits, our read too.</p>')
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.edition(self.DAY, page=watchlist_brief(self.DAY))
+
+    def pitch(self, prose: str, day: dt.date | None = None) -> None:
+        target = day or self.DAY
+        self.edition(target, page=watchlist_brief(target))
+        self.rewrite(target, self.PITCH, f'<p class="pitch">{prose}</p>')
+
+    def test_docs_attribution_without_an_ours_marker_is_reported(self):
+        for prose, phrase in (
+            ("Past its docs' own limits, the next step the docs point at is generalizing the harness.", "the docs point at"),
+            ("Beyond the sample frame, the docs propose adding multi-frame proofs.", "the docs propose"),
+            ("For a follow-up, the README suggests wiring this into CI.", "the README suggests"),
+            ("Next, the experiment proposes streaming frames over UDP.", "the experiment proposes"),
+            ("The docs point to arbitrary frames as the next milestone.", "The docs point to"),
+            ("The documentation suggests replacing the fixed routing table.", "The documentation suggests"),
+            ("PROJECT.md proposes adding a CLI wrapper around the harness.", "PROJECT.md proposes"),
+            ("The docs' next step is lifting the two-LAN restriction.", "The docs' next step"),
+        ):
+            with self.subTest(prose=prose):
+                self.pitch(prose)
+                self.assertOne(f'attributes "{phrase}" to the docs')
+
+    def test_docs_attribution_with_an_ours_marker_passes(self):
+        for prose in (
+            "Past its docs' own limits, the next step the docs point at — our inference, not theirs — is generalizing the harness.",
+            "Beyond the sample frame, the docs propose a start; we propose turning it into a wire-proof library.",
+            "In our view, the README suggests a narrow limit that is ours to propose lifting next.",
+            "The experiment proposes a single-frame baseline; our inference is to generalize it to arbitrary frames.",
+            "The README suggests the input cap; [ours] lift the cap and stream frames.",
+        ):
+            with self.subTest(prose=prose):
+                self.pitch(prose)
+                self.assertEqual(self.problems(), [])
+
+    def test_pitch_wording_without_docs_attribution_passes(self):
+        for prose in (
+            "Take it further as a lab utility: expose the drop schedule and grid as flags. Honest limits from the docs: output is batch-only after EOF.",
+            "Take it toward a real sync engine. The docs' own limits are the roadmap: printable-token values only, no concurrency control.",
+            "Take it past its docs' own limits — 16 variables, no dynamic reordering — toward a small BDD package for Blood's ecosystem.",
+            "Past its docs' own limits — IPv4 and UDP only — this could grow into a small wire-proof library; the natural next step is generalizing the harness.",
+        ):
+            with self.subTest(prose=prose):
+                self.pitch(prose)
+                self.assertEqual(self.problems(), [])
+
+    def test_a_brief_before_the_rule_is_not_held(self):
+        before = dt.date(2027, 1, 2)
+        self.pitch("The next step the docs point at is generalizing the harness.", day=before)
+        self.assertEqual(self.problems(), [])
+
+
 class RepositoryTest(unittest.TestCase):
     def test_the_template_carries_the_style_sheet_whole(self):
         template = (REPOSITORY / "templates" / "edition-brief.html").read_text(encoding="utf-8")
