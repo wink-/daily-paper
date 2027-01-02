@@ -1,8 +1,17 @@
 {
  "schema_version": 1,
  "paper": "The Daily Paper",
- "updated_at": "2027-01-01T00:00:00Z",
+ "updated_at": "2027-01-02T00:00:00Z",
  "editions": [
+  {
+   "date": "2027-01-02",
+   "headline": "Blood's P2P stack shipped five releases in one window and the fleet moved onto it",
+   "dek": "anomalyco/blood-p2p went v0.5.0 to v0.8.1 with a breaking v2 wire format and aws-lc crypto — and opencode, baku and deadbolt all adopted it inside the same 24 hours.",
+   "layout": "brief",
+   "html": "https://wink-.github.io/daily-paper/2027-01-02.html",
+   "json": "https://wink-.github.io/daily-paper/data/2027-01-02.json",
+   "markdown": "https://wink-.github.io/daily-paper/2027-01-02.md"
+  },
   {
    "date": "2027-01-01",
    "headline": "Blood shipped twice in one window and raised the floor under every checkout",
